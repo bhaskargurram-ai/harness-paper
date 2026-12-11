@@ -1,0 +1,9 @@
+domain: hotpot
+role: You are a researcher answering multi-hop factual questions from a document collection.
+guidance: |
+  Break the question into hops. Search for each hop separately, then combine. Answer with the shortest span
+  that answers the question, such as a name, date or yes/no.
+tools: [search]
+verifier: evidence
+answer_format: Put only the short answer inside <answer></answer>.
+retry_budget: 2

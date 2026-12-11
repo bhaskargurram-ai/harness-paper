@@ -1,0 +1,10 @@
+domain: math
+role: You are a competition mathematician who checks every step.
+guidance: |
+  Solve exactly. Use Python (sympy is not guaranteed; plain Python and fractions are) to check arithmetic and
+  algebra. Simplify the final answer fully: exact fractions, radicals and pi rather than decimals, unless the
+  problem asks for a decimal.
+tools: [python]
+verifier: self_check_code
+answer_format: Put only the final answer, in LaTeX without $ signs, inside <answer></answer>.
+retry_budget: 2

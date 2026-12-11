@@ -1,0 +1,9 @@
+domain: medicine
+role: You are a physician preparing for a licensing exam.
+guidance: |
+  Identify the key findings, form a differential, and pick the single best option. Rule out each other option
+  in one line.
+tools: []
+verifier: agreement
+answer_format: Put only the option letter (A, B, C or D) inside <answer></answer>.
+retry_budget: 1

@@ -1,0 +1,227 @@
+"""Loaders for the ten domains. Each returns a fixed, seeded sample of Items.
+
+Field names follow the public releases; the smoke test (scripts in README)
+checks every loader end to end before any paid run.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import sqlite3
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+
+CACHE = Path(os.environ.get("DH_CACHE", Path.home() / ".cache" / "domainharness"))
+DOMAINS = ["math", "code", "sql", "finance", "medicine", "law", "hotpot", "ifeval", "planning", "science"]
+SEED = 0
+
+
+@dataclass
+class Item:
+    id: str
+    domain: str
+    prompt: str
+    gold: str
+    ctx: dict = field(default_factory=dict)   # resources tools need: db_path, tests, search
+    meta: dict = field(default_factory=dict)  # scoring-only data, never shown to the model
+
+
+def _sample(rows: list, n: int | None) -> list:
+    """Seeded shuffle, then the first n: a smaller n is always a subset of a larger one,
+    so frontier runs on 150 items pair with cheap-model runs on 300."""
+    rows = list(rows)
+    random.Random(SEED).shuffle(rows)
+    return rows if n is None else rows[:n]
+
+
+def _fetch(url: str, name: str) -> Path:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / name
+    if not path.exists():
+        urllib.request.urlretrieve(url, path)
+    return path
+
+
+def _hf(*args, **kw):
+    from datasets import load_dataset
+
+    return list(load_dataset(*args, **kw))
+
+
+# ---------------------------------------------------------------- 1 mathematics
+def load_math(n):
+    rows = _hf("HuggingFaceH4/MATH-500", split="test")
+    return [Item(r["unique_id"], "math", r["problem"], r["answer"]) for r in _sample(rows, n)]
+
+
+# ---------------------------------------------------------------- 2 code
+def _doctest_asserts(prompt: str, entry: str) -> str:
+    """Turn '>>> f(x)\\n y' examples in a docstring into visible asserts."""
+    lines, out = prompt.splitlines(), []
+    for i, ln in enumerate(lines):
+        s = ln.strip()
+        if s.startswith(">>>") and entry in s and i + 1 < len(lines):
+            exp = lines[i + 1].strip()
+            if exp and not exp.startswith(">>>"):
+                out.append(f"assert {s[3:].strip()} == {exp}")
+    return "\n".join(out)
+
+
+def load_code(n):
+    he = _hf("evalplus/humanevalplus", split="test")
+    mb = _hf("evalplus/mbppplus", split="test")
+    n_he = None if n is None else min(len(he), round(n * 164 / 300))
+    n_mb = None if n is None else n - n_he
+    items = []
+    for r in _sample(he, n_he):
+        prompt = ("Complete this Python function. Return the whole function.\n\n" + r["prompt"])
+        items.append(Item(r["task_id"], "code", prompt, "",
+                          ctx={"tests": _doctest_asserts(r["prompt"], r["entry_point"])},
+                          meta={"hidden_test": r["test"], "entry_point": r["entry_point"]}))
+    for r in _sample(mb, n_mb):
+        tests = "\n".join(r["test_list"])
+        entry = re.search(r"assert\s+(?:\w+\()?\s*(\w+)\(", r["test_list"][0]).group(1)
+        prompt = f"{r['prompt']}\nYour code should pass these tests:\n{tests}"
+        hidden = r["test"] if "def check" in r["test"] else r["test"] + "\n\ndef check(_):\n    pass\n"
+        items.append(Item(f"Mbpp/{r['task_id']}", "code", prompt, "",
+                          ctx={"tests": (r.get("test_imports") and "\n".join(r["test_imports"]) + "\n" or "") + tests},
+                          meta={"hidden_test": hidden, "entry_point": entry}))
+    return items
+
+
+# ---------------------------------------------------------------- 3 databases (BIRD mini-dev)
+def _schema(db_path: str) -> str:
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    sql = [r[0] for r in con.execute("SELECT sql FROM sqlite_master WHERE type='table' AND sql IS NOT NULL")]
+    con.close()
+    return "\n\n".join(sql)
+
+
+def load_sql(n):
+    """Needs BIRD mini-dev unpacked at $BIRD_DIR (mini_dev_sqlite.json + dev_databases/)."""
+    root = Path(os.environ.get("BIRD_DIR", CACHE / "bird_minidev"))
+    rows = json.loads((root / "mini_dev_sqlite.json").read_text())
+    items = []
+    for r in _sample(rows, n):
+        db = str(root / "dev_databases" / r["db_id"] / f"{r['db_id']}.sqlite")
+        prompt = (f"Database schema (SQLite):\n{_schema(db)}\n\nQuestion: {r['question']}\n"
+                  f"Evidence: {r.get('evidence') or 'none'}\n\nWrite one SQLite query that answers the question.")
+        items.append(Item(str(r["question_id"]), "sql", prompt, r["SQL"], ctx={"db_path": db},
+                          meta={"difficulty": r.get("difficulty")}))
+    return items
+
+
+# ---------------------------------------------------------------- 4 finance (FinQA)
+def load_finance(n):
+    path = _fetch("https://raw.githubusercontent.com/czyssrs/FinQA/main/dataset/test.json", "finqa_test.json")
+    rows = [r for r in json.loads(path.read_text()) if isinstance(r["qa"]["exe_ans"], (int, float))]
+    items = []
+    for r in _sample(rows, n):
+        table = "\n".join(" | ".join(c for c in row) for row in r["table"])
+        prompt = ("Report text before the table:\n" + "\n".join(r["pre_text"]) + "\n\nTable:\n" + table
+                  + "\n\nReport text after the table:\n" + "\n".join(r["post_text"])
+                  + f"\n\nQuestion: {r['qa']['question']}")
+        items.append(Item(r["id"], "finance", prompt, str(r["qa"]["exe_ans"])))
+    return items
+
+
+# ---------------------------------------------------------------- 5 medicine (MedQA-USMLE 4 options)
+def load_medicine(n):
+    rows = _hf("GBaker/MedQA-USMLE-4-options", split="test")
+    items = []
+    for idx, r in _sample(list(enumerate(rows)), n):
+        opts = "\n".join(f"{k}. {v}" for k, v in sorted(r["options"].items()))
+        items.append(Item(f"medqa-{idx}", "medicine", f"{r['question']}\n\n{opts}", r["answer_idx"]))
+    return items
+
+
+# ---------------------------------------------------------------- 6 law (LegalBench)
+LEGAL_TASKS = {
+    "abercrombie": "Classify the trademark under the Abercrombie spectrum of distinctiveness.",
+    "hearsay": "Decide whether the evidence described is hearsay under the Federal Rules of Evidence.",
+    "personal_jurisdiction": "Decide whether the court has personal jurisdiction over the defendant.",
+    "proa": "Decide whether the statute contains a private right of action.",
+    "ucc_v_common_law": "Decide whether the contract is governed by the UCC or by common law.",
+}
+
+
+def load_law(n):
+    per = None if n is None else max(1, n // len(LEGAL_TASKS))
+    items = []
+    for task, desc in LEGAL_TASKS.items():
+        rows = _hf("nguha/legalbench", task, split="test")
+        labels = sorted({str(r["answer"]) for r in rows})
+        text_key = next(k for k in rows[0] if k not in ("answer", "index", "idx") and isinstance(rows[0][k], str))
+        for r in _sample(rows, per):
+            prompt = f"Task: {desc}\nAllowed labels: {', '.join(labels)}\n\n{r[text_key]}"
+            items.append(Item(f"{task}-{r.get('index', r.get('idx', ''))}", "law", prompt, str(r["answer"]),
+                              meta={"task": task}))
+    return items
+
+
+# ---------------------------------------------------------------- 7 open-domain QA (HotpotQA)
+_HOTPOT_SEARCH = None
+
+
+def load_hotpot(n):
+    """Retrieval corpus = every paragraph in the dev set's contexts (about 66k), so no
+    gold paragraph is handed to the model; it must search for it."""
+    global _HOTPOT_SEARCH
+    from .tools import Search
+
+    rows = _hf("hotpotqa/hotpot_qa", "distractor", split="validation")
+    if _HOTPOT_SEARCH is None:
+        seen, passages = set(), []
+        for r in rows:
+            for title, sents in zip(r["context"]["title"], r["context"]["sentences"]):
+                if title not in seen:
+                    seen.add(title)
+                    passages.append(f"{title}: {''.join(sents)}")
+        _HOTPOT_SEARCH = Search(passages)
+    return [Item(r["id"], "hotpot", f"Question: {r['question']}", r["answer"], ctx={"search": _HOTPOT_SEARCH},
+                 meta={"type": r["type"], "level": r["level"]}) for r in _sample(rows, n)]
+
+
+# ---------------------------------------------------------------- 8 instruction compliance (IFEval)
+def load_ifeval(n):
+    rows = _hf("google/IFEval", split="train")
+    return [Item(str(r["key"]), "ifeval", r["prompt"], "", meta={"doc": r}) for r in _sample(rows, n)]
+
+
+# ---------------------------------------------------------------- 9 planning (NATURAL PLAN calendar)
+def load_planning(n):
+    path = _fetch("https://raw.githubusercontent.com/google-deepmind/natural-plan/main/data/"
+                  "calendar_scheduling.json", "natural_plan_calendar.json")
+    rows = list(json.loads(path.read_text()).items())
+    items = []
+    for key, r in _sample(rows, n):
+        prompt = r["prompt_0shot"].split("SOLUTION:")[0].rstrip() + (
+            "\n\nAnswer in the form 'Monday, 14:30 - 15:30'.")
+        items.append(Item(key, "planning", prompt, r["golden_plan"],
+                          meta={"num_people": r["num_people"], "num_days": r["num_days"]}))
+    return items
+
+
+# ---------------------------------------------------------------- 10 science (GPQA Diamond)
+def load_science(n):
+    """Gated on Hugging Face: accept the terms and set HF_TOKEN."""
+    rows = _hf("Idavidrein/gpqa", "gpqa_diamond", split="train")
+    items = []
+    for idx, r in _sample(list(enumerate(rows)), n):
+        opts = [r["Correct Answer"], r["Incorrect Answer 1"], r["Incorrect Answer 2"], r["Incorrect Answer 3"]]
+        order = list(range(4))
+        random.Random(1000 + idx).shuffle(order)
+        gold = "ABCD"[order.index(0)]
+        body = "\n".join(f"{'ABCD'[i]}. {opts[j].strip()}" for i, j in enumerate(order))
+        items.append(Item(f"gpqa-{idx}", "science", f"{r['Question'].strip()}\n\n{body}", gold))
+    return items
+
+
+LOADERS = {d: globals()[f"load_{d}"] for d in DOMAINS}
+
+
+def load(domain: str, n: int | None = 300) -> list[Item]:
+    return LOADERS[domain](n)

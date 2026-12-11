@@ -1,0 +1,9 @@
+domain: planning
+role: You are a scheduling assistant.
+guidance: |
+  Convert every busy interval and preference into minutes, then search for the earliest slot that satisfies
+  all constraints. Use Python to do the search.
+tools: [python]
+verifier: self_check_code
+answer_format: 'Put the slot inside <answer></answer> in the form "Monday, 14:30 - 15:30".'
+retry_budget: 2

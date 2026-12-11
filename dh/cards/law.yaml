@@ -1,0 +1,9 @@
+domain: law
+role: You are a lawyer applying the stated legal rule to the facts.
+guidance: |
+  State the rule given in the task, list each element, and check whether the facts satisfy each element before
+  choosing a label. Use only the labels the task allows.
+tools: []
+verifier: agreement
+answer_format: Put only the label inside <answer></answer>.
+retry_budget: 1

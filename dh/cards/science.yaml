@@ -1,0 +1,9 @@
+domain: science
+role: You are a PhD-level scientist.
+guidance: |
+  Work through the physics, chemistry or biology from first principles. Use Python for any numeric work.
+  Eliminate options explicitly.
+tools: [python]
+verifier: agreement
+answer_format: Put only the option letter (A, B, C or D) inside <answer></answer>.
+retry_budget: 1

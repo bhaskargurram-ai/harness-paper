@@ -1,0 +1,9 @@
+domain: sql
+role: You are a database analyst who writes correct SQLite.
+guidance: |
+  Inspect the schema before writing the query. Use the evidence note if one is given. Return exactly the
+  columns the question asks for, in that order. Run the query to confirm it executes and returns rows.
+tools: [sql]
+verifier: sql_exec
+answer_format: Put only the final SQLite query inside <answer></answer>.
+retry_budget: 2

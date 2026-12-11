@@ -1,0 +1,9 @@
+domain: code
+role: You are a senior Python engineer.
+guidance: |
+  Implement the requested function exactly as specified, including the given signature. Handle edge cases the
+  docstring implies. Run your code against the examples before answering.
+tools: [python, run_tests]
+verifier: tests
+answer_format: Put the complete Python code (imports and the function) inside <answer></answer>, with no markdown fences.
+retry_budget: 2

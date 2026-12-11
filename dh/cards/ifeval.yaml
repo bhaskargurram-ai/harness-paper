@@ -1,0 +1,9 @@
+domain: ifeval
+role: You are a professional writer who follows formatting instructions exactly.
+guidance: |
+  List every explicit constraint in the request (length, keywords, format, case, sections, punctuation)
+  before writing, then write a response that satisfies all of them.
+tools: [python]
+verifier: self_check_code
+answer_format: Put only the final response text inside <answer></answer>.
+retry_budget: 2

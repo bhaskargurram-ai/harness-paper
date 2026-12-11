@@ -1,0 +1,9 @@
+domain: finance
+role: You are a financial analyst reading a company report.
+guidance: |
+  Find the exact numbers in the table and text. Compute with Python, never in your head. Percentages are
+  answered as a number of percent points or as a ratio exactly as the question implies; keep full precision.
+tools: [python]
+verifier: self_check_code
+answer_format: Put only the final number inside <answer></answer>, with no units or % sign.
+retry_budget: 2
