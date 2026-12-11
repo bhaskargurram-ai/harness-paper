@@ -123,19 +123,33 @@ class OpenAICompatModel(Model):
         self.client = OpenAI(base_url=base_url, api_key=api_key or os.environ.get("OPENAI_API_KEY", "EMPTY"),
                              max_retries=6)
 
-    def chat(self, system, messages, max_tokens=8000):
+    def chat(self, system, messages, max_tokens=32000):
+        import openai
+
         t0 = time.time()
         kw = {}
         if self.temperature is not None:
             kw["temperature"] = self.temperature
-        import openai
 
-        resp = _patient(lambda: self.client.chat.completions.create(
-            model=self.name,
-            messages=[{"role": "system", "content": system}] + messages,
-            max_completion_tokens=max_tokens,
-            **kw,
-        ), (openai.APIStatusError, openai.APIConnectionError))
+        def call(limit):
+            return _patient(lambda: self.client.chat.completions.create(
+                model=self.name,
+                messages=[{"role": "system", "content": system}] + messages,
+                max_completion_tokens=limit,
+                **kw,
+            ), (openai.APIStatusError, openai.APIConnectionError))
+
+        try:
+            resp = call(max_tokens)
+        except openai.BadRequestError as e:
+            # Reasoning used the whole output limit. Try once with double the room; if it
+            # still cannot finish, record an empty answer (scored wrong) and keep the run going.
+            if "max_tokens" not in str(e) and "output limit" not in str(e):
+                raise
+            try:
+                resp = call(max_tokens * 2)
+            except openai.BadRequestError:
+                return Reply("", 0, 0, 0.0, time.time() - t0, "length")
         ch = resp.choices[0]
         u = resp.usage
         tin, tout = (u.prompt_tokens, u.completion_tokens) if u else (0, 0)
