@@ -5,6 +5,7 @@ report cost next to every accuracy number.
 """
 from __future__ import annotations
 
+import json
 import os
 import time
 from dataclasses import dataclass, field
@@ -161,11 +162,12 @@ class OpenAICompatModel(Model):
     tracked separately from GPU-hours, so cost_usd is 0 for them."""
 
     def __init__(self, model: str, base_url: str | None = None, api_key: str | None = None,
-                 temperature: float | None = None, native_tools: bool = True):
+                 temperature: float | None = None, native_tools: bool = True, responses: bool = False):
         from openai import OpenAI
 
         self.name = model
         self.native_tools = native_tools
+        self.responses = responses  # OpenAI's own models: the Responses API (needed for tools with reasoning)
         self.temperature = temperature
         self.client = OpenAI(base_url=base_url, api_key=api_key or os.environ.get("OPENAI_API_KEY", "EMPTY"),
                              max_retries=6)
@@ -183,11 +185,47 @@ class OpenAICompatModel(Model):
                 out.append({"role": m["role"], "content": m["content"]})
         return out
 
-    def chat(self, system, messages, max_tokens=32000, tools=None, allow_tools=True):
-        import json
-
+    def _chat_responses(self, system, messages, max_tokens, tools, allow_tools):
         import openai
 
+        t0 = time.time()
+        inp = []
+        for m in messages:
+            if m["role"] == "tool":
+                inp += [{"type": "function_call_output", "call_id": cid, "output": res or "(no output)"}
+                        for cid, _, res in m["results"]]
+            elif m["role"] == "assistant" and m.get("raw") is not None:
+                inp += list(m["raw"])  # reasoning and function_call items, replayed unchanged
+            else:
+                inp.append({"role": m["role"], "content": m["content"]})
+        kw = {}
+        if tools:
+            kw["tools"] = [{"type": "function", "name": t, "description": TOOL_SPECS[t][1],
+                            "parameters": _schema(t), "strict": True} for t in tools]
+            if not allow_tools:
+                kw["tool_choice"] = "none"
+        resp = _patient(lambda: self.client.responses.create(
+            model=self.name, instructions=system, input=inp, max_output_tokens=max_tokens, **kw,
+        ), (openai.APIStatusError, openai.APIConnectionError))
+        calls = []
+        for it in resp.output:
+            if it.type == "function_call":
+                try:
+                    args = json.loads(it.arguments or "{}")
+                    arg = str(next(iter(args.values()), "")) if isinstance(args, dict) else str(args)
+                except json.JSONDecodeError:
+                    arg = it.arguments or ""
+                calls.append((it.call_id, it.name, arg))
+        u = resp.usage
+        tin, tout = (u.input_tokens, u.output_tokens) if u else (0, 0)
+        return Reply(resp.output_text or "", tin, tout, _cost(self.name, tin, tout), time.time() - t0,
+                     resp.status or "", calls, list(resp.output) if calls else None)
+
+    def chat(self, system, messages, max_tokens=32000, tools=None, allow_tools=True):
+        import openai
+
+        if self.responses:
+            return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
         t0 = time.time()
         kw = {}
         if self.temperature is not None:
@@ -267,7 +305,7 @@ def make_model(spec: str) -> Model:
         name, _, effort = rest.partition("#")
         return AnthropicModel(name, effort or "medium")
     if kind == "openai":
-        return OpenAICompatModel(rest)
+        return OpenAICompatModel(rest, responses=True)
     if kind == "vllm":
         rest, _, mode = rest.partition("#")
         name, _, url = rest.partition("@")
