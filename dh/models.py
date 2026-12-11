@@ -49,6 +49,20 @@ class Usage:
             setattr(self, k, getattr(self, k) + getattr(other, k))
 
 
+def _patient(call, transient: tuple, waits=(20, 60, 180)):
+    """The SDKs already retry quickly; this adds a few long waits on top, so a short
+    outage (5xx, overload, rate limit) does not throw away a half-finished harness run."""
+    for w in waits:
+        try:
+            return call()
+        except transient as e:  # noqa: PERF203
+            status = getattr(e, "status_code", None)
+            if status is not None and status < 500 and status != 429:
+                raise
+            time.sleep(w)
+    return call()
+
+
 def _cost(model: str, tin: int, tout: int) -> float:
     pin, pout = PRICES.get(model, (0.0, 0.0))
     return (tin * pin + tout * pout) / 1e6
@@ -74,13 +88,15 @@ class AnthropicModel(Model):
 
     def chat(self, system, messages, max_tokens=16000):
         t0 = time.time()
-        resp = self.client.messages.create(
+        import anthropic
+
+        resp = _patient(lambda: self.client.messages.create(
             model=self.name,
             max_tokens=max_tokens,
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=messages,
             output_config={"effort": self.effort},
-        )
+        ), (anthropic.APIStatusError, anthropic.APIConnectionError))
         # A refusal is scored as a wrong answer, not retried on another model,
         # so every number in the paper comes from the model it is labelled with.
         text = "" if resp.stop_reason == "refusal" else "".join(
@@ -112,12 +128,14 @@ class OpenAICompatModel(Model):
         kw = {}
         if self.temperature is not None:
             kw["temperature"] = self.temperature
-        resp = self.client.chat.completions.create(
+        import openai
+
+        resp = _patient(lambda: self.client.chat.completions.create(
             model=self.name,
             messages=[{"role": "system", "content": system}] + messages,
             max_completion_tokens=max_tokens,
             **kw,
-        )
+        ), (openai.APIStatusError, openai.APIConnectionError))
         ch = resp.choices[0]
         u = resp.usage
         tin, tout = (u.prompt_tokens, u.completion_tokens) if u else (0, 0)

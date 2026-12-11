@@ -13,3 +13,22 @@ def test_runner_scores_math_in_main_thread(tmp_path, monkeypatch):
                  "--workers", "4"])
     rows = [json.loads(l) for l in next(tmp_path.glob("math/*.jsonl")).read_text().splitlines()]
     assert len(rows) == 4 and all(r["score"] == 1.0 and "score_error" not in r for r in rows)
+
+
+def test_patient_retries_transient_then_succeeds(monkeypatch):
+    from dh import models
+
+    monkeypatch.setattr(models.time, "sleep", lambda s: None)
+
+    class Boom(Exception):
+        status_code = 500
+
+    calls = iter([Boom(), Boom(), "ok"])
+
+    def call():
+        x = next(calls)
+        if isinstance(x, Exception):
+            raise x
+        return x
+
+    assert models._patient(call, (Boom,)) == "ok"
