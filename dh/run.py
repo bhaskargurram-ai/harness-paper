@@ -91,32 +91,38 @@ def main(argv=None):
     strong = make_model(a.strong) if a.strong else None
     opts = ABLATIONS[a.ablation]
 
-    def one(item):
+    def solve(item):  # runs in worker threads: model and tool calls only
         if a.condition == "harness":
-            res = Harness(model, card, opts).run(item)
-        elif a.condition == "hybrid":
-            res = baselines.hybrid(model, strong, card, item, opts)
-        elif a.condition == "sc":
-            res = baselines.self_consistency(model, card, item, a.k)
-        else:
-            res = getattr(baselines, a.condition)(model, card, item)
+            return Harness(model, card, opts).run(item)
+        if a.condition == "hybrid":
+            return baselines.hybrid(model, strong, card, item, opts)
+        if a.condition == "sc":
+            return baselines.self_consistency(model, card, item, a.k)
+        return getattr(baselines, a.condition)(model, card, item)
+
+    def to_row(item, res):  # runs in the main thread: some scorers (math-verify) need it
+        try:
+            s = score(item, res.answer)
+        except Exception as e:  # noqa: BLE001 - keep the paid-for answer; flag the scoring error
+            s = {"score": 0.0, "score_error": repr(e)[:300]}
         row = {"id": item.id, "domain": a.domain, "model": a.model, "condition": a.condition,
                "ablation": a.ablation, "k": a.k if a.condition == "sc" else None, "answer": res.answer,
-               **score(item, res.answer), "verified": res.verified, "attempts": res.attempts,
-               "escalated": any(s.get("escalated") for s in res.trace), **asdict(res.usage)}
+               **s, "verified": res.verified, "attempts": res.attempts,
+               "escalated": any(st.get("escalated") for st in res.trace), **asdict(res.usage)}
         if a.keep_trace:
             row["trace"] = res.trace
         return row
 
     with ThreadPoolExecutor(a.workers) as pool, path.open("a") as f:
-        futs = {pool.submit(one, it): it for it in items}
+        futs = {pool.submit(solve, it): it for it in items}
         for i, fut in enumerate(as_completed(futs), 1):
+            item = futs[fut]
             try:
-                row = fut.result()
+                res = fut.result()
             except Exception:  # noqa: BLE001 - log and keep going; the item reruns next time
-                print(f"failed {futs[fut].id}:\n{traceback.format_exc()}", file=sys.stderr)
+                print(f"failed {item.id}:\n{traceback.format_exc()}", file=sys.stderr)
                 continue
-            f.write(json.dumps(row) + "\n")
+            f.write(json.dumps(to_row(item, res)) + "\n")
             f.flush()
             if i % 25 == 0:
                 print(f"  {i}/{len(items)}", file=sys.stderr)
