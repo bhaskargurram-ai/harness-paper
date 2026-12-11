@@ -95,7 +95,8 @@ def load_code(n):
         prompt = ("Complete this Python function. Return the whole function.\n\n" + r["prompt"])
         items.append(Item(r["task_id"], "code", prompt, "",
                           ctx={"tests": _doctest_asserts(r["prompt"], r["entry_point"])},
-                          meta={"hidden_test": r["test"], "entry_point": r["entry_point"]}))
+                          meta={"hidden_test": r["test"], "entry_point": r["entry_point"],
+                                "canonical": r["prompt"] + r["canonical_solution"]}))
     for r in _sample(mb, n_mb):
         tests = "\n".join(r["test_list"])
         entry = _mbpp_entry(r)
@@ -103,7 +104,7 @@ def load_code(n):
         hidden = r["test"] if "def check" in r["test"] else r["test"] + "\n\ndef check(_):\n    pass\n"
         items.append(Item(f"Mbpp/{r['task_id']}", "code", prompt, "",
                           ctx={"tests": (r.get("test_imports") and "\n".join(r["test_imports"]) + "\n" or "") + tests},
-                          meta={"hidden_test": hidden, "entry_point": entry}))
+                          meta={"hidden_test": hidden, "entry_point": entry, "canonical": r["code"]}))
     return items
 
 
@@ -170,9 +171,9 @@ def load_law(n):
         rows = _hf("nguha/legalbench", task, split="test")
         labels = sorted({str(r["answer"]) for r in rows})
         text_key = next(k for k in rows[0] if k not in ("answer", "index", "idx") and isinstance(rows[0][k], str))
-        for r in _sample(rows, per):
+        for pos, r in _sample(list(enumerate(rows)), per):
             prompt = f"Task: {desc}\nAllowed labels: {', '.join(labels)}\n\n{r[text_key]}"
-            items.append(Item(f"{task}-{r.get('index', r.get('idx', ''))}", "law", prompt, str(r["answer"]),
+            items.append(Item(f"{task}-{pos}", "law", prompt, str(r["answer"]),
                               meta={"task": task}))
     return items
 
