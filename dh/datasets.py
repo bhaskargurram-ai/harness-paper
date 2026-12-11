@@ -70,6 +70,21 @@ def _doctest_asserts(prompt: str, entry: str) -> str:
     return "\n".join(out)
 
 
+def _mbpp_entry(r: dict) -> str:
+    """The function under test: a function defined in the reference code that the first
+    example calls (examples may wrap it, e.g. assert math.isclose(f(x), y) or set(f(x)))."""
+    defs = re.findall(r"^def\s+(\w+)\s*\(", r.get("code", ""), re.M)
+    calls = " ".join(r["test_list"])
+    for name in defs:
+        if re.search(rf"\b{re.escape(name)}\s*\(", calls):
+            return name
+    if defs:
+        return defs[-1]
+    called = re.findall(r"\b([A-Za-z_]\w*)\s*\(", r["test_list"][0])
+    skip = {"assert", "set", "sorted", "list", "tuple", "abs", "round", "isclose", "len", "str", "int", "float"}
+    return next(c for c in called if c not in skip)
+
+
 def load_code(n):
     he = _hf("evalplus/humanevalplus", split="test")
     mb = _hf("evalplus/mbppplus", split="test")
@@ -83,7 +98,7 @@ def load_code(n):
                           meta={"hidden_test": r["test"], "entry_point": r["entry_point"]}))
     for r in _sample(mb, n_mb):
         tests = "\n".join(r["test_list"])
-        entry = re.search(r"assert\s+(?:\w+\()?\s*(\w+)\(", r["test_list"][0]).group(1)
+        entry = _mbpp_entry(r)
         prompt = f"{r['prompt']}\nYour code should pass these tests:\n{tests}"
         hidden = r["test"] if "def check" in r["test"] else r["test"] + "\n\ndef check(_):\n    pass\n"
         items.append(Item(f"Mbpp/{r['task_id']}", "code", prompt, "",

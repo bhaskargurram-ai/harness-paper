@@ -122,3 +122,15 @@ def test_stats():
     assert mcnemar_p(a, b) < 0.001 and mcnemar_p(a, a) == 1.0
     adj = holm({"x": 0.01, "y": 0.04})
     assert adj["x"] == 0.02 and adj["y"] == 0.04
+
+
+def test_mbpp_entry_handles_wrapped_calls():
+    from dh.datasets import _mbpp_entry
+
+    r = {"code": "import math\ndef helper(x):\n    return x\ndef area(r):\n    return math.pi*r*r\n",
+         "test_list": ["assert math.isclose(area(1), 3.14159, rel_tol=0.001)"]}
+    assert _mbpp_entry(r) == "area"
+    r2 = {"code": "def similar_elements(a, b):\n    return set(a) & set(b)\n",
+          "test_list": ["assert set(similar_elements((3, 4), (4, 5))) == set((4,))"]}
+    assert _mbpp_entry(r2) == "similar_elements"
+    assert _mbpp_entry({"code": "", "test_list": ["assert sorted(func1([2, 1])) == [1, 2]"]}) == "func1"
