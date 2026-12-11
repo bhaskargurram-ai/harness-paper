@@ -47,7 +47,8 @@ Open model on RunPod: `vllm serve Qwen/Qwen3-8B --port 8000`, then use
 | # | Notebook | Where | Cost (approx.) |
 | --- | --- | --- | --- |
 | 00 | `00_setup_and_checks` | Colab, CPU | $0: tests, BIRD download, every loader and scorer |
-| 01 | `01_smoke_test_api` | Colab, CPU | $10: 50 items per domain, prints a projection of the full cost |
+| 01 | `01_smoke_test_api` | Colab, CPU | about $50 (Opus is most of it): 50 items per domain, prints a projection of the full cost |
+| 01b | `01b_recheck_harness` | Colab, CPU | about $8: re-runs only the harness after the tool-loop fix, Haiku and GPT |
 | 02 | `02_open_model_runpod` | RunPod pod, 1 GPU | $15: vLLM, then all conditions for the open model |
 | 03 | `03_main_runs_haiku` | Colab, CPU | all conditions on Haiku 5.5, 300 items per domain |
 | 04 | `04_frontier_and_hybrid` | Colab, CPU | the main spend: Opus 5.5 and GPT-6.1 Sol on 150 items, hybrid on 300 |

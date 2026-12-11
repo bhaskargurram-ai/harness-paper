@@ -1,7 +1,8 @@
 """Tools the executor can call. Each returns a short text result.
 
-Protocol (provider-neutral, works the same on Claude, OpenAI and vLLM):
-the model writes <tool name="python">...</tool> and receives <result>...</result>.
+Models call these through their provider's native tool calling (see models.TOOL_SPECS).
+The <tool name="python">...</tool> text protocol below is only a fallback for servers
+without tool-call parsing (model spec ending in #text).
 """
 from __future__ import annotations
 

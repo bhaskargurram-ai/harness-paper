@@ -5,6 +5,7 @@ checks every loader end to end before any paid run.
 """
 from __future__ import annotations
 
+import ast
 import json
 import os
 import random
@@ -66,7 +67,12 @@ def _doctest_asserts(prompt: str, entry: str) -> str:
         if s.startswith(">>>") and entry in s and i + 1 < len(lines):
             exp = lines[i + 1].strip()
             if exp and not exp.startswith(">>>"):
-                out.append(f"assert {s[3:].strip()} == {exp}")
+                line = f"assert {s[3:].strip()} == {exp}"
+                try:  # keep only examples that are valid Python (drops docstring ends, prose, '...')
+                    ast.parse(line)
+                except SyntaxError:
+                    continue
+                out.append(line)
     return "\n".join(out)
 
 

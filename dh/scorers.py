@@ -34,6 +34,9 @@ def _letter(s: str) -> str:
 
 def _num(s: str):
     s = (s or "").replace(",", "").replace("$", "").replace("%", "").strip()
+    m = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)\s*", s)  # a plain fraction a/b
+    if m and float(m.group(2)):
+        return float(m.group(1)) / float(m.group(2))
     m = re.search(r"-?\d+(?:\.\d+)?", s)
     return float(m.group(0)) if m else None
 

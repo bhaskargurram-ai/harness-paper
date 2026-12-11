@@ -62,6 +62,17 @@ def main(argv=None):
                                       [{"role": "user", "content": "Reply with the single word OK."}], 2000)
             assert r.text.strip(), "empty reply"
             print(f"OK   {spec} replied {r.text.strip()[:20]!r} ({r.input_tokens} in, {r.output_tokens} out)", flush=True)
+            # One full harness item with a real tool call, so a broken tool loop shows up here for cents.
+            from .datasets import Item
+            from .harness import Harness, Options
+            res = Harness(make_model(spec), load_card("finance"), Options(use_verifier=False)).run(
+                Item("pre", "finance", "Revenue was 1234567 in 2020 and 2345678 in 2021. "
+                     "What was the percent change in revenue?", "90.0", {}, {}))
+            used = sum(1 for t in res.trace if t["step"] == "tool")
+            assert used, "the model did not call the python tool"
+            assert score(Item("pre", "finance", "", "90.0", {}, {}), res.answer)["score"] == 1.0, \
+                f"tool loop gave {res.answer!r}, expected about 90.0"
+            print(f"OK   {spec} tool loop: {used} tool call(s), answer {res.answer!r}", flush=True)
         except Exception:  # noqa: BLE001
             failed.append(spec)
             print(f"FAIL {spec}\n{traceback.format_exc()}", flush=True)

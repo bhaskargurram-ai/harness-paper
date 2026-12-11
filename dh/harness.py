@@ -38,6 +38,14 @@ def extract_answer(text: str) -> str:
     return (text or "").strip().splitlines()[-1].strip() if (text or "").strip() else ""
 
 
+def _code_block(text: str) -> str:
+    m = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text or "", re.S)
+    if m:
+        return m[-1]
+    m = TOOL_RE.search(text or "")
+    return m.group(2) if m else ""
+
+
 class Harness:
     def __init__(self, model: Model, card: Card, opts: Options | None = None):
         self.model = model
@@ -46,19 +54,21 @@ class Harness:
         self.tools = self.card.tools if self.opts.use_tools else []
 
     # ---- prompts -------------------------------------------------------------
-    def system(self) -> str:
+    def system(self, final: bool = True) -> str:
         parts = [self.card.role, self.card.guidance.strip()]
-        if self.tools:
+        if self.tools and not self.model.native_tools:
             parts.append("You can call tools. Call one tool at a time and wait for its result.\n"
                          + "\n".join(TOOL_DOCS[t] for t in self.tools))
-        parts.append(self.card.answer_format)
+        if final:
+            parts.append("When you are done, " + self.card.answer_format[0].lower() + self.card.answer_format[1:])
         return "\n\n".join(parts)
 
-    def _chat(self, usage: Usage, trace: list, messages: list, tag: str, system: str | None = None) -> str:
-        r = self.model.chat(system or self.system(), messages)
+    def _chat(self, usage: Usage, trace: list, messages: list, tag: str, system: str | None = None,
+              tools: list | None = None, allow_tools: bool = True):
+        r = self.model.chat(system or self.system(), messages, tools=tools or None, allow_tools=allow_tools)
         usage.add(r)
         trace.append({"step": tag, "text": r.text, "in": r.input_tokens, "out": r.output_tokens})
-        return r.text
+        return r
 
     # ---- main loop -----------------------------------------------------------
     def run(self, item) -> Result:
@@ -68,10 +78,12 @@ class Harness:
 
         if self.opts.use_planner:
             ask = ("\n\nBefore solving, write a plan of at most 5 short steps"
-                   + (", naming the tools you will use" if self.tools else "") + ". Do not solve yet.")
-            plan = self._chat(usage, trace, [{"role": "user", "content": item.prompt + ask}], "plan")
+                   + (f". You will be able to use these tools: {', '.join(self.tools)}" if self.tools else "")
+                   + ". Do not solve the task or give an answer yet.")
+            plan = self._chat(usage, trace, [{"role": "user", "content": item.prompt + ask}], "plan",
+                              system=self.system(final=False)).text
             messages = [{"role": "user", "content": item.prompt},
-                        {"role": "assistant", "content": plan},
+                        {"role": "assistant", "content": plan or "(no plan)"},
                         {"role": "user", "content": "Now carry out the plan."}]
 
         budget = self.card.retry_budget if self.opts.retry_budget is None else self.opts.retry_budget
@@ -97,20 +109,44 @@ class Harness:
                                     "give a corrected final answer."}]
         return Result(answer=answer, verified=verified, attempts=attempts, usage=usage, trace=trace)
 
+    def _calls(self, reply):
+        """Tool calls in a reply: native calls, or <tool> tags for models without native tool calling."""
+        if not self.tools:
+            return []
+        if self.model.native_tools:
+            return list(reply.tool_calls)
+        return [(f"t{i}", n, a) for i, (n, a) in enumerate(TOOL_RE.findall(reply.text or "")[:1])]
+
     def _execute(self, item, ctx, messages, usage, trace):
-        for _ in range(self.opts.max_steps + 1):
-            text = self._chat(usage, trace, messages, "act")
-            messages = messages + [{"role": "assistant", "content": text or "(empty)"}]
-            calls = TOOL_RE.findall(text or "")
-            if ANSWER_RE.search(text or "") or not calls or not self.tools:
-                return messages, extract_answer(text)
-            name, arg = calls[0]
-            out = call_tool(name, arg, ctx) if name in self.tools else f"Error: tool {name!r} is not available."
-            trace.append({"step": "tool", "name": name, "arg": arg[:500], "result": out[:500]})
-            messages = messages + [{"role": "user", "content": f"<result>\n{out}\n</result>"}]
-        messages = messages + [{"role": "user", "content": "Tool budget used up. Give your final answer now."}]
-        text = self._chat(usage, trace, messages, "act")
-        return messages + [{"role": "assistant", "content": text or "(empty)"}], extract_answer(text)
+        """Tool loop. A turn that calls a tool is never read as the final answer: the tool runs
+        first and the model answers after it has seen the result."""
+        native = self.model.native_tools
+        for step in range(self.opts.max_steps + 2):
+            last = step > self.opts.max_steps
+            r = self._chat(usage, trace, messages, "act", tools=self.tools, allow_tools=not last)
+            calls = [] if last else self._calls(r)
+            messages = messages + [{"role": "assistant", "content": r.text or "(empty)",
+                                    "raw": r.raw if (native and calls) else None}]
+            if not calls:
+                if ANSWER_RE.search(r.text or "") or last:
+                    return messages, extract_answer(r.text)
+                # No tool call and no answer tag: ask once for the answer in the required form.
+                messages = messages + [{"role": "user", "content": "Give your final answer now. "
+                                        + self.card.answer_format}]
+                r = self._chat(usage, trace, messages, "act", tools=self.tools, allow_tools=False)
+                return messages + [{"role": "assistant", "content": r.text or "(empty)"}], extract_answer(r.text)
+            results = []
+            for cid, name, arg in calls:
+                out = call_tool(name, arg, ctx) if name in self.tools else f"Error: tool {name!r} is not available."
+                trace.append({"step": "tool", "name": name, "arg": arg[:500], "result": out[:500]})
+                results.append((cid, name, out))
+            if native:
+                messages = messages + [{"role": "tool", "results": results}]
+            else:
+                messages = messages + [{"role": "user", "content": f"<result>\n{results[0][2]}\n</result>"}]
+            if step == self.opts.max_steps:
+                messages = messages + [{"role": "user", "content": "Tool budget used up. Give your final answer now."}]
+        return messages, ""
 
     # ---- verifiers -----------------------------------------------------------
     def verify(self, item, ctx, answer, usage, trace) -> tuple[bool, str]:
@@ -140,14 +176,16 @@ class Harness:
     def _self_check(self, item, answer, usage, trace):
         prompt = (f"Task:\n{item.prompt}\n\nCandidate answer:\n{answer}\n\nWrite one Python program that checks "
                   "the candidate answer against every explicit requirement of the task, or recomputes the result "
-                  "independently and compares. It must print exactly PASS, or FAIL: <reason>. Hard-code the "
-                  "candidate answer as a string. Reply with only the code inside <tool name=\"python\"></tool>.")
+                  "independently and compares. Hard-code the candidate answer as a string. Compare numbers with a "
+                  "relative tolerance of 0.1%, and accept a percentage given either as percent points or as a "
+                  "fraction. Fail only for a real error, not for formatting. The program must print exactly PASS, "
+                  "or FAIL: <reason>. Reply with only the program in one ```python code block.")
         text = self._chat(usage, trace, [{"role": "user", "content": prompt}], "verify-write",
-                          system="You write precise checking code.")
-        m = TOOL_RE.search(text or "")
-        if not m:
+                          system="You write precise checking code.").text
+        code = _code_block(text)
+        if not code:
             return True, "No checker produced; accepting."
-        out = run_python(m.group(2))
+        out = run_python(code)
         if "FAIL" in out:
             return False, out[out.index("FAIL"):][:600]
         if "PASS" in out:
@@ -156,7 +194,7 @@ class Harness:
 
     def _agreement(self, item, answer, usage, trace):
         text = self._chat(usage, trace, [{"role": "user", "content": item.prompt + "\n\nThink step by step."}],
-                          "verify-solve")
+                          "verify-solve").text
         other = extract_answer(text)
         a, b = normalize(self.card.domain, answer), normalize(self.card.domain, other)
         if not b or a == b:

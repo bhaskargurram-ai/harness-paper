@@ -134,3 +134,38 @@ def test_mbpp_entry_handles_wrapped_calls():
           "test_list": ["assert set(similar_elements((3, 4), (4, 5))) == set((4,))"]}
     assert _mbpp_entry(r2) == "similar_elements"
     assert _mbpp_entry({"code": "", "test_list": ["assert sorted(func1([2, 1])) == [1, 2]"]}) == "func1"
+
+
+def test_native_tool_turn_is_not_taken_as_answer():
+    """A native tool call runs first; the answer comes from the turn after the result."""
+    from dh.datasets import Item
+    script = [("python", "print(6*7)"), "<answer>42</answer>"]
+    m = MockModel(script, native_tools=True)
+    res = Harness(m, load_card("finance"), Options(use_planner=False, use_verifier=False)).run(
+        Item("x", "finance", "What is 6*7?", "42", {}, {}))
+    assert res.answer == "42"
+    tool = [t for t in res.trace if t["step"] == "tool"]
+    assert tool and tool[0]["result"].strip() == "42"
+    # the tool result is sent back as a tool message, with the provider-native turn kept
+    last = m.calls[-1][1]
+    assert last[-1]["role"] == "tool" and last[-2]["raw"] is not None
+
+
+def test_missing_answer_tag_gets_one_nudge():
+    from dh.datasets import Item
+    m = MockModel(["I think it is 42.", "<answer>42</answer>"], native_tools=True)
+    res = Harness(m, load_card("finance"), Options(use_planner=False, use_verifier=False)).run(
+        Item("x", "finance", "What is 6*7?", "42", {}, {}))
+    assert res.answer == "42" and len(m.calls) == 2
+
+
+def test_fraction_answer_scores():
+    from dh.datasets import Item
+    from dh.scorers import score
+    assert score(Item("x", "finance", "", "0.10841", {}, {}), "12500/1153")["score"] == 1.0
+
+
+def test_doctest_asserts_skip_invalid_lines():
+    from dh.datasets import _doctest_asserts
+    p = 'def f(x):\n    """\n    >>> f(1)\n    2\n    >>> f(2) == 3\n    """\n'
+    assert _doctest_asserts(p, "f") == "assert f(1) == 2"
