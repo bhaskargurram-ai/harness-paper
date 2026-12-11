@@ -12,6 +12,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 
 MAX_OUT = 2000
 TOOL_RE = re.compile(r'<tool name="(\w+)">(.*?)</tool>', re.S)
@@ -40,10 +41,15 @@ def run_sql(query: str, db_path: str, max_rows: int = 20, timeout: float = 30.0)
     """Returns (ok, text, rows). Read-only connection."""
     try:
         con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=timeout)
-        cur = con.execute(query)
-        rows = cur.fetchall()
-        con.close()
+        deadline = time.time() + timeout  # stop runaway queries (for example an accidental cross join)
+        con.set_progress_handler(lambda: 1 if time.time() > deadline else 0, 100_000)
+        try:
+            rows = con.execute(query).fetchmany(200_000)
+        finally:
+            con.close()
     except Exception as e:  # noqa: BLE001 - report any SQL failure to the model
+        if "interrupted" in str(e):
+            return False, f"SQL error: the query ran longer than {timeout:.0f}s and was stopped. Simplify it.", []
         return False, f"SQL error: {e}", []
     head = rows[:max_rows]
     text = f"{len(rows)} row(s)" + ("" if not head else ":\n" + "\n".join(map(str, head)))

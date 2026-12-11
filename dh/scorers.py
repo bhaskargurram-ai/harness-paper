@@ -117,8 +117,8 @@ def score(item, answer: str) -> dict:
     if d == "sql":
         from .tools import run_sql
 
-        ok_p, _, rows_p = run_sql(answer, item.ctx["db_path"])
-        ok_g, _, rows_g = run_sql(gold, item.ctx["db_path"])
+        ok_p, _, rows_p = run_sql(answer, item.ctx["db_path"], timeout=120)
+        ok_g, _, rows_g = run_sql(gold, item.ctx["db_path"], timeout=120)
         return {"score": float(ok_p and ok_g and set(rows_p) == set(rows_g))}
     if d == "ifeval":
         from lm_eval.tasks.ifeval.utils import process_results
