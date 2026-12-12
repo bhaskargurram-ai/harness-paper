@@ -32,3 +32,24 @@ def test_patient_retries_transient_then_succeeds(monkeypatch):
         return x
 
     assert models._patient(call, (Boom,)) == "ok"
+
+
+def test_probe_transforms_map_answers_back():
+    from dh import probe
+
+    v, back = probe._mcq_variant("Q?\n\nA. a\nB. b\nC. c\nD. d", [3, 2, 1, 0])
+    assert v.endswith("A. d\nB. c\nC. b\nD. a") and back("B") == "C"
+    v, back = probe._planning_time("busy 9:00 to 9:30")
+    assert v == "busy 10:00 to 10:30" and back("Monday, 11:00 - 12:00") == "Monday, 10:00 - 11:00"
+    v, back = probe._planning_order("x\nAnn busy on Monday;\nBob busy on Monday;\n\nFind")
+    assert v == "x\nBob busy on Tuesday;\nAnn busy on Tuesday;\n\nFind" and back("Tuesday, 9:00 - 9:30").startswith("Monday")
+
+
+def test_probe_report_signals():
+    from dh.probe_report import agree, auroc, vote
+
+    row = {"cluster": {"base": 0, "sc1": 0, "mr1": 1, "mr2": 1, "alt": -1},
+           "correct": {"base": 0.0, "sc1": 0.0, "mr1": 1.0, "mr2": 1.0, "alt": 0.0}}
+    assert agree(row, "sc1") == 1.0 and agree(row, "mr1") == 0.0 and agree(row, "alt") == 0.0
+    assert vote(row, ["base", "mr1", "mr2"]) == 1.0 and vote(row, ["base", "sc1", "mr1"]) == 0.0
+    assert auroc([1, 1, 0], [1, 1, 0]) == 1.0 and auroc([1, 0], [1, 1]) is None

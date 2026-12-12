@@ -1,0 +1,446 @@
+"""Probe: which kind of second look catches a model's own errors?
+
+For every item this collects, from the same model:
+  base        one step-by-step answer
+  sc1, sc2    two more answers to the identical prompt (self-consistency; the control)
+  mr1, mr2    answers to two transformed versions of the task whose effect on the answer is known
+              (options shuffled, times shifted, rows reordered, question restated); mapped back
+  alt         the answer reached through a different representation (a program, or free recall
+              before seeing the options), where the domain has one
+  selfcheck   the model's step-by-step verdict on its own base answer
+  ptrue       P(yes) when asked, without reasoning, whether the base answer is correct
+Everything is stored per item, so every gate and vote can be compared offline (dh.probe_report).
+
+  python -m dh.probe --model vllm:Qwen/Qwen3-8B@http://localhost:8001/v1 --out probe --lo 0 --hi 50
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import math
+import re
+import sys
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+from .baselines import PLAIN_SYS
+from .cards import load_card
+from .datasets import load
+from .harness import _code_block, extract_answer
+from .models import make_model
+from .scorers import LETTERS, _calendar, _finance_equal, _letter, _math_equal, _num, normalize, score
+from .tools import run_python, run_sql
+
+PROBE_DOMAINS = ["medicine", "science", "sql", "finance", "planning", "math", "law"]
+COT = "\n\nThink step by step, then give the final answer."
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+
+
+# ------------------------------------------------------------------ model access
+def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 8000, logprobs: bool = False):
+    """One call. Returns (text, output_tokens, first-token top logprobs or None).
+    Self-hosted models are called directly so reasoning can be switched off for short helper calls."""
+    client = getattr(model, "client", None)
+    if client is None or getattr(model, "responses", False):
+        r = model.chat(system, [{"role": "user", "content": user}])
+        return r.text, r.output_tokens, None
+    kw = {"logprobs": True, "top_logprobs": 10} if logprobs else {}
+    for wait in (5, 20, 60, None):
+        try:
+            resp = client.chat.completions.create(
+                model=model.name, max_tokens=max_tokens,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                extra_body={"chat_template_kwargs": {"enable_thinking": think}}, **kw)
+            break
+        except Exception as e:  # noqa: BLE001 - a loaded local server times out now and then
+            if wait is None or "maximum context length" in str(e):
+                return "", 0, None
+            time.sleep(wait)
+    ch = resp.choices[0]
+    top = None
+    if logprobs and ch.logprobs and ch.logprobs.content:
+        top = {t.token: t.logprob for t in ch.logprobs.content[0].top_logprobs}
+    return ch.message.content or "", (resp.usage.completion_tokens if resp.usage else 0), top
+
+
+def read_answer(text: str, domain: str) -> str:
+    if "<think>" in text and "</think>" not in text:  # ran out of room while reasoning
+        return ""
+    return extract_answer(text, domain)
+
+
+# ------------------------------------------------------------------ transformed versions of a task
+def _mcq_parts(prompt: str):
+    if "\n\nA. " not in prompt:
+        return None
+    head, tail = prompt.rsplit("\n\nA. ", 1)
+    opts = re.split(r"\n(?=[B-D]\. )", "A. " + tail)
+    return (head, [o[3:] for o in opts]) if len(opts) == 4 else None
+
+
+def _mcq_variant(prompt: str, perm: list[int]):
+    parts = _mcq_parts(prompt)
+    if not parts:
+        return None
+    head, opts = parts
+    body = "\n".join(f"{LETTERS[i]}. {opts[j]}" for i, j in enumerate(perm))
+    back = lambda a: LETTERS[perm[LETTERS.index(_letter(a))]] if _letter(a) else ""  # noqa: E731
+    return f"{head}\n\n{body}", back
+
+
+def _shift_times(text: str, minutes: int) -> str:
+    def f(m):
+        t = int(m.group(1)) * 60 + int(m.group(2)) + minutes
+        return f"{t // 60}:{t % 60:02d}"
+    return re.sub(r"\b(\d{1,2}):(\d{2})\b", f, text)
+
+
+def _shift_days(text: str, k: int) -> str:
+    return re.sub("|".join(DAYS), lambda m: DAYS[(DAYS.index(m.group(0)) + k) % 5], text)
+
+
+def _planning_time(prompt: str):
+    back = lambda a: _shift_times(a, -60)  # noqa: E731
+    return _shift_times(prompt, 60), back
+
+
+def _planning_order(prompt: str):
+    lines = prompt.split("\n")
+    idx = [i for i, l in enumerate(lines) if l.rstrip().endswith(";")]
+    if idx:
+        block = [lines[i] for i in idx][::-1]
+        for i, l in zip(idx, block):
+            lines[i] = l
+    out = "\n".join(lines)
+    if "Friday" in out:  # a day shift would wrap around the week and change "earliest"
+        return out, (lambda a: a)
+    return _shift_days(out, 1), (lambda a: _shift_days(a, -1))
+
+
+def _finance_rows(prompt: str):
+    m = re.search(r"\n\nTable:\n(.*?)\n\nReport text after the table:", prompt, re.S)
+    if not m:
+        return None
+    rows = m.group(1).split("\n")
+    if len(rows) < 3:
+        return None
+    new = "\n".join(rows[:1] + rows[1:][::-1])
+    return prompt[:m.start(1)] + new + prompt[m.end(1):], (lambda a: a)
+
+
+def _finance_question_first(prompt: str):
+    if "\n\nQuestion: " not in prompt:
+        return None
+    doc, q = prompt.rsplit("\n\nQuestion: ", 1)
+    return f"Question: {q}\n\nAnswer it from this report.\n\n{doc}", (lambda a: a)
+
+
+def _sql_schema_order(prompt: str):
+    m = re.match(r"(Database schema \(SQLite\):\n)(.*?)(\n\nQuestion: .*)\Z", prompt, re.S)
+    if not m:
+        return None
+    tables = m.group(2).split("\n\n")
+    return m.group(1) + "\n\n".join(tables[::-1]) + m.group(3), (lambda a: a)
+
+
+def _law_labels(prompt: str):
+    m = re.search(r"^Allowed labels: (.*)$", prompt, re.M)
+    if not m:
+        return None
+    labels = ", ".join(m.group(1).split(", ")[::-1])
+    return prompt[:m.start(1)] + labels + prompt[m.end(1):], (lambda a: a)
+
+
+def _law_text_first(prompt: str):
+    if "\n\n" not in prompt:
+        return None
+    head, text = prompt.split("\n\n", 1)
+    return f"{text}\n\n{head}", (lambda a: a)
+
+
+RESTATE = {
+    "math": [
+        "Rewrite this problem in different words without changing its mathematical content. Keep every number, "
+        "expression and piece of LaTeX exactly as given. Do not solve it. Output only the rewritten problem.",
+        "Restate this problem as a precise statement: first list what is given, then say exactly what must be "
+        "found and in what form. Keep every number and expression exactly. Do not solve it. Output only the "
+        "restated problem.",
+    ],
+    "sql": [
+        "Rewrite this question in different words without changing what it asks for. Keep every name, value and "
+        "condition. Do not answer it. Output only the rewritten question.",
+    ],
+}
+
+
+def _restate(model, domain: str, prompt: str, which: int):
+    """A model-written restatement of the task (used where no exact transformation exists)."""
+    instr = RESTATE[domain][which]
+    if domain == "sql":
+        m = re.search(r"\n\nQuestion: (.*?)\nEvidence: ", prompt, re.S)
+        if not m:
+            return None
+        text, _, _ = ask(model, instr, m.group(1), think=False, max_tokens=600)
+        text = read_answer(text, "ifeval").strip()
+        return (prompt[:m.start(1)] + text + prompt[m.end(1):], (lambda a: a)) if text else None
+    text, _, _ = ask(model, instr, prompt, think=False, max_tokens=1500)
+    text = read_answer(text, "ifeval").strip()
+    return (text, (lambda a: a)) if text else None
+
+
+def variant(model, item, i: int):
+    """The i-th transformed prompt (0 or 1) and a function mapping its answer back to the original task."""
+    d, p = item.domain, item.prompt
+    if d in ("medicine", "science"):
+        return _mcq_variant(p, [[3, 2, 1, 0], [2, 3, 0, 1]][i])
+    if d == "planning":
+        return (_planning_time, _planning_order)[i](p)
+    if d == "finance":
+        return (_finance_rows, _finance_question_first)[i](p)
+    if d == "law":
+        return (_law_labels, _law_text_first)[i](p)
+    if d == "sql":
+        return _sql_schema_order(p) if i == 0 else _restate(model, d, p, 0)
+    if d == "math":
+        return _restate(model, d, p, i)
+    return None
+
+
+# ------------------------------------------------------------------ a different route to the answer
+POT = ("Solve the task by writing one Python program. Do not work the answer out yourself: the program must "
+       "compute it from the data in the task and print only the final answer{fmt}. Standard library and sympy "
+       "are available. Put the program in one ```python block.")
+POT_FMT = {"math": " as LaTeX (for example with sympy.latex), fully simplified",
+           "finance": " as a decimal number",
+           "planning": " in the form 'Monday, 14:30 - 15:30'"}
+
+
+def alt_route(model, card, item, sys_prompt):
+    d = item.domain
+    if d in POT_FMT:
+        text, out, _ = ask(model, POT.format(fmt=POT_FMT[d]), item.prompt)
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+        code = _code_block(text) if "<think>" not in text else None
+        if not code:
+            return "", out, text
+        res = run_python(code, timeout=30)
+        lines = [l for l in res.splitlines() if l.strip()]
+        bad = not lines or "Stderr:" in res or res.startswith("Error") or res.startswith("(no output")
+        return ("" if bad else lines[-1].strip().strip("$")), out, text + "\n--- output ---\n" + res
+    if d in ("medicine", "science"):
+        parts = _mcq_parts(item.prompt)
+        if not parts:
+            return "", 0, ""
+        head, opts = parts
+        text, out, _ = ask(model, "Answer the question in one short phrase or sentence. No options are given; "
+                           "answer from your own knowledge. Put the answer inside <answer></answer>.", head + COT)
+        free = read_answer(text, "ifeval")
+        if not free:
+            return "", out, text
+        body = "\n".join(f"{LETTERS[i]}. {o}" for i, o in enumerate(opts))
+        pick, out2, _ = ask(model, "Reply with one letter only (A, B, C or D), or NONE.",
+                            f"Question:\n{head}\n\nA candidate answer: {free}\n\nOptions:\n{body}\n\nWhich option "
+                            "says the same thing as the candidate answer? Do not judge whether it is right. "
+                            "Reply NONE if no option matches it.", think=False, max_tokens=10)
+        pick = read_answer(pick, "ifeval")
+        letter = "" if "NONE" in pick.upper() else _letter(pick)
+        return letter, out + out2, text + f"\n--- matched to --- {pick}"
+    return None, 0, ""
+
+
+# ------------------------------------------------------------------ verdicts on the base answer
+def _shown(item, ans: str) -> str:
+    if item.domain == "sql":
+        ok, text, _ = run_sql(ans, item.ctx["db_path"], max_rows=5)
+        return f"{ans}\n\nIt returns: {text[:600]}"
+    return ans
+
+
+def self_check(model, item, ans: str):
+    text, out, _ = ask(model, "You are checking a proposed answer. Work through the task yourself step by step, "
+                       "then end with <answer>correct</answer> or <answer>incorrect</answer>.",
+                       f"{item.prompt}\n\nProposed answer: {_shown(item, ans)}\n\nIs the proposed answer correct?")
+    v = read_answer(text, "ifeval").lower()
+    return (None if not v else 0 if "incorrect" in v else 1 if "correct" in v else None), out, text
+
+
+def p_true(model, item, ans: str):
+    text, _, top = ask(model, "Reply with exactly one word: Yes or No.",
+                       f"{item.prompt}\n\nProposed answer: {_shown(item, ans)}\n\nIs the proposed answer correct?",
+                       think=False, max_tokens=3, logprobs=True)
+    if top:
+        yes = sum(math.exp(lp) for t, lp in top.items() if t.strip().lower().startswith("yes"))
+        no = sum(math.exp(lp) for t, lp in top.items() if t.strip().lower().startswith("no"))
+        if yes + no > 0:
+            return yes / (yes + no)
+    t = read_answer(text, "ifeval").strip().lower()
+    return 1.0 if t.startswith("yes") else 0.0 if t.startswith("no") else None
+
+
+# ------------------------------------------------------------------ one item
+def _sql_key(item, query: str) -> str:
+    """A query is represented by the rows it returns, so two different queries can agree."""
+    if not query.strip():
+        return ""
+    ok, _, rows = run_sql(query, item.ctx["db_path"], timeout=30)
+    if not ok:
+        return ""
+    return hashlib.md5(repr(sorted(set(rows), key=repr)).encode()).hexdigest()
+
+
+def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool) -> dict:
+    sys_prompt = PLAIN_SYS.format(fmt=card.answer_format)
+    d = item.domain
+
+    def solve(prompt, back=None):
+        text, out, _ = ask(model, sys_prompt, prompt + COT)
+        a = read_answer(text, d)
+        try:
+            a = back(a) if back and a else a
+        except Exception:  # noqa: BLE001 - an answer the mapping cannot read counts as no answer
+            a = ""
+        return a, out, text
+
+    def transformed(i):
+        v = variant(model, item, i)
+        return solve(*v) if v else (None, 0, "")
+
+    futs = {"base": calls.submit(solve, item.prompt), "sc1": calls.submit(solve, item.prompt),
+            "sc2": calls.submit(solve, item.prompt), "mr1": calls.submit(transformed, 0),
+            "mr2": calls.submit(transformed, 1), "alt": calls.submit(alt_route, model, card, item, sys_prompt)}
+    base = futs["base"].result()
+    fut_check = calls.submit(self_check, model, item, base[0]) if base[0] else None
+    fut_ptrue = calls.submit(p_true, model, item, base[0]) if base[0] else None
+    arms = {k: f.result() for k, f in futs.items()}
+    row = {"id": item.id, "domain": d, "gold": item.gold,
+           "answers": {k: v[0] for k, v in arms.items()},      # None = this arm does not exist for the domain
+           "out_tokens": {k: v[1] for k, v in arms.items()}}
+    if d == "sql":
+        row["keys"] = {k: (None if v[0] is None else _sql_key(item, v[0])) for k, v in arms.items()}
+        row["gold_key"] = _sql_key(item, item.gold)
+    check = fut_check.result() if fut_check else (None, 0, "")
+    row["selfcheck"] = check[0]
+    row["out_tokens"]["selfcheck"] = check[1]
+    row["ptrue"] = fut_ptrue.result() if fut_ptrue else None
+    if keep_text:
+        row["texts"] = {**{k: v[2] for k, v in arms.items()}, "selfcheck": check[2]}
+    return row
+
+
+# ------------------------------------------------------------------ comparing answers (main thread)
+def same(domain: str, a, b) -> bool:
+    if not a or not b:
+        return False
+    if domain == "math":
+        return _math_equal(a, b)
+    if domain == "finance":
+        nb = _num(b)
+        return nb is not None and _finance_equal(a, nb)
+    if domain in ("medicine", "science"):
+        return _letter(a) == _letter(b) != ""
+    if domain == "planning":
+        return _calendar(a) is not None and _calendar(a) == _calendar(b)
+    if domain == "sql":
+        return a == b  # row-set keys
+    return normalize(domain, a) == normalize(domain, b)
+
+
+def finish(item, row: dict) -> dict:
+    """Score every arm against the gold answer and group the arms' answers into agreement clusters."""
+    d = item.domain
+    vals = row["keys"] if d == "sql" else row["answers"]
+    correct, cluster, reps = {}, {}, []
+    for k, a in vals.items():
+        if a is None:
+            continue
+        if d == "sql":
+            correct[k] = float(bool(a) and a == row["gold_key"])
+        else:
+            try:
+                correct[k] = score(item, a)["score"] if a else 0.0
+            except Exception:  # noqa: BLE001
+                correct[k] = 0.0
+        if not a:
+            cluster[k] = -1  # no usable answer
+            continue
+        for ci, rep in enumerate(reps):
+            try:
+                if same(d, a, rep):
+                    cluster[k] = ci
+                    break
+            except Exception:  # noqa: BLE001
+                pass
+        else:
+            reps.append(a)
+            cluster[k] = len(reps) - 1
+    row["correct"], row["cluster"] = correct, cluster
+    return row
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--domains", nargs="+", default=PROBE_DOMAINS)
+    ap.add_argument("--lo", type=int, default=0)
+    ap.add_argument("--hi", type=int, default=50)
+    ap.add_argument("--out", default="probe")
+    ap.add_argument("--workers", type=int, default=96, help="model calls in flight")
+    ap.add_argument("--minutes", type=float, default=0, help="stop taking results after this long (0 = no limit)")
+    ap.add_argument("--no-text", action="store_true")
+    a = ap.parse_args(argv)
+
+    model = make_model(a.model)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    work = []
+    for d in a.domains:
+        try:
+            items = load(d, a.hi)[a.lo:]
+        except Exception as e:  # noqa: BLE001 - a missing dataset must not stop the other domains
+            print(f"skip {d}: {repr(e)[:200]}", file=sys.stderr)
+            continue
+        path = out / f"{d}.jsonl"
+        done = {json.loads(l)["id"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()
+        work += [(it, load_card(d), path) for it in items if it.id not in done]
+        print(f"{d}: {len(done)} done, {sum(it.id not in done for it in items)} to run", file=sys.stderr)
+    # interleave domains so a time limit cuts every domain evenly
+    seen = collections.Counter()
+    order = []
+    for w in work:
+        order.append((seen[w[0].domain], len(order), w))
+        seen[w[0].domain] += 1
+    work = [w for _, _, w in sorted(order, key=lambda t: t[:2])]
+
+    t0 = time.time()
+    calls = ThreadPoolExecutor(a.workers)
+    with ThreadPoolExecutor(max(4, a.workers // 3)) as pool:
+        futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text): (it, path) for it, card, path in work}
+        try:
+            for i, fut in enumerate(as_completed(futs, timeout=a.minutes * 60 or None), 1):
+                it, path = futs[fut]
+                try:
+                    row = finish(it, fut.result())
+                except Exception:  # noqa: BLE001
+                    print(f"failed {it.id}:\n{traceback.format_exc()[-600:]}", file=sys.stderr)
+                    continue
+                with path.open("a") as f:
+                    f.write(json.dumps(row) + "\n")
+                if i % 20 == 0:
+                    print(f"  {i}/{len(futs)} items, {time.time() - t0:.0f}s", file=sys.stderr)
+        except TimeoutError:
+            print(f"time limit reached with {sum(not f.done() for f in futs)} items unfinished", file=sys.stderr)
+            for f in futs:
+                f.cancel()
+            calls.shutdown(wait=False, cancel_futures=True)
+            import os
+            sys.stderr.flush()
+            os._exit(0)
+    calls.shutdown()
+
+
+if __name__ == "__main__":
+    main()
