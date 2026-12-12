@@ -403,7 +403,7 @@ def main(argv=None):
     work = []
     for d in a.domains:
         try:
-            items = load(d, a.hi)[a.lo:]
+            items = load(d, a.hi, skip=a.lo)
         except Exception as e:  # noqa: BLE001 - a missing dataset must not stop the other domains
             print(f"skip {d}: {repr(e)[:200]}", file=sys.stderr)
             continue

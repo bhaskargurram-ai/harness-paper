@@ -245,5 +245,16 @@ def load_science(n):
 LOADERS = {d: globals()[f"load_{d}"] for d in DOMAINS}
 
 
-def load(domain: str, n: int | None = 300) -> list[Item]:
-    return LOADERS[domain](n)
+def load(domain: str, n: int | None = 300, skip: int = 0) -> list[Item]:
+    """The first n items of the domain's fixed order, without the first `skip` (the development items)."""
+    items = LOADERS[domain](n)
+    if not skip:
+        return items
+    if domain == "law":  # sampled per task, so the development items are the first skip/5 of each task
+        seen, out = {}, []
+        for it in items:
+            seen[it.meta["task"]] = seen.get(it.meta["task"], 0) + 1
+            if seen[it.meta["task"]] > skip // len(LEGAL_TASKS):
+                out.append(it)
+        return out
+    return items[skip:]

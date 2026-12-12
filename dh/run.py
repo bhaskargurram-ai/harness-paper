@@ -72,6 +72,7 @@ def main(argv=None):
                     help="samples for self-consistency; 'auto' matches the harness's output tokens "
                          "(needs this model's harness and cot results for the domain)")
     ap.add_argument("--n", type=int, default=300)
+    ap.add_argument("--skip", type=int, default=0, help="leave out the first SKIP items (the development set)")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", default="results")
     ap.add_argument("--keep-trace", action="store_true")
@@ -83,7 +84,7 @@ def main(argv=None):
     path = out_path(Path(a.out), a.domain, a.model, a.condition, a.ablation, a.k)
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(l)["id"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()
-    items = [it for it in load(a.domain, a.n) if it.id not in done]
+    items = [it for it in load(a.domain, a.n, skip=a.skip) if it.id not in done]
     print(f"{path}: {len(done)} done, {len(items)} to run", file=sys.stderr)
 
     card = load_card(a.domain)
