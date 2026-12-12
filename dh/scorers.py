@@ -90,7 +90,10 @@ def _finance_equal(pred: str, gold: float) -> bool:
 
 def _calendar(s: str):
     m = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday)\W+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})", s or "")
-    return m.groups() if m else None
+    if not m:
+        return None
+    mins = lambda t: int(t.split(":")[0]) * 60 + int(t.split(":")[1])  # so 09:30 equals 9:30
+    return m.group(1), mins(m.group(2)), mins(m.group(3))
 
 
 def score(item, answer: str) -> dict:
