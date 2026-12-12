@@ -79,7 +79,31 @@ def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 800
 def read_answer(text: str, domain: str) -> str:
     if "<think>" in text and "</think>" not in text:  # ran out of room while reasoning
         return ""
-    return extract_answer(text, domain)
+    return unfence(extract_answer(text, domain)) if domain == "sql" else extract_answer(text, domain)
+
+
+def unfence(query: str) -> str:
+    """A query wrapped in a markdown code fence is still the same query."""
+    m = re.search(r"```(?:sql|sqlite)?\s*\n?(.*?)```", query or "", re.S | re.I)
+    return (m.group(1) if m else re.sub(r"^```(?:sql|sqlite)?", "", query or "", flags=re.I)).strip()
+
+
+def rescore_sql(folder: str) -> None:
+    """Re-run stored SQL answers after a change to answer clean-up; no model calls."""
+    path = Path(folder) / "sql.jsonl"
+    rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    items = {it.id: it for it in load("sql", None)}
+    changed = 0
+    for r in rows:
+        it = items[r["id"]]
+        for k, v in r["answers"].items():
+            if v and "```" in v:
+                r["answers"][k] = unfence(v)
+                r["keys"][k] = _sql_key(it, r["answers"][k])
+                changed += 1
+        finish(it, r)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    print(f"sql: {changed} fenced answers re-run in {len(rows)} rows")
 
 
 # ------------------------------------------------------------------ transformed versions of a task
@@ -394,7 +418,8 @@ def finish(item, row: dict) -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--model")
+    ap.add_argument("--rescore-sql", help="folder of probe rows: strip code fences from SQL answers and re-run them")
     ap.add_argument("--domains", nargs="+", default=PROBE_DOMAINS)
     ap.add_argument("--lo", type=int, default=0)
     ap.add_argument("--hi", type=int, default=50)
@@ -405,6 +430,8 @@ def main(argv=None):
     ap.add_argument("--core", action="store_true",
                     help="only base, same-prompt repeats, transformed versions and the self-check verdict")
     a = ap.parse_args(argv)
+    if a.rescore_sql:
+        return rescore_sql(a.rescore_sql)
 
     model = make_model(a.model)
     out = Path(a.out)
