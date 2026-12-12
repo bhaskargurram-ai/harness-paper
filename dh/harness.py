@@ -31,11 +31,35 @@ class Result:
     trace: list = field(default_factory=list)
 
 
-def extract_answer(text: str) -> str:
-    m = ANSWER_RE.findall(text or "")
+def _last_boxed(text: str) -> str:
+    i = text.rfind("\\boxed{")
+    if i < 0:
+        return ""
+    j, depth = i + 7, 1
+    while j < len(text) and depth:
+        depth += {"{": 1, "}": -1}.get(text[j], 0)
+        j += 1
+    return text[i + 7:j - 1].strip() if not depth else ""
+
+
+def extract_answer(text: str, domain: str | None = None) -> str:
+    """The text inside the last <answer> tag. When a model ignores the tag, fall back the same way
+    for every condition: a boxed result for math, a code block for code, the whole reply for
+    free-form responses, otherwise the last line. Reasoning inside <think> tags is never the answer."""
+    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
+    text = re.sub(r"^.*</think>", "", text, flags=re.S).strip()  # unclosed opening tag
+    m = ANSWER_RE.findall(text)
     if m:
         return m[-1].strip()
-    return (text or "").strip().splitlines()[-1].strip() if (text or "").strip() else ""
+    if not text:
+        return ""
+    if domain == "math" and _last_boxed(text):
+        return _last_boxed(text)
+    if domain == "code" and _code_block(text):
+        return _code_block(text).strip()
+    if domain == "ifeval":
+        return text
+    return text.splitlines()[-1].strip()
 
 
 def _code_block(text: str) -> str:
@@ -129,12 +153,12 @@ class Harness:
                                     "raw": r.raw if (native and calls) else None}]
             if not calls:
                 if ANSWER_RE.search(r.text or "") or last:
-                    return messages, extract_answer(r.text)
+                    return messages, extract_answer(r.text, self.card.domain)
                 # No tool call and no answer tag: ask once for the answer in the required form.
                 messages = messages + [{"role": "user", "content": "Give your final answer now. "
                                         + self.card.answer_format}]
                 r = self._chat(usage, trace, messages, "act", tools=self.tools, allow_tools=False)
-                return messages + [{"role": "assistant", "content": r.text or "(empty)"}], extract_answer(r.text)
+                return messages + [{"role": "assistant", "content": r.text or "(empty)"}], extract_answer(r.text, self.card.domain)
             results = []
             for cid, name, arg in calls:
                 out = call_tool(name, arg, ctx) if name in self.tools else f"Error: tool {name!r} is not available."
@@ -195,7 +219,7 @@ class Harness:
     def _agreement(self, item, answer, usage, trace):
         text = self._chat(usage, trace, [{"role": "user", "content": item.prompt + "\n\nThink step by step."}],
                           "verify-solve").text
-        other = extract_answer(text)
+        other = extract_answer(text, self.card.domain)
         a, b = normalize(self.card.domain, answer), normalize(self.card.domain, other)
         if not b or a == b:
             return True, "An independent solve agrees."

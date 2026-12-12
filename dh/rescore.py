@@ -12,6 +12,7 @@ import json
 import os
 
 from .datasets import DOMAINS, load
+from .harness import extract_answer
 from .scorers import score
 
 
@@ -19,6 +20,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", required=True)
     ap.add_argument("--domains", nargs="*", default=list(DOMAINS))
+    ap.add_argument("--reextract", action="store_true",
+                    help="also re-read the answer from the saved final reply (needs runs made with --keep-trace)")
     a = ap.parse_args()
     for d in a.domains:
         files = sorted(glob.glob(os.path.join(a.results, d, "*.jsonl")))
@@ -32,6 +35,11 @@ def main() -> None:
                 it = items.get(r["id"])
                 if it is None:
                     continue
+                if a.reextract and r.get("condition") in ("plain", "cot", "react", "harness", "self_refine"):
+                    final = [t.get("text") for t in r.get("trace", [])
+                             if t.get("step") in ("plain", "cot", "act") or str(t.get("step", "")).startswith("refine")]
+                    if final:
+                        r["answer"] = extract_answer(final[-1], d)
                 try:
                     s = score(it, r.get("answer", ""))
                     r.pop("score_error", None)

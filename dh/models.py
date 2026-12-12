@@ -168,7 +168,7 @@ class OpenAICompatModel(Model):
 
         self.name = model
         self.native_tools = native_tools
-        self.max_out = max_out      # cap on output tokens, for servers with a small context window
+        self.max_out = max_out      # cap on output tokens; 0 sends no cap, so the server uses all remaining context
         self.responses = responses  # OpenAI's own models: the Responses API (needed for tools with reasoning)
         self.temperature = temperature
         self.client = OpenAI(base_url=base_url, api_key=api_key or os.environ.get("OPENAI_API_KEY", "EMPTY"),
@@ -228,6 +228,7 @@ class OpenAICompatModel(Model):
 
         if self.max_out:
             max_tokens = min(max_tokens, self.max_out)
+        limit_kw = (lambda limit: {}) if self.max_out == 0 else (lambda limit: {"max_completion_tokens": limit})
         if self.responses:
             return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
         t0 = time.time()
@@ -244,7 +245,7 @@ class OpenAICompatModel(Model):
             return _patient(lambda: self.client.chat.completions.create(
                 model=self.name,
                 messages=self._convert(system, messages),
-                max_completion_tokens=limit,
+                **limit_kw(limit),
                 **kw,
             ), (openai.APIStatusError, openai.APIConnectionError))
 
@@ -314,5 +315,5 @@ def make_model(spec: str) -> Model:
         rest, _, mode = rest.partition("#")
         name, _, url = rest.partition("@")
         return OpenAICompatModel(name, base_url=url or "http://localhost:8000/v1", api_key="EMPTY",
-                                 native_tools=mode != "text", max_out=8000)
+                                 native_tools=mode != "text", max_out=0)
     raise ValueError(f"unknown model spec {spec!r}")

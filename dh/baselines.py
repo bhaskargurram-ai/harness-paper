@@ -22,20 +22,20 @@ def _one(model: Model, card: Card, prompt: str, usage: Usage, trace: list, tag: 
 def plain(model, card, item) -> Result:
     u, t = Usage(), []
     text = _one(model, card, item.prompt + "\n\nGive only the final answer.", u, t, "plain")
-    return Result(extract_answer(text), None, 1, u, t)
+    return Result(extract_answer(text, card.domain), None, 1, u, t)
 
 
 def cot(model, card, item) -> Result:
     u, t = Usage(), []
     text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
-    return Result(extract_answer(text), None, 1, u, t)
+    return Result(extract_answer(text, card.domain), None, 1, u, t)
 
 
 def self_consistency(model, card, item, k: int) -> Result:
     u, t, answers = Usage(), [], []
     for i in range(k):
         text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, f"sc{i}")
-        answers.append(extract_answer(text))
+        answers.append(extract_answer(text, card.domain))
     keys = [normalize(card.domain, a) for a in answers]
     top = collections.Counter(k_ for k_ in keys if k_).most_common(1)
     pick = answers[keys.index(top[0][0])] if top else (answers[0] if answers else "")
@@ -61,7 +61,7 @@ def self_refine(model, card, item, rounds: int = 2) -> Result:
         msgs = msgs + [{"role": "assistant", "content": text or "(empty)"},
                        {"role": "user", "content": "Critique your answer for errors. If you find any, give a "
                         "corrected final answer; otherwise repeat your final answer."}]
-    return Result(extract_answer(text), None, rounds + 1, u, t)
+    return Result(extract_answer(text, card.domain), None, rounds + 1, u, t)
 
 
 def hybrid(cheap: Model, strong: Model, card, item, opts: Options | None = None) -> Result:
