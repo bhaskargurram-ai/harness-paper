@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
@@ -74,6 +75,9 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--skip", type=int, default=0, help="leave out the first SKIP items (the development set)")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--ramp", type=float, default=0,
+                    help="seconds over which the workers start, so the request rate rises gradually "
+                         "(providers answer a sudden burst with 429 even under the per-minute limits)")
     ap.add_argument("--out", default="results")
     ap.add_argument("--keep-trace", action="store_true")
     a = ap.parse_args(argv)
@@ -116,7 +120,11 @@ def main(argv=None):
         return row
 
     with ThreadPoolExecutor(a.workers) as pool, path.open("a") as f:
-        futs = {pool.submit(solve, it): it for it in items}
+        def start(i, it):  # only the first batch is staggered; later items start as workers free up
+            if a.ramp and i < a.workers:
+                time.sleep(a.ramp * i / a.workers)
+            return solve(it)
+        futs = {pool.submit(start, i, it): it for i, it in enumerate(items)}
         for i, fut in enumerate(as_completed(futs), 1):
             item = futs[fut]
             try:
