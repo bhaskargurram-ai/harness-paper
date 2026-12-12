@@ -68,7 +68,7 @@ def main(argv=None):
             res = Harness(make_model(spec), load_card("finance"), Options(use_verifier=False, use_planner=False,
                                                                      strategy="plan_act")).run(
                 Item("pre", "finance", "Revenue was 1234567 in 2020 and 2345678 in 2021. "
-                     "What was the percent change in revenue?", "90.0", {}, {}))
+                     "What was the percent change in revenue? Compute it with the python tool, not in your head.", "90.0", {}, {}))
             used = sum(1 for t in res.trace if t["step"] == "tool")
             assert used, "the model did not call the python tool"
             assert score(Item("pre", "finance", "", "90.0", {}, {}), res.answer)["score"] == 1.0, \
