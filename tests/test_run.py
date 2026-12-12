@@ -53,3 +53,13 @@ def test_probe_report_signals():
     assert agree(row, "sc1") == 1.0 and agree(row, "mr1") == 0.0 and agree(row, "alt") == 0.0
     assert vote(row, ["base", "mr1", "mr2"]) == 1.0 and vote(row, ["base", "sc1", "mr1"]) == 0.0
     assert auroc([1, 1, 0], [1, 1, 0]) == 1.0 and auroc([1, 0], [1, 1]) is None
+
+
+def test_cascade_keeps_agreed_answers_and_escalates_the_rest():
+    from dh.cascade import GATES, evaluate
+
+    agreed = {"cluster": {k: 0 for k in ("base", "sc1", "sc2", "mr1", "mr2")}, "correct": {"base": 1.0}}
+    split = {"cluster": {"base": 0, "sc1": 1, "sc2": 0, "mr1": 1, "mr2": 0}, "correct": {"base": 0.0}}
+    e = evaluate([(agreed, {"score": 0.0}), (split, {"score": 1.0})], GATES["all 5 agree"])
+    assert e["accuracy"] == 1.0 and e["escalated"] == 0.5 and e["kept_accuracy"] == 1.0
+    assert e["small_alone"] == 0.5 and e["strong_alone"] == 0.5
