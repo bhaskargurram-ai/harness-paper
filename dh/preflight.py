@@ -65,7 +65,8 @@ def main(argv=None):
             # One full harness item with a real tool call, so a broken tool loop shows up here for cents.
             from .datasets import Item
             from .harness import Harness, Options
-            res = Harness(make_model(spec), load_card("finance"), Options(use_verifier=False)).run(
+            res = Harness(make_model(spec), load_card("finance"), Options(use_verifier=False, use_planner=False,
+                                                                     strategy="plan_act")).run(
                 Item("pre", "finance", "Revenue was 1234567 in 2020 and 2345678 in 2021. "
                      "What was the percent change in revenue?", "90.0", {}, {}))
             used = sum(1 for t in res.trace if t["step"] == "tool")

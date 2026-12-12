@@ -7,3 +7,5 @@ tools: [sql]
 verifier: sql_exec
 answer_format: Put only the final SQLite query inside <answer></answer>.
 retry_budget: 2
+draft: tools
+check2: sql_agree

@@ -13,26 +13,60 @@ from dh.tools import Search
 def test_all_cards_load():
     for d in DOMAINS:
         c = load_card(d)
-        assert c.domain == d and c.verifier in {"tests", "sql_exec", "evidence", "self_check_code", "agreement"}
+        assert c.domain == d and c.verifier in {"tests", "sql_exec", "evidence", "self_check_code", "agreement", "none"}
+        assert c.check2 in {"", "recompute", "agreement", "sql_agree"} and c.draft in {"direct", "tools"}
 
 
-def test_math_tool_then_answer_then_check_passes():
+def test_math_answer_first_then_python_second_opinion_agrees():
     def script(system, msgs):
         last = msgs[-1]["content"]
-        if "Before solving" in last:
-            return "1. compute with python"
-        if "Candidate answer" in last:
-            return '<tool name="python">print("PASS" if 2**10 == int("1024") else "FAIL: wrong")</tool>'
         if last.startswith("<result>"):
             return "<answer>1024</answer>"
-        return '<tool name="python">print(2**10)</tool>'
+        if "independently" in last:
+            return '<tool name="python">print(2**10)</tool>'
+        return "2^10 = 1024 <answer>1024</answer>"
 
     m = MockModel(script)
     item = Item("t1", "math", "What is 2^10?", "1024")
     res = Harness(m, load_card("math")).run(item)
     assert res.answer == "1024" and res.verified is True and res.attempts == 1
     assert any(s.get("step") == "tool" and "1024" in s["result"] for s in res.trace)
+    assert not m.calls[0][1][-1]["content"].startswith("<result>")  # the first answer used no tool
     assert score(item, res.answer)["score"] == 1.0
+
+
+def test_math_disagreement_triggers_one_repair():
+    def script(system, msgs):
+        last = msgs[-1]["content"]
+        if "Check result" in last:
+            return "<answer>1024</answer>"
+        if "independently" in last:
+            return "<answer>1024</answer>"
+        return "<answer>1000</answer>"
+
+    res = Harness(MockModel(script), load_card("math")).run(Item("t2", "math", "What is 2^10?", "1024"))
+    assert res.answer == "1024" and res.attempts == 2 and res.verified is True
+
+
+def test_agreement_adopts_two_of_three():
+    replies = iter(["<answer>A</answer>", "<answer>B</answer>", "<answer>B</answer>"])
+    res = Harness(MockModel(lambda s, m: next(replies)), load_card("medicine")).run(
+        Item("m1", "medicine", "Pick one. A) x B) y C) z D) w", "B"))
+    assert res.answer == "B" and res.verified is True
+
+
+def test_first_design_still_runs_as_plan_act():
+    def script(system, msgs):
+        last = msgs[-1]["content"]
+        if "Before solving" in last:
+            return "1. compute with python"
+        if last.startswith("<result>"):
+            return "<answer>1024</answer>"
+        return '<tool name="python">print(2**10)</tool>'
+
+    res = Harness(MockModel(script), load_card("math"), Options(strategy="plan_act")).run(
+        Item("t3", "math", "What is 2^10?", "1024"))
+    assert res.answer == "1024" and any(s.get("step") == "plan" for s in res.trace)
 
 
 def test_code_retries_until_visible_tests_pass():
@@ -141,7 +175,8 @@ def test_native_tool_turn_is_not_taken_as_answer():
     from dh.datasets import Item
     script = [("python", "print(6*7)"), "<answer>42</answer>"]
     m = MockModel(script, native_tools=True)
-    res = Harness(m, load_card("finance"), Options(use_planner=False, use_verifier=False)).run(
+    res = Harness(m, load_card("finance"), Options(use_planner=False, use_verifier=False,
+                                                   strategy="plan_act")).run(
         Item("x", "finance", "What is 6*7?", "42", {}, {}))
     assert res.answer == "42"
     tool = [t for t in res.trace if t["step"] == "tool"]

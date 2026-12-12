@@ -27,7 +27,7 @@ IFEval and planning use a checker the model writes itself from the stated constr
 
 `plain`, `cot`, `sc` (self-consistency, `--k`), `react` (same tools, no card, planner or verifier),
 `self_refine`, `harness`, and `hybrid` (cheap model in the harness, escalating only failed checks
-to `--strong`). Ablations: `--ablation no_card|no_planner|no_tools|no_verifier|no_retry|always_loop|budget0..3`.
+to `--strong`). Ablations: `--ablation no_card|plan_act|no_tools|no_verifier|no_retry|always_loop|budget0..3`.
 
 ## Setup
 

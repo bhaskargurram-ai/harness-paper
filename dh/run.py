@@ -2,7 +2,7 @@
 
 Examples:
   python -m dh.run --domain math --model anthropic:claude-haiku-5-5 --condition harness --n 50
-  python -m dh.run --domain math --model anthropic:claude-haiku-5-5 --condition harness --ablation no_planner
+  python -m dh.run --domain math --model anthropic:claude-haiku-5-5 --condition harness --ablation plan_act
   python -m dh.run --domain sql --model vllm:Qwen/Qwen3-8B@http://POD:8000/v1 --condition sc --k 4
   python -m dh.run --domain finance --model anthropic:claude-haiku-5-5 --condition hybrid \
       --strong anthropic:claude-opus-5-5
@@ -27,7 +27,6 @@ from .scorers import score
 ABLATIONS = {
     "none": Options(),
     "no_card": Options(use_card=False),
-    "no_planner": Options(use_planner=False),
     "no_tools": Options(use_tools=False),
     "no_verifier": Options(use_verifier=False),
     "no_retry": Options(retry_budget=0),
@@ -36,6 +35,7 @@ ABLATIONS = {
     "budget1": Options(retry_budget=1),
     "budget2": Options(retry_budget=2),
     "budget3": Options(retry_budget=3),
+    "plan_act": Options(strategy="plan_act"),   # the first design: plan, then tools, then check
 }
 CONDITIONS = ["plain", "cot", "sc", "react", "self_refine", "harness", "hybrid"]
 

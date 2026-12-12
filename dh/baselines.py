@@ -45,7 +45,7 @@ def self_consistency(model, card, item, k: int) -> Result:
 def react(model, card, item) -> Result:
     """Generic tool-using agent: same tools, no domain card, planner or verifier."""
     return Harness(model, card, Options(use_card=False, use_planner=False, use_verifier=False,
-                                        retry_budget=0)).run(item)
+                                        retry_budget=0, strategy="plan_act")).run(item)
 
 
 def self_refine(model, card, item, rounds: int = 2) -> Result:

@@ -7,3 +7,4 @@ tools: [search]
 verifier: evidence
 answer_format: Put only the short answer inside <answer></answer>.
 retry_budget: 2
+draft: tools
