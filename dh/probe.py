@@ -292,7 +292,7 @@ def _sql_key(item, query: str) -> str:
     return hashlib.md5(repr(sorted(set(rows), key=repr)).encode()).hexdigest()
 
 
-def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool) -> dict:
+def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, extras: bool = True) -> dict:
     sys_prompt = PLAIN_SYS.format(fmt=card.answer_format)
     d = item.domain
 
@@ -311,10 +311,12 @@ def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool) ->
 
     futs = {"base": calls.submit(solve, item.prompt), "sc1": calls.submit(solve, item.prompt),
             "sc2": calls.submit(solve, item.prompt), "mr1": calls.submit(transformed, 0),
-            "mr2": calls.submit(transformed, 1), "alt": calls.submit(alt_route, model, card, item, sys_prompt)}
+            "mr2": calls.submit(transformed, 1)}
+    if extras:
+        futs["alt"] = calls.submit(alt_route, model, card, item, sys_prompt)
     base = futs["base"].result()
     fut_check = calls.submit(self_check, model, item, base[0]) if base[0] else None
-    fut_ptrue = calls.submit(p_true, model, item, base[0]) if base[0] else None
+    fut_ptrue = calls.submit(p_true, model, item, base[0]) if base[0] and extras else None
     arms = {k: f.result() for k, f in futs.items()}
     row = {"id": item.id, "domain": d, "gold": item.gold,
            "answers": {k: v[0] for k, v in arms.items()},      # None = this arm does not exist for the domain
@@ -391,6 +393,8 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=96, help="model calls in flight")
     ap.add_argument("--minutes", type=float, default=0, help="stop taking results after this long (0 = no limit)")
     ap.add_argument("--no-text", action="store_true")
+    ap.add_argument("--core", action="store_true",
+                    help="only base, same-prompt repeats, transformed versions and the self-check verdict")
     a = ap.parse_args(argv)
 
     model = make_model(a.model)
@@ -418,7 +422,7 @@ def main(argv=None):
     t0 = time.time()
     calls = ThreadPoolExecutor(a.workers)
     with ThreadPoolExecutor(max(4, a.workers // 3)) as pool:
-        futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text): (it, path) for it, card, path in work}
+        futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text, not a.core): (it, path) for it, card, path in work}
         try:
             for i, fut in enumerate(as_completed(futs, timeout=a.minutes * 60 or None), 1):
                 it, path = futs[fut]
