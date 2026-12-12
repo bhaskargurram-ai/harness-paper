@@ -49,6 +49,9 @@ def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 800
         r = model.chat(system, [{"role": "user", "content": user}])
         return r.text, r.output_tokens, None
     kw = {"logprobs": True, "top_logprobs": 10} if logprobs else {}
+    # A queued request must wait, not time out: a timed-out request is retried while the server
+    # is still generating the first copy, and under load that waste snowballs.
+    client = client.with_options(timeout=7200, max_retries=0)
     for wait in (5, 20, 60, None):
         try:
             resp = client.chat.completions.create(
@@ -421,7 +424,7 @@ def main(argv=None):
 
     t0 = time.time()
     calls = ThreadPoolExecutor(a.workers)
-    with ThreadPoolExecutor(max(4, a.workers // 3)) as pool:
+    with ThreadPoolExecutor(max(4, a.workers // 5)) as pool:  # 5 answers per item are in flight at once
         futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text, not a.core): (it, path) for it, card, path in work}
         try:
             for i, fut in enumerate(as_completed(futs, timeout=a.minutes * 60 or None), 1):
