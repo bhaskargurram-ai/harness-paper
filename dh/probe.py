@@ -20,6 +20,7 @@ import collections
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -37,6 +38,7 @@ from .tools import run_python, run_sql
 
 PROBE_DOMAINS = ["medicine", "science", "sql", "finance", "planning", "math", "law"]
 COT = "\n\nThink step by step, then give the final answer."
+MAX_OUT = int(os.environ.get("DH_PROBE_MAX_TOKENS", "8000"))  # lower for short-context models
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 
@@ -52,7 +54,8 @@ def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 800
     # A queued request must wait, not time out: a timed-out request is retried while the server
     # is still generating the first copy, and under load that waste snowballs.
     client = client.with_options(timeout=7200, max_retries=0)
-    for wait in (5, 20, 60, None):
+    max_tokens = min(max_tokens, MAX_OUT)
+    for wait in (5, 20, 60, 5, 5, None):
         try:
             resp = client.chat.completions.create(
                 model=model.name, max_tokens=max_tokens,
@@ -60,6 +63,9 @@ def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 800
                 extra_body={"chat_template_kwargs": {"enable_thinking": think}}, **kw)
             break
         except Exception as e:  # noqa: BLE001 - a loaded local server times out now and then
+            if "maximum context length" in str(e) and max_tokens > 600:
+                max_tokens //= 2  # a long prompt on a short-context model: leave less room for the answer
+                continue
             if wait is None or "maximum context length" in str(e):
                 return "", 0, None
             time.sleep(wait)
