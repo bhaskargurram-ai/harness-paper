@@ -162,11 +162,13 @@ class OpenAICompatModel(Model):
     tracked separately from GPU-hours, so cost_usd is 0 for them."""
 
     def __init__(self, model: str, base_url: str | None = None, api_key: str | None = None,
-                 temperature: float | None = None, native_tools: bool = True, responses: bool = False):
+                 temperature: float | None = None, native_tools: bool = True, responses: bool = False,
+                 max_out: int | None = None):
         from openai import OpenAI
 
         self.name = model
         self.native_tools = native_tools
+        self.max_out = max_out      # cap on output tokens, for servers with a small context window
         self.responses = responses  # OpenAI's own models: the Responses API (needed for tools with reasoning)
         self.temperature = temperature
         self.client = OpenAI(base_url=base_url, api_key=api_key or os.environ.get("OPENAI_API_KEY", "EMPTY"),
@@ -224,6 +226,8 @@ class OpenAICompatModel(Model):
     def chat(self, system, messages, max_tokens=32000, tools=None, allow_tools=True):
         import openai
 
+        if self.max_out:
+            max_tokens = min(max_tokens, self.max_out)
         if self.responses:
             return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
         t0 = time.time()
@@ -310,5 +314,5 @@ def make_model(spec: str) -> Model:
         rest, _, mode = rest.partition("#")
         name, _, url = rest.partition("@")
         return OpenAICompatModel(name, base_url=url or "http://localhost:8000/v1", api_key="EMPTY",
-                                 native_tools=mode != "text")
+                                 native_tools=mode != "text", max_out=8000)
     raise ValueError(f"unknown model spec {spec!r}")
