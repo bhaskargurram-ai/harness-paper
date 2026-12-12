@@ -84,7 +84,8 @@ def main(argv=None):
     path = out_path(Path(a.out), a.domain, a.model, a.condition, a.ablation, a.k)
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(l)["id"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()
-    items = [it for it in load(a.domain, a.n, skip=a.skip) if it.id not in done]
+    items = load(a.domain, a.n, skip=a.skip) if a.skip else load(a.domain, a.n)
+    items = [it for it in items if it.id not in done]
     print(f"{path}: {len(done)} done, {len(items)} to run", file=sys.stderr)
 
     card = load_card(a.domain)
