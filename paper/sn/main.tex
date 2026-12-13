@@ -22,7 +22,7 @@
 
 \title[Agreement-gated cascades]{Agreement-gated cascades: training-free routing of tasks between small and large language models}
 
-\author*[1]{\fnm{Bhaskar} \sur{Gurram}}
+\author*[1]{\fnm{Bhaskar} \sur{Gurram}}\email{gurrambhaskar.ai@gmail.com}
 \affil*[1]{\orgname{Independent Researcher}}
 
 \abstract{Large language models answer professional reasoning tasks most accurately, but each call is costly and sends data to an external provider. Small open models that run on one graphics processor answer many of the same tasks correctly. A cascade can keep the small model's answer when it is reliable and send the other tasks to a large model, provided a gate can tell which answers are reliable. Existing gates need a trained router, token probabilities, or the small model's verdict on its own answer. Here we show that agreement among five answers from the small model is an effective gate that needs none of these. The small model answers the original task, two repeats, and two transformed versions whose effect on the answer is known, such as reordered options, shifted times, or a restated question. We keep its answer only when all five agree after mapping back. On 1,288 held-out tasks from medicine, science, database querying, finance, planning, mathematics, and law, the cascade reached 0.84 to 0.90 accuracy with three large models whose own accuracy was 0.85 to 0.92, while two small models answered 46\% and 65\% of the tasks locally. The gate let through 14\% and 23\% of the small models' wrong answers; their own verdicts let through 54\% and 58\%. Agreement under transformation gives practitioners a simple, transparent way to combine local and hosted language models.}
