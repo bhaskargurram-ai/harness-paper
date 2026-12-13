@@ -1,0 +1,229 @@
+\begin{thebibliography}{46}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Abdin et~al(2024)}]{abdin2024phi4}
+Abdin M, et~al (2024) {Phi-4 Technical Report}. arXiv:2412.08905
+
+\bibitem[{Aggarwal et~al(2024)}]{aggarwal2024automix}
+Aggarwal P, et~al (2024) {AutoMix: Automatically Mixing Language Models}. In:
+  Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), arXiv:2310.12963
+
+\bibitem[{Chen et~al(2024)Chen, Zaharia, and Zou}]{chen2024frugalgpt}
+Chen L, Zaharia M, Zou J (2024) {FrugalGPT: How to Use Large Language Models
+  While Reducing Cost and Improving Performance}. Trans Mach Learn Res
+  ArXiv:2305.05176
+
+\bibitem[{Chen et~al(2018)Chen, Kuo, Liu, Poon, Towey, Tse, and
+  Zhou}]{chen2018metamorphic}
+Chen TY, Kuo FC, Liu H, et~al (2018) Metamorphic testing: A review of
+  challenges and opportunities. ACM Comput Surv 51(1):1--27.
+  \doi{10.1145/3143561}
+
+\bibitem[{Chen et~al(2023)}]{chen2023usc}
+Chen X, et~al (2023) {Universal Self-Consistency for Large Language Model
+  Generation}. arXiv:2311.17311
+
+\bibitem[{Chen et~al(2021)}]{chen2021finqa}
+Chen Z, et~al (2021) {FinQA: A Dataset of Numerical Reasoning over Financial
+  Data}. In: Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP),
+  arXiv:2109.00122
+
+\bibitem[{Chow(1970)}]{chow1970reject}
+Chow CK (1970) On optimum recognition error and reject tradeoff. IEEE Trans Inf
+  Theory 16(1):41--46. \doi{10.1109/TIT.1970.1054406}
+
+\bibitem[{Ding et~al(2024)}]{ding2024hybrid}
+Ding D, et~al (2024) {Hybrid LLM: Cost-Efficient and Quality-Aware Query
+  Routing}. In: Proc. Int. Conf. Learn. Represent. (ICLR), arXiv:2404.14618
+
+\bibitem[{Du et~al(2024)Du, Li, Torralba, Tenenbaum, and
+  Mordatch}]{du2024debate}
+Du Y, Li S, Torralba A, et~al (2024) {Improving Factuality and Reasoning in
+  Language Models through Multiagent Debate}. In: Proc. Int. Conf. Mach. Learn.
+  (ICML), arXiv:2305.14325
+
+\bibitem[{Efron(1979)}]{efron1979bootstrap}
+Efron B (1979) Bootstrap methods: Another look at the jackknife. Ann Statist
+  7(1):1--26. \doi{10.1214/aos/1176344552}
+
+\bibitem[{Geifman and El-Yaniv(2017)}]{geifman2017selective}
+Geifman Y, El-Yaniv R (2017) {Selective Classification for Deep Neural
+  Networks}. In: Proc. Adv. Neural Inf. Process. Syst. (NeurIPS),
+  arXiv:1705.08500
+
+\bibitem[{Guha et~al(2023)}]{guha2023legalbench}
+Guha N, et~al (2023) {LegalBench: A Collaboratively Built Benchmark for
+  Measuring Legal Reasoning in Large Language Models}. In: Proc. Adv. Neural
+  Inf. Process. Syst. (NeurIPS), arXiv:2308.11462
+
+\bibitem[{Guo et~al(2017)Guo, Pleiss, Sun, and Weinberger}]{guo2017calibration}
+Guo C, Pleiss G, Sun Y, et~al (2017) {On Calibration of Modern Neural
+  Networks}. In: Proc. Int. Conf. Mach. Learn. (ICML), arXiv:1706.04599
+
+\bibitem[{Gupta et~al(2024)Gupta, Narasimhan, Jitkrittum, Rawat, Menon, and
+  Kumar}]{gupta2024cascades}
+Gupta N, Narasimhan H, Jitkrittum W, et~al (2024) {Language Model Cascades:
+  Token-level uncertainty and beyond}. In: Proc. Int. Conf. Learn. Represent.
+  (ICLR), arXiv:2404.10136
+
+\bibitem[{Hanley and McNeil(1982)}]{hanley1982auc}
+Hanley JA, McNeil BJ (1982) The meaning and use of the area under a receiver
+  operating characteristic ({ROC}) curve. Radiology 143(1):29--36.
+  \doi{10.1148/radiology.143.1.7063747}
+
+\bibitem[{Hendrycks et~al(2021)}]{hendrycks2021math}
+Hendrycks D, et~al (2021) {Measuring Mathematical Problem Solving With the MATH
+  Dataset}. In: Proc. NeurIPS Datasets Benchmarks Track, arXiv:2103.03874
+
+\bibitem[{Hu et~al(2024)}]{hu2024routerbench}
+Hu QJ, et~al (2024) {RouterBench: A Benchmark for Multi-LLM Routing System}.
+  arXiv:2403.12031
+
+\bibitem[{Jin et~al(2021)Jin, Pan, Oufattole, Weng, Fang, and
+  Szolovits}]{jin2021medqa}
+Jin D, Pan E, Oufattole N, et~al (2021) {What Disease does this Patient Have? A
+  Large-scale Open Domain Question Answering Dataset from Medical Exams}. Appl
+  Sci ArXiv:2009.13081
+
+\bibitem[{Kadavath et~al(2022)}]{kadavath2022know}
+Kadavath S, et~al (2022) {Language Models (Mostly) Know What They Know}.
+  arXiv:2207.05221
+
+\bibitem[{Kuhn et~al(2023)Kuhn, Gal, and Farquhar}]{kuhn2023semantic}
+Kuhn L, Gal Y, Farquhar S (2023) {Semantic Uncertainty: Linguistic Invariances
+  for Uncertainty Estimation in Natural Language Generation}. In: Proc. Int.
+  Conf. Learn. Represent. (ICLR), arXiv:2302.09664
+
+\bibitem[{Kwon et~al(2023)}]{kwon2023vllm}
+Kwon W, et~al (2023) {Efficient Memory Management for Large Language Model
+  Serving with PagedAttention}. In: Proc. ACM Symp. Operating Syst. Princ.
+  (SOSP), arXiv:2309.06180
+
+\bibitem[{Li et~al(2023)}]{li2023bird}
+Li J, et~al (2023) {Can LLM Already Serve as A Database Interface? A BIg Bench
+  for Large-Scale Database Grounded Text-to-SQLs}. In: Proc. Adv. Neural Inf.
+  Process. Syst. (NeurIPS), arXiv:2305.03111
+
+\bibitem[{Lin et~al(2024)Lin, Trivedi, and Sun}]{lin2024confidence}
+Lin Z, Trivedi S, Sun J (2024) {Generating with Confidence: Uncertainty
+  Quantification for Black-box Large Language Models}. Trans Mach Learn Res
+  ArXiv:2305.19187
+
+\bibitem[{Madaan et~al(2023)}]{madaan2023selfrefine}
+Madaan A, et~al (2023) {Self-Refine: Iterative Refinement with Self-Feedback}.
+  In: Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), arXiv:2303.17651
+
+\bibitem[{Manakul et~al(2023)Manakul, Liusie, and
+  Gales}]{manakul2023selfcheckgpt}
+Manakul P, Liusie A, Gales MJF (2023) {SelfCheckGPT: Zero-Resource Black-Box
+  Hallucination Detection for Generative Large Language Models}. In: Proc.
+  Conf. Empirical Methods Natural Lang. Process. (EMNLP), arXiv:2303.08896
+
+\bibitem[{Ong et~al(2024)}]{ong2024routellm}
+Ong I, et~al (2024) {RouteLLM: Learning to Route LLMs with Preference Data}.
+  arXiv:2406.18665
+
+\bibitem[{Pezeshkpour and Hruschka(2024)}]{pezeshkpour2024order}
+Pezeshkpour P, Hruschka E (2024) {Large Language Models Sensitivity to The
+  Order of Options in Multiple-Choice Questions}. In: Proc. Conf. North Amer.
+  Chapter Assoc. Comput. Linguistics (NAACL), arXiv:2308.11483
+
+\bibitem[{Quach et~al(2024)}]{quach2024conformal}
+Quach V, et~al (2024) {Conformal Language Modeling}. In: Proc. Int. Conf.
+  Learn. Represent. (ICLR), arXiv:2306.10193
+
+\bibitem[{Rein et~al(2023)}]{rein2023gpqa}
+Rein D, et~al (2023) {GPQA: A Graduate-Level Google-Proof Q\&A Benchmark}.
+  arXiv:2311.12022
+
+\bibitem[{Ribeiro et~al(2020)Ribeiro, Wu, Guestrin, and
+  Singh}]{ribeiro2020checklist}
+Ribeiro MT, Wu T, Guestrin C, et~al (2020) {Beyond Accuracy: Behavioral Testing
+  of NLP models with CheckList}. In: Proc. Annu. Meeting Assoc. Comput.
+  Linguistics (ACL), arXiv:2005.04118
+
+\bibitem[{Sclar et~al(2024)Sclar, Choi, Tsvetkov, and
+  Suhr}]{sclar2024sensitivity}
+Sclar M, Choi Y, Tsvetkov Y, et~al (2024) {Quantifying Language Models'
+  Sensitivity to Spurious Features in Prompt Design or: How I learned to start
+  worrying about prompt formatting}. In: Proc. Int. Conf. Learn. Represent.
+  (ICLR), arXiv:2310.11324
+
+\bibitem[{Segura et~al(2016)Segura, Fraser, Sanchez, and
+  Ruiz-Cort{\'e}s}]{segura2016metamorphic}
+Segura S, Fraser G, Sanchez AB, et~al (2016) A survey on metamorphic testing.
+  IEEE Trans Softw Eng 42(9):805--824. \doi{10.1109/TSE.2016.2532875}
+
+\bibitem[{Shinn et~al(2023)Shinn, Cassano, Berman, Gopinath, Narasimhan, and
+  Yao}]{shinn2023reflexion}
+Shinn N, Cassano F, Berman E, et~al (2023) {Reflexion: Language Agents with
+  Verbal Reinforcement Learning}. In: Proc. Adv. Neural Inf. Process. Syst.
+  (NeurIPS), arXiv:2303.11366
+
+\bibitem[{Shnitzer et~al(2023)}]{shnitzer2023routing}
+Shnitzer T, et~al (2023) {Large Language Model Routing with Benchmark
+  Datasets}. arXiv:2309.15789
+
+\bibitem[{Tian et~al(2023)}]{tian2023justask}
+Tian K, et~al (2023) {Just Ask for Calibration: Strategies for Eliciting
+  Calibrated Confidence Scores from Language Models Fine-Tuned with Human
+  Feedback}. In: Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP),
+  arXiv:2305.14975
+
+\bibitem[{Viola and Jones(2001)}]{viola2001cascade}
+Viola P, Jones M (2001) Rapid object detection using a boosted cascade of
+  simple features. In: Proc. IEEE Comput. Soc. Conf. Comput. Vis. Pattern
+  Recognit. (CVPR), pp I--511--I--518, \doi{10.1109/CVPR.2001.990517}
+
+\bibitem[{Wang et~al(2023)}]{wang2023selfconsistency}
+Wang X, et~al (2023) {Self-Consistency Improves Chain of Thought Reasoning in
+  Language Models}. In: Proc. Int. Conf. Learn. Represent. (ICLR),
+  arXiv:2203.11171
+
+\bibitem[{Wei et~al(2022)}]{wei2022cot}
+Wei J, et~al (2022) {Chain-of-Thought Prompting Elicits Reasoning in Large
+  Language Models}. In: Proc. Adv. Neural Inf. Process. Syst. (NeurIPS),
+  arXiv:2201.11903
+
+\bibitem[{Xiong et~al(2024)}]{xiong2024express}
+Xiong M, et~al (2024) {Can LLMs Express Their Uncertainty? An Empirical
+  Evaluation of Confidence Elicitation in LLMs}. In: Proc. Int. Conf. Learn.
+  Represent. (ICLR), arXiv:2306.13063
+
+\bibitem[{Yadkori et~al(2024)}]{yadkori2024conformal}
+Yadkori YA, et~al (2024) {Mitigating LLM Hallucinations via Conformal
+  Abstention}. arXiv:2405.01563
+
+\bibitem[{Yang et~al(2025)}]{yang2025qwen3}
+Yang A, et~al (2025) {Qwen3 Technical Report}. arXiv:2505.09388
+
+\bibitem[{Yao et~al(2023)}]{yao2023react}
+Yao S, et~al (2023) {ReAct: Synergizing Reasoning and Acting in Language
+  Models}. In: Proc. Int. Conf. Learn. Represent. (ICLR), arXiv:2210.03629
+
+\bibitem[{Yue et~al(2024)Yue, Zhao, Zhang, Du, and Yao}]{yue2024mot}
+Yue M, Zhao J, Zhang M, et~al (2024) {Large Language Model Cascades with
+  Mixture of Thoughts Representations for Cost-efficient Reasoning}. In: Proc.
+  Int. Conf. Learn. Represent. (ICLR), arXiv:2310.03094
+
+\bibitem[{Zhang et~al(2023)Zhang, Li, Das, Malin, and Kumar}]{zhang2023sac3}
+Zhang J, Li Z, Das K, et~al (2023) {SAC3: Reliable Hallucination Detection in
+  Black-Box Language Models via Semantic-aware Cross-check Consistency}. In:
+  Findings Assoc. Comput. Linguistics: EMNLP, arXiv:2311.01740
+
+\bibitem[{Zheng et~al(2024{\natexlab{a}})Zheng, Zhou, Meng, Zhou, and
+  Huang}]{zheng2024mcq}
+Zheng C, Zhou H, Meng F, et~al (2024{\natexlab{a}}) {Large Language Models Are
+  Not Robust Multiple Choice Selectors}. In: Proc. Int. Conf. Learn. Represent.
+  (ICLR), arXiv:2309.03882
+
+\bibitem[{Zheng et~al(2024{\natexlab{b}})}]{zheng2024naturalplan}
+Zheng HS, et~al (2024{\natexlab{b}}) {NATURAL PLAN: Benchmarking LLMs on
+  Natural Language Planning}. arXiv:2406.04520
+
+\end{thebibliography}

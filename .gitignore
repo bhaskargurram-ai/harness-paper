@@ -17,3 +17,9 @@ paper/sn/*.fdb_latexmk
 paper/sn/*.fls
 paper/sn/*.log
 paper/sn/*.out
+paper/submission/*.aux
+paper/submission/*.blg
+paper/submission/*.fdb_latexmk
+paper/submission/*.fls
+paper/submission/*.log
+paper/submission/*.out
