@@ -89,47 +89,12 @@ The first term rewards a gate whose kept answers are more accurate than the smal
 
 \subsection{Overview of the agreement-gated cascade}
 
-The small model answers the original task $x$ step by step, which gives the base answer $\hat{y}_0$ (Fig.~\ref{fig:method}). It also answers two repeats of $x$ and two transformed versions $T_1(x)$ and $T_2(x)$. An inverse map $\phi_j$ returns each transformed answer to the original answer space. A domain equivalence test compares every additional answer with $\hat{y}_0$. If all four agree, the cascade returns $\hat{y}_0$; otherwise the strong model answers the original task once. The five small-model calls are independent and run in parallel.
+The small model answers the original task $x$ step by step, which gives the base answer $\hat{y}_0$ (shown as $y_0$ in Fig.~\ref{fig:method}). It also answers two repeats of $x$ and two transformed versions $T_1(x)$ and $T_2(x)$. An inverse map $\phi_j$ returns each transformed answer to the original answer space. A domain equivalence test compares every additional answer with $\hat{y}_0$. If all four agree, the cascade returns $\hat{y}_0$; otherwise the strong model answers the original task once. The five small-model calls are independent and run in parallel.
 
 \begin{figure}[t]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[font=\small, >=Stealth,
-  box/.style={draw, rounded corners=2pt, minimum height=6mm, inner sep=3pt, align=center},
-  ans/.style={draw, circle, inner sep=1.2pt, minimum size=6.5mm},
-  node distance=6mm and 9mm]
-\node[box] (x) {Task $x$};
-\node[box, right=10mm of x, yshift=14mm] (r0) {$x$};
-\node[box, below=2.2mm of r0] (r1) {$x$};
-\node[box, below=2.2mm of r1] (r2) {$x$};
-\node[box, below=2.2mm of r2] (t1) {$T_1(x)$};
-\node[box, below=2.2mm of t1] (t2) {$T_2(x)$};
-\node[box, right=8mm of r2, minimum height=34mm, minimum width=16mm] (fs) {Small\\model\\$f_S$};
-\node[ans, right=30mm of r0] (a0) {$\hat{y}_0$};
-\node[ans, right=30mm of r1] (a1) {$\hat{y}_1$};
-\node[ans, right=30mm of r2] (a2) {$\hat{y}_2$};
-\node[ans, right=28.4mm of t1] (a3) {$\tilde{y}_3$};
-\node[ans, right=28.4mm of t2] (a4) {$\tilde{y}_4$};
-\node[box, right=7mm of a3] (p1) {$\phi_1$};
-\node[box, right=7mm of a4] (p2) {$\phi_2$};
-\node[box, right=33mm of a2, minimum height=34mm, minimum width=18mm] (eq) {Agreement\\$\hat{y}_j \equiv_d \hat{y}_0$\\for all $j$};
-\node[box, right=9mm of eq, yshift=9mm] (keep) {Return $\hat{y}_0$};
-\node[box, right=9mm of eq, yshift=-9mm] (fl) {Strong model $f_L$};
-\node[box, right=5mm of fl] (out) {Return $f_L(x)$};
-\foreach \n in {r0,r1,r2,t1,t2} {\draw[->] (x.east) -- ++(5mm,0) |- (\n.west);}
-\foreach \n in {r0,r1,r2,t1,t2} {\draw[->] (\n.east) -- (\n.east -| fs.west);}
-\foreach \n in {a0,a1,a2,a3,a4} {\draw[->] (\n.west -| fs.east) -- (\n.west);}
-\draw[->] (a3) -- (p1); \draw[->] (a4) -- (p2);
-\foreach \n in {a0,a1,a2} {\draw[->] (\n.east) -- (\n.east -| eq.west);}
-\draw[->] (p1.east) -- (p1.east -| eq.west);
-\draw[->] (p2.east) -- (p2.east -| eq.west);
-\draw[->] (eq.east) -- ++(4mm,0) |- (keep.west);
-\node[above=0.5mm of keep, font=\footnotesize] {all agree};
-\draw[->] (eq.east) -- ++(4mm,0) |- (fl.west);
-\node[below=0.5mm of fl, font=\footnotesize] {otherwise};
-\draw[->] (fl) -- (out);
-\end{tikzpicture}}
-\caption{The agreement-gated cascade. The small model answers the task, two repeats, and two transformed versions; the strong model is called only when the five answers disagree}
+\includegraphics[width=\textwidth]{method_diagram.png}
+\caption{The agreement-gated cascade. The small model answers the task, two repeats, and two transformed versions ($y_0$ to $y_4$); answers to transformed versions are mapped back before the agreement check, and the strong model is called only when the five answers disagree}
 \label{fig:method}
 \end{figure}
 
