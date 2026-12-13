@@ -6,3 +6,8 @@ paper/*.blg
 paper/*.fdb_latexmk
 paper/*.fls
 paper/*.log
+paper/jiis/*.aux
+paper/jiis/*.blg
+paper/jiis/*.fdb_latexmk
+paper/jiis/*.fls
+paper/jiis/*.log

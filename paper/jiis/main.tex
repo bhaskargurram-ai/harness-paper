@@ -1,0 +1,369 @@
+\RequirePackage{fix-cm}
+\documentclass[smallcondensed,natbib]{svjour3}
+\smartqed
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\graphicspath{{../figs/}}
+\journalname{Journal of Intelligent Information Systems}
+
+\begin{document}
+
+\title{Agreement-gated cascades: training-free task routing between small and large language models across seven domains}
+\titlerunning{Agreement-gated cascades for language model routing}
+\author{Bhaskar Gurram}
+\institute{B. Gurram \at Independent Researcher}
+\date{Received: date / Accepted: date}
+
+\maketitle
+
+\begin{abstract}
+Large language models deliver the highest accuracy on professional reasoning tasks at the highest price per task, while small open models that run on a single graphics processor answer many such tasks correctly. A cascade that keeps the small model's answer when it is reliable and sends the remaining tasks to a large language model needs a gate that recognizes reliable answers. Existing gates rely on a trained router, on token probabilities, or on the small model's verdict on its own answer. This paper presents the agreement-gated cascade, a training-free and black-box gate. The small model answers the original task, repeats of the task, and transformed versions of the task whose effect on the answer is known, such as reordered options, shifted times, reversed table rows, and restated questions. The small model's answer is kept when all answers agree after mapping back, and the task is escalated otherwise. Experiments on held-out tasks from medicine, science, database querying, finance, planning, mathematics, and law, with two small models and three large language models, show that the agreement-gated cascade approaches the accuracy of each large language model while escalating a fraction of the tasks, and outperforms random escalation and self-verdict gating.
+\keywords{Large language models \and Model cascades \and Query routing \and Selective prediction \and Self-consistency \and Metamorphic testing}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Large language models (LLMs) now answer medical examination questions, write database queries, and reason over financial reports at a level that supports professional use \citep{wei2022cot,yao2023react}. The strongest models are reached through paid interfaces whose price per task is one to two orders of magnitude above the price of the smallest models from the same providers. Small open models with a few billion parameters run on a single commodity graphics processor, keep data on local hardware, and answer a large share of the same tasks correctly \citep{yang2025qwen3,abdin2024phi4}. A deployment that answers easy tasks locally and reserves the strong model for the hard tasks therefore offers both lower spending and a smaller volume of data leaving the organization.
+
+Such a deployment is a cascade, a design with a long history in recognition systems \citep{viola2001cascade}: a cheap stage handles the inputs it can settle, and a costly stage handles the rest. The central component of a cascade is the gate that decides, for each task, whether the small model's answer is kept. The gate has to recognize wrong answers produced by the same model that it relies on, across domains whose answers take different forms: an option letter, a number, a time slot, a symbolic expression, or an executable query.
+
+Three families of gates have been studied. Learned routers and scorers predict from the task or the answer whether the small model suffices \citep{chen2024frugalgpt,ong2024routellm,ding2024hybrid,shnitzer2023routing,hu2024routerbench}; they require labeled data from the target domain and retraining when either model changes. Probability-based gates read token-level confidence \citep{gupta2024cascades,kadavath2022know,guo2017calibration}; they require access to output probabilities, which hosted and reasoning models often withhold. Self-evaluation gates ask the model to judge its own answer \citep{aggarwal2024automix,tian2023justask,xiong2024express}; the judgment shares the reasoning that produced the error. A fourth line measures agreement among sampled answers \citep{wang2023selfconsistency,manakul2023selfcheckgpt,kuhn2023semantic,lin2024confidence,yue2024mot}; samples drawn from one prompt share the reading of that prompt, so an error caused by the presentation of the task recurs across samples. Prompt sensitivity studies document how strongly presentation steers LLM answers \citep{sclar2024sensitivity,zheng2024mcq,pezeshkpour2024order}, and software testing has long exploited the same effect through metamorphic relations, which check a program by transforming its input in a way whose effect on the output is known \citep{chen2018metamorphic,segura2016metamorphic,ribeiro2020checklist}. Semantic cross-checking brings rephrased questions to hallucination detection in factual question answering \citep{zhang2023sac3}. A training-free gate for cascades that spans structured professional tasks remains an open need.
+
+This paper presents the agreement-gated cascade. For each task, the small model produces five answers: one to the original task, two to repeats of the task, and two to transformed versions of the task. Every transformation has a known inverse map on answers, so all five answers are comparable in the original answer space. A domain-specific equivalence test, such as comparing the result sets of two queries, decides whether two answers agree. The small model's answer is kept when all five agree; otherwise the task is escalated to the strong model, which answers it once. The gate uses only generated text, needs no labeled data, and applies unchanged to any pair of models. The contributions of this paper are as follows.
+
+\begin{itemize}
+\item An agreement-gated cascade that routes tasks between a small and a strong language model using only the small model's generated answers, with no training data and no access to token probabilities.
+\item A set of answer-preserving and answer-mapping task transformations with domain-specific equivalence tests for seven professional domains, which place repeated and transformed answers in one comparable answer space.
+\item An evaluation on 1,288 held-out tasks with two small models and three strong models, which establishes the gain of the agreement gate over random escalation and self-verdict gating together with its transfer across model families.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Sect.~\ref{sec:problem} formulates the routing problem and analyzes its difficulties. Sect.~\ref{sec:method} describes the agreement-gated cascade. Sect.~\ref{sec:results} reports the experiments, and Sect.~\ref{sec:conclusion} concludes the paper.
+
+\section{Problem Definition and Analysis}
+\label{sec:problem}
+
+\subsection{Two-Model Routing}
+
+Let $\mathcal{D}$ denote a distribution of tasks. Each task $x$ belongs to a domain $d(x)$ and has a reference answer $y^\star(x)$. A scoring function $s(y, y^\star) \in \{0,1\}$ follows the standard metric of the domain. A small model $f_S$ and a strong model $f_L$ each map a task to an answer through a stochastic generation process; $c_S$ and $c_L$ denote their expected costs per call, with $c_S \ll c_L$. The accuracies of the two models are
+\begin{equation}
+A_M = \mathbb{E}_{x \sim \mathcal{D}}\!\left[s(f_M(x), y^\star(x))\right], \quad M \in \{S, L\}.
+\label{eq:acc}
+\end{equation}
+
+A gate $g(x) \in \{0,1\}$ observes the task and the outputs of the small model. The cascade returns $f_S(x)$ when $g(x)=1$ and $f_L(x)$ when $g(x)=0$. The coverage $\kappa = \Pr[g(x)=1]$ is the share of tasks kept by the small model, and $1-\kappa$ is the escalation share. The accuracy of the cascade decomposes as
+\begin{equation}
+A_C = \kappa\,\pi + (1-\kappa)\,A_L^{\mathrm{esc}},
+\label{eq:cascade}
+\end{equation}
+where $\pi = \mathbb{E}[s(f_S(x), y^\star(x)) \mid g(x)=1]$ is the accuracy of kept answers and $A_L^{\mathrm{esc}} = \mathbb{E}[s(f_L(x), y^\star(x)) \mid g(x)=0]$ is the accuracy of the strong model on escalated tasks. With $m$ calls to the small model per task, the expected cost per task is
+\begin{equation}
+C = m\,c_S + (1-\kappa)\,c_L .
+\label{eq:cost}
+\end{equation}
+The routing problem is to design $g$ so that $A_C$ approaches $A_L$ at a coverage $\kappa$ as large as possible.
+
+Two reference points frame the problem. Random escalation at the same share keeps a uniformly random subset of tasks and attains
+\begin{equation}
+A_R = \kappa\,A_S + (1-\kappa)\,A_L .
+\label{eq:random}
+\end{equation}
+Subtracting \eqref{eq:random} from \eqref{eq:cascade} gives the gain of a gate over random escalation,
+\begin{equation}
+A_C - A_R = \kappa\,(\pi - A_S) + (1-\kappa)\,(A_L^{\mathrm{esc}} - A_L).
+\label{eq:gain}
+\end{equation}
+The first term rewards a gate whose kept answers are more accurate than the small model's average answer. The second term accounts for the difficulty of escalated tasks for the strong model. An oracle gate that keeps exactly the correct answers of the small model attains the union accuracy of the two models and bounds every gate from above.
+
+\subsection{Selective Prediction View}
+
+The gate is a selective predictor \citep{chow1970reject,geifman2017selective}: a confidence signal $a(x)$ ranks tasks, and a threshold on $a(x)$ fixes a point on the risk--coverage curve. Two properties of the signal determine the cascade. The first is discrimination, the probability that a correctly answered task receives a higher signal than a wrongly answered task, measured by the area under the receiver operating characteristic curve (AUROC) \citep{hanley1982auc}. The second is the pass rate on errors, $\rho = \Pr[g(x)=1 \mid s(f_S(x), y^\star(x)) = 0]$, the share of wrong answers that the gate keeps. Every kept error lowers $\pi$ in \eqref{eq:cascade} and reaches the user unchecked, so $\rho$ governs how closely the cascade approaches the strong model.
+
+\subsection{Difficulties and Design Requirements}
+\label{sec:difficulties}
+
+Three difficulties shape the design of the gate.
+
+\subsubsection{Self-Evaluation Shares the Error}
+A verdict of the small model on its own answer is conditioned on the reasoning that produced the answer. When the reasoning contains a misreading of the task, the review tends to repeat the misreading and to confirm the answer. Verbalized confidence of LLMs is known to concentrate at high values \citep{xiong2024express,tian2023justask}. The experiments in Sect.~\ref{sec:results} quantify the consequence: on both small models, the self-verdict keeps more than half of the wrong answers.
+
+\subsubsection{Repeated Samples Share the Presentation}
+Agreement among samples from one prompt removes errors that arise from sampling noise \citep{wang2023selfconsistency}. Errors that arise from the presentation of the task persist, because every sample reads the same presentation: the same option order, the same row order, and the same wording \citep{sclar2024sensitivity,zheng2024mcq}. Let $E$ denote the event that the base answer is wrong, and let $B_j$ denote the event that the $j$-th additional answer agrees with a wrong base answer. The pass rate of a gate that requires agreement of $m-1$ additional answers is $\rho = \Pr[B_1 \cap \dots \cap B_{m-1} \mid E]$. For identical prompts the events $B_j$ are positively dependent through the shared presentation, which keeps $\rho$ high. Varying the presentation across the additional answers weakens this dependence and lowers $\rho$.
+
+\subsubsection{Answers Are Structured and Heterogeneous}
+Agreement has to be decided in the answer space of each domain. Two queries with different text can return the same rows, two expressions can denote the same number, and a transformed task can have a transformed answer. A gate that spans domains needs an equivalence test per domain and an inverse map per transformation.
+
+These difficulties lead to four design requirements. The gate operates on generated text only (black-box). The gate uses no labeled data from the target domain (training-free). The additional answers vary the presentation of the task while keeping the answer recoverable. Agreement is decided by semantic equivalence in each domain.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Overview}
+
+Figure~\ref{fig:method} shows the agreement-gated cascade. The small model answers the original task $x$ with step-by-step reasoning, which yields the base answer $\hat{y}_0$. The small model then answers two repeats of $x$ and two transformed versions $T_1(x)$ and $T_2(x)$. An inverse map $\phi_j$ returns each transformed answer to the original answer space. A domain equivalence test compares every additional answer with $\hat{y}_0$. Full agreement keeps $\hat{y}_0$; any disagreement escalates $x$ to the strong model, which answers the original task once. The five small-model calls are independent and run in parallel.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Stealth,
+  box/.style={draw, rounded corners=2pt, minimum height=6mm, inner sep=3pt, align=center},
+  ans/.style={draw, circle, inner sep=1.2pt, minimum size=6.5mm},
+  node distance=6mm and 9mm]
+\node[box] (x) {Task $x$};
+\node[box, right=10mm of x, yshift=14mm] (r0) {$x$};
+\node[box, below=2.2mm of r0] (r1) {$x$};
+\node[box, below=2.2mm of r1] (r2) {$x$};
+\node[box, below=2.2mm of r2] (t1) {$T_1(x)$};
+\node[box, below=2.2mm of t1] (t2) {$T_2(x)$};
+\node[box, right=8mm of r2, minimum height=34mm, minimum width=16mm] (fs) {Small\\model\\$f_S$};
+\node[ans, right=30mm of r0] (a0) {$\hat{y}_0$};
+\node[ans, right=30mm of r1] (a1) {$\hat{y}_1$};
+\node[ans, right=30mm of r2] (a2) {$\hat{y}_2$};
+\node[ans, right=28.4mm of t1] (a3) {$\tilde{y}_3$};
+\node[ans, right=28.4mm of t2] (a4) {$\tilde{y}_4$};
+\node[box, right=7mm of a3] (p1) {$\phi_1$};
+\node[box, right=7mm of a4] (p2) {$\phi_2$};
+\node[box, right=33mm of a2, minimum height=34mm, minimum width=18mm] (eq) {Agreement\\$\hat{y}_j \equiv_d \hat{y}_0$\\for all $j$};
+\node[box, right=9mm of eq, yshift=9mm] (keep) {Return $\hat{y}_0$};
+\node[box, right=9mm of eq, yshift=-9mm] (fl) {Strong model $f_L$};
+\node[box, right=5mm of fl] (out) {Return $f_L(x)$};
+\foreach \n in {r0,r1,r2,t1,t2} {\draw[->] (x.east) -- ++(5mm,0) |- (\n.west);}
+\foreach \n in {r0,r1,r2,t1,t2} {\draw[->] (\n.east) -- (\n.east -| fs.west);}
+\foreach \n in {a0,a1,a2,a3,a4} {\draw[->] (\n.west -| fs.east) -- (\n.west);}
+\draw[->] (a3) -- (p1); \draw[->] (a4) -- (p2);
+\foreach \n in {a0,a1,a2} {\draw[->] (\n.east) -- (\n.east -| eq.west);}
+\draw[->] (p1.east) -- (p1.east -| eq.west);
+\draw[->] (p2.east) -- (p2.east -| eq.west);
+\draw[->] (eq.east) -- ++(4mm,0) |- (keep.west);
+\node[above=0.5mm of keep, font=\footnotesize] {all agree};
+\draw[->] (eq.east) -- ++(4mm,0) |- (fl.west);
+\node[below=0.5mm of fl, font=\footnotesize] {otherwise};
+\draw[->] (fl) -- (out);
+\end{tikzpicture}}
+\caption{Agreement-gated cascade with two repeats and two transformed versions of each task.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Task Transformations With Known Answer Maps}
+
+A transformation is a pair $(T, \phi)$ of a map on tasks and a map on answers such that the reference answer satisfies
+\begin{equation}
+y^\star(x) \equiv_d \phi\!\left(y^\star(T(x))\right).
+\label{eq:relation}
+\end{equation}
+Relation \eqref{eq:relation} is a metamorphic relation \citep{chen2018metamorphic}: it holds for the correct answer by construction, so a correct small model satisfies it, and a violation exposes an error in at least one of the two answers. Table~\ref{tab:transforms} lists the two transformations used in each domain. They fall into three classes.
+
+Permutation transformations reorder parts of the task whose order carries no meaning. Options of a multiple-choice question are reversed or rotated by two positions, and $\phi$ maps the chosen letter back through the permutation. Rows of a financial table are reversed under a fixed header, the tables of a database schema are listed in reverse order, and the candidate labels of a legal classification task are listed in reverse order; for these, $\phi$ is the identity.
+
+Shift transformations move the task along a symmetry of the domain. Every clock time in a scheduling task is moved one hour later, and $\phi$ moves the proposed slot one hour earlier. A second scheduling transformation reverses the order of the participants' constraints and moves every weekday forward by one day when the working week leaves room for the move, with $\phi$ moving the answer back.
+
+Layout and restatement transformations change the wording or arrangement of the task. The question of a financial or legal task is moved in front of its context. For mathematics and for the second database transformation, the small model first rewrites the problem statement in different words under an instruction to preserve every quantity and condition, with reasoning disabled for this short call; the rewritten task is then answered in the usual way, and $\phi$ is the identity.
+
+The repeats correspond to the identity transformation. They capture sampling noise, and the transformed versions capture sensitivity to presentation, which addresses the second difficulty in Sect.~\ref{sec:difficulties}.
+
+\begin{table}[t]
+\caption{Task transformations and equivalence tests in each domain.}
+\label{tab:transforms}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.1cm}p{2.7cm}p{3.1cm}p{3.1cm}@{}}
+\toprule
+Domain & $T_1$ & $T_2$ & Equivalence $\equiv_d$ \\
+\midrule
+Medicine, science & Options reversed & Options rotated by two & Same option after inverse permutation \\
+Database querying & Schema tables reversed & Question restated & Same result set on execution \\
+Finance & Table rows reversed & Question placed first & Numeric match within tolerance \\
+Planning & Times shifted by one hour & Participants reversed, weekdays shifted & Same day and time slot \\
+Mathematics & Problem restated & Problem restated & Symbolic equivalence \\
+Law & Labels reversed & Question placed first & Same normalized label \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Agreement in the Answer Space}
+
+Let $\hat{y}_1, \hat{y}_2$ denote the answers to the repeats and $\hat{y}_{2+j} = \phi_j(\tilde{y}_{2+j})$ the mapped answers to the transformed versions, $j \in \{1,2\}$. The agreement signal is the share of additional answers equivalent to the base answer,
+\begin{equation}
+a(x) = \frac{1}{4}\sum_{j=1}^{4} \mathbf{1}\!\left[\hat{y}_j \equiv_{d(x)} \hat{y}_0\right],
+\label{eq:signal}
+\end{equation}
+and the gate keeps the base answer under full agreement,
+\begin{equation}
+g(x) = \mathbf{1}\!\left[a(x) = 1\right].
+\label{eq:gate}
+\end{equation}
+A missing answer, such as a reply that ends before a final answer is stated, counts as disagreement, so tasks that exhaust the small model's output budget are escalated.
+
+The equivalence test $\equiv_d$ reuses the scoring logic of each benchmark, applied between two model answers. Option letters and legal labels are compared after normalization. Financial answers are compared as numbers with the benchmark's tolerance, including percentage and scale conventions. Scheduling answers are compared as a day and a time interval. Mathematical answers are compared by symbolic equivalence. Database queries are executed, and two queries agree when they return the same set of rows; a query that fails to execute agrees with no other answer. Execution-based comparison lets syntactically different queries agree and uses the database as an external check that requires no reference answer.
+
+Algorithm~\ref{alg:cascade} summarizes the procedure. The signal in \eqref{eq:signal} takes five values, and thresholds below one give gates with higher coverage; the full-agreement gate in \eqref{eq:gate} is the default because it minimizes the pass rate on errors.
+
+\begin{algorithm}[t]
+\caption{Agreement-gated cascade}
+\label{alg:cascade}
+\begin{algorithmic}[1]
+\Require task $x$ in domain $d$; models $f_S$, $f_L$; transformations $(T_1,\phi_1)$, $(T_2,\phi_2)$
+\State in parallel: $\hat{y}_0, \hat{y}_1, \hat{y}_2 \gets f_S(x)$; $\tilde{y}_3 \gets f_S(T_1(x))$; $\tilde{y}_4 \gets f_S(T_2(x))$
+\State $\hat{y}_3 \gets \phi_1(\tilde{y}_3)$; $\hat{y}_4 \gets \phi_2(\tilde{y}_4)$
+\State $a \gets \frac{1}{4}\sum_{j=1}^{4}\mathbf{1}[\hat{y}_j \equiv_d \hat{y}_0]$
+\If{$a = 1$}
+\State \Return $\hat{y}_0$
+\Else
+\State \Return $f_L(x)$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Why Agreement Under Transformation Discriminates}
+
+Consider a task on which the small model is reliable: each of its answers is correct with high probability, and correct answers are equivalent by \eqref{eq:relation}, so full agreement occurs with high probability. Consider a task on which the base answer is wrong. Full agreement then requires four additional answers to land on the same wrong answer after mapping back. In open answer spaces, such as numbers, expressions, and query results, wrong answers are dispersed, so coincidental agreement is rare and agreement on a wrong answer indicates a systematic error. Transformations act on systematic errors that depend on presentation: a preference for an option position selects a different option after reordering, an arithmetic slip tied to particular times changes after a shift, and a misreading of one wording is less likely under another wording. Formally, with $E$ and $B_j$ as in Sect.~\ref{sec:difficulties}, the pass rate on errors is
+\begin{equation}
+\rho = \Pr[B_1 \cap B_2 \mid E]\;\Pr[B_3 \cap B_4 \mid E, B_1, B_2],
+\label{eq:rho}
+\end{equation}
+where $B_1, B_2$ refer to the repeats and $B_3, B_4$ to the transformed versions. The first factor is the pass rate of self-consistency with three samples. The second factor is at most one and decreases as the transformed versions break the dependence of the error on presentation. The combined gate therefore passes at most as many errors as repeats alone, at a coverage reduced by the correct answers that lose agreement.
+
+The cost in \eqref{eq:cost} with $m=5$ shows where the cascade pays off. The small-model term is a fixed local computation, and the strong-model term scales with the escalation share. The cascade lowers spending on the strong model in proportion to coverage, and tasks kept by the small model never leave local hardware.
+
+\section{Results and Discussions}
+\label{sec:results}
+
+\subsection{Experimental Setup}
+
+\subsubsection{Tasks}
+The evaluation covers seven domains with public benchmarks and their standard metrics: MedQA for medicine \citep{jin2021medqa}, GPQA Diamond for graduate-level science \citep{rein2023gpqa}, BIRD mini-dev for database querying with execution accuracy \citep{li2023bird}, FinQA for numerical reasoning over financial reports \citep{chen2021finqa}, the calendar scheduling task of NATURAL PLAN for planning \citep{zheng2024naturalplan}, MATH for mathematics \citep{hendrycks2021math}, and five classification tasks of LegalBench for law \citep{guha2023legalbench}. The first 100 tasks of each domain in a fixed order served for developing the transformations and equivalence tests. All reported results use the following tasks in that order, which were held out during development: 200 per domain, with 98 for science, where the benchmark ends, and 190 for law, for a total of 1,288 tasks.
+
+\subsubsection{Models}
+Two small open models from different families serve as $f_S$: Qwen3-8B with its reasoning mode enabled \citep{yang2025qwen3} and Phi-4 with 14 billion parameters \citep{abdin2024phi4}. Both run under vLLM \citep{kwon2023vllm} on one graphics processor with 48~GB of memory, with a limit of 8,000 output tokens per call for Qwen3-8B and 4,000 for Phi-4. Three hosted models serve as $f_L$: Claude Haiku~5.5, GPT-6.1~Sol, and Claude Opus~5.5. Every model receives the same step-by-step prompt per domain, and each strong model answers every task once, so any gate can be evaluated by joining the answers of the two models on the task identifier.
+
+\subsubsection{Baselines and Metrics}
+The agreement gate is compared with random escalation at the same share, given by \eqref{eq:random}, and with a self-verdict gate, in which the small model reviews its base answer step by step and states whether the answer is correct \citep{aggarwal2024automix,madaan2023selfrefine}. Two ablations of the signal use the repeats only, which is self-consistency with three samples \citep{wang2023selfconsistency}, and the transformed versions only. Reported quantities are cascade accuracy, escalation share, accuracy of kept answers, AUROC of each signal for the correctness of the base answer, and the share of strong-model spending retained, computed from the billed cost of each strong-model call. Intervals are 95\% percentile intervals from 1,000 bootstrap resamples of the tasks \citep{efron1979bootstrap}.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main} reports the cascade for all six pairs of models. The agreement-gated cascade raises accuracy far above the small model in every pair and lands close to the strong model while the strong model answers a minority of the tasks with Qwen3-8B and about half of the tasks with Phi-4. For four of the six pairs, the interval of the cascade contains the accuracy of the strong model. The gain over random escalation at the same share is significant for every pair, since each bootstrap interval of the gain lies above five points. The gain grows with the strength of $f_L$, in line with the first term of \eqref{eq:gain}: the agreement gate concentrates the small model's errors in the escalated set, and a stronger model repairs more of them.
+
+The self-verdict gate escalates fewer tasks and gains correspondingly little: its cascade stays within a few points of random escalation and well below the agreement gate for every pair. The share of strong-model spending retained exceeds the escalation share, because escalated tasks are the longer and harder ones; the cascade still removes roughly one third to more than one half of the spending on the strong model.
+
+\begin{table}[t]
+\caption{Cascade accuracy on 1,288 held-out tasks for every pair of small and strong models.}
+\label{tab:main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Small model & Strong model & Small alone & Strong alone & Agreement gate (95\% interval) & Random & Self-verdict & Escalated & Spending retained \\
+\midrule
+Qwen3-8B & Claude Haiku 5.5 & 0.731 & 0.850 & 0.845 (0.825--0.865) & 0.773 & 0.807 & 35.0\% & 48.8\% \\
+Qwen3-8B & GPT-6.1 Sol & 0.731 & 0.882 & 0.869 (0.850--0.887) & 0.784 & 0.816 & 35.0\% & 46.0\% \\
+Qwen3-8B & Claude Opus 5.5 & 0.731 & 0.922 & 0.894 (0.878--0.911) & 0.798 & 0.823 & 35.0\% & 43.6\% \\
+Phi-4 & Claude Haiku 5.5 & 0.637 & 0.850 & 0.841 (0.821--0.862) & 0.753 & 0.763 & 54.2\% & 65.3\% \\
+Phi-4 & GPT-6.1 Sol & 0.637 & 0.882 & 0.863 (0.845--0.883) & 0.770 & 0.773 & 54.2\% & 64.2\% \\
+Phi-4 & Claude Opus 5.5 & 0.637 & 0.922 & 0.897 (0.880--0.914) & 0.792 & 0.783 & 54.2\% & 60.7\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Figure~\ref{fig:curve} traces the cascade over all thresholds of the agreement signal in \eqref{eq:signal}. Every operating point lies above the line of random escalation for the same pair, and the curves are concave: the first tasks escalated are those with the least agreement, where the small model is most often wrong. The threshold thus exposes a single interpretable control, the number of agreeing answers required, that trades escalation share against accuracy along a favorable frontier.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{cascade_curve.pdf}
+\caption{Cascade accuracy against escalation share over all agreement thresholds.}
+\label{fig:curve}
+\end{figure}
+
+\subsection{Quality of the Agreement Signal}
+
+Table~\ref{tab:signals} compares the signals as detectors of wrong base answers. The combined signal attains the highest AUROC on both small models, and its interval lies above the interval of the self-verdict. On Qwen3-8B, the transformed versions discriminate better than the repeats, and the bootstrap interval of the difference excludes zero; on Phi-4, the two halves of the signal perform alike, and their combination improves on each. In both cases the repeats and the transformed versions carry complementary evidence, as \eqref{eq:rho} predicts, so the combined gate is the robust choice across model families.
+
+The pass rate on errors explains the difference between the gates. The self-verdict keeps more than half of the wrong answers of either small model, which confirms the first difficulty in Sect.~\ref{sec:difficulties}. The agreement gate keeps less than a quarter of them. Figure~\ref{fig:risk} shows the resulting risk--coverage behavior: the accuracy of kept answers rises steadily as the required agreement increases, and at full agreement about nine in ten kept answers are correct on both small models. The self-verdict gives one operating point, which lies on or below the agreement curves at the same coverage.
+
+\begin{table}[t]
+\caption{Signals for detecting wrong base answers of the small model.}
+\label{tab:signals}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{AUROC (95\% interval)} & \multicolumn{2}{c}{Errors kept} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Signal & Qwen3-8B & Phi-4 & Qwen & Phi-4 \\
+\midrule
+Self-verdict & 0.602 (0.577--0.628) & 0.692 (0.666--0.716) & 58.4\% & 54.4\% \\
+Repeats & 0.757 (0.728--0.785) & 0.793 (0.770--0.818) & 39.6\% & 24.2\% \\
+Transformed & 0.799 (0.771--0.826) & 0.797 (0.773--0.823) & 29.8\% & 20.8\% \\
+Combined & 0.823 (0.795--0.849) & 0.832 (0.810--0.855) & 23.1\% & 14.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{risk_coverage.pdf}
+\caption{Accuracy of kept answers against the share of tasks kept.}
+\label{fig:risk}
+\end{figure}
+
+\subsection{Behavior Across Domains}
+
+Table~\ref{tab:domains} breaks the results down by domain with Claude Opus~5.5 as the strong model; for each small model, the columns give its accuracy alone, the share of tasks kept, the accuracy of kept answers, and the accuracy of the cascade. The gate adapts the escalation share to the competence of the small model in each domain with no domain-specific tuning. Where the small model is strong, as in medicine, mathematics, and law, most tasks are kept and kept answers are highly accurate. Where the small model is weak, the gate escalates: Phi-4 solves few scheduling tasks and its answers rarely agree, so nearly all scheduling tasks go to the strong model, and the cascade matches the strong model in that domain. The same holds for Qwen3-8B on graduate-level science, where long reasoning often exhausts the output budget and the missing answers trigger escalation.
+
+Kept answers are most accurate in domains with open answer spaces and exact equivalence tests, namely mathematics and planning, where coincidental agreement on a wrong answer is rare. Database querying and finance show the lowest accuracy of kept answers: a consistent misreading of a schema or of a reporting convention survives reordering and restatement, so these domains mark the errors that lie beyond presentation. The cascade exceeds random escalation at the same share in every domain for both small models.
+
+\begin{table}[t]
+\caption{Results by domain with Claude Opus 5.5 as the strong model.}
+\label{tab:domains}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Domain & Strong & Alone & Kept & Acc. & Casc. & Alone & Kept & Acc. & Casc. \\
+\midrule
+Medicine & 0.985 & 0.865 & 78.0\% & 0.949 & 0.955 & 0.810 & 69.5\% & 0.928 & 0.945 \\
+Science & 0.918 & 0.296 & 13.3\% & 0.846 & 0.908 & 0.561 & 35.7\% & 0.857 & 0.908 \\
+Database & 0.825 & 0.505 & 52.0\% & 0.702 & 0.735 & 0.390 & 33.5\% & 0.701 & 0.765 \\
+Finance & 0.830 & 0.725 & 72.5\% & 0.814 & 0.780 & 0.705 & 60.5\% & 0.835 & 0.815 \\
+Planning & 0.955 & 0.830 & 57.0\% & 0.991 & 0.970 & 0.390 & 7.0\% & 1.000 & 0.955 \\
+Math & 1.000 & 0.850 & 76.5\% & 0.993 & 0.995 & 0.795 & 48.5\% & 0.979 & 0.990 \\
+Law & 0.942 & 0.832 & 80.0\% & 0.934 & 0.926 & 0.779 & 61.6\% & 0.915 & 0.905 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+
+The results support the mechanism set out in Sect.~\ref{sec:method}. Agreement across repeats and transformed versions isolates the tasks on which the small model is stable, and stability under changes of presentation is a strong indicator of correctness across answer formats. The gate transfers across two model families with different sizes, reasoning modes, and accuracy profiles, and across three strong models, with the same transformations and the same threshold.
+
+The cascade suits deployments in which the strong model dominates the cost in \eqref{eq:cost} or in which keeping tasks on local hardware has value in itself, as in clinical, legal, and financial settings. The five small-model calls are a fixed local computation: a reasoning model such as Qwen3-8B spends about 13,000 output tokens per task on them, and Phi-4 about 1,900, on a single graphics processor. With a low-priced strong model, the local computation becomes the larger term, and the benefit of the cascade lies in data locality and in the reliability estimate that accompanies every kept answer.
+
+The evaluation covers seven domains, two small models, and one prompt format per domain. Errors that are stable under every presentation, visible in database querying and finance, bound the accuracy of kept answers; stronger transformations for these domains, such as rewriting the schema or changing units, and learned thresholds per domain are natural extensions. Conformal calibration of the threshold \citep{quach2024conformal,yadkori2024conformal} would attach a formal guarantee to the accuracy of kept answers.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented the agreement-gated cascade for routing tasks between a small and a strong language model. The small model answers each task five times, across repeats and transformed versions with known answer maps, and its answer is kept under full agreement in a domain-specific answer space. The gate reads generated text only and requires no training data, so it applies to any pair of models. On held-out tasks from seven professional domains, the cascade approached the accuracy of three strong models while the small model answered a large share of the tasks, exceeded random escalation by a wide and statistically significant margin, and exceeded self-verdict gating for every pair of models. Agreement under transformation detected the small model's errors far more reliably than the model's own verdict, and the finding held for two small models from different families. The agreement-gated cascade gives practitioners a simple and transparent control for combining local and hosted language models: the number of agreeing answers required sets the balance between accuracy, spending on the strong model, and the share of tasks that remain on local hardware.
+
+\section*{Declarations}
+
+\noindent\textit{Data availability} All benchmarks used in this study are publicly available from their original sources: MedQA, GPQA, BIRD, FinQA, NATURAL PLAN, MATH, and LegalBench. The per-task answers of every model, the agreement signals, and the scores that underlie all tables and figures are available in the project repository.
+
+\noindent\textit{Code availability} The implementation of the task transformations, the equivalence tests, the cascade evaluation, and the scripts that generate the figures are available at \url{https://github.com/bhaskargurram-ai/harness-paper}.
+
+\bibliographystyle{spbasic}
+\bibliography{refs}
+
+\end{document}
