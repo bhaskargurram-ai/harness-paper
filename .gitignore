@@ -11,3 +11,9 @@ paper/jiis/*.blg
 paper/jiis/*.fdb_latexmk
 paper/jiis/*.fls
 paper/jiis/*.log
+paper/sn/*.aux
+paper/sn/*.blg
+paper/sn/*.fdb_latexmk
+paper/sn/*.fls
+paper/sn/*.log
+paper/sn/*.out
