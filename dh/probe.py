@@ -366,6 +366,68 @@ def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, ex
     return row
 
 
+# ------------------------------------------------------------------ additional baselines on stored rows
+def stated_confidence(model, item, ans: str):
+    """The model's stated probability (0 to 1) that a proposed answer is correct, from one short call."""
+    text, _, _ = ask(model, "Reply with only a number from 0 to 100: the probability, in percent, that the "
+                     "proposed answer is correct.",
+                     f"{item.prompt}\n\nProposed answer: {_shown(item, ans)}\n\nProbability that it is correct:",
+                     think=False, max_tokens=8)
+    m = re.search(r"\d+(?:\.\d+)?", text or "")
+    return min(1.0, float(m.group()) / 100) if m else None
+
+
+def restatements(model, item):
+    """The model-written restatements a domain uses, with their output tokens and seconds (for audit and cost)."""
+    out = []
+    for instr in RESTATE.get(item.domain, []):
+        src = item.prompt
+        if item.domain == "sql":
+            m = re.search(r"\n\nQuestion: (.*?)\nEvidence: ", item.prompt, re.S)
+            if not m:
+                continue
+            src = m.group(1)
+        t0 = time.time()
+        text, tok, _ = ask(model, instr, src, think=False, max_tokens=600 if item.domain == "sql" else 1500)
+        out.append({"source": src, "text": read_answer(text, "ifeval").strip(), "out_tokens": tok,
+                    "seconds": round(time.time() - t0, 2)})
+    return out
+
+
+def more_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dict:
+    """Two more answers to the unchanged task (so five plain samples can be compared with two repeats plus two
+    transformed versions at equal cost), and two one-call confidence baselines on the stored base answer."""
+    sys_prompt = PLAIN_SYS.format(fmt=card.answer_format)
+    d = item.domain
+
+    def solve():
+        t0 = time.time()
+        text, out, _ = ask(model, sys_prompt, item.prompt + COT)
+        return read_answer(text, d), out, round(time.time() - t0, 2)
+
+    futs = {k: calls.submit(solve) for k in ("sc3", "sc4")}
+    base = stored["answers"].get("base") or ""
+    f_p = calls.submit(p_true, model, item, base) if base else None
+    f_c = calls.submit(stated_confidence, model, item, base) if base else None
+    f_r = calls.submit(restatements, model, item)
+    row = {k: stored[k] for k in ("id", "domain", "gold", "selfcheck")}
+    row["answers"] = dict(stored["answers"])
+    row["out_tokens"] = dict(stored["out_tokens"])
+    row["seconds"] = {}
+    if d == "sql":
+        row["keys"], row["gold_key"] = dict(stored["keys"]), stored["gold_key"]
+    for k, f in futs.items():
+        a, out, sec = f.result()
+        row["answers"][k], row["out_tokens"][k], row["seconds"][k] = a, out, sec
+        if d == "sql":
+            row["keys"][k] = _sql_key(item, a)
+    row["ptrue"] = f_p.result() if f_p else None
+    row["stated"] = f_c.result() if f_c else None
+    row["restated"] = f_r.result()
+    return row
+
+
+
 # ------------------------------------------------------------------ comparing answers (main thread)
 def same(domain: str, a, b) -> bool:
     if not a or not b:
@@ -429,6 +491,7 @@ def main(argv=None):
     ap.add_argument("--no-text", action="store_true")
     ap.add_argument("--core", action="store_true",
                     help="only base, same-prompt repeats, transformed versions and the self-check verdict")
+    ap.add_argument("--more", help="folder of stored probe rows: add two more repeats and two confidence baselines")
     a = ap.parse_args(argv)
     if a.rescore_sql:
         return rescore_sql(a.rescore_sql)
@@ -455,10 +518,25 @@ def main(argv=None):
         seen[w[0].domain] += 1
     work = [w for _, _, w in sorted(order, key=lambda t: t[:2])]
 
+    stored = {}
+    if a.more:
+        for p in Path(a.more).glob("*.jsonl"):
+            for l in p.read_text().splitlines():
+                if l.strip():
+                    r = json.loads(l)
+                    stored[(r["domain"], str(r["id"]))] = r
+        work = [w for w in work if (w[0].domain, str(w[0].id)) in stored]
+        print(f"more: {len(work)} stored items to extend", file=sys.stderr)
+
     t0 = time.time()
     calls = ThreadPoolExecutor(a.workers)
     with ThreadPoolExecutor(max(4, a.workers // 5)) as pool:  # 5 answers per item are in flight at once
-        futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text, not a.core): (it, path) for it, card, path in work}
+        if a.more:
+            futs = {pool.submit(more_item, model, card, it, stored[(it.domain, str(it.id))], calls): (it, path)
+                    for it, card, path in work}
+        else:
+            futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text, not a.core): (it, path)
+                    for it, card, path in work}
         try:
             for i, fut in enumerate(as_completed(futs, timeout=a.minutes * 60 or None), 1):
                 it, path = futs[fut]
