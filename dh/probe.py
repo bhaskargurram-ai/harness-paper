@@ -577,6 +577,10 @@ def main(argv=None):
             print(f"skip {d}: {repr(e)[:200]}", file=sys.stderr)
             continue
         path = out / f"{d}.jsonl"
+        with (out / "items.jsonl").open("a") as f:  # the task texts, for analyses run where the datasets are not reachable
+            for it in items:
+                f.write(json.dumps({"set": d, "id": str(it.id), "domain": it.domain, "prompt": it.prompt,
+                                    "gold": it.gold, "meta": it.meta}, default=str) + "\n")
         done = {json.loads(l)["id"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()
         work += [(it, load_card(d), path) for it in items if it.id not in done]
         print(f"{d}: {len(done)} done, {sum(it.id not in done for it in items)} to run", file=sys.stderr)
