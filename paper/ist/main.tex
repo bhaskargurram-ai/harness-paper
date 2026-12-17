@@ -286,7 +286,7 @@ AUROC of the seven-answer signal (all domains) & 0.837 & 0.833 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Fresh tasks.} To address contamination, we generated \pend{200} new calendar-scheduling tasks in the NATURAL PLAN format with a fixed random seed. Each task has random participants, busy blocks, and optional preferences, and exactly one feasible slot; a solver checked that the reference slot is the unique feasible one. These tasks cannot have appeared in any training corpus. No hosted model answered them, so on them we evaluate the gate's detection of wrong answers, not cascade accuracy.
+\paragraph{Fresh tasks.} To address contamination, we generated 200 new calendar-scheduling tasks in the NATURAL PLAN format with a fixed random seed. Each task has random participants, busy blocks, and optional preferences, and exactly one feasible slot; a solver checked that the reference slot is the unique feasible one. These tasks cannot have appeared in any training corpus. No hosted model answered them, so on them we evaluate the gate's detection of wrong answers, not cascade accuracy.
 
 \subsection{Models}\label{sec:models}
 
@@ -301,7 +301,7 @@ Three hosted models served as strong models: Claude Haiku~5.5, GPT-6.1~Sol, and 
 We compare nineteen alternative gates in five groups, all evaluated on the same tasks.
 \begin{enumerate}
 \item \emph{One-call confidence} (one extra call): the self-verdict, in which the small model reviews its base answer step by step and states whether it is correct \citep{aggarwal2024automix}; P(True), the probability of ``Yes'' against ``No'' in the first output token when asked, without reasoning, whether the answer is correct \citep{kadavath2022know}; and stated confidence from 0 to 100 \citep{tian2023justask}.
-\item \emph{Five-call confidence} (cost-matched): the mean of four self-verdicts on the base answer; the mean of five stated confidences on the base answer; and P(True) and stated confidence averaged over the five answers, each on its own answer, combined with their agreement \pend{(definition to finalize with results)}.
+\item \emph{Five-call confidence} (cost-matched): the mean of four self-verdicts on the base answer; the mean of five stated confidences on the base answer; and P(True) and stated confidence averaged over the five answers, each on its own answer, alone and as a tie-breaker within the unanimous and the non-unanimous tasks.
 \item \emph{Agreement without transformations}: self-consistency with three and five samples (two and four repeats) \citep{wang2023selfconsistency}; semantic entropy \citep{kuhn2023semantic} over five repeats and over our five answers, with clusters formed by $\equiv_d$; a Yue-style chain-of-thought/program-of-thought gate \citep{yue2024mot,chen2023pot}, which keeps the base answer only if a program written by the small model computes an equivalent answer (mathematics, finance, planning) or, for multiple-choice tasks, if a free-text answer matches the same option; and a CARGO-style prompt-variation gate \citep{chen2026cargo}, which replaces the two transformed versions with two meaning-neutral rewordings of the instructions. The last is also our control for prompt diversity: it changes the prompt but not the task.
 \item \emph{Heuristics} (no extra call): whether a final answer exists, the length of the small model's reasoning, and the length of the task \citep{pishehvar2026escalation}.
 \item \emph{Trained routers} (need labels): a logistic regression on the domain, the base answer's length, truncation, and emptiness; a logistic regression on TF-IDF features of the task text plus the domain; and a logistic regression on all signals together, including our agreement features and the three one-call confidences. Each is trained by five-fold cross-validation on the held-out tasks, stratified by domain and correctness, and also leave-one-domain-out. This favors the routers, which see in-distribution labels that a label-free gate never needs.
@@ -350,6 +350,20 @@ Phi-4 & Haiku 5.5 & 0.850 & 0.841 [0.821, 0.862] & 0.16 & 0.848 / 0.838 & 0.753 
 \label{fig:curve}
 \end{figure}
 
+
+\begin{table}[t]
+\caption{Variation across independent runs of the five small-model answers (mean $\pm$ standard deviation). Percentages are of all tasks (Alone, Kept) or of wrong base answers (Wrong kept)}
+\label{tab:seeds}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Small model & Alone (\%) & Kept (\%) & Wrong kept (\%) & AUROC & Cascade, Haiku & Cascade, Opus \\
+\midrule
+\inputtab tables/runs_seeds.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Variation across runs.} \pend{Seed results: mean and SD of coverage, wrong kept, and cascade accuracy across runs, for Phi-4 (three runs) and Qwen3-8B (two runs).}
 
 \paragraph{Domains.} The pooled shortfall hides large differences between domains (Table~\ref{tab:domains}; full intervals in Appendix~\ref{app:matrix}). With Claude Opus~5.5, the cascade matched the strong model in planning and came within about one point in mathematics, science, and law, where the intervals of the difference include zero. It fell short in database querying, by 9.0 points for Qwen3-8B (interval $-13.0$ to $-4.5$) and 6.0 for Phi-4, in finance, by 5.0 and 1.5 points, and in medicine, by 3.0 and 4.0 points. Where the small model was accurate, the gate kept most tasks; where it was weak, it escalated most of them, as in planning with Phi-4 (93\% escalated) and science with Qwen3-8B (87\%).
@@ -375,6 +389,23 @@ Law & 0.942 & 0.832 & 80.0\% & 0.934 [0.88, 0.96] & 0.926 & 0.779 & 61.6\% & 0.9
 \end{tabular}
 \end{table}
 
+
+\begin{table}[t]
+\caption{The gate with other small models, on the 1,288 held-out tasks. Alone is the small model's accuracy; Kept, Kept acc.\ and Wrong kept are in percent. AUROC is given for our gate and for the three one-call confidences. $\lambda_T$ is the selectivity of the transformations (Eq.~\eqref{eq:selectivity}). Cascade is with Claude Opus~5.5. The last column is the 95\% interval, in points, of the cascade gain of two transformed answers over two further repeats at matched escalation. $^\dagger$Main models, for reference}
+\label{tab:models}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & & & & & \multicolumn{4}{c}{AUROC} & & & \\
+\cmidrule(lr){6-9}
+Small model & Alone & Kept & Kept acc. & Wrong kept & Ours & Self-verdict & P(True) & Stated & $\lambda_T$ & Cascade & Transformed $-$ repeats \\
+\midrule
+\inputtab tables/runs_models.tex 
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \paragraph{Other small models.} \pend{Table: the gate for Llama-3.2-3B, Llama-3.1-8B, Gemma-3-12B, and Qwen3-30B-A3B: accuracy alone, coverage, kept accuracy, wrong kept, AUROC against self-verdict, P(True), and stated confidence, cascade accuracy with each hosted model.}
 
 \subsection{RQ2: detecting wrong answers}\label{sec:rq2}
@@ -383,9 +414,42 @@ Table~\ref{tab:gates} compares all gates at matched escalation with Claude Opus~
 
 \paragraph{One-call confidence.} At the share of tasks our gate escalates, the self-verdict kept 45\% of Qwen3-8B's wrong answers and 32\% of Phi-4's, P(True) 45\% and 32\%, and stated confidence 53\% and 39\%. The agreement gate kept 23\% and 14\%. With Claude Opus~5.5 its cascade was 4.8 points (Qwen3-8B) and 5.6 points (Phi-4) more accurate than the best one-call baseline, and the paired intervals of its advantage over each of the three excluded zero for all six model pairs (Table~\ref{tab:oursminus}).
 
+
+\begin{table}[t]
+\caption{Cost-matched confidence and prompt-variation gates against ours, at matched escalation with Claude Opus~5.5. Calls counts small-model calls per task. Wrong kept is in percent. Ours $-$ gate is the 95\% bootstrap interval, in points, of the difference in cascade accuracy}
+\label{tab:extra}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Gate & Calls & AUROC & Wrong kept & Ours $-$ gate & AUROC & Wrong kept & Ours $-$ gate \\
+\midrule
+\inputtab tables/runs_extra.tex 
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \paragraph{Cost-matched confidence.} \pend{Five-call self-verdict, stated confidence, and per-answer P(True) and stated confidence: AUROC, wrong kept, cascade.}
 
 \paragraph{Agreement without transformations.} Semantic entropy over five repeats ranked tasks almost exactly as four repeats did, and so performed the same. Semantic entropy over our five answers matched our gate (AUROC 0.81 and 0.80 against 0.82 and 0.83, with identical cascades at matched escalation). Its clusters refine unanimity, but at our escalation share it escalates the same tasks. \pend{Yue-style CoT/PoT gate and CARGO-style neutral-rewording gate: AUROC, wrong kept, cascade.}
+
+
+\begin{table}[t]
+\caption{Yue-style chain-of-thought/program-of-thought gate on the five domains where it applies (medicine, science, finance, planning, mathematics). Alt.\ acc.\ is the accuracy of the alternative answer (program or free text). AUROC and wrong kept (percent) at matched escalation with Claude Opus~5.5}
+\label{tab:yue}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{CoT/PoT} & \multicolumn{2}{c}{CoT/PoT + repeats} & \multicolumn{2}{c}{Ours} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Small model & Alt.\ acc. & AUROC & Wrong kept & AUROC & Wrong kept & AUROC & Wrong kept \\
+\midrule
+\inputtab tables/runs_yue.tex 
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Heuristics.} An empty answer accounted for part of the signal for Qwen3-8B, which exhausted its output budget on 76 tasks (AUROC of answer existence 0.61). Reasoning length reached 0.67 and 0.64, and task length 0.61 and 0.64. At matched escalation, these heuristics kept 30\% to 54\% of wrong answers.
 
@@ -442,6 +506,20 @@ The error-dependence model of Section~\ref{sec:theory} explains this difference 
 \caption{Where each small model's wrong answers end up: removed by the repeats (sampling errors), removed only by the transformed versions (presentation errors), or kept by the gate (systematic errors). $n$ is the number of wrong base answers in each domain}
 \label{fig:errors}
 \end{figure}
+
+
+\begin{table}[t]
+\caption{Sampling temperature. P(R$\mid$E) is the share of wrong base answers that survive the two repeats; $\lambda_T$ is the selectivity of the transformations. Wrong kept (percent) at matched escalation for three answers: base plus two repeats, or base plus two transformed versions. The last column is the 95\% interval, in points, of the cascade gain of the transformed pair over the repeated pair with Claude Opus~5.5}
+\label{tab:temperature}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Small model & Temp. & Alone & Kept & Wrong kept & P(R$\mid$E) & $\lambda_T$ & Repeats & Transformed & Transformed $-$ repeats \\
+\midrule
+\inputtab tables/runs_temperature.tex 
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Temperature.} The model predicts that transformations help a small model whose repeats are alike, and that their value should fall as sampling becomes more diverse. \pend{Temperature sweep: Phi-4 at 0.3, 0.6, 1.0 and Qwen3-8B at 0.6 and 1.0, with AUROC and wrong kept of four repeats against our gate, and the selectivities.}
 
@@ -510,6 +588,20 @@ Learn-then-test calibration made these trade-offs explicit. No threshold could c
 Domain & Kept & Errors & Upper bound & Kept & Errors & Upper bound \\
 \midrule
 \inputtab tables/risk.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[t]
+\caption{The gate on 200 newly generated scheduling tasks (fresh) against the 200 held-out NATURAL PLAN tasks. Percentages; Wrong kept is of wrong base answers}
+\label{tab:fresh}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Small model & Tasks & Alone & Kept & Kept acc. & Wrong kept & AUROC \\
+\midrule
+\inputtab tables/runs_fresh.tex 
 \bottomrule
 \end{tabular}
 \end{table}

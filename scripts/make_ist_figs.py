@@ -26,6 +26,19 @@ names = {"stated": "Stated confidence", "ptrue": "P(True)", "self_verdict": "Sel
          "semantic_entropy_ours": "Semantic entropy, our 5 answers", "ours": "Agreement gate (ours)"}
 data = {lab: [REV[m]["auroc"][k][0] for m in SM] for k, lab in names.items()}
 ci = {lab: [tuple(REV[m]["auroc"][k][1:]) for m in SM] for k, lab in names.items()}
+# cost-matched and prompt-variation gates from the added runs, once both small models have them
+RUNS = ROOT / "paper/stats_runs.json"
+EB = json.loads(RUNS.read_text()).get("extra_baselines", {}) if RUNS.exists() else {}
+if all(m in EB for m in SM):
+    ours_lab = names["ours"]
+    o_d, o_c = data.pop(ours_lab), ci.pop(ours_lab)
+    for k, lab in {"self_verdict_x4": "Self-verdict, mean of 4", "stated_x5": "Stated confidence, mean of 5",
+                   "ptrue_per_answer": "P(True), mean over 5 answers",
+                   "neutral_only": "Two neutral rewordings",
+                   "cargo_neutral": "Two repeats + two neutral rewordings"}.items():
+        data[lab] = [EB[m][k]["auroc"] for m in SM]
+        ci[lab] = [tuple(EB[m][k]["auroc_ci"]) for m in SM]
+    data[ours_lab], ci[ours_lab] = o_d, o_c
 f = viz.dotplot(data, series=SM, ci=ci, ref=0.5, ref_label="Chance", unit="", decimals=2, domain=(0.45, 0.9),
                 xlabel="AUROC for separating right from wrong answers of the small model")
 f.save(str(OUT / "auroc.pdf"))

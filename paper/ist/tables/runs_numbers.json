@@ -1,0 +1,193 @@
+{
+ "Llama-3.2-3B": {
+  "acc": 0.264,
+  "kept": 0.1366,
+  "wrong_kept": 0.1034,
+  "auroc": 0.6796,
+  "cascade_opus": 0.8502,
+  "lambda_T": 1.358,
+  "tr_minus_rep_ci": [
+   0.0037,
+   0.0182
+  ],
+  "sv": 0.6384,
+  "two_rep_wk": 0.1191,
+  "two_tr_wk": 0.0997
+ },
+ "yue": {
+  "Phi-4": {
+   "n": 898,
+   "domains": [
+    "finance",
+    "math",
+    "medicine",
+    "planning",
+    "science"
+   ],
+   "target_escalation": 0.5479,
+   "alt_answered": 0.7572,
+   "alt_accuracy": 0.5045,
+   "yue_cot_pot": {
+    "auroc": 0.7077,
+    "Haiku 5.5": {
+     "cascade": 0.8863,
+     "wrong_kept": 0.1892
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8957,
+     "wrong_kept": 0.1892
+    },
+    "Opus 5.5": {
+     "cascade": 0.9026,
+     "wrong_kept": 0.1892
+    }
+   },
+   "yue_plus_repeats": {
+    "auroc": 0.817,
+    "Haiku 5.5": {
+     "cascade": 0.8932,
+     "wrong_kept": 0.1551
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.9055,
+     "wrong_kept": 0.1551
+    },
+    "Opus 5.5": {
+     "cascade": 0.9139,
+     "wrong_kept": 0.1551
+    }
+   },
+   "two_repeats": {
+    "auroc": 0.7921,
+    "Haiku 5.5": {
+     "cascade": 0.8834,
+     "wrong_kept": 0.1816
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8957,
+     "wrong_kept": 0.1816
+    },
+    "Opus 5.5": {
+     "cascade": 0.9054,
+     "wrong_kept": 0.1816
+    }
+   },
+   "ours": {
+    "auroc": 0.8394,
+    "Haiku 5.5": {
+     "cascade": 0.8964,
+     "wrong_kept": 0.1221
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.9131,
+     "wrong_kept": 0.1221
+    },
+    "Opus 5.5": {
+     "cascade": 0.9243,
+     "wrong_kept": 0.1221
+    }
+   }
+  }
+ },
+ "selectivity": {
+  "Phi-4": {
+   "lambda_neutral": 2.475,
+   "lambda_T": 2.343
+  }
+ },
+ "seeds": {
+  "Phi-4": {
+   "acc_alone": {
+    "mean": 0.6347,
+    "sd": 0.0038,
+    "values": [
+     0.6374,
+     0.632
+    ]
+   },
+   "kept": {
+    "mean": 0.4542,
+    "sd": 0.0055,
+    "values": [
+     0.4581,
+     0.4503
+    ]
+   },
+   "kept_acc": {
+    "mean": 0.8915,
+    "sd": 0.0072,
+    "values": [
+     0.8864,
+     0.8966
+    ]
+   },
+   "wrong_kept": {
+    "mean": 0.1351,
+    "sd": 0.012,
+    "values": [
+     0.1435,
+     0.1266
+    ]
+   },
+   "auroc": {
+    "mean": 0.8397,
+    "sd": 0.0115,
+    "values": [
+     0.8316,
+     0.8479
+    ]
+   },
+   "cascade": {
+    "Haiku 5.5": {
+     "mean": 0.8393,
+     "sd": 0.0022,
+     "values": [
+      0.8408,
+      0.8377
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "mean": 0.863,
+     "sd": 0.0006,
+     "values": [
+      0.8634,
+      0.8626
+     ]
+    },
+    "Opus 5.5": {
+     "mean": 0.8967,
+     "sd": 0.0,
+     "values": [
+      0.8967,
+      0.8967
+     ]
+    }
+   }
+  }
+ },
+ "fresh": {
+  "Llama-3.2-3B": {
+   "n": 200,
+   "acc_alone": 0.015,
+   "kept": 0.01,
+   "kept_acc": 0.0,
+   "wrong_kept": 0.0102,
+   "auroc": 0.5017,
+   "auroc_two_repeats": 0.4036,
+   "auroc_two_transformed": 0.5719,
+   "empty": 0
+  },
+  "Phi-4": {
+   "n": 200,
+   "acc_alone": 0.175,
+   "kept": 0.04,
+   "kept_acc": 0.375,
+   "wrong_kept": 0.0303,
+   "auroc": 0.7342,
+   "auroc_two_repeats": 0.6296,
+   "auroc_two_transformed": 0.7229,
+   "empty": 0
+  }
+ },
+ "latency": {}
+}

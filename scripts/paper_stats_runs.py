@@ -198,8 +198,10 @@ for m in MAIN:  # the held-out NATURAL PLAN tasks of the main runs, for comparis
 # E. extra baselines on the main runs
 S["extra_baselines"] = {}
 for m, nm in REV.items():
-    rev = heldout(RUNS / nm)
-    if not rev:
+    # the extra arms are paired with the stored main rows, so a large unfinished run is still a valid
+    # paired sample; the job visits the domains in turn, and n is reported with the results
+    rev = [r for r in read(RUNS / nm) if not str(r["id"]).startswith("fresh_")]
+    if len(rev) < int(os.environ.get("RUNS_MIN_PAIRED", "600")):
         continue
     base = {(r["domain"], str(r["id"])): r for r in heldout(MAIN[m])}
     rows = []
@@ -235,7 +237,7 @@ for m, nm in REV.items():
         return 1.0 if r["cluster"].get(k) == 0 and r["cluster"].get("base", -1) == 0 else 0.0
 
     sig = {"self_verdict_x4": sv5, "stated_x5": st5, "ptrue_per_answer": pt_ans, "stated_per_answer": st_ans,
-           "ptrue_per_answer_x_agreement": lambda r: pt_ans(r) * (1 + ours(r)),
+           "ptrue_per_answer_x_agreement": lambda r: 5 * ours(r) + max(pt_ans(r), 0.0),  # P(True) only breaks ties in agreement
            "cargo_neutral": lambda r: (frac(r, ["sc1", "sc2"]) * 2 + agree_base(r, "nx1") + agree_base(r, "nx2")) / 4,
            "neutral_only": lambda r: (agree_base(r, "nx1") + agree_base(r, "nx2")) / 2,
            "two_transformed": lambda r: frac(r, ["mr1", "mr2"]),
