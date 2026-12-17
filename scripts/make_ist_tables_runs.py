@@ -147,8 +147,8 @@ seen = set()
 for nm, x in RUN["fresh"].items():
     if nm.startswith("_"):
         continue
-    lab = LABEL.get(nm, nm)
-    if lab in seen:
+    lab = LABEL.get(nm)
+    if lab is None or lab in seen:  # temperature runs are left out: their sampling differs
         continue
     seen.add(lab)
     g = x["gate"]
