@@ -1,0 +1,151 @@
+{
+ "validity": {
+  "medicine": {
+   "n": 200,
+   "position_dependent_options": 0
+  },
+  "science": {
+   "n": 98,
+   "position_dependent_options": 0
+  },
+  "finance": {
+   "n": 200,
+   "order_dependent_questions": 0
+  },
+  "planning": {
+   "n": 200,
+   "gold_feasible": {
+    "original": 200,
+    "T1_time_shift": 200,
+    "T2_order_dayshift": 200,
+    "T2_day_shift_applied": 179
+   }
+  }
+ },
+ "Qwen3-8B": {
+  "n": 1288,
+  "task_length": {
+   "auroc": 0.6141,
+   "Haiku 5.5": [
+    0.7601,
+    0.5173
+   ],
+   "GPT-6.1 Sol": [
+    0.7741,
+    0.5173
+   ],
+   "Opus 5.5": [
+    0.8059,
+    0.5173
+   ]
+  },
+  "text_router": {
+   "auroc": 0.7577,
+   "Haiku 5.5": [
+    0.795,
+    0.3786
+   ],
+   "GPT-6.1 Sol": [
+    0.8168,
+    0.3786
+   ],
+   "Opus 5.5": [
+    0.8486,
+    0.3786
+   ]
+  },
+  "text_router_lodo": {
+   "auroc": 0.3058,
+   "Haiku 5.5": [
+    0.7741,
+    0.7688
+   ],
+   "GPT-6.1 Sol": [
+    0.7811,
+    0.7688
+   ],
+   "Opus 5.5": [
+    0.7865,
+    0.7688
+   ]
+  },
+  "ours": {
+   "Haiku 5.5": [
+    0.8455,
+    0.2312
+   ],
+   "GPT-6.1 Sol": [
+    0.8688,
+    0.2312
+   ],
+   "Opus 5.5": [
+    0.8944,
+    0.2312
+   ]
+  },
+  "medicine_escalated": 0.22
+ },
+ "Phi-4": {
+  "n": 1288,
+  "task_length": {
+   "auroc": 0.6363,
+   "Haiku 5.5": [
+    0.7756,
+    0.2998
+   ],
+   "GPT-6.1 Sol": [
+    0.7927,
+    0.2998
+   ],
+   "Opus 5.5": [
+    0.8269,
+    0.2998
+   ]
+  },
+  "text_router": {
+   "auroc": 0.7428,
+   "Haiku 5.5": [
+    0.7935,
+    0.257
+   ],
+   "GPT-6.1 Sol": [
+    0.8175,
+    0.257
+   ],
+   "Opus 5.5": [
+    0.8517,
+    0.257
+   ]
+  },
+  "text_router_lodo": {
+   "auroc": 0.3997,
+   "Haiku 5.5": [
+    0.7197,
+    0.5739
+   ],
+   "GPT-6.1 Sol": [
+    0.7345,
+    0.5739
+   ],
+   "Opus 5.5": [
+    0.7609,
+    0.5739
+   ]
+  },
+  "ours": {
+   "Haiku 5.5": [
+    0.8408,
+    0.1435
+   ],
+   "GPT-6.1 Sol": [
+    0.8634,
+    0.1435
+   ],
+   "Opus 5.5": [
+    0.8967,
+    0.1435
+   ]
+  },
+  "medicine_escalated": 0.305
+ }
+}
