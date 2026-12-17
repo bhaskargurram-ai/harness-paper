@@ -131,6 +131,56 @@
  },
  "temperature": {
   "Phi-4": {
+   "0.3": {
+    "gate": {
+     "n": 1288,
+     "acc_alone": 0.6498,
+     "kept": 0.5295,
+     "kept_acc": 0.8754,
+     "wrong_kept": 0.1885,
+     "auroc": 0.8209,
+     "auroc_two_repeats": 0.7633,
+     "auroc_two_transformed": 0.7867,
+     "empty": 0,
+     "cascade": {
+      "Haiku 5.5": 0.837,
+      "GPT-6.1 Sol": 0.8548,
+      "Opus 5.5": 0.8812
+     }
+    },
+    "error_kinds": {
+     "sampling": 0.6608,
+     "presentation": 0.1508,
+     "systematic": 0.1885,
+     "P(R|E)": 0.3392,
+     "P(T|R,E)": 0.5556,
+     "P(T|R,C)": 0.8516,
+     "lambda_T": 2.996
+    },
+    "equal_cost": {
+     "target_escalation": 0.4705,
+     "two_repeats": {
+      "cascade_opus": 0.8573,
+      "wrong_kept": 0.2709
+     },
+     "two_transformed": {
+      "cascade_opus": 0.8707,
+      "wrong_kept": 0.234
+     },
+     "ours": {
+      "cascade_opus": 0.8812,
+      "wrong_kept": 0.1885
+     },
+     "transformed_minus_repeats_ci": [
+      0.0008,
+      0.0256
+     ],
+     "auroc_diff_ci": [
+      -0.0038,
+      0.0517
+     ]
+    }
+   },
    "0.6": {
     "gate": {
      "n": 1288,
@@ -982,6 +1032,46 @@
     }
    }
   },
+  "phi_fresh": {
+   "gate": {
+    "n": 200,
+    "acc_alone": 0.2,
+    "kept": 0.055,
+    "kept_acc": 0.5455,
+    "wrong_kept": 0.0312,
+    "auroc": 0.7319,
+    "auroc_two_repeats": 0.6499,
+    "auroc_two_transformed": 0.7159,
+    "empty": 0
+   },
+   "compare": {
+    "target_escalation": 0.945,
+    "stated": {
+     "auroc": 0.5271,
+     "wrong_kept": 0.0401
+    },
+    "ptrue": {
+     "auroc": 0.5825,
+     "wrong_kept": 0.0437
+    },
+    "self_verdict": {
+     "auroc": 0.8313,
+     "wrong_kept": 0.0322
+    },
+    "two_repeats": {
+     "auroc": 0.6499,
+     "wrong_kept": 0.0434
+    },
+    "two_transformed": {
+     "auroc": 0.7159,
+     "wrong_kept": 0.025
+    },
+    "ours": {
+     "auroc": 0.7319,
+     "wrong_kept": 0.0312
+    }
+   }
+  },
   "phi_seed2": {
    "gate": {
     "n": 200,
@@ -1005,6 +1095,19 @@
     "auroc": 0.6926,
     "auroc_two_repeats": 0.6205,
     "auroc_two_transformed": 0.7014,
+    "empty": 0
+   }
+  },
+  "phi_t03": {
+   "gate": {
+    "n": 200,
+    "acc_alone": 0.22,
+    "kept": 0.03,
+    "kept_acc": 0.8333,
+    "wrong_kept": 0.0064,
+    "auroc": 0.6942,
+    "auroc_two_repeats": 0.5975,
+    "auroc_two_transformed": 0.7032,
     "empty": 0
    }
   },

@@ -220,6 +220,14 @@
  },
  "temperature": {
   "Phi-4": {
+   "0.3": {
+    "lambda_T": 2.996,
+    "P(R|E)": 0.3392,
+    "d": [
+     0.0008,
+     0.0256
+    ]
+   },
    "0.6": {
     "lambda_T": 3.777,
     "P(R|E)": 0.2963,
@@ -274,13 +282,13 @@
   },
   "Phi-4": {
    "n": 200,
-   "acc_alone": 0.175,
-   "kept": 0.04,
-   "kept_acc": 0.375,
-   "wrong_kept": 0.0303,
-   "auroc": 0.7342,
-   "auroc_two_repeats": 0.6296,
-   "auroc_two_transformed": 0.7229,
+   "acc_alone": 0.2,
+   "kept": 0.055,
+   "kept_acc": 0.5455,
+   "wrong_kept": 0.0312,
+   "auroc": 0.7319,
+   "auroc_two_repeats": 0.6499,
+   "auroc_two_transformed": 0.7159,
    "empty": 0
   }
  },
