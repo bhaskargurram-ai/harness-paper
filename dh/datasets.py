@@ -227,6 +227,98 @@ def load_planning(n):
     return items
 
 
+# ---------------------------------------------------------------- 9b fresh scheduling tasks (generated, never published)
+FRESH_NAMES = ["Anwen", "Bertil", "Cosima", "Dagny", "Eamon", "Fenna", "Gideon", "Halvard", "Ilse", "Joran",
+               "Kerensa", "Leopold", "Maelis", "Nikolai", "Odile", "Perrin", "Quilla", "Rasmus", "Saoirse", "Tobiah",
+               "Ulla", "Valentin", "Wendeline", "Xavi", "Yrsa", "Zoltan", "Aurelio", "Brielle", "Caspian", "Delphine"]
+WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+
+
+def _hm(m: int) -> str:
+    return f"{m // 60}:{m % 60:02d}"
+
+
+def _fresh_task(i: int):
+    """One calendar task in the NATURAL PLAN format with exactly one valid slot, generated from seed i.
+    The tasks did not exist before this study, so no model can have seen them in training."""
+    rng = random.Random(20261217 + i)
+    people = rng.sample(FRESH_NAMES, rng.choice([2, 3, 3, 4, 5]))
+    days = WEEK[:rng.choice([1, 1, 2, 3, 5])]
+    dur = rng.choice([30, 60])
+    cells = [(d, t) for d in days for t in range(540, 1020, 30)]
+    busy = {p: {c for c in cells if rng.random() < rng.choice([0.2, 0.35, 0.5])} for p in people}
+    prefs, banned = [], set()
+    if rng.random() < 0.4:  # one stated preference, treated as a hard constraint as in NATURAL PLAN
+        p, d, t = rng.choice(people), rng.choice(days), rng.choice(range(660, 960, 30))
+        if rng.random() < 0.5:
+            prefs.append(f"{p} would rather not meet on {d} after {_hm(t)}. ")
+            banned |= {(d, s) for s in range(540, 1020, 30) if s + dur > t}
+        else:
+            prefs.append(f"{p} can not meet on {d} before {_hm(t)}. ")
+            banned |= {(d, s) for s in range(540, 1020, 30) if s < t}
+
+    def feasible():
+        out = []
+        for d in days:
+            for s in range(540, 1020 - dur + 1, 30):
+                need = [(d, s + k) for k in range(0, dur, 30)]
+                if (d, s) not in banned and all(c not in busy[p] for p in people for c in need):
+                    out.append((d, s))
+        return out
+    slots = feasible()
+    if not slots:
+        return None
+    target = rng.choice(slots)
+    tcells = {(target[0], target[1] + k) for k in range(0, dur, 30)}
+    for d, s in slots:
+        if (d, s) == target:
+            continue
+        free = [(d, s + k) for k in range(0, dur, 30) if (d, s + k) not in tcells]
+        busy[rng.choice(people)].add(rng.choice(free))
+    if feasible() != [target]:
+        return None
+    span = days[0] if len(days) == 1 else (", ".join(days[:-1]) + " or " + days[-1])
+    lines = []
+    for p in people:
+        per_day = []
+        for d in days:
+            ts = sorted(t for dd, t in busy[p] if dd == d)
+            iv = []
+            for t in ts:
+                if iv and iv[-1][1] == t:
+                    iv[-1][1] = t + 30
+                else:
+                    iv.append([t, t + 30])
+            if iv:
+                per_day.append(f"{d} during " + ", ".join(f"{_hm(a)} to {_hm(b)}" for a, b in iv))
+        if per_day:
+            lines.append(f"{p} has blocked their calendar on " + ", ".join(per_day) + "; ")
+        else:
+            lines.append(f"{p} is free the entire {'day' if len(days) == 1 else 'week'}.")
+    names = ", ".join(people[:-1]) + " and " + people[-1]
+    length = "half an hour" if dur == 30 else "one hour"
+    prompt = ("You are an expert at scheduling meetings. You are given a few constraints on the existing schedule of "
+              "each participant, the meeting duration, and possibly some preferences on the meeting time. Note there "
+              "exists a solution that works with existing schedule of every participant.\n\n"
+              f"TASK: You need to schedule a meeting for {names} for {length} between the work hours of 9:00 to 17:00 "
+              f"on {'' if len(days) == 1 else 'either '}{span}. \n\nHere are the existing schedules for everyone "
+              f"during the {'day' if len(days) == 1 else 'days'}: \n" + "\n".join(lines) + "\n\n" + "".join(prefs)
+              + "Find a time that works for everyone's schedule and constraints. "
+              "\n\nAnswer in the form 'Monday, 14:30 - 15:30'.")
+    gold = f"Here is the proposed time: {target[0]}, {_hm(target[1])} - {_hm(target[1] + dur)}"
+    return Item(f"fresh_{i}", "planning", prompt, gold, meta={"num_people": len(people), "num_days": len(days)})
+
+
+def load_fresh(n):
+    items, i = [], 0
+    while len(items) < (n or 300):
+        t = _fresh_task(i)
+        i += 1
+        if t:
+            items.append(t)
+    return items
+
+
 # ---------------------------------------------------------------- 10 science (GPQA Diamond)
 def load_science(n):
     """Gated on Hugging Face: accept the terms and set HF_TOKEN."""
@@ -243,6 +335,7 @@ def load_science(n):
 
 
 LOADERS = {d: globals()[f"load_{d}"] for d in DOMAINS}
+LOADERS["fresh"] = load_fresh
 
 
 def load(domain: str, n: int | None = 300, skip: int = 0) -> list[Item]:

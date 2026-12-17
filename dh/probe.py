@@ -39,6 +39,8 @@ from .tools import run_python, run_sql
 PROBE_DOMAINS = ["medicine", "science", "sql", "finance", "planning", "math", "law"]
 COT = "\n\nThink step by step, then give the final answer."
 MAX_OUT = int(os.environ.get("DH_PROBE_MAX_TOKENS", "8000"))  # lower for short-context models
+# Sampling override for the temperature sweep; unset = the settings shipped with the model (vLLM generation_config).
+TEMP = os.environ.get("DH_TEMPERATURE")
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 
@@ -51,6 +53,8 @@ def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 800
         r = model.chat(system, [{"role": "user", "content": user}])
         return r.text, r.output_tokens, None
     kw = {"logprobs": True, "top_logprobs": 10} if logprobs else {}
+    if TEMP and not logprobs:
+        kw["temperature"] = float(TEMP)
     # A queued request must wait, not time out: a timed-out request is retried while the server
     # is still generating the first copy, and under load that waste snowballs.
     client = client.with_options(timeout=7200, max_retries=0)
@@ -325,7 +329,10 @@ def _sql_key(item, query: str) -> str:
     return hashlib.md5(repr(sorted(set(rows), key=repr)).encode()).hexdigest()
 
 
-def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, extras: bool = True) -> dict:
+def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, extras: bool = True,
+               mode: str = "") -> dict:
+    """mode "" or "core": the original runs. "gate": only the five answers (seed and temperature reruns).
+    "full": the five answers plus self-verdict, P(True) and stated confidence on the base answer (new small models)."""
     sys_prompt = PLAIN_SYS.format(fmt=card.answer_format)
     d = item.domain
 
@@ -348,8 +355,9 @@ def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, ex
     if extras:
         futs["alt"] = calls.submit(alt_route, model, card, item, sys_prompt)
     base = futs["base"].result()
-    fut_check = calls.submit(self_check, model, item, base[0]) if base[0] else None
-    fut_ptrue = calls.submit(p_true, model, item, base[0]) if base[0] and extras else None
+    fut_check = calls.submit(self_check, model, item, base[0]) if base[0] and mode != "gate" else None
+    fut_ptrue = calls.submit(p_true, model, item, base[0]) if base[0] and (extras or mode == "full") else None
+    fut_stated = calls.submit(stated_confidence, model, item, base[0]) if base[0] and mode == "full" else None
     arms = {k: f.result() for k, f in futs.items()}
     row = {"id": item.id, "domain": d, "gold": item.gold,
            "answers": {k: v[0] for k, v in arms.items()},      # None = this arm does not exist for the domain
@@ -361,6 +369,8 @@ def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, ex
     row["selfcheck"] = check[0]
     row["out_tokens"]["selfcheck"] = check[1]
     row["ptrue"] = fut_ptrue.result() if fut_ptrue else None
+    if mode == "full":
+        row["stated"] = fut_stated.result() if fut_stated else None
     if keep_text:
         row["texts"] = {**{k: v[2] for k, v in arms.items()}, "selfcheck": check[2]}
     return row
@@ -428,6 +438,61 @@ def more_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dic
 
 
 
+# ------------------------------------------------------------------ revision baselines on stored rows
+# Meaning-neutral prompt variation: the task text is unchanged, only the instruction wording and layout differ.
+# This separates "any prompt variation" from transformations with a known effect on the answer.
+NEUTRAL = [
+    ("Solve the following task carefully. {fmt}", "\n\nWork through it one step at a time and then state your final answer."),
+    ("You will be given a task. Read it closely and respond. {fmt}", "Task:\n\n{task}\n\nReason it out before giving the final answer."),
+]
+
+
+def rev_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dict:
+    """Extra baselines requested in review, on the stored rows: two meaning-neutral rewordings, a program-of-thought
+    (or free-answer) route as in mixture-of-thought cascades, three more self-verdicts and four more stated
+    confidences on the base answer (five-call versions of the one-call gates), and P(True) and stated confidence
+    for each additional answer."""
+    d = item.domain
+
+    def neutral(i):
+        sys_t, tail = NEUTRAL[i]
+        user = tail.format(task=item.prompt) if "{task}" in tail else item.prompt + tail
+        t0 = time.time()
+        text, out, _ = ask(model, sys_t.format(fmt=card.answer_format), user)
+        return read_answer(text, d), out, round(time.time() - t0, 2)
+
+    def alt():
+        t0 = time.time()
+        a, out, _ = alt_route(model, card, item, PLAIN_SYS.format(fmt=card.answer_format))
+        return a, out, round(time.time() - t0, 2)
+
+    futs = {"nx1": calls.submit(neutral, 0), "nx2": calls.submit(neutral, 1), "alt": calls.submit(alt)}
+    base = stored["answers"].get("base") or ""
+    f_sv = [calls.submit(self_check, model, item, base) for _ in range(3)] if base else []
+    f_st = [calls.submit(stated_confidence, model, item, base) for _ in range(4)] if base else []
+    f_conf = {}
+    for k in ("sc1", "sc2", "mr1", "mr2"):
+        a = stored["answers"].get(k)
+        if a:
+            f_conf[k] = (calls.submit(p_true, model, item, a), calls.submit(stated_confidence, model, item, a))
+    row = {k: stored[k] for k in ("id", "domain", "gold", "selfcheck", "ptrue") if k in stored}
+    row["answers"] = dict(stored["answers"])
+    row["out_tokens"] = dict(stored["out_tokens"])
+    row["seconds"] = {}
+    if d == "sql":
+        row["keys"], row["gold_key"] = dict(stored["keys"]), stored["gold_key"]
+    for k, f in futs.items():
+        a, out, sec = f.result()
+        row["answers"][k], row["out_tokens"][k], row["seconds"][k] = a, out, sec
+        if d == "sql":
+            row["keys"][k] = None if a is None else _sql_key(item, a)
+    row["selfcheck_more"] = [f.result()[0] for f in f_sv]
+    row["out_tokens"]["selfcheck_more"] = sum(f.result()[1] for f in f_sv)
+    row["stated_more"] = [f.result() for f in f_st]
+    row["conf_other"] = {k: {"ptrue": fp.result(), "stated": fs.result()} for k, (fp, fs) in f_conf.items()}
+    return row
+
+
 # ------------------------------------------------------------------ comparing answers (main thread)
 def same(domain: str, a, b) -> bool:
     if not a or not b:
@@ -492,6 +557,11 @@ def main(argv=None):
     ap.add_argument("--core", action="store_true",
                     help="only base, same-prompt repeats, transformed versions and the self-check verdict")
     ap.add_argument("--more", help="folder of stored probe rows: add two more repeats and two confidence baselines")
+    ap.add_argument("--rev", help="folder of stored probe rows: add the revision baselines (rev_item)")
+    ap.add_argument("--mode", default="", choices=["", "core", "gate", "full"],
+                    help="gate: five answers only (seed/temperature reruns); full: plus three one-call confidences")
+    ap.add_argument("--latency", type=int, default=0,
+                    help="single-user latency: run the gate on this many tasks per domain, one task at a time")
     a = ap.parse_args(argv)
     if a.rescore_sql:
         return rescore_sql(a.rescore_sql)
@@ -518,24 +588,31 @@ def main(argv=None):
         seen[w[0].domain] += 1
     work = [w for _, _, w in sorted(order, key=lambda t: t[:2])]
 
+    if a.latency:
+        return latency(model, work, a.latency, out)
+
     stored = {}
-    if a.more:
-        for p in Path(a.more).glob("*.jsonl"):
+    src = a.more or a.rev
+    if src:
+        for p in Path(src).glob("*.jsonl"):
             for l in p.read_text().splitlines():
                 if l.strip():
                     r = json.loads(l)
                     stored[(r["domain"], str(r["id"]))] = r
         work = [w for w in work if (w[0].domain, str(w[0].id)) in stored]
-        print(f"more: {len(work)} stored items to extend", file=sys.stderr)
+        print(f"extend: {len(work)} stored items", file=sys.stderr)
 
     t0 = time.time()
     calls = ThreadPoolExecutor(a.workers)
     with ThreadPoolExecutor(max(4, a.workers // 5)) as pool:  # 5 answers per item are in flight at once
-        if a.more:
-            futs = {pool.submit(more_item, model, card, it, stored[(it.domain, str(it.id))], calls): (it, path)
+        if src:
+            fn = more_item if a.more else rev_item
+            futs = {pool.submit(fn, model, card, it, stored[(it.domain, str(it.id))], calls): (it, path)
                     for it, card, path in work}
         else:
-            futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text, not a.core): (it, path)
+            mode = a.mode or ("core" if a.core else "")
+            futs = {pool.submit(probe_item, model, card, it, calls, not a.no_text,
+                                not (a.core or mode in ("gate", "full")), mode): (it, path)
                     for it, card, path in work}
         try:
             for i, fut in enumerate(as_completed(futs, timeout=a.minutes * 60 or None), 1):
@@ -557,6 +634,25 @@ def main(argv=None):
             import os
             sys.stderr.flush()
             os._exit(0)
+    calls.shutdown()
+
+
+def latency(model, work, per_domain: int, out: Path) -> None:
+    """Wall-clock time of the gate for a single user: one task at a time, its five answers in parallel
+    (a restatement call, where the domain has one, runs before its answering call)."""
+    seen = collections.Counter()
+    path = out / "latency.jsonl"
+    calls = ThreadPoolExecutor(8)
+    for it, card, _ in work:
+        if seen[it.domain] >= per_domain:
+            continue
+        seen[it.domain] += 1
+        t0 = time.time()
+        row = finish(it, probe_item(model, card, it, calls, False, False, "gate"))
+        row["wall"] = round(time.time() - t0, 2)
+        with path.open("a") as f:
+            f.write(json.dumps(row) + "\n")
+        print(f"latency {it.domain} {it.id}: {row['wall']}s", file=sys.stderr)
     calls.shutdown()
 
 
