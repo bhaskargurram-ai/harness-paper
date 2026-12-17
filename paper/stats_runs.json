@@ -1,0 +1,653 @@
+{
+ "seeds": {},
+ "temperature": {},
+ "new_models": {
+  "Llama-3.2-3B": {
+   "gate": {
+    "n": 1288,
+    "acc_alone": 0.264,
+    "kept": 0.1366,
+    "kept_acc": 0.4432,
+    "wrong_kept": 0.1034,
+    "auroc": 0.6796,
+    "auroc_two_repeats": 0.6322,
+    "auroc_two_transformed": 0.6719,
+    "empty": 4,
+    "cascade": {
+     "Haiku 5.5": 0.7857,
+     "GPT-6.1 Sol": 0.8121,
+     "Opus 5.5": 0.8502
+    }
+   },
+   "error_kinds": {
+    "sampling": 0.73,
+    "presentation": 0.1667,
+    "systematic": 0.1034,
+    "P(R|E)": 0.27,
+    "P(T|R,E)": 0.3828,
+    "P(T|R,C)": 0.5455,
+    "lambda_T": 1.358
+   },
+   "compare": {
+    "target_escalation": 0.8634,
+    "stated": {
+     "auroc": 0.4866,
+     "Haiku 5.5": {
+      "cascade": 0.7787,
+      "wrong_kept": 0.1317
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.8045,
+      "wrong_kept": 0.1317
+     },
+     "Opus 5.5": {
+      "cascade": 0.8357,
+      "wrong_kept": 0.1317
+     }
+    },
+    "ptrue": {
+     "auroc": 0.5832,
+     "Haiku 5.5": {
+      "cascade": 0.7523,
+      "wrong_kept": 0.1403
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.788,
+      "wrong_kept": 0.1403
+     },
+     "Opus 5.5": {
+      "cascade": 0.8222,
+      "wrong_kept": 0.1403
+     }
+    },
+    "self_verdict": {
+     "auroc": 0.6384,
+     "Haiku 5.5": {
+      "cascade": 0.779,
+      "wrong_kept": 0.118
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.8072,
+      "wrong_kept": 0.118
+     },
+     "Opus 5.5": {
+      "cascade": 0.8438,
+      "wrong_kept": 0.118
+     }
+    },
+    "two_repeats": {
+     "auroc": 0.6322,
+     "Haiku 5.5": {
+      "cascade": 0.7789,
+      "wrong_kept": 0.1191
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.8049,
+      "wrong_kept": 0.1191
+     },
+     "Opus 5.5": {
+      "cascade": 0.8419,
+      "wrong_kept": 0.1191
+     }
+    },
+    "two_transformed": {
+     "auroc": 0.6719,
+     "Haiku 5.5": {
+      "cascade": 0.7874,
+      "wrong_kept": 0.0997
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.8159,
+      "wrong_kept": 0.0997
+     },
+     "Opus 5.5": {
+      "cascade": 0.8529,
+      "wrong_kept": 0.0997
+     }
+    },
+    "ours": {
+     "auroc": 0.6796,
+     "Haiku 5.5": {
+      "cascade": 0.7857,
+      "wrong_kept": 0.1034
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.8121,
+      "wrong_kept": 0.1034
+     },
+     "Opus 5.5": {
+      "cascade": 0.8502,
+      "wrong_kept": 0.1034
+     }
+    }
+   },
+   "equal_cost": {
+    "target_escalation": 0.8634,
+    "two_repeats": {
+     "cascade_opus": 0.8419,
+     "wrong_kept": 0.1191
+    },
+    "two_transformed": {
+     "cascade_opus": 0.8529,
+     "wrong_kept": 0.0997
+    },
+    "ours": {
+     "cascade_opus": 0.8502,
+     "wrong_kept": 0.1034
+    },
+    "transformed_minus_repeats_ci": [
+     0.0037,
+     0.0182
+    ],
+    "auroc_diff_ci": [
+     0.0111,
+     0.0701
+    ]
+   }
+  },
+  "_main_Qwen3-8B": {
+   "gate": {
+    "n": 1288,
+    "acc_alone": 0.7314,
+    "kept": 0.6498,
+    "kept_acc": 0.9044,
+    "wrong_kept": 0.2312,
+    "auroc": 0.823,
+    "auroc_two_repeats": 0.7567,
+    "auroc_two_transformed": 0.7991,
+    "empty": 76,
+    "cascade": {
+     "Haiku 5.5": 0.8455,
+     "GPT-6.1 Sol": 0.8688,
+     "Opus 5.5": 0.8944
+    }
+   },
+   "error_kinds": {
+    "sampling": 0.604,
+    "presentation": 0.1647,
+    "systematic": 0.2312,
+    "P(R|E)": 0.396,
+    "P(T|R,E)": 0.5839,
+    "P(T|R,C)": 0.9165,
+    "lambda_T": 4.981
+   }
+  },
+  "_main_Phi-4": {
+   "gate": {
+    "n": 1288,
+    "acc_alone": 0.6374,
+    "kept": 0.4581,
+    "kept_acc": 0.8864,
+    "wrong_kept": 0.1435,
+    "auroc": 0.8316,
+    "auroc_two_repeats": 0.7932,
+    "auroc_two_transformed": 0.7967,
+    "empty": 0,
+    "cascade": {
+     "Haiku 5.5": 0.8408,
+     "GPT-6.1 Sol": 0.8634,
+     "Opus 5.5": 0.8967
+    }
+   },
+   "error_kinds": {
+    "sampling": 0.758,
+    "presentation": 0.0985,
+    "systematic": 0.1435,
+    "P(R|E)": 0.242,
+    "P(T|R,E)": 0.5929,
+    "P(T|R,C)": 0.8262,
+    "lambda_T": 2.343
+   }
+  }
+ },
+ "fresh": {
+  "llama3b": {
+   "gate": {
+    "n": 200,
+    "acc_alone": 0.015,
+    "kept": 0.01,
+    "kept_acc": 0.0,
+    "wrong_kept": 0.0102,
+    "auroc": 0.5017,
+    "auroc_two_repeats": 0.4036,
+    "auroc_two_transformed": 0.5719,
+    "empty": 0
+   },
+   "compare": {
+    "target_escalation": 0.99,
+    "stated": {
+     "auroc": 0.4255,
+     "wrong_kept": 0.0098
+    },
+    "ptrue": {
+     "auroc": 0.533,
+     "wrong_kept": 0.0102
+    },
+    "self_verdict": {
+     "auroc": 0.4112,
+     "wrong_kept": 0.0101
+    },
+    "two_repeats": {
+     "auroc": 0.4036,
+     "wrong_kept": 0.0102
+    },
+    "two_transformed": {
+     "auroc": 0.5719,
+     "wrong_kept": 0.0102
+    },
+    "ours": {
+     "auroc": 0.5017,
+     "wrong_kept": 0.0102
+    }
+   }
+  },
+  "_naturalplan_Qwen3-8B": {
+   "gate": {
+    "n": 200,
+    "acc_alone": 0.83,
+    "kept": 0.57,
+    "kept_acc": 0.9912,
+    "wrong_kept": 0.0294,
+    "auroc": 0.9406,
+    "auroc_two_repeats": 0.9128,
+    "auroc_two_transformed": 0.8901,
+    "empty": 15
+   }
+  },
+  "_naturalplan_Phi-4": {
+   "gate": {
+    "n": 200,
+    "acc_alone": 0.39,
+    "kept": 0.07,
+    "kept_acc": 1.0,
+    "wrong_kept": 0.0,
+    "auroc": 0.8111,
+    "auroc_two_repeats": 0.7277,
+    "auroc_two_transformed": 0.7599,
+    "empty": 0
+   }
+  }
+ },
+ "extra_baselines": {
+  "Phi-4": {
+   "n": 1288,
+   "target_escalation": 0.5419,
+   "self_verdict_x4": {
+    "auroc": 0.7755,
+    "auroc_ci": [
+     0.7501,
+     0.7998
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.8241,
+     "wrong_kept": 0.2355,
+     "ours_minus_ci": [
+      0.0052,
+      0.0258
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8426,
+     "wrong_kept": 0.2355,
+     "ours_minus_ci": [
+      0.0076,
+      0.0296
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8658,
+     "wrong_kept": 0.2355,
+     "ours_minus_ci": [
+      0.0199,
+      0.0407
+     ]
+    }
+   },
+   "stated_x5": {
+    "auroc": 0.5902,
+    "auroc_ci": [
+     0.5583,
+     0.6218
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.7845,
+     "wrong_kept": 0.3619,
+     "ours_minus_ci": [
+      0.0386,
+      0.0722
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8058,
+     "wrong_kept": 0.3619,
+     "ours_minus_ci": [
+      0.0394,
+      0.0724
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8245,
+     "wrong_kept": 0.3619,
+     "ours_minus_ci": [
+      0.055,
+      0.0866
+     ]
+    }
+   },
+   "ptrue_per_answer": {
+    "auroc": 0.6696,
+    "auroc_ci": [
+     0.6398,
+     0.6979
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.7958,
+     "wrong_kept": 0.2912,
+     "ours_minus_ci": [
+      0.0288,
+      0.0598
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8121,
+     "wrong_kept": 0.2912,
+     "ours_minus_ci": [
+      0.0352,
+      0.0642
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8432,
+     "wrong_kept": 0.2912,
+     "ours_minus_ci": [
+      0.0376,
+      0.067
+     ]
+    }
+   },
+   "stated_per_answer": {
+    "auroc": 0.6069,
+    "auroc_ci": [
+     0.5755,
+     0.6369
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.7908,
+     "wrong_kept": 0.3276,
+     "ours_minus_ci": [
+      0.0358,
+      0.0648
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8118,
+     "wrong_kept": 0.3276,
+     "ours_minus_ci": [
+      0.0363,
+      0.0653
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8356,
+     "wrong_kept": 0.3276,
+     "ours_minus_ci": [
+      0.0463,
+      0.0745
+     ]
+    }
+   },
+   "ptrue_per_answer_x_agreement": {
+    "auroc": 0.7352,
+    "auroc_ci": [
+     0.7074,
+     0.7612
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.8207,
+     "wrong_kept": 0.212,
+     "ours_minus_ci": [
+      0.008,
+      0.0302
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8408,
+     "wrong_kept": 0.212,
+     "ours_minus_ci": [
+      0.0109,
+      0.0319
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8734,
+     "wrong_kept": 0.212,
+     "ours_minus_ci": [
+      0.0116,
+      0.0327
+     ]
+    }
+   },
+   "cargo_neutral": {
+    "auroc": 0.8231,
+    "auroc_ci": [
+     0.799,
+     0.8448
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.8391,
+     "wrong_kept": 0.1523,
+     "ours_minus_ci": [
+      -0.0063,
+      0.0085
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8599,
+     "wrong_kept": 0.1523,
+     "ours_minus_ci": [
+      -0.0042,
+      0.0104
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8885,
+     "wrong_kept": 0.1523,
+     "ours_minus_ci": [
+      -0.0006,
+      0.0146
+     ]
+    }
+   },
+   "neutral_only": {
+    "auroc": 0.7798,
+    "auroc_ci": [
+     0.7543,
+     0.8022
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.8242,
+     "wrong_kept": 0.2026,
+     "ours_minus_ci": [
+      0.0069,
+      0.0257
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8462,
+     "wrong_kept": 0.2026,
+     "ours_minus_ci": [
+      0.0066,
+      0.0269
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8724,
+     "wrong_kept": 0.2026,
+     "ours_minus_ci": [
+      0.014,
+      0.0329
+     ]
+    }
+   },
+   "two_transformed": {
+    "auroc": 0.7967,
+    "auroc_ci": [
+     0.7716,
+     0.8217
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.8335,
+     "wrong_kept": 0.1781,
+     "ours_minus_ci": [
+      0.0009,
+      0.0123
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8527,
+     "wrong_kept": 0.1781,
+     "ours_minus_ci": [
+      0.0034,
+      0.0161
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8857,
+     "wrong_kept": 0.1781,
+     "ours_minus_ci": [
+      0.004,
+      0.0164
+     ]
+    }
+   },
+   "two_repeats": {
+    "auroc": 0.7932,
+    "auroc_ci": [
+     0.7668,
+     0.8161
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.8336,
+     "wrong_kept": 0.1914,
+     "ours_minus_ci": [
+      -0.0003,
+      0.0142
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8513,
+     "wrong_kept": 0.1914,
+     "ours_minus_ci": [
+      0.0052,
+      0.0183
+     ]
+    },
+    "Opus 5.5": {
+     "cascade": 0.8818,
+     "wrong_kept": 0.1914,
+     "ours_minus_ci": [
+      0.0071,
+      0.0203
+     ]
+    }
+   },
+   "ours": {
+    "auroc": 0.8316,
+    "auroc_ci": [
+     0.8075,
+     0.8555
+    ],
+    "Haiku 5.5": {
+     "cascade": 0.8408,
+     "wrong_kept": 0.1435
+    },
+    "GPT-6.1 Sol": {
+     "cascade": 0.8634,
+     "wrong_kept": 0.1435
+    },
+    "Opus 5.5": {
+     "cascade": 0.8967,
+     "wrong_kept": 0.1435
+    }
+   },
+   "selectivity": {
+    "lambda_neutral": 2.475,
+    "lambda_T": 2.343
+   },
+   "yue_subset": {
+    "n": 898,
+    "domains": [
+     "finance",
+     "math",
+     "medicine",
+     "planning",
+     "science"
+    ],
+    "target_escalation": 0.5479,
+    "alt_answered": 0.7572,
+    "alt_accuracy": 0.5045,
+    "yue_cot_pot": {
+     "auroc": 0.7077,
+     "Haiku 5.5": {
+      "cascade": 0.8863,
+      "wrong_kept": 0.1892
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.8957,
+      "wrong_kept": 0.1892
+     },
+     "Opus 5.5": {
+      "cascade": 0.9026,
+      "wrong_kept": 0.1892
+     }
+    },
+    "yue_plus_repeats": {
+     "auroc": 0.817,
+     "Haiku 5.5": {
+      "cascade": 0.8932,
+      "wrong_kept": 0.1551
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.9055,
+      "wrong_kept": 0.1551
+     },
+     "Opus 5.5": {
+      "cascade": 0.9139,
+      "wrong_kept": 0.1551
+     }
+    },
+    "two_repeats": {
+     "auroc": 0.7921,
+     "Haiku 5.5": {
+      "cascade": 0.8834,
+      "wrong_kept": 0.1816
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.8957,
+      "wrong_kept": 0.1816
+     },
+     "Opus 5.5": {
+      "cascade": 0.9054,
+      "wrong_kept": 0.1816
+     }
+    },
+    "ours": {
+     "auroc": 0.8394,
+     "Haiku 5.5": {
+      "cascade": 0.8964,
+      "wrong_kept": 0.1221
+     },
+     "GPT-6.1 Sol": {
+      "cascade": 0.9131,
+      "wrong_kept": 0.1221
+     },
+     "Opus 5.5": {
+      "cascade": 0.9243,
+      "wrong_kept": 0.1221
+     }
+    }
+   }
+  }
+ },
+ "latency": {}
+}
