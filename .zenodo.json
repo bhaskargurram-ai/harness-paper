@@ -1,0 +1,18 @@
+{
+  "title": "Metamorphic agreement as a label-free gate for small-to-large language model cascades: code and data",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Gurram, Bhaskar",
+      "affiliation": "Independent Researcher, Ashburn, VA, USA",
+      "orcid": "0009-0005-2947-102X"
+    }
+  ],
+  "description": "Code, per-task model outputs, hosted-model responses, and statistics for the study of agreement-gated cascades between small local and hosted large language models. Benchmark task texts are not redistributed; scripts reload them from the original sources.",
+  "keywords": [
+    "large language models",
+    "model cascades",
+    "metamorphic testing",
+    "selective prediction"
+  ]
+}

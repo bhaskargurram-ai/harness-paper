@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Metamorphic agreement as a label-free gate for small-to-large language model cascades: code and data"
+authors:
+  - family-names: Gurram
+    given-names: Bhaskar
+    affiliation: Independent Researcher, Ashburn, VA, USA
+    orcid: "https://orcid.org/0009-0005-2947-102X"
+repository-code: "https://github.com/bhaskargurram-ai/harness-paper"
+type: software
