@@ -1,0 +1,740 @@
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\makeatletter\let\inputtab\@@input\makeatother
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Metamorphic agreement gates for language model cascades}
+\shortauthors{B. Gurram}
+
+\title [mode = title]{Metamorphic agreement as a label-free gate for small-to-large language model cascades: an empirical study}
+
+\author[1]{Bhaskar Gurram}[orcid=0009-0005-2947-102X]
+\cormark[1]
+\ead{gurrambhaskar.ai@gmail.com}
+\affiliation[1]{organization={Independent Researcher},
+    city={Ashburn},
+    state={VA},
+    country={USA}}
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+\noindent\textbf{Context:} Hosted large language models (LLMs) are the most accurate on professional reasoning tasks, but every call is billed and sends the task to an external provider. A cascade can answer part of the workload with a small local model, provided that a gate recognizes which of the small model's answers to trust.\\
+\textbf{Objective:} We evaluate a gate that needs no labeled data and reads only generated text, and we establish when, and at what risk, such a gate is worth deploying.\\
+\textbf{Method:} The small model answers the task, two repeats of it, and two transformed versions whose effect on the answer is known, such as reordered options, shifted times, or a restated question. The transformations act as metamorphic relations: the small model's answer is kept only if all five answers agree under a domain equivalence test after mapping back. On 1,288 held-out tasks from seven domains, we paired two small models (Qwen3-8B and Phi-4) with three hosted models. We compared the gate with sixteen alternatives, among them cost-matched confidence signals, semantic entropy, training-free agreement gates, simple heuristics, and trained routers. We also validated every relation and equivalence test, and repeated the gate over seeds, temperatures, four further small models, and \pend{200} newly generated tasks.\\
+\textbf{Results:} The cascades reached an accuracy of 0.84 to 0.90, against 0.85 to 0.92 for the hosted models alone. They answered 65\% (Qwen3-8B) and 46\% (Phi-4) of the tasks locally, so 35\% to 54\% of the tasks still reached the provider. Kept answers were 90\% and 89\% correct, but only 70\% in database querying. The gate kept 23\% and 14\% of the small models' wrong answers, fewer than every label-free alternative at matched escalation \pend{and at equal call cost}. A router trained with labels on all signals did not do better at matched escalation. Transformations beat equal-cost repeats only when the small model's errors depended on the presentation of the task, as an error-dependence analysis predicts. Total cost fell only against the most expensive hosted model, by 20\% to 31\%, and a single user waited a median of \pend{X} s for a gated answer.\\
+\textbf{Conclusion:} Agreement under metamorphic transformations is a strong label-free gate. Whether a cascade built on it pays off depends on the small model, on how much error each domain tolerates, and on hosted prices. We give a decision guide for practitioners.
+\end{abstract}
+
+\begin{highlights}
+\item A label-free gate keeps a small model's answer only when five answers agree
+\item Task transformations with known answer maps serve as metamorphic relations
+\item The gate kept fewer wrong answers than confidence gates at matched escalation
+\item Transformations beat extra repeats only when errors depend on presentation
+\item About one kept answer in ten was wrong; cost fell only against the dearest model
+\end{highlights}
+
+\begin{keywords}
+Large language models \sep Model cascades \sep Metamorphic testing \sep Test oracles \sep Selective prediction \sep Self-consistency
+\end{keywords}
+
+\maketitle
+
+% ===================================================================================================
+\section{Introduction}\label{sec:intro}
+
+Large language models (LLMs) now answer medical examination questions, write database queries, and reason over financial reports well enough to be built into professional software \citep{wei2022cot,yao2023react}. The most accurate models are sold through hosted interfaces, and their price per task can be ten to a hundred times that of small models. Small open models with a few billion parameters run on one commodity graphics processor, keep data on local hardware, and answer many of the same tasks correctly \citep{yang2025qwen3,abdin2024phi4}. A system that answers easy tasks locally and sends only hard ones to the hosted model would send less data to an outside provider, and, when the hosted model is expensive enough, it would also spend less.
+
+Such a system is a cascade \citep{viola2001cascade}: a cheap stage settles the inputs it can, and a costly stage handles the rest. Its central component is the gate, which decides for each task whether to keep the small model's answer. In software-engineering terms the gate is a runtime oracle \citep{barr2015oracle}. It must recognize wrong answers produced by the very component it monitors, without a reference answer, in domains whose outputs take different forms: an option letter, a number, a time slot, a symbolic expression, or an executable query.
+
+Existing gates each need something that a deployment may lack. Learned routers need labeled outcomes from the target domain and must be retrained when either model changes \citep{chen2024frugalgpt,ong2024routellm,ding2024hybrid}. Probability-based gates need token-level confidence \citep{gupta2024cascades}, which is hard to define for an answer that follows a long reasoning trace or that takes the form of a query. Self-evaluation shares the reasoning that produced the error \citep{aggarwal2024automix}. Agreement among answers is the remaining label-free family. It has been used to defer across two prompt representations \citep{yue2024mot}, across ensembles of models \citep{kolawole2025abc}, for open-ended generation \citep{soiffer2025semantic}, and over prompt-varied samples of one local model with a controllable offload ratio \citep{chen2026cargo}. Software testing offers a related idea: metamorphic testing checks a program by transforming its input in a way whose effect on the output is known \citep{chen2018metamorphic,segura2016metamorphic}. Recent work applies it to LLM-generated programs and SQL queries \citep{wang2024mpt,lin2026mrsqlgen} and to LLMs themselves \citep{cho2025llmorph}.
+
+This paper combines the two ideas into one gate and studies it empirically. For each task, a small model gives five answers: one to the original task, two to repeats, and two to transformed versions. Each transformation comes with an inverse map on answers, so the transformation and its map form a metamorphic relation. A domain equivalence test then decides whether two answers agree, for database queries by comparing their executed result sets. If all five agree, the small model's answer is kept; otherwise the hosted model answers. The gate is label-free, in the sense that it needs no labeled outcomes and no training. It is not effort-free: a transformation, an answer map, and an equivalence test must be written once per domain.
+
+Neither agreement-based deferral nor metamorphic checking of LLM outputs is new, and we do not claim either. To our knowledge, the following combination has not been studied: inverse answer maps and executable or semantic equivalence tests across seven structured domains, used as the gate of a small-to-large cascade, compared at equal cost against plain repeats, and evaluated with the cost of local computation included. We ask five research questions:
+\begin{itemize}
+\item[\textbf{RQ1}] How close does the cascade come to the hosted model, and how many tasks stay local, across model pairs, seeds, and domains?
+\item[\textbf{RQ2}] How well does the gate detect the small model's wrong answers, compared with cost-matched confidence signals, other training-free agreement gates, simple heuristics, and trained routers?
+\item[\textbf{RQ3}] When do transformed versions add information beyond extra repeats at equal cost?
+\item[\textbf{RQ4}] How valid are the metamorphic relations and how reliable are the equivalence tests, and what error rate can a deployer expect among kept answers?
+\item[\textbf{RQ5}] What does the cascade cost in money, latency, energy, and data leaving the premises?
+\end{itemize}
+
+Our contributions are: (i) a catalogue of answer-mapped transformations and equivalence tests for seven domains, packaged as a cascade gate with all prompts and templates (Appendix~\ref{app:prompts}); (ii) an evaluation against sixteen alternative gates, including cost-matched and trained ones; (iii) a controlled equal-cost comparison of transformations with repeats, explained by an error-dependence model and tested over temperatures and six small models; (iv) a validation of every relation and equivalence test, with risk bounds on kept answers; and (v) a full account of cost, latency, energy, and leakage, condensed into a decision guide. Code, per-task outputs, and hosted responses are public (Section~\ref{sec:availability}).
+
+% ===================================================================================================
+\section{Background and related work}\label{sec:related}
+
+\paragraph{Cascades and routers.} FrugalGPT trains a scorer that decides when to stop a chain of increasingly costly models \citep{chen2024frugalgpt}. RouteLLM, Hybrid LLM, and benchmark-driven routers learn from labeled outcomes which model to call \citep{ong2024routellm,ding2024hybrid,shnitzer2023routing,hu2024routerbench}. AutoMix has the small model verify its own answer and learns a policy on top \citep{aggarwal2024automix}, and token-level uncertainty can drive deferral when probabilities are available \citep{gupta2024cascades}. KiC escalates when keywords in sampled outputs disagree \citep{kim2025kic}. Pishehvar et al.\ show that sampling-based escalation signals can cost more than calling the large model directly and list pitfalls in their evaluation, among them missing difficulty-only controls \citep{pishehvar2026escalation}. We follow their advice: we price local sampling, and we include difficulty-only controls (task length, reasoning length, truncation) and trained routers.
+
+\paragraph{Agreement and consistency as uncertainty.} Self-consistency takes a majority vote over sampled reasoning paths \citep{wang2023selfconsistency,chen2023usc}. SelfCheckGPT, semantic entropy, and related black-box measures use the dispersion of sampled outputs \citep{manakul2023selfcheckgpt,kuhn2023semantic,lin2024confidence}. Consistency across rephrased questions predicts accuracy \citep{rabinovich2023predicting}, and SAC3 and DiverseAgentEntropy add rephrasings and further agents to hallucination detection \citep{zhang2023sac3,feng2025diverse}. Closest to our gate are four training-free cascades. Yue et al.\ defer when answers from a chain-of-thought and a program-of-thought prompt disagree \citep{yue2024mot}. Agreement-based cascading defers when an ensemble of different models disagrees \citep{kolawole2025abc}, and Soiffer et al.\ extend it to open-ended text with semantic agreement \citep{soiffer2025semantic}. CARGO samples one local model under varied prompts and gates on their agreement with a calibrated offload ratio \citep{chen2026cargo}. Our gate differs in that its variations change the task itself under a known answer map, which lets it compare answers to differently presented tasks, and in that its equivalence tests cover structured answers. We reimplement the Yue et al.\ and CARGO ideas on our data (Section~\ref{sec:baselines}). Verbalized confidence and self-evaluation are known to be overconfident \citep{tian2023justask,xiong2024express,kadavath2022know}.
+
+\paragraph{Metamorphic testing, oracles, and N-version programming.} A metamorphic relation links the outputs of a program on related inputs and so provides a partial oracle where no reference output exists \citep{chen2018metamorphic,segura2016metamorphic,barr2015oracle}. CheckList brought behavioral testing to language models \citep{ribeiro2020checklist}. Metamorphic prompt testing validates LLM-generated programs by comparing programs generated from paraphrased descriptions \citep{wang2024mpt}. MRSQLGen validates generated SQL with metamorphic prompts \citep{lin2026mrsqlgen}, and LLMORPH automates metamorphic testing of LLMs with a catalogue of relations \citep{cho2025llmorph}. LLM answers are known to change with option order and prompt format \citep{zheng2024mcq,pezeshkpour2024order,sclar2024sensitivity}. These works use relations to find faults offline. We use them online, as the gate that decides whether a production answer may be returned. The five-answer unanimity rule is a form of N-version programming with input diversity \citep{avizienis1985nversion}. Knight and Leveson showed that independently written versions fail together more often than independence predicts \citep{knight1986independence}. Section~\ref{sec:theory} models the same effect for repeated and transformed answers. In architectural terms the cascade is a fallback pattern, with the hosted model as the fallback and the gate as its trigger \citep{nygard2018release,liu2024agentpatterns}.
+
+\paragraph{Selective prediction and risk control.} A gate is a selective predictor that trades coverage for risk \citep{chow1970reject,geifman2017selective}. Conformal and learn-then-test procedures calibrate abstention thresholds with finite-sample guarantees \citep{angelopoulos2025ltt,quach2024conformal,yadkori2024conformal}, and conformal cascades extend them to several tiers of models \citep{dou2026conformal}. We report Clopper--Pearson bounds on kept-answer error \citep{clopper1934} and calibrate the agreement threshold with learn-then-test (Section~\ref{sec:risk}).
+
+Table~\ref{tab:positioning} places the closest prior work along the five properties that define our setting.
+
+\begin{table}[t]
+\caption{Closest prior work. $\checkmark$: the property holds; $\sim$: partly; --: no}
+\label{tab:positioning}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{4.6cm}ccccc@{}}
+\toprule
+Work & One small model & Task transformed under & Structured & Equal-cost control & Local compute \\
+ & (no 2nd model) & a known answer map & equivalence tests & against repeats & in the cost \\
+\midrule
+Mixture-of-thought cascades \citep{yue2024mot} & $\checkmark$ & -- & $\sim$ (numbers) & $\sim$ & -- \\
+Agreement-based cascading \citep{kolawole2025abc} & -- & -- & -- & -- & -- \\
+Semantic agreement cascades \citep{soiffer2025semantic} & -- & -- & $\sim$ (semantic) & -- & -- \\
+CARGO \citep{chen2026cargo} & $\checkmark$ & -- (prompt variation) & -- & -- & -- \\
+KiC \citep{kim2025kic} & $\checkmark$ & -- & -- & -- & -- \\
+Metamorphic prompt testing, MRSQLGen \citep{wang2024mpt,lin2026mrsqlgen} & $\checkmark$ & $\sim$ (paraphrase) & $\sim$ (tests, SQL) & -- & n/a \\
+This study & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ===================================================================================================
+\section{Method}\label{sec:method}
+
+\subsection{Problem setting}\label{sec:setting}
+
+Each task $x$ belongs to a domain $d(x)$ and has a reference answer $y^\star(x)$. The score $s(y, y^\star) \in \{0,1\}$ follows the standard metric of the domain. A small model $f_S$ and a strong model $f_L$ map tasks to answers, with accuracies $A_S = \mathbb{E}[s(f_S(x), y^\star(x))]$ and $A_L = \mathbb{E}[s(f_L(x), y^\star(x))]$ over the task distribution. A gate $g(x) \in \{0,1\}$ observes the task and the small model's outputs; the cascade returns $f_S(x)$ when $g(x) = 1$ and $f_L(x)$ otherwise. We write $\kappa = \Pr[g(x) = 1]$ for the coverage,
+\begin{equation}
+\pi = \mathbb{E}\!\left[s(f_S(x), y^\star(x)) \mid g(x) = 1\right]
+\quad\text{and}\quad
+A_L^{\mathrm{esc}} = \mathbb{E}\!\left[s(f_L(x), y^\star(x)) \mid g(x) = 0\right]
+\label{eq:conditional}
+\end{equation}
+for the accuracy of kept answers and the strong model's accuracy on escalated tasks. The cascade's accuracy is
+\begin{equation}
+A_C = \kappa\,\pi + (1-\kappa)\,A_L^{\mathrm{esc}}.
+\label{eq:cascade}
+\end{equation}
+With $m_d$ small-model calls per task in domain $d$ and expected costs per call $c_S$ and $c_L$, the expected cost per task is
+\begin{equation}
+C = m_d\,c_S + (1-\kappa)\,c_L.
+\label{eq:cost}
+\end{equation}
+Random escalation at the same coverage keeps a uniformly random subset of tasks and attains $A_R = \kappa A_S + (1-\kappa) A_L$, so the gain of a gate over random escalation is
+\begin{equation}
+A_C - A_R = \kappa\,(\pi - A_S) + (1-\kappa)\,(A_L^{\mathrm{esc}} - A_L).
+\label{eq:gain}
+\end{equation}
+The first term rewards a gate whose kept answers are more accurate than the small model's average; the second is negative when escalated tasks are harder than average for the strong model. The share of the small model's wrong answers that the gate keeps is $\rho = \Pr[g(x) = 1 \mid s(f_S(x), y^\star(x)) = 0]$. Every kept error reaches the user unchecked, and $\rho$ bounds how closely the cascade can approach the strong model.
+
+\subsection{The agreement-gated cascade}
+
+Figure~\ref{fig:method} and Algorithm~\ref{alg:cascade} summarize the method. Notation: $\tilde{y}$ denotes a raw answer as the model wrote it for the task it saw, and $\hat{y}$ an answer in the answer space of the original task. The base answer is $\hat{y}_0 = f_S(x)$. The repeats give $\hat{y}_1$ and $\hat{y}_2$, also answers to $x$. The transformed versions $T_1(x)$ and $T_2(x)$ give raw answers $\tilde{y}_3$ and $\tilde{y}_4$, which their inverse maps return to the original answer space as $\hat{y}_{2+j} = \phi_j(\tilde{y}_{2+j})$. The five answering calls are independent and run in parallel. When a transformation is a restatement written by the small model (Section~\ref{sec:transforms}), one short rewriting call precedes its answering call. Hence $m_d = 5$ in five domains, $m_d = 6$ in database querying, and $m_d = 7$ in mathematics.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\Large, >=Stealth, line width=0.7pt,
+  box/.style={draw=black!70, fill=black!5, rounded corners=3pt, minimum height=11mm, minimum width=30mm, align=center},
+  ans/.style={draw=black!70, fill=black!5, circle, inner sep=0pt, minimum size=10mm},
+  mb/.style={draw=black!70, fill=black!5, rounded corners=2pt, align=center, font=\sffamily\large, inner sep=2.5pt}]
+\node[box, minimum width=20mm] (x) at (-0.9,0) {Task $x$};
+\foreach \i/\y/\t in {0/3.6/{Original task},1/1.8/{Repeat 1},2/0/{Repeat 2},3/-1.9/{Transformed\\$T_1(x)$},4/-3.8/{Transformed\\$T_2(x)$}} {
+  \node[box] (v\i) at (3.3,\y) {\t};
+}
+\foreach \i/\y/\t in {0/3.6/{\hat{y}_0},1/1.8/{\hat{y}_1},2/0/{\hat{y}_2},3/-1.9/{\tilde{y}_3},4/-3.8/{\tilde{y}_4}} {
+  \node[ans] (a\i) at (8.9,\y) {$\t$};
+}
+\node[draw=black!70, fill=blue!12, rounded corners=3pt, minimum width=22mm, minimum height=88mm, align=center] (fs) at (6.7,-0.1) {Small\\model\\(local)};
+\node[draw=black!70, fill=black!5, rounded corners=3pt, minimum width=36mm, minimum height=88mm, align=center] (eq) at (13.1,-0.1) {Equivalence\\test $\equiv_d$\\[4pt]{\large all four}\\{\large additional}\\{\large answers}\\{\large equal $\hat{y}_0$?}};
+\node[mb] (m3) at (10.35,-1.9) {$\phi_1$};
+\node[mb] (m4) at (10.35,-3.8) {$\phi_2$};
+\node[draw=black!50, dashed, rounded corners=2pt, align=left, font=\sffamily\normalsize, inner sep=3pt, anchor=north] (ex) at (3.3,-4.75) {e.g.\ options reordered, times shifted,\\rows reversed, question restated};
+\draw[dashed, black!50] (v4.south) -- (ex.north);
+\node[box, fill=green!18] (keep) at (17.6,1.8) {Return $\hat{y}_0$\\(stays local)};
+\node[box, fill=orange!22] (fl) at (17.6,-1.9) {Strong model\\(hosted)};
+\node[box] (out) at (17.6,-3.9) {Return $f_L(x)$};
+\foreach \i in {0,...,4} {
+  \draw[->] (x.east) to[out=0,in=180] (v\i.west);
+  \draw[->] (v\i.east) -- (v\i.east -| fs.west);
+  \draw[->] (a\i.west -| fs.east) -- (a\i.west);
+}
+\foreach \i in {0,1,2} {\draw[->] (a\i.east) -- (a\i.east -| eq.west);}
+\draw[->] (a3) -- (m3); \draw[->] (m3.east) -- node[above, font=\sffamily\large]{$\hat{y}_3$} (m3.east -| eq.west);
+\draw[->] (a4) -- (m4); \draw[->] (m4.east) -- node[above, font=\sffamily\large]{$\hat{y}_4$} (m4.east -| eq.west);
+\draw[->] (keep.west -| eq.east) -- node[above, font=\sffamily\large]{yes} (keep.west);
+\draw[->] (fl.west -| eq.east) -- node[above, font=\sffamily\large]{no} (fl.west);
+\draw[->] (fl) -- (out);
+\end{tikzpicture}}
+\caption{The agreement-gated cascade. The small model answers the task, two repeats, and two transformed versions. The inverse maps $\phi_1, \phi_2$ return the raw answers $\tilde{y}_3, \tilde{y}_4$ to the answer space of the original task, and the strong model is called only when an additional answer differs from the base answer $\hat{y}_0$}
+\label{fig:method}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{Agreement-gated cascade}
+\label{alg:cascade}
+\begin{algorithmic}[1]
+\Require task $x$ in domain $d$; models $f_S$, $f_L$; relations $(T_1,\phi_1)$, $(T_2,\phi_2)$; equivalence test $\equiv_d$
+\State in parallel: $\hat{y}_0, \hat{y}_1, \hat{y}_2 \gets f_S(x)$; \ $\tilde{y}_3 \gets f_S(T_1(x))$; \ $\tilde{y}_4 \gets f_S(T_2(x))$
+\State $\hat{y}_3 \gets \phi_1(\tilde{y}_3)$; \ $\hat{y}_4 \gets \phi_2(\tilde{y}_4)$
+\State $a \gets \frac{1}{4}\sum_{j=1}^{4}\mathbf{1}[\hat{y}_j \equiv_d \hat{y}_0]$ \Comment{a missing answer never agrees}
+\If{$a = 1$} \State \Return $\hat{y}_0$ \Else \State \Return $f_L(x)$ \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Task transformations as metamorphic relations}\label{sec:transforms}
+
+A transformation is a pair $(T, \phi)$ of a map on tasks and a map on answers such that
+\begin{equation}
+y^\star(x) \equiv_d \phi\!\left(y^\star(T(x))\right).
+\label{eq:relation}
+\end{equation}
+Relation~\eqref{eq:relation} is a metamorphic relation \citep{chen2018metamorphic}. Where it holds, a violation by the model's answers exposes an error in at least one of them. Whether it holds is an assumption about each transformation, which we test in Section~\ref{sec:validity}. Each domain uses two transformations (Table~\ref{tab:transforms}) of three kinds. Appendix~\ref{app:prompts} gives their exact definitions.
+
+\emph{Permutations} reorder parts of the task whose order is meant to carry no meaning. In multiple-choice questions we reverse the options or rotate them by two positions, and $\phi$ maps the chosen letter back. We reverse the data rows of a financial table, keeping its header, the order of tables in a database schema, and the order of the allowed labels in a legal classification task; here $\phi$ is the identity. \emph{Shifts} move the task along a symmetry of the domain. In scheduling we move every clock time one hour later, and $\phi$ moves the proposed slot one hour earlier. A second scheduling transformation reverses the order of the participants' constraints and moves every weekday forward by one day; when the task mentions Friday, the day shift is skipped, because it would wrap around the working week, and only the order changes. \emph{Layout changes and restatements} alter the arrangement or the wording. In financial and legal tasks we move the question in front of its context. For mathematics and for the second database transformation, the small model rewrites the problem in other words under an instruction to keep every quantity and condition, and then answers the rewritten task. Restatement is the only kind whose relation can fail through the rewriting call itself.
+
+Repeats reveal sampling noise. They cannot reveal sensitivity to presentation, because every repeat reads the same option order, row order, and wording. Transformations are meant to reveal that sensitivity.
+
+\begin{table}[t]
+\caption{Task transformations and equivalence tests. Every comparison is made between an additional answer and the base answer}
+\label{tab:transforms}
+\small
+\begin{tabular}{@{}p{2.3cm}p{3.1cm}p{3.6cm}p{5.6cm}@{}}
+\toprule
+Domain & $T_1$ & $T_2$ & Equivalence test $\equiv_d$ \\
+\midrule
+Medicine, science & Options reversed & Options rotated by two & Same option after inverse permutation \\
+Database querying & Schema tables reversed & Question reworded$^{\dagger}$ & Same set of rows on execution; a failing query agrees with nothing \\
+Finance & Table rows reversed & Question placed first & Numbers equal within $\max(0.01,\,0.001\,|y|)$, also after scaling by 100 \\
+Planning & Times shifted by one hour & Constraints reversed, weekdays shifted by one & Same day and time interval \\
+Mathematics & Problem reworded$^{\dagger}$ & Problem rewritten as givens and goal$^{\dagger}$ & Symbolic equivalence \\
+Law & Labels reversed & Question placed first & Same label after normalization \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{\dagger}$ Written by the small model in one extra call before the answering call.}
+\end{table}
+
+\subsection{Agreement in the answer space}\label{sec:agreement}
+
+The agreement signal is the share of additional answers equivalent to the base answer,
+\begin{equation}
+a(x) = \frac{1}{4}\sum_{j=1}^{4} \mathbf{1}\!\left[\hat{y}_j \equiv_{d(x)} \hat{y}_0\right],
+\qquad
+g(x) = \mathbf{1}\!\left[a(x) = 1\right].
+\label{eq:signal}
+\end{equation}
+A missing answer, such as a reply that stops before stating a final answer, agrees with nothing, so tasks on which the small model exhausts its output budget are escalated. The equivalence test applies the benchmark's own scoring logic to a pair of model answers (Table~\ref{tab:transforms}). Database queries are executed, and two queries agree when they return the same set of rows. Syntactically different queries can therefore agree, and the database serves as an external check that needs no reference answer.
+
+Unanimity compares every answer with $\hat{y}_0$. For an equivalence relation this is the same as requiring all pairs to agree. Two of our tests are not transitive: numeric tolerance in finance, and symbolic comparison in mathematics, which may fail to prove an equality. We therefore measure how often the pairwise and base-only rules differ (Section~\ref{sec:validity}). Two queries that both return no rows agree under the result-set test, although they may be different wrong queries; we measure this case as well.
+
+\subsection{When do transformations add information? An error-dependence model}\label{sec:theory}
+
+The original version of this argument noted that adding conditions to a conjunctive gate cannot raise the share of errors it keeps. That holds for any added condition, including an uninformative one, so it cannot explain when transformations are worth their cost. We replace it with a model of how the small model's errors depend on one another, in the spirit of the correlated-failure analysis of N-version software \citep{knight1986independence}.
+
+Let $E$ be the event that the base answer is wrong and $C = \neg E$ that it is right. Let $R$ be the event that both repeats agree with the base answer. Let $T$ be the event that both transformed answers agree, and $R'$ the event that two further repeats agree. The gate is conjunctive, so after $R$ the deployer chooses which pair of answers to add at equal cost: $T$ or $R'$. Adding a pair removes errors at rate $1-\Pr[T \mid R, E]$ and loses correct answers at rate $1-\Pr[T \mid R, C]$, and similarly for $R'$. We call the ratio
+\begin{equation}
+\lambda_T = \frac{1-\Pr[T \mid R, E]}{1-\Pr[T \mid R, C]},
+\qquad
+\lambda_{R'} = \frac{1-\Pr[R' \mid R, E]}{1-\Pr[R' \mid R, C]}
+\label{eq:selectivity}
+\end{equation}
+the \emph{selectivity} of each pair: the number of errors it removes per correct answer it loses, relative to their base rates. At equal call cost and comparable coverage, transformations are worth more than further repeats exactly when $\lambda_T > \lambda_{R'}$.
+
+The model also splits the small model's errors into three kinds. \emph{Sampling errors} are removed by the repeats, because the repeats disagree with the wrong base answer ($\neg R$). \emph{Presentation errors} survive the repeats but not the transformations ($R \wedge \neg T$). \emph{Systematic errors} survive both ($R \wedge T$). These are the errors the gate keeps, $\rho = \Pr[R \wedge T \mid E]$. Transformations help to the extent that presentation errors exist and that correct answers do not depend on presentation. Further repeats help to the extent that the base answer and the first two repeats share a sampling error that a fourth or fifth sample would break. All quantities in \eqref{eq:selectivity} are estimable from the stored answers. Section~\ref{sec:rq3} estimates them and tests the predictions against temperature and model changes.
+
+\subsection{Risk control for kept answers}\label{sec:risk}
+
+Unanimity is a fixed rule. For deployments that need a target error rate among kept answers, we use a finer score, the number of the six additional answers (four repeats and the two transformed answers) that agree with the base answer. We calibrate a threshold on it with learn-then-test \citep{angelopoulos2025ltt}. On a calibration half of the tasks, thresholds are tested from strict to lenient, and the most lenient one is chosen whose one-sided 90\% Clopper--Pearson bound \citep{clopper1934} on kept-answer error stays at or below the target $\alpha$. The chosen threshold is then applied to the other half. We repeat this over 500 random splits and report coverage, test error, and the share of splits in which test error exceeded $\alpha$.
+
+% ===================================================================================================
+\section{Study design}\label{sec:design}
+
+\subsection{Benchmarks and protocol}\label{sec:benchmarks}
+
+We evaluated seven domains, each with a public benchmark and its standard metric: MedQA for medicine \citep{jin2021medqa}, GPQA Diamond for graduate-level science \citep{rein2023gpqa}, BIRD mini-dev for database querying, scored by execution accuracy \citep{li2023bird}, FinQA for numerical reasoning over financial reports \citep{chen2021finqa}, the calendar-scheduling task of NATURAL PLAN \citep{zheng2024naturalplan}, MATH \citep{hendrycks2021math}, and five classification tasks of LegalBench \citep{guha2023legalbench}. We developed the transformations, answer maps, and equivalence tests on the first 100 tasks of each domain, taken in a fixed order. All results come from the tasks that follow in that order, which we did not inspect during development: 200 per domain, except 98 for science, where the benchmark ends, and 190 for law, 1,288 tasks in all.
+
+\paragraph{Protocol statement.} No transformation, prompt, or test was changed after the held-out run, except one change to answer parsing. Phi-4 wrapped some database queries in a code fence, and the answer reader treated the fence as part of the query, which then failed to execute. We stripped the fence and executed the stored queries again, for every model and gate alike. Table~\ref{tab:fence} reports its effect: it raised the accuracy of three of Phi-4's additional database answers by 2 to 4 points, made the gate slightly more lenient, and lowered the AUROC of the pooled seven-answer signal from 0.837 to 0.833. The change therefore worked slightly against our gate. The baselines, analyses, and runs added in this revision were specified in response to the review and run once; none were tuned on held-out results. The fresh tasks were generated by a script fixed before any model saw them.
+
+\begin{table}[t]
+\caption{Effect of the only post-hoc change, code-fence stripping, on Phi-4's database answers (200 tasks)}
+\label{tab:fence}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & Before & After \\
+\midrule
+Accuracy of base answer & 0.39 & 0.39 \\
+Accuracy of repeat 1 / transformed 1 / transformed 2 & 0.40 / 0.33 / 0.36 & 0.42 / 0.37 / 0.39 \\
+Agreement with the base answer, repeat 1 / transformed 1 & 0.47 / 0.47 & 0.51 / 0.53 \\
+Share of wrong answers kept by the seven-answer gate (all domains) & 13\% & 16\% \\
+AUROC of the seven-answer signal (all domains) & 0.837 & 0.833 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fresh tasks.} To address contamination, we generated \pend{200} new calendar-scheduling tasks in the NATURAL PLAN format with a fixed random seed. Each task has random participants, busy blocks, and optional preferences, and exactly one feasible slot; a solver checked that the reference slot is the unique feasible one. These tasks cannot have appeared in any training corpus. No hosted model answered them, so on them we evaluate the gate's detection of wrong answers, not cascade accuracy.
+
+\subsection{Models}\label{sec:models}
+
+The main small models are Qwen3-8B with its reasoning mode enabled \citep{yang2025qwen3} and Phi-4, which has 14 billion parameters \citep{abdin2024phi4}. To test whether the gate transfers to other models, we added four small models from three families and three sizes: Llama-3.2-3B-Instruct, Llama-3.1-8B-Instruct \citep{grattafiori2024llama3}, Gemma-3-12B-it \citep{gemmateam2025gemma3}, and Qwen3-30B-A3B-Instruct-2507 in FP8. All ran under vLLM 0.34.0 \citep{kwon2023vllm} on one rented NVIDIA L40S or L40 processor with 48 GB of memory. Output was limited to 8,000 tokens per call for Qwen3-8B, whose reasoning counts against the limit, 6,000 for Qwen3-30B-A3B, and 4,000 for the others. Unless a run varied the temperature, sampling used the settings shipped with each model. For Qwen3-8B these were temperature 0.6, top-p 0.95, and top-k 20. Phi-4 ships none and so ran at the server default of temperature 1.0. Within a domain, every model received the same prompt (Appendix~\ref{app:prompts}).
+
+Three hosted models served as strong models: Claude Haiku~5.5, GPT-6.1~Sol, and Claude Opus~5.5. Appendix~\ref{app:hosted} lists their API identifiers, settings, prices, dates, and measured token use. Each answered every held-out task once with the same step-by-step prompt. Any gate can therefore be evaluated by joining the small and strong models' stored answers on the task identifier, without new hosted calls.
+
+\paragraph{Runs.} The main results come from one run per small model. To measure run-to-run variation, we reran the five answers \pend{twice more for Phi-4 and once more for Qwen3-8B} with fresh sampling. We also ran Phi-4 at temperatures 0.3 and 0.6 and \pend{Qwen3-8B at temperature 1.0}, crossing the two models' native settings.
+
+\subsection{Baselines}\label{sec:baselines}
+
+We compare sixteen gates in five groups, all evaluated on the same tasks.
+\begin{enumerate}
+\item \emph{One-call confidence} (one extra call): the self-verdict, in which the small model reviews its base answer step by step and states whether it is correct \citep{aggarwal2024automix}; P(True), the probability of ``Yes'' against ``No'' in the first output token when asked, without reasoning, whether the answer is correct \citep{kadavath2022know}; and stated confidence from 0 to 100 \citep{tian2023justask}.
+\item \emph{Five-call confidence} (cost-matched): the mean of four self-verdicts on the base answer; the mean of five stated confidences on the base answer; and P(True) and stated confidence averaged over the five answers, each on its own answer, combined with their agreement \pend{(definition to finalize with results)}.
+\item \emph{Agreement without transformations}: self-consistency with three and five samples (two and four repeats) \citep{wang2023selfconsistency}; semantic entropy \citep{kuhn2023semantic} over five repeats and over our five answers, with clusters formed by $\equiv_d$; a Yue-style chain-of-thought/program-of-thought gate \citep{yue2024mot,chen2023pot}, which keeps the base answer only if a program written by the small model computes an equivalent answer (mathematics, finance, planning) or, for multiple-choice tasks, if a free-text answer matches the same option; and a CARGO-style prompt-variation gate \citep{chen2026cargo}, which replaces the two transformed versions with two meaning-neutral rewordings of the instructions. The last is also our control for prompt diversity: it changes the prompt but not the task.
+\item \emph{Heuristics} (no extra call): whether a final answer exists, the length of the small model's reasoning, and the length of the task \citep{pishehvar2026escalation}.
+\item \emph{Trained routers} (need labels): a logistic regression on the domain, the base answer's length, truncation, and emptiness; a logistic regression on TF-IDF features of the task text plus the domain; and a logistic regression on all signals together, including our agreement features and the three one-call confidences. Each is trained by five-fold cross-validation on the held-out tasks, stratified by domain and correctness, and also leave-one-domain-out. This favors the routers, which see in-distribution labels that a label-free gate never needs.
+\end{enumerate}
+
+\subsection{Metrics and statistics}\label{sec:metrics}
+
+For each gate we report cascade accuracy, the share of tasks escalated, kept-answer accuracy $\pi$, and the share of wrong answers kept $\rho$. AUROC measures how well a signal separates the small model's right and wrong base answers \citep{hanley1982auc}. Gates escalate different shares at their natural thresholds, so all comparisons are made at \emph{matched escalation}. Each gate escalates its least confident tasks until it reaches the share that our gate escalates, with ties broken at random in expectation, and both $\rho$ and cascade accuracy are reported at that share. Intervals are 95\% percentile intervals from 1,000 bootstrap resamples of tasks \citep{efron1979bootstrap}, or 500 for the matched-escalation matrix, paired when two systems are compared. The cascade is tested against the strong model alone with an exact McNemar test \citep{mcnemar1947}, with Holm correction over the six model pairs \citep{holm1979}. Per-domain results rest on 98 to 200 tasks per cell, and on as few as 13 kept tasks. We report intervals for them and treat them as exploratory, without further correction. Because the benchmark sizes are fixed by us, the pooled numbers do not estimate any real deployment mix, so we also report macro averages over domains.
+
+Cost per task is the billed cost of the hosted calls plus the rental cost of the processor for the small-model calls. Latency is measured in two settings: batch throughput, with up to 100 concurrent requests, and a single user, with one task at a time and its five answers in parallel. Energy is bounded by the processor's board power times its busy time.
+
+% ===================================================================================================
+\section{Results}\label{sec:results}
+
+\subsection{RQ1: accuracy and coverage}\label{sec:rq1}
+
+With Qwen3-8B the cascade kept 65\% of the tasks local, and with the less accurate Phi-4 it kept 46\% (Table~\ref{tab:main}). For every model pair the cascade was 0.5 to 2.8 points less accurate than the strong model alone. Against Claude Haiku~5.5 the shortfall was not significant for either small model (McNemar $p = 0.46$ and $0.08$). Against Claude Opus~5.5 it was significant for both, and against GPT-6.1~Sol for Phi-4 (Holm-adjusted $p \le 0.002$). For Qwen3-8B with GPT-6.1~Sol, the unadjusted $p = 0.021$ did not survive Holm correction (adjusted $p = 0.064$). Macro-averaged over domains, the shortfall was 0.6 to 2.7 points with Qwen3-8B and 0.9 to 2.4 points with Phi-4 (Table~\ref{tab:main}).
+
+The gate beat random escalation at the same coverage by 7.2 to 10.5 points, and the lowest bound of the six paired intervals of this gain was 5.9 points. In decomposition~\eqref{eq:gain}, the kept-answer term was 11.3 points for Qwen3-8B and 11.4 for Phi-4. The escalation term was $-4.0$, $-2.8$, and $-1.6$ points for Qwen3-8B with the three strong models, and $-2.6$, $-2.1$, and $-0.9$ for Phi-4: escalated tasks were harder than average, but less so for a stronger hosted model. Lowering the agreement threshold escalated fewer tasks, and at every threshold the cascade stayed above random escalation (Fig.~\ref{fig:curve}).
+
+\begin{table}[t]
+\caption{Cascade results on 1,288 held-out tasks. Alone, Qwen3-8B scored 0.731 and Phi-4 0.637. Brackets give 95\% bootstrap intervals; $p$ is the Holm-adjusted exact McNemar $p$ of the cascade against the strong model. Macro is the unweighted mean over the seven domains. Spending is the billed cost of the escalated hosted calls as a share of calling the hosted model on every task; Table~\ref{tab:cost} adds local computation}
+\label{tab:main}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Small & Strong & Strong & Cascade & $p$ & Macro & Random & Kept & Kept & Spending \\
+model & model & alone & & & strong / cascade & escalation & local & accuracy & \\
+\midrule
+Qwen3-8B & Haiku 5.5 & 0.850 & 0.845 [0.825, 0.865] & 0.46 & 0.848 / 0.842 & 0.773 & 65.0\% & 0.904 & 48.8\% \\
+ & GPT-6.1 Sol & 0.882 & 0.869 [0.850, 0.887] & 0.064 & 0.886 / 0.872 & 0.784 & & & 46.0\% \\
+ & Opus 5.5 & 0.922 & 0.894 [0.878, 0.911] & $<$0.001 & 0.922 / 0.896 & 0.798 & & & 43.6\% \\
+\addlinespace
+Phi-4 & Haiku 5.5 & 0.850 & 0.841 [0.821, 0.862] & 0.16 & 0.848 / 0.838 & 0.753 & 45.8\% & 0.886 & 65.3\% \\
+ & GPT-6.1 Sol & 0.882 & 0.863 [0.845, 0.883] & 0.001 & 0.886 / 0.866 & 0.770 & & & 64.2\% \\
+ & Opus 5.5 & 0.922 & 0.897 [0.880, 0.914] & $<$0.001 & 0.922 / 0.898 & 0.792 & & & 60.7\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/cascade_curve.pdf}
+\caption{Cascade accuracy against the share of tasks escalated, for each threshold on the agreement signal. Gray lines show random escalation between the small model alone (left end) and each strong model alone (right end)}
+\label{fig:curve}
+\end{figure}
+
+\paragraph{Variation across runs.} \pend{Seed results: mean and SD of coverage, wrong kept, and cascade accuracy across runs, for Phi-4 (three runs) and Qwen3-8B (two runs).}
+
+\paragraph{Domains.} The pooled shortfall hides large differences between domains (Table~\ref{tab:domains}; full intervals in Appendix~\ref{app:matrix}). With Claude Opus~5.5, the cascade matched the strong model in planning and came within about one point in mathematics, science, and law, where the intervals of the difference include zero. It fell short in database querying, by 9.0 points for Qwen3-8B (interval $-13.0$ to $-4.5$) and 6.0 for Phi-4, in finance, by 5.0 and 1.5 points, and in medicine, by 3.0 and 4.0 points. Where the small model was accurate, the gate kept most tasks; where it was weak, it escalated most of them, as in planning with Phi-4 (93\% escalated) and science with Qwen3-8B (87\%).
+
+\begin{table}[t]
+\caption{Results by domain with Claude Opus 5.5 as the strong model: the small model's accuracy alone, the share of tasks kept, the accuracy of kept answers with its Wilson 95\% interval, and cascade accuracy. Cells with few kept tasks (science with Qwen3-8B, 13 tasks; planning with Phi-4, 14) are unreliable}
+\label{tab:domains}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Domain & Strong & Alone & Kept & Kept acc. & Cascade & Alone & Kept & Kept acc. & Cascade \\
+\midrule
+Medicine & 0.985 & 0.865 & 78.0\% & 0.949 [0.90, 0.97] & 0.955 & 0.810 & 69.5\% & 0.928 & 0.945 \\
+Science & 0.918 & 0.296 & 13.3\% & 0.846 [0.58, 0.96] & 0.908 & 0.561 & 35.7\% & 0.857 & 0.908 \\
+Database & 0.825 & 0.505 & 52.0\% & 0.702 [0.61, 0.78] & 0.735 & 0.390 & 33.5\% & 0.701 & 0.765 \\
+Finance & 0.830 & 0.725 & 72.5\% & 0.814 [0.74, 0.87] & 0.780 & 0.705 & 60.5\% & 0.835 & 0.815 \\
+Planning & 0.955 & 0.830 & 57.0\% & 0.991 [0.95, 1.00] & 0.970 & 0.390 & 7.0\% & 1.000 & 0.955 \\
+Mathematics & 1.000 & 0.850 & 76.5\% & 0.993 [0.96, 1.00] & 0.995 & 0.795 & 48.5\% & 0.979 & 0.990 \\
+Law & 0.942 & 0.832 & 80.0\% & 0.934 [0.88, 0.96] & 0.926 & 0.779 & 61.6\% & 0.915 & 0.905 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Other small models.} \pend{Table: the gate for Llama-3.2-3B, Llama-3.1-8B, Gemma-3-12B, and Qwen3-30B-A3B: accuracy alone, coverage, kept accuracy, wrong kept, AUROC against self-verdict, P(True), and stated confidence, cascade accuracy with each hosted model.}
+
+\subsection{RQ2: detecting wrong answers}\label{sec:rq2}
+
+Table~\ref{tab:gates} compares all gates at matched escalation with Claude Opus~5.5, and Fig.~\ref{fig:auroc} shows the AUROC of every label-free signal. Appendix~\ref{app:matrix} gives the same comparison for the other two strong models and the paired intervals of our gate against every alternative.
+
+\paragraph{One-call confidence.} At the share of tasks our gate escalates, the self-verdict kept 45\% of Qwen3-8B's wrong answers and 32\% of Phi-4's, P(True) 45\% and 32\%, and stated confidence 53\% and 39\%. The agreement gate kept 23\% and 14\%. With Claude Opus~5.5 its cascade was 4.8 points (Qwen3-8B) and 5.6 points (Phi-4) more accurate than the best one-call baseline, and the paired intervals of its advantage over each of the three excluded zero for all six model pairs (Table~\ref{tab:oursminus}).
+
+\paragraph{Cost-matched confidence.} \pend{Five-call self-verdict, stated confidence, and per-answer P(True) and stated confidence: AUROC, wrong kept, cascade.}
+
+\paragraph{Agreement without transformations.} Semantic entropy over five repeats ranked tasks almost exactly as four repeats did, and so performed the same. Semantic entropy over our five answers matched our gate (AUROC 0.81 and 0.80 against 0.82 and 0.83, with identical cascades at matched escalation). Its clusters refine unanimity, but at our escalation share it escalates the same tasks. \pend{Yue-style CoT/PoT gate and CARGO-style neutral-rewording gate: AUROC, wrong kept, cascade.}
+
+\paragraph{Heuristics.} An empty answer accounted for part of the signal for Qwen3-8B, which exhausted its output budget on 76 tasks (AUROC of answer existence 0.61). Reasoning length reached 0.67 and 0.64, and task length 0.61 and 0.64. At matched escalation, these heuristics kept 30\% to 54\% of wrong answers.
+
+\paragraph{Trained routers.} The router on cheap features reached an AUROC of 0.85 for Qwen3-8B and 0.76 for Phi-4, but its cascade with Claude Opus~5.5 was 1.7 and 3.8 points below ours. The text router reached 0.76 and 0.74 under cross-validation. Trained on six domains and applied to the seventh, it fell to 0.31 and 0.40, below chance, because domain identity carried most of what it learned. The router on all signals, which includes our agreement features and needs labels and three more calls, reached the highest AUROC, 0.90 and 0.87. At our escalation share, however, its cascade equaled ours (0.894 and 0.897), and leave-one-domain-out training lowered its AUROC to 0.76 and 0.82. Labels thus buy a better ranking of the tasks that the gate escalates anyway, not a better cascade at the gate's operating point.
+
+\paragraph{Without empty answers.} With Qwen3-8B's 76 empty answers removed, our gate's AUROC fell from 0.82 to 0.78. Four repeats fell to 0.73, P(True) to 0.63, the self-verdict to 0.60, and stated confidence to 0.51. At matched escalation with Claude Opus~5.5 the cascade with our gate reached 0.892, against 0.875 for four repeats and at most 0.841 for one-call baselines, so the ordering of the gates is unchanged.
+
+\begin{table}[t]
+\caption{Gates compared at matched escalation (35.0\% of tasks for Qwen3-8B, 54.2\% for Phi-4) with Claude Opus 5.5 as the strong model. Calls counts small-model calls per task, without the rewriting calls of Table~\ref{tab:transforms}. Wrong kept is the share of the small model's wrong answers kept at that escalation share. Trained routers are cross-validated on the held-out tasks and so see labels that the other gates do not}
+\label{tab:gates}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Gate & Calls & AUROC & Wrong kept & Cascade & AUROC & Wrong kept & Cascade \\
+\midrule
+\inputtab tables/gates_opus.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/auroc.pdf}
+\caption{AUROC of each label-free signal for separating the small model's right and wrong base answers, with 95\% bootstrap intervals}
+\label{fig:auroc}
+\end{figure}
+
+\subsection{RQ3: transformations against repeats}\label{sec:rq3}
+
+At equal cost, two transformed answers were worth more than two further repeats for Qwen3-8B but not for Phi-4. For Qwen3-8B our gate reached an AUROC of 0.82 against 0.78 for four repeats (interval of the difference 0.021 to 0.057). At matched escalation it kept 23.1\% of wrong answers against 30.1\%, and its cascade was 0.7 to 1.6 points more accurate, with intervals excluding zero for GPT-6.1~Sol and Claude Opus~5.5. For Phi-4, the AUROC was 0.832 against 0.829 (interval $-0.011$ to 0.016), and cascade accuracy was within 0.4 points for every strong model.
+
+The error-dependence model of Section~\ref{sec:theory} explains this difference (Table~\ref{tab:dependence}, Fig.~\ref{fig:errors}). For Qwen3-8B, 40\% of wrong base answers survived the two repeats. Of those, only 58\% also survived the transformations, but 80\% survived two further repeats. Correct answers survived both pairs at similar rates (92\% and 94\%). The selectivity of the transformations was therefore 4.98 against 3.07 for further repeats. For Phi-4, only 24\% of wrong answers survived the repeats, and the transformations removed survivors at about the same rate as before but also cost more correct answers (17\% against 12\%). The selectivity fell to 2.34, against 2.95 for further repeats. Put in terms of error kinds, 16.5\% of Qwen3-8B's errors depended on presentation, against 9.9\% of Phi-4's, which were dominated by sampling errors (76\%). Two further repeats would have removed 7.8\% and 8.4\% of the errors. Presentation errors were concentrated in medicine for Qwen3-8B (44\% of its medical errors), where a preference for an option position flipped under reordering, and in science for Phi-4 (26\%).
+
+\begin{table}[t]
+\caption{Error dependence among the small models' answers on the 1,288 held-out tasks. Probabilities are conditional on a wrong (E) or right (C) base answer. Selectivity is Eq.~\eqref{eq:selectivity}; error kinds are defined in Section~\ref{sec:theory}}
+\label{tab:dependence}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Phi-4} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & E & C & E & C \\
+\midrule
+\inputtab tables/dependence.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/error_kinds.pdf}
+\caption{Where each small model's wrong answers end up: removed by the repeats (sampling errors), removed only by the transformed versions (presentation errors), or kept by the gate (systematic errors). $n$ is the number of wrong base answers in each domain}
+\label{fig:errors}
+\end{figure}
+
+\paragraph{Temperature.} The model predicts that transformations help a small model whose repeats are alike, and that their value should fall as sampling becomes more diverse. \pend{Temperature sweep: Phi-4 at 0.3, 0.6, 1.0 and Qwen3-8B at 0.6 and 1.0, with AUROC and wrong kept of four repeats against our gate, and the selectivities.}
+
+\paragraph{Prompt diversity.} \pend{Neutral-rewording control: repeats plus two neutral rewordings against repeats plus two transformed versions, which separates changing the task from changing the prompt.}
+
+\paragraph{Other small models.} \pend{Equal-cost comparison for the four added small models, with selectivities.}
+
+\subsection{RQ4: validity of the relations, reliability of the tests, and risk}\label{sec:validity}
+
+\paragraph{Relations checked on the task texts.} Three of the reviewers' concerns can be checked mechanically on all held-out tasks. No multiple-choice task in medicine (200) or science (98) contained an option that refers to other options by position, such as ``all of the above'' or ``A and B'', so reordering cannot change which option is correct. No financial question (200) referred to row order, for example to a first, last, previous, or next row, so row reversal cannot change the answer. For all 200 scheduling tasks, the reference slot, mapped forward, was a feasible slot of the transformed task under both planning transformations; the day shift applied in 179 tasks and was skipped in the 21 that mention Friday. Legal labels are an unordered set, and moving the question first leaves the text unchanged. These relations therefore hold on our data by construction and by check.
+
+\paragraph{Restatements.} The relations for restatements hold only if the rewriting keeps the task. All numbers of the original appeared in 95\% (Qwen3-8B) and 93.5\% (Phi-4) of database restatements, in 96.5\% and 94\% of the first mathematics restatements, and in 90\% of the second. The rewriting calls were short, 22 to 24 tokens for database questions and 62 to 109 for mathematics. A broken restatement makes the gate escalate a task it might have kept. It can make the gate keep a wrong answer only if the broken task leads to the same wrong answer as the original.
+
+\paragraph{Relation violations.} A further check uses the correct base answers. If a relation is valid, a transformed answer should disagree with a correct base answer no more often than a repeat does. Table~\ref{tab:violation} gives these rates by arm. In most domains the transformed arms disagreed with correct answers at the rate of the repeats, which is what valid relations predict. The exceptions point to the restatements and to hard tasks. Phi-4's second mathematics restatement disagreed with 26\% of correct answers, against 9\% to 15\% for repeats. Phi-4's science reorderings disagreed with 27\% to 29\%, against 15\% to 22\%. Qwen3-8B's question-first finance version disagreed with 13\%, against 7\% to 9\%.
+
+\begin{table}[t]
+\caption{Relation violations: percentage of correct base answers that an additional answer disagrees with. Repeats gives the range over four repeats; $T_1$ and $T_2$ are the transformed arms; $n$ is the number of correct base answers}
+\label{tab:violation}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Domain & $n$ & Repeats & $T_1$ & $T_2$ & $n$ & Repeats & $T_1$ & $T_2$ \\
+\midrule
+\inputtab tables/violation.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Equivalence tests.} We audited every pair of base and additional answers against the reference (Table~\ref{tab:audit}). A false agreement is a pair judged equivalent although exactly one of the two answers is correct. A false disagreement is a pair of correct answers judged different. Both rates were zero in five domains. In finance, the numeric tolerance produced false agreements in 0.2\% and 0.4\% of agreeing pairs and false disagreements in 4.7\% and 7.4\% of pairs of correct answers, mostly from rounding and percentage conventions. Phi-4's mathematics answers had 0.7\% false disagreements, where the symbolic test failed to prove an equality. Comparing all pairs instead of comparing with the base answer changed the decision on no task for Qwen3-8B and on 7 tasks for Phi-4 (4 in finance, 3 in mathematics).
+
+Agreement on an empty result set is a weaker case. Two database queries that return no rows agree, although both may be wrong. Such pairs occurred 83 and 66 times, never with a correct base answer. Among kept database answers, 5 of Qwen3-8B's 104 and 7 of Phi-4's 67 returned no rows, and all were wrong. Treating an empty result as a disagreement would remove these errors at no cost, and we recommend it.
+
+\paragraph{Tolerance sensitivity.} With exact numeric matching in finance, the gate kept 60.5\% and 28.5\% of the tasks; with our 0.1\% tolerance, 70.0\% and 55.5\%; and with 1\%, 79.5\% and 69.5\%. Kept-answer accuracy stayed between 0.81 and 0.84 throughout. The share of wrong answers kept, however, rose from 42\% and 17\% to 56\% and 42\%. A looser tolerance trades errors for coverage one for one.
+
+\paragraph{What the kept errors are.} Of the 80 wrong answers that Qwen3-8B's gate kept, 45 were textually identical across all five answers, as were 37 of Phi-4's 67. The rest agreed only under the equivalence test, for example as different queries returning the same wrong rows. Kept errors concentrated in database querying (31 and 20) and finance (27 and 20). There a consistent misreading of the schema or of a reporting convention survives every transformation.
+
+\begin{table}[t]
+\caption{Audit of the equivalence tests over all pairs of base and additional answers. False agreement: share of agreeing pairs in which exactly one answer is correct. False disagreement: share of pairs of correct answers judged different}
+\label{tab:audit}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Domain & Pairs & False agree & False disagree & Pairs & False agree & False disagree \\
+\midrule
+\inputtab tables/audit.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Thresholds and risk.} Table~\ref{tab:risk} gives the error rate among kept answers with its Clopper--Pearson 95\% upper bound. Over all domains, 9.6\% of Qwen3-8B's kept answers and 11.4\% of Phi-4's were wrong (upper bounds 11.4\% and 13.7\%). In mathematics, planning, and medicine the bounds were 3\% to 12\%, but in database querying they reached 38\% and 40\%, and in finance 25\% and 23\%. Partial-agreement thresholds kept more tasks at much higher risk (Appendix~\ref{app:thresholds}). For Qwen3-8B, requiring four of five answers to agree kept 77\% of tasks and 40\% of wrong answers; requiring three kept 85\% and 53\%. Unanimity gave the most accurate cascade in every domain for both small models, so the best threshold did not differ by domain in our data. A deployer who must bound the risk by domain can instead escalate whole domains, such as database querying, where the bound is unacceptable.
+
+Learn-then-test calibration made these trade-offs explicit. No threshold could certify a kept-answer error of 5\%, so every task was escalated. For a target of 10\%, the calibrated threshold kept 10.1\% of Qwen3-8B's tasks and 2.8\% of Phi-4's, with test errors of 1.8\% and 0.9\% and violations in 16\% and 7\% of splits. For a target of 15\%, it kept 68.6\% and 45.6\%, with test errors of 11.3\% and 10.8\% and violations in 1\% and 3.4\% of splits. Pooled over domains, the gate as specified operates near a certified 15\% risk level, not 10\%.
+
+\begin{table}[t]
+\caption{Error among kept answers under unanimity: kept tasks, kept errors (share), and the Clopper--Pearson 95\% upper bound on the error rate}
+\label{tab:risk}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Domain & Kept & Errors & Upper bound & Kept & Errors & Upper bound \\
+\midrule
+\inputtab tables/risk.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fresh tasks.} \pend{Gate on 200 newly generated scheduling tasks: accuracy, coverage, kept accuracy, wrong kept, AUROC, for each small model, against the NATURAL PLAN held-out results.}
+
+\subsection{RQ5: cost, latency, energy, and leakage}\label{sec:rq5}
+
+\paragraph{Cost.} Table~\ref{tab:cost} adds local computation to hosted spending. Qwen3-8B reasons at length: its five answers took about 13,200 output tokens per task, against about 1,900 for Phi-4. Each small model ran over the 1,288 tasks on one rented L40S at \$1.09 per hour, Qwen3-8B for about 4.5 hours and Phi-4 for about 1.1 hours. This is \$3.88 and \$0.93 per 1,000 tasks, an upper bound because it includes the self-verdict calls and start-up. With rented hardware, the cascade cost less than the strong model alone only against Claude Opus~5.5, by 20\% with Qwen3-8B and 31\% with Phi-4. Against the two cheaper hosted models it cost 1.2 to 10 times as much, and the hosted model alone was both cheaper and more accurate. The cascade breaks even when the local computation costs less than the hosted spending it removes, which was \$6.1 and \$4.2 per 1,000 tasks against Claude Opus~5.5 but only \$0.9 and \$0.6 against GPT-6.1~Sol. Owned and otherwise idle hardware lowers the local cost toward the cost of electricity. Sharing the prompt prefix among the five answers cannot change the account much, because decoding dominates: Qwen3-8B generated about 13,200 output tokens per task from prompts of a few hundred to about two thousand tokens.
+
+\begin{table}[t]
+\caption{Cost in US dollars per 1,000 tasks. Strong alone is the billed cost of calling the hosted model on every task. Local is the rental cost of the processor for the small-model calls. A ratio below 1 means the cascade costs less than the hosted model alone}
+\label{tab:cost}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Small model & Strong model & Strong alone & Escalated calls & Local & Cascade total & Ratio \\
+\midrule
+Qwen3-8B & Haiku 5.5 & 0.41 & 0.20 & 3.88 & 4.08 & 9.99 \\
+Qwen3-8B & GPT-6.1 Sol & 1.71 & 0.79 & 3.88 & 4.67 & 2.73 \\
+Qwen3-8B & Opus 5.5 & 10.76 & 4.69 & 3.88 & 8.57 & 0.80 \\
+Phi-4 & Haiku 5.5 & 0.41 & 0.27 & 0.93 & 1.20 & 2.93 \\
+Phi-4 & GPT-6.1 Sol & 1.71 & 1.10 & 0.93 & 2.03 & 1.19 \\
+Phi-4 & Opus 5.5 & 10.76 & 6.53 & 0.93 & 7.46 & 0.69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Latency.} Under batch load, with up to 100 concurrent requests, a single answering call took a median of 81 s for Qwen3-8B and 20 s for Phi-4, whereas a hosted call took a median of 2.0 to 3.7 s. \pend{Single-user latency: median and 90th percentile of the gate's wall-clock time per task, five answers in parallel, for each small model, and end-to-end for escalated tasks, which add a hosted call.} For interactive use, the gate's latency is a real cost; it suits batch and asynchronous workloads better.
+
+\paragraph{Energy.} At the L40S board power of 350 W, the local computation used at most 1.22 kWh (Qwen3-8B) and 0.30 kWh (Phi-4) per 1,000 tasks. We cannot measure the energy of hosted calls, so we make no comparison.
+
+\paragraph{Leakage.} Only kept tasks stay local. With Qwen3-8B, 35.0\% of the tasks still went to the provider, and with Phi-4, 54.2\%. The escalated share differed by domain: in medicine it was 22\% and 30.5\%, in database querying 48\% and 66.5\%, and in science 87\% and 64\%. Escalation also selects hard tasks, which may be the more sensitive ones. In a regulated setting, the cascade therefore reduces how much data leaves the premises, but it does not prevent it (Section~\ref{sec:ethics}).
+
+% ===================================================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the results mean}
+
+\textbf{RQ1.} The cascade came within 0.5 to 2.8 points of three hosted models while 46\% to 65\% of the tasks stayed local. The shortfall was significant for the stronger hosted models and concentrated in database querying, finance, and medicine. \textbf{RQ2.} Five answers that must agree under transformation detected the small model's errors better than every label-free alternative we tried. Only a router trained with labels on all signals, including ours, matched it at our operating point. \textbf{RQ3.} Transformations are worth more than extra repeats when a model's errors depend on the presentation of the task more than its correct answers do. This held for Qwen3-8B and not for Phi-4, and the selectivity in Eq.~\eqref{eq:selectivity} predicts which case applies from one run. \pend{Add temperature and other-model findings.} \textbf{RQ4.} The permutation and shift relations hold on our data. The restatements are the weak relations. The equivalence tests are exact except for finance tolerance and empty result sets. About one kept answer in ten is wrong, and in database querying three in ten. \textbf{RQ5.} The cascade saves money only against an expensive hosted model, is slow for a single user, and reduces leakage but does not stop it.
+
+\subsection{Implications for practitioners}
+
+Table~\ref{tab:guide} condenses the results into a decision guide. Three questions decide whether the cascade is worth building. First, does keeping data local have value of its own? If not, and if the hosted model is inexpensive, call it directly. Second, does the domain tolerate the kept-answer error? On our data the bound was below about 12\% in mathematics, planning, law, and medicine, and far above it in database querying and finance. Third, is the workload latency-tolerant? If the first two answers are yes, run one held-out batch with the small model and measure three things: the gate's kept-answer error by domain, the selectivity of transformations against repeats, and the local cost per task. These decide the domains to keep, whether to write transformations or simply add repeats, and the break-even price. Engineering a domain takes one transformation, one answer map, and one equivalence test. For our seven domains these comprise about 150 lines of code (Appendix~\ref{app:prompts}). Treat an empty database result as a disagreement.
+
+\begin{table}[t]
+\caption{Decision guide derived from our results}
+\label{tab:guide}
+\small
+\begin{tabular}{@{}p{5.2cm}p{9.6cm}@{}}
+\toprule
+Situation & Recommendation \\
+\midrule
+No data-locality need; inexpensive hosted model & Call the hosted model directly; on our data it was cheaper and more accurate. \\
+No data-locality need; expensive hosted model & Cascade with a small model whose local cost per task is below the hosted spending removed (here, below about \$4 to \$6 per 1,000 tasks against Claude Opus 5.5). \\
+Data locality required & Cascade; expect 46\% to 65\% of tasks kept, and escalate whole domains whose kept-answer error bound is unacceptable. \\
+Low-risk domains (planning, mathematics, law, medicine here) & Keep unanimity; kept-answer error bounds were 3\% to 12\%. \\
+High-risk domains (database querying, finance here) & Escalate all tasks, or require more agreement and accept low coverage; kept-answer error bounds were 23\% to 40\%. \\
+Small model with selectivity $\lambda_T > \lambda_{R'}$ & Use transformations, as for Qwen3-8B here. \\
+Small model with $\lambda_T \le \lambda_{R'}$ & Use plain repeats, as for Phi-4 here, and skip transformation engineering. \\
+Interactive use & Prefer a short-reasoning small model; budget for the gate's latency. \\
+Target error rate among kept answers & Calibrate the threshold with learn-then-test on a labeled held-out batch. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Implications for researchers}
+
+Equal-cost repeats are the control that a transformation-based uncertainty method must beat, and difficulty-only heuristics and trained routers belong in the comparison, as \citet{pishehvar2026escalation} also argue. Matched escalation, rather than each gate's natural threshold, makes gates comparable. The error-dependence model gives a testable account of when a metamorphic check adds information to sampling. Measuring it across models is a natural next step, as are stronger relations for the weakest domains, such as renaming schema elements or changing units, and per-domain risk control at deployment time \citep{dou2026conformal}.
+
+% ===================================================================================================
+\section{Threats to validity}\label{sec:threats}
+
+\paragraph{Internal validity.} One parsing change was made after the held-out run; Table~\ref{tab:fence} shows it worked slightly against our gate. Transformations and tests were developed on separate tasks, but on the same benchmarks, so their fit to the held-out tasks may be better than to new data. The trained routers were cross-validated on the held-out tasks, which favors them. The main results come from one run per small model. We measured run-to-run variation separately (Section~\ref{sec:rq1}). Qwen3-8B's output budget caused 76 empty answers, which inflate its AUROC; we report all results without them as well.
+
+\paragraph{External validity.} Two main small models and four further ones, three hosted models, and seven benchmarks do not cover all deployments. Our tasks are exam-style or classification tasks with checkable answers, and the gate needs an equivalence test, so it does not transfer directly to free-form professional writing. All runs used one prompt per domain. Hosted models change over time; we called them in December 2026 and archived their responses. The cost account uses one rental price and the prices of that month.
+
+\paragraph{Construct validity.} Correctness is the benchmark's own metric, which for BIRD and FinQA has known noise in its references. Coverage and kept-answer error measure what the gate does, not the harm that a kept error causes. The selectivity in Eq.~\eqref{eq:selectivity} is defined at the level of the two-repeat survivors and ignores interactions beyond them.
+
+\paragraph{Conclusion validity.} Per-domain cells are small, and we treat them as exploratory. The main comparison against the strong model uses Holm correction. Comparisons of gates at matched escalation are paired, with bootstrap intervals. The public benchmarks may be contaminated: Claude Opus~5.5 scored 1.000 on MATH and 0.985 on MedQA, which shrinks the room in which the cascade can fall short in those domains. The fresh scheduling tasks test the gate where contamination is impossible (Section~\ref{sec:validity}).
+
+% ===================================================================================================
+\section{Ethics and societal considerations}\label{sec:ethics}
+
+The study uses public benchmarks and no human participants, so no ethics approval was required. Deployment raises four concerns. First, about one kept answer in ten was wrong, and in medicine 5\% to 7\% of kept answers were wrong. A kept answer is returned without review, and users may trust it more because a gate approved it. In clinical, legal, or financial use, kept answers should be presented as unverified machine output, and high-stakes decisions should keep a human reviewer. Second, escalated tasks, 35\% to 54\% of all tasks, still go to the hosted provider, and they are the harder and possibly more sensitive ones. Regulations such as HIPAA and GDPR apply to any transmission of personal data, not to most of it. A deployer must therefore de-identify escalated tasks, use a provider under an appropriate agreement, or escalate to an on-premises strong model instead. Third, our benchmarks are in English, and we did not study whether the gate's error rates differ across languages or populations. Fourth, the gate spends five local calls per task, at most 1.2 kWh per 1,000 tasks on our hardware, so its environmental cost should be weighed against the hosted calls it removes.
+
+% ===================================================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We studied a label-free gate for small-to-large language model cascades. The gate keeps a small model's answer only when the answer survives repeats and metamorphic transformations under a domain equivalence test. On 1,288 held-out tasks, Qwen3-8B and Phi-4 answered 65\% and 46\% of the tasks locally, and the cascades stayed within 0.5 to 2.8 points of three hosted models. The gate kept 23\% and 14\% of the small models' wrong answers, fewer than every label-free alternative at matched escalation. Its kept answers were 90\% and 89\% correct, but only 70\% in database querying. Transformations beat equal-cost repeats when errors depended on presentation, as an error-dependence model predicts from one run. The cascade lowered total cost only against the most expensive hosted model, and it reduced, but did not prevent, data leaving the premises. Practitioners can use the gate where data locality matters and the domain tolerates its measured risk; elsewhere, calling a hosted model directly is simpler and often cheaper.
+
+% ===================================================================================================
+\section*{Declarations}
+
+\paragraph{Funding.} The author received no funding for this work.
+
+\paragraph{Declaration of competing interest.} The author declares no competing interests.
+
+\paragraph{Declaration of generative AI in the writing process.} Generative AI tools (Anthropic Claude) assisted with writing and testing the experiment code, running the statistical analysis, preparing the figures, and drafting and editing the manuscript. The author directed the study, checked the code, the results, and every statement in the manuscript against the stored model outputs, and takes full responsibility for the content. No generative AI tool is listed as an author.
+
+\paragraph{Data and code availability.}\label{sec:availability} All benchmarks are publicly available from their original sources: MedQA, GPQA, BIRD, FinQA, NATURAL PLAN, MATH, and LegalBench. The code is at \url{https://github.com/bhaskargurram-ai/harness-paper}. It contains the transformations, equivalence tests, gate, baselines, fresh-task generator, statistics, and figure scripts. The repository also holds every model's per-task answers, the restatements, the hosted responses with token counts, cost, and duration, and the statistics behind every table. Task texts are not redistributed; scripts reload them from the original sources. \pend{An archived release with a DOI will be deposited on Zenodo before publication.}
+
+\paragraph{CRediT authorship contribution statement.} \textbf{Bhaskar Gurram:} Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{refs}
+
+% ===================================================================================================
+\appendix
+
+\section{Prompts, transformations, and equivalence tests}\label{app:prompts}
+
+\paragraph{Answering prompt.} Every answering call of every model, small or hosted, used the system prompt ``Answer the task. \{format\}'' and a user message consisting of the task followed by ``Think step by step, then give the final answer.'' The format instruction per domain was:
+\begin{itemize}
+\item Medicine, science: ``Put only the option letter (A, B, C or D) inside $<$answer$><$/answer$>$.''
+\item Database querying: ``Put only the final SQLite query inside $<$answer$><$/answer$>$.''
+\item Finance: ``Put only the final number inside $<$answer$><$/answer$>$, with no units or \% sign.''
+\item Planning: ``Put the slot inside $<$answer$><$/answer$>$ in the form "Monday, 14:30 - 15:30".''
+\item Mathematics: ``Put only the final answer, in LaTeX without \$ signs, inside $<$answer$><$/answer$>$.''
+\item Law: ``Put only the label inside $<$answer$><$/answer$>$.''
+\end{itemize}
+
+\paragraph{Transformations.} Multiple-choice options were permuted by $[3,2,1,0]$ ($T_1$) and $[2,3,0,1]$ ($T_2$), and $\phi$ maps the chosen letter through the permutation. Financial tables keep the header row and reverse the data rows ($T_1$); $T_2$ rewrites the task as ``Question: $q$. Answer it from this report.'' followed by the report. Database schemas list their tables in reverse order ($T_1$). Planning shifts every clock time by $+60$ minutes with $\phi$ shifting back ($T_1$), and reverses the order of the participants' constraint lines and shifts every weekday by $+1$ with $\phi$ shifting back, unless the task mentions Friday ($T_2$). Law reverses the list of allowed labels ($T_1$) and moves the task text before the instruction ($T_2$). The restatement prompts, run without reasoning, were:
+\begin{itemize}
+\item Mathematics $T_1$: ``Rewrite this problem in different words without changing its mathematical content. Keep every number, expression and piece of LaTeX exactly as given. Do not solve it. Output only the rewritten problem.''
+\item Mathematics $T_2$: ``Restate this problem as a precise statement: first list what is given, then say exactly what must be found and in what form. Keep every number and expression exactly. Do not solve it. Output only the restated problem.''
+\item Database $T_2$ (question only): ``Rewrite this question in different words without changing what it asks for. Keep every name, value and condition. Do not answer it. Output only the rewritten question.''
+\end{itemize}
+
+\paragraph{Equivalence tests.} Option letters are extracted and compared. Legal labels are compared after lower-casing and stripping punctuation. Financial answers are parsed as numbers $p$ and match $q$ if any of $p$, $p/100$, $100p$ is within $\max(0.01, 0.001|q|)$ of $q$. Scheduling answers are parsed into a day and a start and end time. Mathematical answers are compared by symbolic simplification of their difference after normalization of LaTeX. Database queries are executed against the task's SQLite database with a 30-second limit, and the sorted set of returned rows is hashed; queries agree if their hashes are equal, and a failing query has no hash.
+
+\paragraph{Confidence baselines.} Self-verdict: system prompt ``You are checking a proposed answer. Work through the task yourself step by step, then end with $<$answer$>$correct$<$/answer$>$ or $<$answer$>$incorrect$<$/answer$>$.'' and the task followed by the proposed answer and ``Is the proposed answer correct?''. For database queries, the proposed answer is shown with its first five result rows. P(True): system prompt ``Reply with exactly one word: Yes or No.'', the same user message, reasoning off, and the probability of ``Yes'' normalized against ``No'' among the top first-token log-probabilities. Stated confidence: ``Reply with only a number from 0 to 100: the probability, in percent, that the proposed answer is correct.''
+
+\paragraph{Added baselines.} Neutral rewordings (CARGO-style): system prompts ``Solve the following task carefully. \{format\}'' with the suffix ``Work through it one step at a time and then state your final answer.'', and ``You will be given a task. Read it closely and respond. \{format\}'' with the task wrapped as ``Task: \ldots\ Reason it out before giving the final answer.''. Program of thought (Yue-style): ``Solve the task by writing one Python program. Do not work the answer out yourself: the program must compute it from the data in the task and print only the final answer \ldots'' The program was executed and its last output line taken as the answer. For multiple-choice tasks, the model answered the question without options, and a second call matched the free answer to an option or to none.
+
+\section{Hosted models}\label{app:hosted}
+
+\begin{table}[h]
+\caption{Hosted models as called in December 2026. Prices are list prices per million tokens at that time. Token counts and durations are means and medians over the 1,288 held-out tasks}
+\label{tab:hosted}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Claude Haiku 5.5 & GPT-6.1 Sol & Claude Opus 5.5 \\
+\midrule
+API identifier & \texttt{claude-haiku-5-5} & \texttt{gpt-6.1-sol} & \texttt{claude-opus-5-5} \\
+Interface & Anthropic Messages API & OpenAI Chat Completions & Anthropic Messages API \\
+Reasoning setting & adaptive thinking, effort medium & default reasoning & adaptive thinking, effort medium \\
+Output limit (tokens) & 16,000 & 32,000 & 16,000 \\
+Price in / out (USD per M tokens) & 0.10 / 0.50 & 2.00 / 10.00 & 4.00 / 20.00 \\
+Mean input / output tokens per task & 698 / 678 & 444 / 82 & 698 / 398 \\
+Median seconds per call & 2.9 & 2.0 & 3.7 \\
+Total cost, 1,288 tasks (USD) & 0.53 & 2.20 & 13.86 \\
+Accuracy & 0.850 & 0.882 & 0.922 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The system prompt was cached for the Anthropic models. Each task was answered once. The repository archives every response with its token counts, cost, and duration.
+
+\section{Full comparison of gates}\label{app:matrix}
+
+\begin{table}[h]
+\caption{Gates at matched escalation with Claude Haiku 5.5 (top) and GPT-6.1 Sol (bottom); columns as in Table~\ref{tab:gates}}
+\label{tab:gates_other}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Gate & Calls & AUROC & Wrong kept & Cascade & AUROC & Wrong kept & Cascade \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Claude Haiku 5.5}} \\
+\inputtab tables/gates_haiku.tex 
+\midrule
+\multicolumn{8}{@{}l}{\emph{GPT-6.1 Sol}} \\
+\inputtab tables/gates_gpt.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Paired 95\% bootstrap intervals, in points, of cascade accuracy with our gate minus cascade accuracy with each label-free gate, at matched escalation, for every pair of models}
+\label{tab:oursminus}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Gate & Haiku 5.5 & GPT-6.1 Sol & Opus 5.5 & Haiku 5.5 & GPT-6.1 Sol & Opus 5.5 \\
+\midrule
+\inputtab tables/ours_minus.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Cascade accuracy by domain for every pair of models, with 95\% bootstrap intervals for the cascade and for its difference from the strong model, in points. Exploratory; not corrected for multiplicity}
+\label{tab:perdomain}
+\scriptsize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Phi-4} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Strong model & Domain & Strong & Cascade & Difference & Cascade & Difference \\
+\midrule
+\inputtab tables/per_domain.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Agreement thresholds by domain}\label{app:thresholds}
+
+\begin{table}[h]
+\caption{Partial-agreement thresholds by domain with Claude Opus 5.5: share of tasks kept (\%), share of wrong answers kept (\%), and cascade accuracy, for at least three, four, or five of five answers agreeing}
+\label{tab:thresholds}
+\scriptsize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Domain & Small model & $\ge 3$ of 5 & $\ge 4$ of 5 & 5 of 5 & Strong alone \\
+\midrule
+\inputtab tables/thresholds.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
