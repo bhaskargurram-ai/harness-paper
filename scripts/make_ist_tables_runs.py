@@ -141,7 +141,7 @@ write("runs_temperature.tex", rows)
 # ---- fresh tasks ----------------------------------------------------------------------------------------------
 LABEL = {"qwen_fresh": "Qwen3-8B", "phi_fresh": "Phi-4",
          "llama3b": "Llama-3.2-3B", "llama8b": "Llama-3.1-8B", "gemma12b": "Gemma-3-12B",
-         "qwen30b": "Qwen3-30B-A3B", "qwen_seed2": "Qwen3-8B", "phi_seed2": "Phi-4"}
+         "qwen30b": "Qwen3-30B-A3B", "qwen_seed2": "Qwen3-8B", "phi_seed2": "Phi-4", "phi_seed3": "Phi-4"}
 rows = ""
 seen = set()
 for nm, x in RUN["fresh"].items():

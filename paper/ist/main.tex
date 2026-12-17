@@ -294,7 +294,7 @@ The main small models are Qwen3-8B with its reasoning mode enabled \citep{yang20
 
 Three hosted models served as strong models: Claude Haiku~5.5, GPT-6.1~Sol, and Claude Opus~5.5. Appendix~\ref{app:hosted} lists their API identifiers, settings, prices, dates, and measured token use. Each answered every held-out task once with the same step-by-step prompt. Any gate can therefore be evaluated by joining the small and strong models' stored answers on the task identifier, without new hosted calls.
 
-\paragraph{Runs.} The main results come from one run per small model. To measure run-to-run variation, we reran the five answers \pend{twice more for Phi-4 and once more for Qwen3-8B} with fresh sampling. We also ran Phi-4 at temperatures 0.3 and 0.6 and \pend{Qwen3-8B at temperature 1.0}, crossing the two models' native settings.
+\paragraph{Runs.} The main results come from one run per small model. To measure run-to-run variation, we reran the five answers twice more for Phi-4 \pend{and once more for Qwen3-8B} with fresh sampling. We also ran Phi-4 at temperatures 0.3 and 0.6 and \pend{Qwen3-8B at temperature 1.0}, crossing the two models' native settings.
 
 \subsection{Baselines}\label{sec:baselines}
 
@@ -364,7 +364,7 @@ Small model & Alone (\%) & Kept (\%) & Wrong kept (\%) & AUROC & Cascade, Haiku 
 \end{tabular}
 \end{table}
 
-\paragraph{Variation across runs.} \pend{Seed results: mean and SD of coverage, wrong kept, and cascade accuracy across runs, for Phi-4 (three runs) and Qwen3-8B (two runs).}
+\paragraph{Variation across runs.} Across three independent runs of Phi-4 (Table~\ref{tab:seeds}), the share of tasks kept was $44.9\% \pm 0.9$ (mean $\pm$ standard deviation), the share of wrong answers kept $13.6\% \pm 0.9$, and the AUROC $0.843 \pm 0.010$. Cascade accuracy varied by at most 0.3 points between runs for every strong model. Run-to-run variation is therefore well below the differences between gates reported in Section~\ref{sec:rq2}, and the main run was the least favorable of the three for the AUROC. \pend{Qwen3-8B second run.}
 
 \paragraph{Domains.} The pooled shortfall hides large differences between domains (Table~\ref{tab:domains}; full intervals in Appendix~\ref{app:matrix}). With Claude Opus~5.5, the cascade matched the strong model in planning and came within about one point in mathematics, science, and law, where the intervals of the difference include zero. It fell short in database querying, by 9.0 points for Qwen3-8B (interval $-13.0$ to $-4.5$) and 6.0 for Phi-4, in finance, by 5.0 and 1.5 points, and in medicine, by 3.0 and 4.0 points. Where the small model was accurate, the gate kept most tasks; where it was weak, it escalated most of them, as in planning with Phi-4 (93\% escalated) and science with Qwen3-8B (87\%).
 
@@ -406,7 +406,7 @@ Small model & Alone & Kept & Kept acc. & Wrong kept & Ours & Self-verdict & P(Tr
 \end{tabular}}
 \end{table}
 
-\paragraph{Other small models.} \pend{Table: the gate for Llama-3.2-3B, Llama-3.1-8B, Gemma-3-12B, and Qwen3-30B-A3B: accuracy alone, coverage, kept accuracy, wrong kept, AUROC against self-verdict, P(True), and stated confidence, cascade accuracy with each hosted model.}
+\paragraph{Other small models.} The gate carried over to small models from other families and sizes (Table~\ref{tab:models}). Alone, Llama-3.2-3B answered 26\% of the tasks correctly, Llama-3.1-8B 43\%, and Gemma-3-12B 54\%. The gate kept 14\%, 24\%, and 38\% of the tasks, and for each model its AUROC (0.68, 0.82, and 0.88) exceeded that of every one-call confidence (at best 0.64, 0.66, and 0.77). With Claude Opus~5.5 the cascades reached 0.850, 0.886, and 0.897. Kept accuracy shows the limit of the approach: it was 82\% and 91\% for the 8B and 12B models but only 44\% for the 3B model, whose agreeing answers were more often wrong than right. A gate can route away from a weak model, but it cannot make that model's kept answers reliable. \pend{Qwen3-30B-A3B.}
 
 \subsection{RQ2: detecting wrong answers}\label{sec:rq2}
 
@@ -431,9 +431,9 @@ Gate & Calls & AUROC & Wrong kept & Ours $-$ gate & AUROC & Wrong kept & Ours $-
 \end{tabular}}
 \end{table}
 
-\paragraph{Cost-matched confidence.} \pend{Five-call self-verdict, stated confidence, and per-answer P(True) and stated confidence: AUROC, wrong kept, cascade.}
+\paragraph{Cost-matched confidence.} Spending the same five calls on confidence did not close the gap (Table~\ref{tab:extra}). For Phi-4, the mean of four self-verdicts reached an AUROC of 0.775 and kept 23.5\% of wrong answers at matched escalation, against 0.832 and 14.3\% for our gate. Averaging five stated confidences reached only 0.590. Asking for P(True) or stated confidence on each of our five answers, at ten calls per task, reached 0.670 and 0.607. With Claude Opus~5.5, our cascade was 2.0 to 8.7 points more accurate than each of these, with every interval excluding zero. Using P(True) only to break ties in agreement raised the AUROC slightly (0.837) but did not change the cascade (interval $-0.3$ to 1.3 points). \pend{Qwen3-8B.}
 
-\paragraph{Agreement without transformations.} Semantic entropy over five repeats ranked tasks almost exactly as four repeats did, and so performed the same. Semantic entropy over our five answers matched our gate (AUROC 0.81 and 0.80 against 0.82 and 0.83, with identical cascades at matched escalation). Its clusters refine unanimity, but at our escalation share it escalates the same tasks. \pend{Yue-style CoT/PoT gate and CARGO-style neutral-rewording gate: AUROC, wrong kept, cascade.}
+\paragraph{Agreement without transformations.} Semantic entropy over five repeats ranked tasks almost exactly as four repeats did, and so performed the same. Semantic entropy over our five answers matched our gate (AUROC 0.81 and 0.80 against 0.82 and 0.83, with identical cascades at matched escalation). Its clusters refine unanimity, but at our escalation share it escalates the same tasks. The Yue-style gate applies to five domains (Table~\ref{tab:yue}). For Phi-4, its alternative answer, a program or a free-text answer, was correct on only 50\% of those tasks, and the gate reached an AUROC of 0.708, against 0.839 for ours on the same tasks. Adding the two repeats raised it to 0.817, still below ours, and it kept 15.5\% of wrong answers against 12.2\%. The CARGO-style gate, two repeats plus two neutral rewordings, came closest of all label-free gates: for Phi-4 it reached an AUROC of 0.823 against 0.832, kept 15.2\% of wrong answers against 14.3\%, and the interval of our cascade's advantage, $-0.1$ to 1.5 points, included zero. We return to this result under RQ3. \pend{Qwen3-8B.}
 
 
 \begin{table}[t]
@@ -523,9 +523,9 @@ Small model & Temp. & Alone & Kept & Wrong kept & P(R$\mid$E) & $\lambda_T$ & Re
 
 \paragraph{Temperature.} The model predicts that transformations help a small model whose repeats are alike, and that their value should fall as sampling becomes more diverse. \pend{Temperature sweep: Phi-4 at 0.3, 0.6, 1.0 and Qwen3-8B at 0.6 and 1.0, with AUROC and wrong kept of four repeats against our gate, and the selectivities.}
 
-\paragraph{Prompt diversity.} \pend{Neutral-rewording control: repeats plus two neutral rewordings against repeats plus two transformed versions, which separates changing the task from changing the prompt.}
+\paragraph{Prompt diversity.} The neutral-rewording control separates changing the task from changing the prompt. For Phi-4 the two were nearly equivalent. Two neutral rewordings removed wrong answers that survived the repeats with a selectivity of 2.48, against 2.34 for the two transformed versions, and the gate built on them was statistically indistinguishable from ours (Table~\ref{tab:extra}). For Phi-4, therefore, the benefit of our two extra answers comes from presenting the task differently, whether or not the change has a known effect on the answer. The metamorphic relations still matter for correctness, because only they allow answers to be compared after a change that alters the expected answer, such as reordered options or shifted times; a neutral rewording cannot reach errors tied to option position or to the clock. \pend{Qwen3-8B, whose selectivity for transformations was 4.98.}
 
-\paragraph{Other small models.} \pend{Equal-cost comparison for the four added small models, with selectivities.}
+\paragraph{Other small models.} For each of the three added models, two transformed answers were worth more than two further repeats at equal cost (Table~\ref{tab:models}, last column). With three answers each, the transformed pair kept 10.0\%, 9.3\%, and 10.7\% of wrong answers against 11.9\%, 12.5\%, and 14.6\% for the repeated pair, and the cascade gains with Claude Opus~5.5 had intervals of 0.4 to 1.8, 0.9 to 2.8, and 0.2 to 2.2 points. The selectivities of the transformations were 1.36, 2.24, and 3.32. These runs had only two repeats, so the selectivity of further repeats, and thus the comparison at five answers, is not available for them. \pend{Qwen3-30B-A3B.}
 
 \subsection{RQ4: validity of the relations, reliability of the tests, and risk}\label{sec:validity}
 
@@ -606,7 +606,7 @@ Small model & Tasks & Alone & Kept & Kept acc. & Wrong kept & AUROC \\
 \end{tabular}
 \end{table}
 
-\paragraph{Fresh tasks.} \pend{Gate on 200 newly generated scheduling tasks: accuracy, coverage, kept accuracy, wrong kept, AUROC, for each small model, against the NATURAL PLAN held-out results.}
+\paragraph{Fresh tasks.} The newly generated scheduling tasks were much harder for the small models than the NATURAL PLAN tasks (Table~\ref{tab:fresh}): Phi-4 answered 17.5\% of them correctly, against 39\% of the held-out NATURAL PLAN tasks, and the Llama models 1.5\% and 5\%. The gate responded as intended. It escalated 93\% to 99\% of the fresh tasks and kept at most 3\% of the wrong answers, and for Phi-4 its AUROC was 0.73, against 0.81 on NATURAL PLAN. Gemma-3-12B, the strongest added model on these tasks (28.5\%), reached 0.85. A model that has memorized benchmark tasks would score better on them than on fresh tasks of the same form, and the gap here is consistent with that, but the fresh tasks may also simply be harder; we therefore read this result as a test of the gate on unseen tasks, which it passed, not as a measure of contamination. \pend{Qwen3-8B fresh tasks.}
 
 \subsection{RQ5: cost, latency, energy, and leakage}\label{sec:rq5}
 
@@ -630,7 +630,7 @@ Phi-4 & Opus 5.5 & 10.76 & 6.53 & 0.93 & 7.46 & 0.69 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Latency.} Under batch load, with up to 100 concurrent requests, a single answering call took a median of 81 s for Qwen3-8B and 20 s for Phi-4, whereas a hosted call took a median of 2.0 to 3.7 s. \pend{Single-user latency: median and 90th percentile of the gate's wall-clock time per task, five answers in parallel, for each small model, and end-to-end for escalated tasks, which add a hosted call.} For interactive use, the gate's latency is a real cost; it suits batch and asynchronous workloads better.
+\paragraph{Latency.} Under batch load, with up to 100 concurrent requests, a single answering call took a median of 81 s for Qwen3-8B and 20 s for Phi-4, whereas a hosted call took a median of 2.0 to 3.7 s. For a single user, with the five answers sent in parallel to an otherwise idle server, the gate took a median of 18.8 s per task for Phi-4 (90th percentile 31 s, 28 tasks), from 8 s in finance to 34 s in mathematics; an escalated task adds one hosted call. \pend{Qwen3-8B single-user latency.} For interactive use, the gate's latency is a real cost; it suits batch and asynchronous workloads better.
 
 \paragraph{Energy.} At the L40S board power of 350 W, the local computation used at most 1.22 kWh (Qwen3-8B) and 0.30 kWh (Phi-4) per 1,000 tasks. We cannot measure the energy of hosted calls, so we make no comparison.
 
