@@ -123,10 +123,10 @@ write("runs_seeds.tex", rows)
 # ---- temperature ---------------------------------------------------------------------------------------------
 rows = ""
 for m, res in RUN["temperature"].items():
-    for t in sorted(res, key=float):
+    for t in sorted(res, key=lambda k: float(k.split()[0])):
         x = res[t]
         g, e, q = x["gate"], x["error_kinds"], x["equal_cost"]
-        rows += (f"{m} & {float(t):.1f} & {pct(g['acc_alone'])} & {pct(g['kept'])} & {pct(g['wrong_kept'])} & "
+        rows += (f"{m} & {t} & {pct(g['acc_alone'])} & {pct(g['kept'])} & {pct(g['wrong_kept'])} & "
                  f"{pct(e['P(R|E)'])} & {e['lambda_T']:.2f} & "
                  f"{pct(q['two_repeats']['wrong_kept'])} & {pct(q['two_transformed']['wrong_kept'])} & "
                  f"{ci(q['transformed_minus_repeats_ci'])} \\\\\n")

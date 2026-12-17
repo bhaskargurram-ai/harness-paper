@@ -175,8 +175,10 @@ for m, temps in TEMPS.items():
 # C. more small models
 S["new_models"] = {}
 for m, nm in NEW.items():
-    rows = heldout(RUNS / nm)
-    if rows:
+    # a run cut off by its time budget still gives a sample spread over all domains (the job visits them in
+    # turn); it is reported with its n
+    rows = [r for r in read(RUNS / nm) if not str(r["id"]).startswith("fresh_")]
+    if len(rows) >= int(os.environ.get("RUNS_MIN_PAIRED", "600")):
         S["new_models"][m] = {"gate": gate_summary(rows), "error_kinds": error_kinds(rows),
                               "compare": conf_compare(rows), "equal_cost": three_answer(rows)}
 for m in MAIN:  # the same comparison for the two main models, from the stored rows
