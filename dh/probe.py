@@ -582,7 +582,7 @@ def main(argv=None):
                 f.write(json.dumps({"set": d, "id": str(it.id), "domain": it.domain, "prompt": it.prompt,
                                     "gold": it.gold, "meta": it.meta}, default=str) + "\n")
         done = {json.loads(l)["id"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()
-        work += [(it, load_card(d), path) for it in items if it.id not in done]
+        work += [(it, load_card(it.domain), path) for it in items if it.id not in done]
         print(f"{d}: {len(done)} done, {sum(it.id not in done for it in items)} to run", file=sys.stderr)
     # interleave domains so a time limit cuts every domain evenly
     seen = collections.Counter()
