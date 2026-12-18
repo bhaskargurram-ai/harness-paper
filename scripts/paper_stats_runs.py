@@ -167,10 +167,15 @@ for m, names in SEEDS.items():
 # B. temperatures
 S["temperature"] = {}
 for m, temps in TEMPS.items():
-    res = {}
+    res, got = {}, {}
     for t, nm in temps.items():
-        rows = heldout(MAIN[m]) if nm == "MAIN" else heldout(RUNS / nm)
-        if rows:
+        rows = heldout(MAIN[m]) if nm == "MAIN" else [r for r in read(RUNS / nm) if not str(r["id"]).startswith("fresh_")]
+        if rows and len(rows) >= int(os.environ.get("RUNS_MIN_PAIRED", "600")):
+            got[t] = rows
+    if got:  # a run cut off by its time limit is compared with the others on the tasks they share
+        common = set.intersection(*[{(r["domain"], str(r["id"])) for r in rr} for rr in got.values()])
+        for t, rr in got.items():
+            rows = [r for r in rr if (r["domain"], str(r["id"])) in common]
             res[t] = {"gate": gate_summary(rows), "error_kinds": error_kinds(rows), "equal_cost": three_answer(rows)}
     if len(res) > 1:
         S["temperature"][m] = res

@@ -385,6 +385,108 @@
      ]
     }
    }
+  },
+  "Qwen3-8B": {
+   "0.6 (default)": {
+    "gate": {
+     "n": 1167,
+     "acc_alone": 0.7309,
+     "kept": 0.6478,
+     "kept_acc": 0.9048,
+     "wrong_kept": 0.2293,
+     "auroc": 0.8227,
+     "auroc_two_repeats": 0.7575,
+     "auroc_two_transformed": 0.7977,
+     "empty": 69,
+     "cascade": {
+      "Haiku 5.5": 0.8432,
+      "GPT-6.1 Sol": 0.8672,
+      "Opus 5.5": 0.8946
+     }
+    },
+    "error_kinds": {
+     "sampling": 0.6083,
+     "presentation": 0.1624,
+     "systematic": 0.2293,
+     "P(R|E)": 0.3917,
+     "P(T|R,E)": 0.5854,
+     "P(T|R,C)": 0.9181,
+     "lambda_T": 5.064
+    },
+    "equal_cost": {
+     "target_escalation": 0.3522,
+     "two_repeats": {
+      "cascade_opus": 0.8689,
+      "wrong_kept": 0.3412
+     },
+     "two_transformed": {
+      "cascade_opus": 0.8873,
+      "wrong_kept": 0.275
+     },
+     "ours": {
+      "cascade_opus": 0.8946,
+      "wrong_kept": 0.2293
+     },
+     "transformed_minus_repeats_ci": [
+      0.0079,
+      0.0298
+     ],
+     "auroc_diff_ci": [
+      0.0127,
+      0.068
+     ]
+    }
+   },
+   "1.0": {
+    "gate": {
+     "n": 1167,
+     "acc_alone": 0.7164,
+     "kept": 0.6264,
+     "kept_acc": 0.9001,
+     "wrong_kept": 0.2205,
+     "auroc": 0.83,
+     "auroc_two_repeats": 0.7823,
+     "auroc_two_transformed": 0.7966,
+     "empty": 72,
+     "cascade": {
+      "Haiku 5.5": 0.8423,
+      "GPT-6.1 Sol": 0.8655,
+      "Opus 5.5": 0.8937
+     }
+    },
+    "error_kinds": {
+     "sampling": 0.6526,
+     "presentation": 0.1269,
+     "systematic": 0.2205,
+     "P(R|E)": 0.3474,
+     "P(T|R,E)": 0.6348,
+     "P(T|R,C)": 0.9026,
+     "lambda_T": 3.75
+    },
+    "equal_cost": {
+     "target_escalation": 0.3736,
+     "two_repeats": {
+      "cascade_opus": 0.8744,
+      "wrong_kept": 0.3009
+     },
+     "two_transformed": {
+      "cascade_opus": 0.8854,
+      "wrong_kept": 0.2716
+     },
+     "ours": {
+      "cascade_opus": 0.8937,
+      "wrong_kept": 0.2205
+     },
+     "transformed_minus_repeats_ci": [
+      -0.0003,
+      0.0225
+     ],
+     "auroc_diff_ci": [
+      -0.0119,
+      0.0411
+     ]
+    }
+   }
   }
  },
  "new_models": {
