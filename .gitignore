@@ -31,3 +31,12 @@ paper/v2/*.log
 paper/v2/*.out
 paper/v2/*.bbl
 paper/v2/main.pdf
+
+# LaTeX build files
+paper/ist/*.aux
+paper/ist/*.log
+paper/ist/*.out
+paper/ist/*.fls
+paper/ist/*.fdb_latexmk
+paper/ist/*.blg
+paper/ist/*.abs
