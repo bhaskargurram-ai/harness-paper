@@ -152,6 +152,8 @@ for nm, x in RUN["fresh"].items():
         continue
     seen.add(lab)
     g = x["gate"]
+    if g["n"] < 200:  # a run cut off by its time limit
+        lab = f"{lab} ({g['n']} tasks)"
     rows += (f"{lab} & fresh & {pct(g['acc_alone'])} & {pct(g['kept'])} & {pct(g['kept_acc'])} & "
              f"{pct(g['wrong_kept'])} & {f3(g['auroc'])} \\\\\n")
     NUM.setdefault("fresh", {})[lab] = g

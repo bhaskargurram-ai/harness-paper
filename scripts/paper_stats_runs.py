@@ -156,6 +156,9 @@ for m, names in SEEDS.items():
     runs = [(nm, r) for nm, r in runs if r]
     if len(runs) < 2:
         continue
+    # a run cut off by its time limit is compared with the others on the tasks they share
+    common = set.intersection(*[{(r["domain"], str(r["id"])) for r in rr} for _, rr in runs])
+    runs = [(nm, [r for r in rr if (r["domain"], str(r["id"])) in common]) for nm, rr in runs]
     summ = {nm: gate_summary(r) for nm, r in runs}
     agg = {k: msd([s[k] for s in summ.values()]) for k in ("acc_alone", "kept", "kept_acc", "wrong_kept", "auroc")}
     agg["cascade"] = {t: msd([s["cascade"][t] for s in summ.values()]) for t in STRONG}

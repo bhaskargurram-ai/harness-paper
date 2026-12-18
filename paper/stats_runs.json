@@ -1,5 +1,109 @@
 {
  "seeds": {
+  "Qwen3-8B": {
+   "runs": {
+    "main": {
+     "n": 1230,
+     "acc_alone": 0.7333,
+     "kept": 0.652,
+     "kept_acc": 0.9065,
+     "wrong_kept": 0.2287,
+     "auroc": 0.8251,
+     "auroc_two_repeats": 0.7586,
+     "auroc_two_transformed": 0.8007,
+     "empty": 71,
+     "cascade": {
+      "Haiku 5.5": 0.8455,
+      "GPT-6.1 Sol": 0.8699,
+      "Opus 5.5": 0.8959
+     }
+    },
+    "qwen_seed2": {
+     "n": 1230,
+     "acc_alone": 0.7415,
+     "kept": 0.6528,
+     "kept_acc": 0.8941,
+     "wrong_kept": 0.2673,
+     "auroc": 0.8037,
+     "auroc_two_repeats": 0.7622,
+     "auroc_two_transformed": 0.7899,
+     "empty": 68,
+     "cascade": {
+      "Haiku 5.5": 0.8431,
+      "GPT-6.1 Sol": 0.8626,
+      "Opus 5.5": 0.8854
+     }
+    }
+   },
+   "across_runs": {
+    "acc_alone": {
+     "mean": 0.7374,
+     "sd": 0.0058,
+     "values": [
+      0.7333,
+      0.7415
+     ]
+    },
+    "kept": {
+     "mean": 0.6524,
+     "sd": 0.0006,
+     "values": [
+      0.652,
+      0.6528
+     ]
+    },
+    "kept_acc": {
+     "mean": 0.9003,
+     "sd": 0.0088,
+     "values": [
+      0.9065,
+      0.8941
+     ]
+    },
+    "wrong_kept": {
+     "mean": 0.248,
+     "sd": 0.0273,
+     "values": [
+      0.2287,
+      0.2673
+     ]
+    },
+    "auroc": {
+     "mean": 0.8144,
+     "sd": 0.0151,
+     "values": [
+      0.8251,
+      0.8037
+     ]
+    },
+    "cascade": {
+     "Haiku 5.5": {
+      "mean": 0.8443,
+      "sd": 0.0017,
+      "values": [
+       0.8455,
+       0.8431
+      ]
+     },
+     "GPT-6.1 Sol": {
+      "mean": 0.8662,
+      "sd": 0.0052,
+      "values": [
+       0.8699,
+       0.8626
+      ]
+     },
+     "Opus 5.5": {
+      "mean": 0.8906,
+      "sd": 0.0074,
+      "values": [
+       0.8959,
+       0.8854
+      ]
+     }
+    }
+   }
+  },
   "Phi-4": {
    "runs": {
     "main": {
@@ -1925,6 +2029,21 @@
     "planning": 28.3,
     "science": 23.4,
     "sql": 11.8
+   }
+  },
+  "qwen_latency": {
+   "n": 14,
+   "median": 99.2,
+   "p90": 195.4,
+   "max": 225.7,
+   "by_domain": {
+    "finance": 74.2,
+    "law": 54.5,
+    "math": 136.5,
+    "medicine": 99.2,
+    "planning": 135.3,
+    "science": 209.1,
+    "sql": 56.2
    }
   }
  }
