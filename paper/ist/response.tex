@@ -9,9 +9,11 @@
 \usepackage{parskip}
 \usepackage{xr}
 \externaldocument{main}
+\externaldocument{supplement}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\pend}[1]{\textcolor{red}{[#1]}}
 \newcommand{\rc}[1]{\par\noindent\textbf{Comment.} \emph{#1}\par}
+\newcommand{\probeanswer}{\pend{probe result pending}}
 \newcommand{\ra}[1]{\noindent\textbf{Response.} #1\par\medskip}
 \title{Response to the reviewers\\[4pt]\large Manuscript: ``Agreement-gated cascades: training-free routing of tasks between small and large language models''\\ (revised title: ``Metamorphic agreement as a label-free gate for small-to-large language model cascades: an empirical study'')\\ Information and Software Technology}
 \author{Bhaskar Gurram}
@@ -24,11 +26,11 @@ I thank the editor and the three reviewers for careful, constructive reports. Th
 \section*{Summary of the main changes}
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Positioning.} Related work is rewritten (Section 2) to cover CARGO, semantic-agreement cascades, KiC, escalation-signal evaluation, paraphrase-based uncertainty, LLM metamorphic testing (metamorphic prompt testing, LLMORPH, MRSQLGen), test oracles, and N-version programming. A new Table~\ref{tab:positioning} positions the closest work. The novelty claims are reworded: we claim only the combination studied, not agreement-based deferral or metamorphic checking. The title now says ``label-free'' and ``empirical study'', and the paper states that the gate is label-free but not effort-free.
-\item \textbf{Baselines.} The comparison grew from six alternative gates to nineteen (Section 4.3, Table~\ref{tab:gates}, Appendix C). New are cost-matched five-call confidence gates, semantic entropy on the same outputs, a Yue-style chain-of-thought/program-of-thought gate, a CARGO-style prompt-variation gate, three heuristics (answer exists, reasoning length, task length), and three trained routers with cross-validated and leave-one-domain-out training. Every comparison is at matched escalation, for all three strong models. We also added local and hosted verifier baselines (another small model, and Claude Haiku~5.5, judging the stored answers; Section 5.2, Table~\ref{tab:verifier}) and a non-reasoning Qwen3-8B.
+\item \textbf{Baselines.} The comparison grew from six alternative gates to nineteen (Section 4.3, Table~\ref{tab:gates}, Supplement Section~\ref{app:matrix}). New are cost-matched five-call confidence gates, semantic entropy on the same outputs, a Yue-style chain-of-thought/program-of-thought gate, a CARGO-style prompt-variation gate, three heuristics (answer exists, reasoning length, task length), and three trained routers with cross-validated and leave-one-domain-out training. Every comparison is at matched escalation, for all three strong models. We also added local and hosted verifier baselines (another small model, and Claude Haiku~5.5, judging the stored answers; Section 5.2, Table~\ref{tab:verifier}) and a non-reasoning Qwen3-8B.
 \item \textbf{Validity of the relations and the equivalence tests.} We added mechanical checks on all task texts and relation-violation rates per arm (Table~\ref{tab:violation}). We also added an audit of the equivalence tests (Table~\ref{tab:audit}), a tolerance sensitivity analysis, the empty-result case for SQL, and an all-pairs versus base-only comparison (Section 5.4).
 \item \textbf{Theory.} Section 3.5 is replaced by an error-dependence model. It defines when transformations add information over extra repeats (selectivity, Eq.~7) and splits errors into sampling, presentation, and systematic errors. It is estimated in Table~\ref{tab:dependence} and Fig.~4 and tested against temperature and model changes.
 \item \textbf{Evidence base.} We added repeated runs (seeds), a temperature sweep for both small models, four more small models (Llama-3.2-3B, Llama-3.1-8B, Gemma-3-12B, Qwen3-30B-A3B), and 200 freshly generated tasks that no model can have seen. We also added per-domain and macro-averaged intervals and Holm correction. A code-generation domain from HumanEval+ and MBPP+ (442 problems) tests the gate on a software-engineering task (Table~\ref{tab:code}).
-\item \textbf{Risk.} We added Clopper--Pearson bounds on kept-answer error by domain (Table~\ref{tab:risk}), partial-agreement thresholds by domain (Appendix D), and learn-then-test calibration of the threshold for a target error rate (Section 3.6, 5.4).
+\item \textbf{Risk.} We added Clopper--Pearson bounds on kept-answer error by domain (Table~\ref{tab:risk}), partial-agreement thresholds by domain (Supplement Section~\ref{app:thresholds}), and learn-then-test calibration of the threshold for a target error rate (Section 3.6, 5.4).
 \item \textbf{Practical account.} We added single-user latency, energy, and a leakage analysis of escalated tasks, and a decision guide for practitioners (Table~\ref{tab:guide}). The abstract now reports kept-answer accuracy, the share of tasks still sent out, latency, and the narrow cost advantage.
 \item \textbf{Reproducibility and format.} We added an appendix with all prompts, transformations, and equivalence tests (A), and an appendix with hosted-model identifiers, settings, prices, dates, and token use (B). A protocol statement with before/after numbers covers the one post-hoc change (Table~\ref{tab:fence}). The manuscript was rebuilt in the Elsevier template with Highlights, a structured abstract, research questions, Threats to Validity (Section 7), and Ethics and societal considerations (Section 8). Equations, notation, and tables were rewritten.
 \end{enumerate}
@@ -42,13 +44,13 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Done (Section 1, Section 2, Table~\ref{tab:positioning}). The introduction now cites the training-free agreement cascades first and states: ``Neither agreement-based deferral nor metamorphic checking of LLM outputs is new, and we do not claim either.'' It then names the specific combination studied. The SE literature on oracles, metamorphic testing of LLMs, N-version programming (including Knight and Leveson on correlated failures), and fallback patterns is discussed in its own paragraph.}
 
 \rc{2. Cost-matched baselines, at least one training-free competitor, a simple learned router and heuristics. We also added verifier baselines (Table~\ref{tab:verifier}). A local cross-model verifier was clearly weaker than the gate (wrong kept 41.0\% and 21.9\% against 23.1\% and 14.4\% at matched escalation). A hosted verifier (Claude Haiku~5.5) did as well as the gate, at \$0.49 to \$0.65 per 1{,}000 tasks, but it sends every task and answer to the provider.}
-\ra{Done (Sections 4.3 and 5.2, Table~\ref{tab:gates}, Appendix C). Five-call self-verdict (four verdicts), five-call stated confidence, P(True) and stated confidence on each of the five answers, and semantic entropy on five repeats and on our five answers are all cost-matched. A Yue-style CoT/PoT gate and a CARGO-style prompt-variation gate were run on the same tasks. The three heuristics and three trained routers were added. Result: none of the cost-matched confidence gates closed the gap (Table~\ref{tab:extra}). Four self-verdicts reached an AUROC of 0.736 (Qwen3-8B) and 0.775 (Phi-4) and five stated confidences 0.613 and 0.590, against 0.823 and 0.832 for our gate; with every hosted model our cascade was more accurate than each cost-matched confidence gate, with every interval excluding zero. The CARGO-style gate came closest; see the answer to Reviewer 1, W6. Semantic entropy on our five answers matches our gate. The best trained router, which uses our agreement features plus labels, matches but does not exceed our gate at matched escalation.}
+\ra{Done (Sections 4.3 and 5.2, Table~\ref{tab:gates}, Supplement Section~\ref{app:matrix}). Five-call self-verdict (four verdicts), five-call stated confidence, P(True) and stated confidence on each of the five answers, and semantic entropy on five repeats and on our five answers are all cost-matched. A Yue-style CoT/PoT gate and a CARGO-style prompt-variation gate were run on the same tasks. The three heuristics and three trained routers were added. Result: none of the cost-matched confidence gates closed the gap (Table~\ref{tab:extra}). Four self-verdicts reached an AUROC of 0.736 (Qwen3-8B) and 0.775 (Phi-4) and five stated confidences 0.613 and 0.590, against 0.823 and 0.832 for our gate; with every hosted model our cascade was more accurate than each cost-matched confidence gate, with every interval excluding zero. The CARGO-style gate came closest; see the answer to Reviewer 1, W6. Semantic entropy on our five answers matches our gate. The best trained router, which uses our agreement features plus labels, matches but does not exceed our gate at matched escalation.}
 
 \rc{3. Validate the metamorphic relations per transformation and audit the equivalence tests.}
 \ra{Done (Section 5.4, Tables~\ref{tab:violation} and~\ref{tab:audit}). See R1.2 and R1.4 below for details.}
 
 \rc{4. Multiple seeds, temperature sweep for both small models, per-domain/macro CIs, additional small models.}
-\ra{Done (Sections 4.2, 5.1, 5.3; Appendix C). Three runs of every small model (Table~\ref{tab:seeds}; for Phi-4 the AUROC varied by $\pm 0.010$ and cascade accuracy by at most 0.5 points, for Qwen3-8B by $\pm 0.012$ and up to 1.1 points); temperatures 0.3, 0.6, 1.0 for Phi-4 and 0.6, 1.0 for Qwen3-8B; four more small models from three families, 3B to 30B. Per-domain intervals for every model pair are in Table~\ref{tab:perdomain} and macro averages in Table~\ref{tab:main}. The claim that the gate ``applies unchanged to any pair of models'' is removed. The paper now reports what we observed for six small models.}
+\ra{Done (Sections 4.2, 5.1, 5.3; Supplement Section~\ref{app:matrix}). Three runs of every small model (Table~\ref{tab:seeds}; for Phi-4 the AUROC varied by $\pm 0.010$ and cascade accuracy by at most 0.5 points, for Qwen3-8B by $\pm 0.012$ and up to 1.1 points); temperatures 0.3, 0.6, 1.0 for Phi-4 and 0.6, 1.0 for Qwen3-8B; four more small models from three families, 3B to 30B. Per-domain intervals for every model pair are in Table~\ref{tab:perdomain} and macro averages in Table~\ref{tab:main}. The claim that the gate ``applies unchanged to any pair of models'' is removed. The paper now reports what we observed for six small models.}
 
 \rc{5. Calibrated risk analysis; revise abstract to report kept-answer accuracy, leakage, latency and the narrow cost advantage.}
 \ra{Done (Sections 3.6 and 5.4, Table~\ref{tab:risk}, abstract). See R1.3.}
@@ -87,7 +89,7 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Added and discussed in Section 2, except one reference. We could not locate a paper titled ``Risk-Calibrated Prompting'' and would be grateful for the full reference. We cite the conformal cascade and learn-then-test literature for the same purpose. The ``Semantic Agreement'' cascade paper is by Soiffer, Kolawole, and Smith (EMNLP 2025 Industry Track), and we cite it under that authorship.}
 
 \rc{W8. Garbled Eq. 2--4, inconsistent $\hat{y}$/$\tilde{y}$, $A_L^{esc}$ not defined as a conditional expectation; Table~\ref{tab:fence} ``wrong kept'' not at matched coverage.}
-\ra{The equations were rewritten from source (Section 3.1). $\pi$ and $A_L^{\mathrm{esc}}$ are defined as conditional expectations in Eq.~1. Notation is fixed: $\tilde{y}$ is a raw answer, $\hat{y}$ an answer in the original answer space, and $\hat{y}_0$ the base answer. This is used consistently in Section 3.2, Algorithm 1, Fig.~1, and Section 3.4. All ``wrong kept'' values in Table~\ref{tab:gates} and Appendix C are now at matched escalation, as is cascade accuracy.}
+\ra{The equations were rewritten from source (Section 3.1). $\pi$ and $A_L^{\mathrm{esc}}$ are defined as conditional expectations in Eq.~1. Notation is fixed: $\tilde{y}$ is a raw answer, $\hat{y}$ an answer in the original answer space, and $\hat{y}_0$ the base answer. This is used consistently in Section 3.2, Algorithm 1, Fig.~1, and Section 3.4. All ``wrong kept'' values in Table~\ref{tab:gates} and Supplement Section~\ref{app:matrix} are now at matched escalation, as is cascade accuracy.}
 
 \rc{W9. Contamination dismissed too quickly; memorization could make agreement bimodal.}
 \ra{Agreed; the earlier sentence is removed. Contamination is now listed under conclusion and external validity. We added 200 fresh tasks on which memorization is impossible and compare the gate there with the held-out NATURAL PLAN tasks (Section~\ref{sec:validity}, Table~\ref{tab:fresh}). The gate escalated 88\% to 99\% of the fresh tasks and kept at most 3\% of the wrong answers.}
@@ -96,7 +98,7 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Section 4.1 now has a protocol statement. The code-fence fix was the only change after the held-out run, and Table~\ref{tab:fence} gives its effect before and after; it worked slightly against the gate. All analyses and runs added in this revision were specified in response to the review and run once.}
 
 \rc{Q2. Partial thresholds by domain; does the best threshold differ by domain?}
-\ra{Appendix D gives $\ge 3$, $\ge 4$, and 5 of 5 for every domain and both small models. Unanimity gave the most accurate cascade in every domain for both models, so the best threshold did not differ by domain in our data. For per-domain risk control, Section 5.4 suggests escalating whole high-risk domains.}
+\ra{Supplement Section~\ref{app:thresholds} gives $\ge 3$, $\ge 4$, and 5 of 5 for every domain and both small models. Unanimity gave the most accurate cascade in every domain for both models, so the best threshold did not differ by domain in our data. For per-domain risk control, Section 5.4 suggests escalating whole high-risk domains.}
 
 \rc{Q5. Did the 76 empty answers affect all signals equally? Report the main table without them.}
 \ra{Section 5.2 reports all AUROCs and the matched-escalation cascade without the 76 tasks. Our gate fell from 0.82 to 0.78, four repeats to 0.73, P(True) to 0.63, self-verdict to 0.60, and stated confidence to 0.51. The empty answers therefore helped every agreement signal more than the one-call signals, but the ordering is unchanged. With Opus the cascade reached 0.892 (ours), 0.875 (four repeats), and at most 0.841 (one-call). Without them, 69.1\% of tasks were kept at 0.904 kept accuracy.}
@@ -135,10 +137,10 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Table~\ref{tab:fence} gives before/after values; see R1.W10.}
 
 \rc{W11. Selective reporting: only Opus in Table~\ref{tab:fence}; show the full 6-pair $\times$ all-gate matrix.}
-\ra{Appendix C gives the full matrix for Claude Haiku 5.5 and GPT-6.1 Sol (Table~\ref{tab:gates_other}). It also gives paired intervals of our gate minus every label-free gate for all six pairs (Table~\ref{tab:oursminus}) and per-domain intervals for all six pairs (Table~\ref{tab:perdomain}). Where the text quotes a single strong model, it says so.}
+\ra{Supplement Section~\ref{app:matrix} gives the full matrix for Claude Haiku 5.5 and GPT-6.1 Sol (Table~\ref{tab:gates_other}). It also gives paired intervals of our gate minus every label-free gate for all six pairs (Table~\ref{tab:oursminus}) and per-domain intervals for all six pairs (Table~\ref{tab:perdomain}). Where the text quotes a single strong model, it says so.}
 
 \rc{Q3. Is the Cascade column available for all strong models; wrong kept at matched coverage for repeat-only arms?}
-\ra{Yes to both (Table~\ref{tab:gates}, Appendix C). At matched escalation, four repeats kept 30.1\% of Qwen3-8B's wrong answers against 23.1\% for our gate, and 14.8\% of Phi-4's against 14.3\%.}
+\ra{Yes to both (Table~\ref{tab:gates}, Supplement Section~\ref{app:matrix}). At matched escalation, four repeats kept 30.1\% of Qwen3-8B's wrong answers against 23.1\% for our gate, and 14.8\% of Phi-4's against 14.3\%.}
 
 \rc{Q4. Real cost of the extra calls with shared prefixes on a production server.}
 \ra{Section 5.5 adds this. Decoding dominates: Qwen3-8B generated about 13,200 output tokens per task from prompts of a few hundred to about two thousand tokens. Prefix sharing among the five answers can save only part of the prefill and leaves the account essentially unchanged.}
@@ -159,7 +161,7 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Section 7 is a structured Threats to Validity section (internal, external, construct, conclusion). Highlights are added. The manuscript is rebuilt in the Elsevier template, which removes the extraction artefacts. Every table has a caption and column labels, and the main tables are generated by script from the stored statistics.}
 
 \rc{W5. Table/figure issues: Table~\ref{tab:fence} hard to interpret; Table~\ref{tab:transforms} crowded; Fig.~3 omits baselines; Fig.~4 lacks intervals; Fig.~1 label floats.}
-\ra{Table~\ref{tab:gates} replaces Table~\ref{tab:fence} at matched escalation with filled cells. Table~\ref{tab:main} replaces Table~\ref{tab:transforms} and drops the escalation-term column; the decomposition is given in the text. Fig.~3 now shows every label-free signal with intervals. Fig.~4 is replaced by the error-kind figure, and wrong-kept rates appear in Table~\ref{tab:gates} with intervals for the differences in Appendix C. In Fig.~1 the examples are attached to the transformed boxes, and the notation matches the text.}
+\ra{Table~\ref{tab:gates} replaces Table~\ref{tab:fence} at matched escalation with filled cells. Table~\ref{tab:main} replaces Table~\ref{tab:transforms} and drops the escalation-term column; the decomposition is given in the text. Fig.~3 now shows every label-free signal with intervals. Fig.~4 is replaced by the error-kind figure, and wrong-kept rates appear in Table~\ref{tab:gates} with intervals for the differences in Supplement Section~\ref{app:matrix}. In Fig.~1 the examples are attached to the transformed boxes, and the notation matches the text.}
 
 \rc{W6. Terminology; ``training-free'' conflates no parameters with no engineering; ``professional tasks'' overstates ecological validity.}
 \ra{The paper now uses ``label-free'' and says in Section 1: ``It is not effort-free: a transformation, an answer map, and an equivalence test must be written once per domain.'' The engineering effort is quantified in Section 6.2. Terms are used consistently: gate, signal, kept, escalated, self-verdict, P(True). ``Structured tasks'' replaces ``professional tasks'' where the claim is about the benchmarks.}
@@ -174,12 +176,68 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{The repository contains the code, all per-task outputs including hosted responses, and the statistics behind every table. Release v1.0.0 is archived on Zenodo with the DOI \url{https://doi.org/10.5281/zenodo.25488834}.}
 
 \rc{Q2. Why unanimity rather than a graded rule; per-domain thresholds by risk class?}
-\ra{Appendix D shows that unanimity gave the most accurate cascade in every domain for both models. Graded rules kept far more wrong answers (for Qwen3-8B, 40\% at four of five and 53\% at three of five, against 23\%). For risk classes, Section 3.6 offers learn-then-test calibration to a target error, and Table~\ref{tab:guide} recommends escalating whole high-risk domains.}
+\ra{Supplement Section~\ref{app:thresholds} shows that unanimity gave the most accurate cascade in every domain for both models. Graded rules kept far more wrong answers (for Qwen3-8B, 40\% at four of five and 53\% at three of five, against 23\%). For risk classes, Section 3.6 offers learn-then-test calibration to a target error, and Table~\ref{tab:guide} recommends escalating whole high-risk domains.}
 
 % =====================================================================
 \section*{Novelty and impact report}
 
 \rc{The principle is established; the new elements are the catalogue of answer-mapped transformations and equivalence tests and the equal-cost comparison with repeats. The ``keeps no more errors than repeats'' statement is trivially true. Cost rests on one price point and future-dated model names.}
 \ra{We agree with this assessment and reframed the paper accordingly. The title, abstract, and contributions now present it as an empirical study whose contributions are the catalogue, the controlled equal-cost comparison (now explained by an error-dependence model and tested across temperatures and six small models), the validity and risk analyses, and the full cost account. The trivial statement is removed. For cost, Section 5.5 gives the break-even condition in closed form. A reader can therefore apply other prices, and the decision guide uses it. The hosted models are documented in Appendix B, and their stored responses are public. We could not verify the references ``Cox et al., Mapping from Meaning'', ``Raj et al.'', ``LGMT'', and ``Risk-Calibrated Prompting'' from the information given, and we would be glad to cite them given full references.}
+
+
+% =====================================================================
+\clearpage
+\section*{Second round}
+
+I thank the reviewer for a second careful report. All six required changes and the recommended items are addressed below, and one recommended experiment, an independent check of the restatements, was run. Numbers refer to the second revision; secondary tables now carry the prefix S and are in the supplementary material.
+
+\subsection*{Required changes}
+
+\rc{1 (N1). State one gate variant for all tables and reconcile Table 5's `final' row with the headline tables.}
+\ra{Every reported table now uses one gate, unanimity of five answers without the empty-result rule (Qwen3-8B 65.0\% kept, 23.1\% wrong kept; Phi-4 45.8\% and 14.3\%). The rule is labelled a sensitivity variant in Table~\ref{tab:deviations} and Table~\ref{tab:selection} (``5 of 5, empty rule (sensitivity)''), and Section~\ref{sec:validity} states its effect (wrong kept 23.1\% to 21.7\% and 14.3\% to 12.8\%) and recommends it for deployment without using it in any table.}
+
+\rc{2 (N2--N4). Reconcile learn-then-test with Table 24, the verifier slip, and the cost bases.}
+\ra{The learn-then-test paragraph now quotes Table~\ref{tab:risk2} directly (300 splits; target 10\%: kept 8.2\% and 1.1\%, test error 1.4\% and 0.3\%, violations 13\% and 3\%; target 15\%: kept 68.0\% and 44.8\%). The verifier text now gives 0.898 and 0.900, as in Table~\ref{tab:verifier}. For cost, Table~\ref{tab:cost} is the measured wall-clock account, an upper bound that includes the self-verdict calls and start-up; Table~\ref{tab:cost-scenarios} uses GPU-hours computed from measured output tokens. Both captions and the cost-scenarios paragraph now say so, and all scenarios and break-even prices use the token basis, computed from unrounded GPU-hours.}
+
+\rc{3 (N5, N9). Say `seven domains plus a code-generation domain' and shorten the abstract.}
+\ra{The abstract, introduction, contributions, external validity, and conclusion now name seven domains plus function-level code generation (442 HumanEval+ and MBPP+ problems). The abstract is cut to about 250 words and its Results part answers RQ1 to RQ5 in order.}
+
+\rc{4. Related work on IST/TSE/TOSEM/EMSE; neutral Table 1; the `offline versus online' sentence.}
+\ra{Section~\ref{sec:related} has a new paragraph, ``Reliability of LLM output in software engineering research'', citing all eleven suggested papers, each checked against its DOI record: metamorphic testing with LLM workflows, Meta-Fair, ABFS, output reliability and similarity, quality gates for agentic maintenance (IST); semantic-entropy validation of synthesized tests, hallucinations in generated code, MORTAR (TSE); the metamorphic-testing review of deep code models (TOSEM); robustness of code generation and refactoring consistency (EMSE). The cascade paragraphs now cite self-consistency cascades (Sarukkai et al.), ACAR, and decomposed-prompting abstention (Madhwal et al.), and the metamorphic-testing paragraph cites MetaQA and SQLHD. The `offline versus online' sentence is replaced: it now says that MRSQLGen, MetaQA, and SQLHD already apply relations to individual answers at run time, and that we differ in using agreement as a cascade trigger and in the equal-cost comparison with repeats. Table~\ref{tab:positioning} is rebuilt without check marks: it describes each work's design choices (models producing the signal, input variation, answer comparison, use of the signal), and the text says the columns are choices, not merits.}
+
+\rc{5 (N6, N7, N8). Pool the added-model rows of Tables 9 and 20 or flag them as first-run; provenance and exclusion in captions.}
+\ra{Table~\ref{tab:models} now reports the gate columns, $\lambda_T$, and the cascade of every added model as means over its three runs; the one-call confidences, which exist only for the first run, are marked as such, and the main models keep their main run, marked with a dagger. Qwen3-30B-A3B's row changed most (wrong kept from 18.2\% in the first run to a three-run mean of 25.7\%; cascade 0.888), and the text says its first run was the most favourable. Table~\ref{tab:dependence-oos} needs the extra repeats, which exist only for each configuration's first run; its caption now says so, and it states that Qwen3-8B at temperature 1.0 is excluded because its extra repeats covered only 832 of the 1{,}288 tasks. The caption of Table~\ref{tab:twolevel} now points to the replication package instead of notebooks.}
+
+\rc{6. Verify Table 30, the equations, and table numbering; move secondary tables to a supplement.}
+\ra{The decision guide (Table~\ref{tab:guide}) now has ragged-right columns set relative to the text width, so its cells no longer run together. Equations (1) to (4) were checked in the compiled PDF; the sentence after Eq.~(3) now starts a new sentence (``Here $m_d = 5$ \ldots''). All fonts are now outline fonts (Times, Helvetica, Courier), which removes the garbled glyphs in text extraction. The first paragraph of Section~\ref{sec:rq1} appears once. Secondary tables moved to the supplementary material: the non-saturated pool, the multiple-comparison table, the audit of the equivalence tests, the fresh tasks, and the full gate matrices and thresholds of former Appendices C and D (Tables~\ref{tab:nonsat}, \ref{tab:holm}, \ref{tab:audit}, \ref{tab:fresh}, \ref{tab:gates_other}, \ref{tab:oursminus}, \ref{tab:perdomain}, \ref{tab:thresholds}). Floats are numbered in order of appearance.}
+
+\subsection*{Recommended items}
+
+\rc{Results at a glance and boxed RQ answers.}
+\ra{Table~\ref{tab:glance} opens the Results with the answer and key numbers for each research question, and each Results subsection closes with a boxed answer.}
+
+\rc{Notation table.}
+\ra{Table~\ref{tab:notation} defines $\kappa$, $\pi$, $\rho$, $A_S$, $A_L$, $A_C$, $A_R$, $m_d$, $w_d$, the call costs, $R$, $R'$, $T$, $\lambda$, $m_T$, $m_{R'}$, and matched escalation; ``wrong kept'' is defined as $\rho$.}
+
+\rc{Theory validation: bootstrap intervals on $\lambda_T-\lambda_{R'}$ and where the rule abstains.}
+\ra{Table~\ref{tab:dependence-oos} has a new column with the 95\% bootstrap interval of $\lambda_T-\lambda_{R'}$ (2{,}000 resamples of tasks within domain). It excludes zero only for Qwen3-8B (0.21 to 3.69) and Llama-3.2-3B (0.35 to 1.01). Section~\ref{sec:rq3} now says that in the other six configurations the ordering itself is uncertain and that the rule is a screening heuristic rather than a test.}
+
+\rc{Agreement is not correctness: keep the systematic-error floor prominent.}
+\ra{The conclusion now states that about half of the kept errors (45 of 80 and 37 of 67) were identical across all five answers, a floor that no agreement gate can remove, concentrated in database querying and finance. The RQ4 boxed answer and Table~\ref{tab:glance} repeat it.}
+
+\rc{Relation validity versus model sensitivity: an independent check of the restatements.}
+\ra{\probeanswer}
+
+\rc{SE-native scope.}
+\ra{We narrowed the claim. The code paragraph (Section~\ref{sec:code}) now says that repair, test generation, and repository-level tasks remain untested and that our software-engineering evidence is limited to function-level Python; contributions and external validity say the same.}
+
+\rc{Locality: a de-identify-then-escalate comparator.}
+\ra{We did not run this comparator in this revision. The leakage paragraph reports entity enrichment of escalated tasks and states that entity counts are a proxy, not a measure of sensitivity; a de-identification comparator is listed as future work.}
+
+\rc{Person-hours for engineering a domain.}
+\ra{Effort was not logged, so Section~\ref{sec:discussion} gives code size as a proxy (11 to 21 lines of Python per text domain for the transformations, 31 lines of shared restatement prompts, about 120 for the code domain, and scorers reused for the equivalence tests) and says that most of the effort lies in checking that the relations hold.}
+
+\rc{Highlight 5.}
+\ra{It now reads ``In our data, transformations beat repeats when errors depend on presentation''.}
 
 \end{document}

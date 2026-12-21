@@ -64,7 +64,9 @@ rows = []
 for c, v in D["configs"].items():
     sp = D["within_config_split"].get(c, {})
     win = lambda t: "$T$" if t else "$R'$"  # noqa: E731
-    rows.append(f"{c} & {v['lambda_T']:.2f} & {v["lambda_R'"]:.2f} & {pc(v['m_T'])} & {pc(v["m_R'"])} & "
+    dl = v.get("dlambda_ci95")
+    dl_txt = f"[{dl[0]:.2f}, {dl[1]:.2f}]" if dl else "--"
+    rows.append(f"{c} & {v['lambda_T']:.2f} & {v["lambda_R'"]:.2f} & {dl_txt} & {pc(v['m_T'])} & {pc(v["m_R'"])} & "
                 f"{pc(v["k_R'"])} & {win(v['prop1_T_wins'])} & {win(v['prop2_T_wins'])} & "
                 f"{win(v['actual_T_wins_rank_rule'])} ({100 * v['wrong_kept_diff_rank_rule']:+.1f}) & "
                 f"{pc(sp.get('prop1', float('nan')), 0)} & {pc(sp.get('prop2', float('nan')), 0)}" + r" \\")
@@ -77,14 +79,18 @@ write("dependence", r"""
 \centering\scriptsize
 \caption{The error-dependence decision rule. $\lambda$: selectivity of the transformed pair ($T$) and of two further
 repeats ($R'$) after the first two repeats agree (Eq.~\ref{eq:selectivity}); $m$: extra escalation each pair causes;
-$k_{R'}$: error rate of the $R'$ gate's kept set. Predictions of Proposition~\ref{prop:equal} ($\lambda_T>\lambda_{R'}$)
+$k_{R'}$: error rate of the $R'$ gate's kept set; CI: bootstrap over tasks within domain (2{,}000 resamples).
+Predictions of Proposition~\ref{prop:equal} ($\lambda_T>\lambda_{R'}$)
 and Proposition~\ref{prop:matched} (Eq.~\ref{eq:matched}), and the observed winner at matched escalation under the
 gate's rank-by-agreement rule (difference in wrong answers kept, points; negative favours $T$). Split: share of 500
-random half splits in which the rule estimated on one half predicts the winner on the other half. """ + lo_txt + r"""}
+random half splits in which the rule estimated on one half predicts the winner on the other half. """ + lo_txt + r"""
+The extra repeats exist only for the first run of each configuration, so every row uses that run (for the added models
+it differs from the three-run means of Table~\ref{tab:models}). Qwen3-8B at temperature 1.0 is excluded: its extra
+repeats covered only 832 of the 1{,}288 tasks within the time limit.}
 \label{tab:dependence-oos}
-\begin{tabular}{@{}lrrrrrccccc@{}}
+\begin{tabular}{@{}lrrcrrrccccc@{}}
 \toprule
-Configuration & $\lambda_T$ & $\lambda_{R'}$ & $m_T$ & $m_{R'}$ & $k_{R'}$ & Prop.~1 & Prop.~2 & Observed & Split P1 & Split P2\\
+Configuration & $\lambda_T$ & $\lambda_{R'}$ & 95\% CI of $\lambda_T-\lambda_{R'}$ & $m_T$ & $m_{R'}$ & $k_{R'}$ & Prop.~1 & Prop.~2 & Observed & Split P1 & Split P2\\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -144,7 +150,7 @@ write("twolevel", r"""
 \caption{Run-to-run variation and two-level bootstrap intervals (outer: tasks resampled within domain; inner: one run
 drawn per task; $B=2{,}000$). Mean $\pm$ SD over runs; intervals in points. Last two columns: cascade accuracy of the
 gate minus the equal-cost three-answer gates (two repeats; two transformed versions) at matched escalation with Claude
-Opus 5.5. Every small model has three runs; runs 2 and 3 of Qwen3-8B and the added models come from notebooks 11 and 13--15.}
+Opus 5.5. Every small model has three runs; runs 2 and 3 of every model are in the replication package.}
 \label{tab:twolevel}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -280,7 +286,7 @@ hosted-only input tokens that the cascade sends (hosted only: """ + f"{tok['Qwen
 input tokens per 1{,}000 tasks; Qwen3-8B cascade """ + f"{tok['Qwen3-8B']['cascade_tokens_per_1000'] / 1000:.0f}k" + r""",
 Phi-4 cascade """ + f"{tok['Phi-4']['cascade_tokens_per_1000'] / 1000:.0f}k" + r""")."""
       + (r" Sensitive: share of the per-domain rubric entities sent; All row: enrichment ratio (share of entities sent over share of tasks sent) with a bootstrap 95\% CI." if L["entities_available"]
-         else r" Sensitive-entity counts are added from notebook 22.") + r"""}
+         else r" Sensitive-entity counts are not available for this run.") + r"""}
 \label{tab:leakage}
 \begin{tabular}{@{}l|rr""" + ent_cols + "|rr" + ent_cols + r"""@{}}
 \toprule

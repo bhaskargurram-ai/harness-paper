@@ -2,23 +2,27 @@
 \centering\scriptsize
 \caption{The error-dependence decision rule. $\lambda$: selectivity of the transformed pair ($T$) and of two further
 repeats ($R'$) after the first two repeats agree (Eq.~\ref{eq:selectivity}); $m$: extra escalation each pair causes;
-$k_{R'}$: error rate of the $R'$ gate's kept set. Predictions of Proposition~\ref{prop:equal} ($\lambda_T>\lambda_{R'}$)
+$k_{R'}$: error rate of the $R'$ gate's kept set; CI: bootstrap over tasks within domain (2{,}000 resamples).
+Predictions of Proposition~\ref{prop:equal} ($\lambda_T>\lambda_{R'}$)
 and Proposition~\ref{prop:matched} (Eq.~\ref{eq:matched}), and the observed winner at matched escalation under the
 gate's rank-by-agreement rule (difference in wrong answers kept, points; negative favours $T$). Split: share of 500
-random half splits in which the rule estimated on one half predicts the winner on the other half. Leave one configuration out: 7 of 8 correct, 95\% CI [47, 100].}
+random half splits in which the rule estimated on one half predicts the winner on the other half. Leave one configuration out: 7 of 8 correct, 95\% CI [47, 100].
+The extra repeats exist only for the first run of each configuration, so every row uses that run (for the added models
+it differs from the three-run means of Table~\ref{tab:models}). Qwen3-8B at temperature 1.0 is excluded: its extra
+repeats covered only 832 of the 1{,}288 tasks within the time limit.}
 \label{tab:dependence-oos}
-\begin{tabular}{@{}lrrrrrccccc@{}}
+\begin{tabular}{@{}lrrcrrrccccc@{}}
 \toprule
-Configuration & $\lambda_T$ & $\lambda_{R'}$ & $m_T$ & $m_{R'}$ & $k_{R'}$ & Prop.~1 & Prop.~2 & Observed & Split P1 & Split P2\\
+Configuration & $\lambda_T$ & $\lambda_{R'}$ & 95\% CI of $\lambda_T-\lambda_{R'}$ & $m_T$ & $m_{R'}$ & $k_{R'}$ & Prop.~1 & Prop.~2 & Observed & Split P1 & Split P2\\
 \midrule
-Qwen3-8B (T=0.6) & 4.98 & 3.07 & 9.8 & 6.2 & 12.5 & $T$ & $T$ & $T$ (-7.0) & 98 & 100 \\
-Phi-4 (T=1.0) & 2.34 & 2.95 & 12.1 & 8.8 & 11.7 & $R'$ & $T$ & $T$ (-0.4) & 22 & 29 \\
-Phi-4 (T=0.6) & 3.78 & 3.50 & 12.0 & 8.4 & 13.1 & $T$ & $T$ & $T$ (-3.5) & 70 & 100 \\
-Phi-4 (T=0.3) & 3.00 & 2.26 & 13.4 & 8.0 & 15.8 & $T$ & $T$ & $T$ (-5.1) & 92 & 100 \\
-Llama-3.2-3B & 1.36 & 0.68 & 17.3 & 7.2 & 67.0 & $T$ & $T$ & $T$ (-2.1) & 100 & 100 \\
-Llama-3.1-8B & 2.24 & 1.97 & 14.8 & 9.4 & 25.3 & $T$ & $T$ & $T$ (-2.8) & 74 & 100 \\
-Gemma-3-12B & 3.32 & 2.61 & 12.8 & 8.3 & 14.0 & $T$ & $T$ & $T$ (-3.7) & 89 & 100 \\
-Qwen3-30B-A3B & 3.80 & 3.69 & 9.3 & 10.6 & 6.9 & $T$ & $R'$ & $T$ (-0.3) & 12 & 20 \\
+Qwen3-8B (T=0.6) & 4.98 & 3.07 & [0.21, 3.69] & 9.8 & 6.2 & 12.5 & $T$ & $T$ & $T$ (-7.0) & 98 & 100 \\
+Phi-4 (T=1.0) & 2.34 & 2.95 & [-1.75, 0.36] & 12.1 & 8.8 & 11.7 & $R'$ & $T$ & $T$ (-0.4) & 22 & 29 \\
+Phi-4 (T=0.6) & 3.78 & 3.50 & [-1.05, 1.43] & 12.0 & 8.4 & 13.1 & $T$ & $T$ & $T$ (-3.5) & 70 & 100 \\
+Phi-4 (T=0.3) & 3.00 & 2.26 & [-0.24, 1.64] & 13.4 & 8.0 & 15.8 & $T$ & $T$ & $T$ (-5.1) & 92 & 100 \\
+Llama-3.2-3B & 1.36 & 0.68 & [0.35, 1.00] & 17.3 & 7.2 & 67.0 & $T$ & $T$ & $T$ (-2.1) & 100 & 100 \\
+Llama-3.1-8B & 2.24 & 1.97 & [-0.46, 0.98] & 14.8 & 9.4 & 25.3 & $T$ & $T$ & $T$ (-2.8) & 74 & 100 \\
+Gemma-3-12B & 3.32 & 2.61 & [-0.46, 1.80] & 12.8 & 8.3 & 14.0 & $T$ & $T$ & $T$ (-3.7) & 89 & 100 \\
+Qwen3-30B-A3B & 3.80 & 3.69 & [-1.33, 1.67] & 9.3 & 10.6 & 6.9 & $T$ & $R'$ & $T$ (-0.3) & 12 & 20 \\
 \bottomrule
 \end{tabular}
 \end{table*}

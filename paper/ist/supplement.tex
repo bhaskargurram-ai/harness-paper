@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xr}
+\externaldocument{main}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\let\inputtab\@@input\makeatother
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supplementary material\\[4pt]\large Metamorphic agreement as a label-free gate for small-to-large language model cascades: an empirical study}
+\author{Bhaskar Gurram}
+\date{}
+\begin{document}
+\maketitle
+
+This supplement holds secondary tables. Section, table, and equation numbers without the prefix S refer to the main article. All numbers are produced by the scripts in the replication package.
+
+\section{Secondary analyses of the main results}\label{sup:secondary}
+
+Table~\ref{tab:nonsat} restricts the headline metrics to the four domains that are not near saturation for the strongest hosted model (Section~\ref{sec:rq1}). Table~\ref{tab:holm} lists all 66 gate comparisons with Holm- and Benjamini--Hochberg-adjusted $p$-values (Section~\ref{sec:rq2}). Table~\ref{tab:audit} is the audit of the equivalence tests and Table~\ref{tab:fresh} gives the results on the freshly generated scheduling tasks (Section~\ref{sec:validity}).
+
+\inputtab tables/r2_nonsat.tex
+
+\inputtab tables/r2_holm.tex
+
+\begin{table}[t]
+\caption{Audit of the equivalence tests over all pairs of base and additional answers. False agreement: share of agreeing pairs in which exactly one answer is correct. False disagreement: share of pairs of correct answers judged different}
+\label{tab:audit}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Domain & Pairs & False agree & False disagree & Pairs & False agree & False disagree \\
+\midrule
+\inputtab tables/audit.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{The gate on 200 newly generated scheduling tasks (fresh) against the 200 held-out NATURAL PLAN tasks. Percentages; Wrong kept is of wrong base answers}
+\label{tab:fresh}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Small model & Tasks & Alone & Kept & Kept acc. & Wrong kept & AUROC \\
+\midrule
+\inputtab tables/runs_fresh.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Full comparison of gates}\label{app:matrix}
+
+\begin{table}[h]
+\caption{Gates at matched escalation with Claude Haiku 5.5 (top) and GPT-6.1 Sol (bottom); columns as in Table~\ref{tab:gates}}
+\label{tab:gates_other}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Gate & Calls & AUROC & Wrong kept & Cascade & AUROC & Wrong kept & Cascade \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Claude Haiku 5.5}} \\
+\inputtab tables/gates_haiku.tex 
+\midrule
+\multicolumn{8}{@{}l}{\emph{GPT-6.1 Sol}} \\
+\inputtab tables/gates_gpt.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Paired 95\% bootstrap intervals, in points, of cascade accuracy with our gate minus cascade accuracy with each label-free gate, at matched escalation, for every pair of models}
+\label{tab:oursminus}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Gate & Haiku 5.5 & GPT-6.1 Sol & Opus 5.5 & Haiku 5.5 & GPT-6.1 Sol & Opus 5.5 \\
+\midrule
+\inputtab tables/ours_minus.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Cascade accuracy by domain for every pair of models, with 95\% bootstrap intervals for the cascade and for its difference from the strong model, in points. Exploratory; not corrected for multiplicity}
+\label{tab:perdomain}
+\scriptsize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Phi-4} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Strong model & Domain & Strong & Cascade & Difference & Cascade & Difference \\
+\midrule
+\inputtab tables/per_domain.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Agreement thresholds by domain}\label{app:thresholds}
+
+\begin{table}[h]
+\caption{Partial-agreement thresholds by domain with Claude Opus 5.5: share of tasks kept (\%), share of wrong answers kept (\%), and cascade accuracy, for at least three, four, or five of five answers agreeing}
+\label{tab:thresholds}
+\scriptsize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Domain & Small model & $\ge 3$ of 5 & $\ge 4$ of 5 & 5 of 5 & Strong alone \\
+\midrule
+\inputtab tables/thresholds.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{document}
