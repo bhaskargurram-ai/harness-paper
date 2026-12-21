@@ -83,6 +83,10 @@ def to_python(nb_name):
         title = src.splitlines()[0] if src else ""
         if "Setup (run every session)" in title or "Zip this notebook" in title or "Progress of every" in title:
             continue
+        # CELL_FILTER keeps only the job cells whose title contains it (to split one notebook over two pods)
+        cf = os.environ.get("CELL_FILTER")
+        if cf and ("cap " in title) and cf not in title:
+            continue
         lines = []
         for line in src.splitlines():
             if line.strip().startswith("from IPython.display import"):
