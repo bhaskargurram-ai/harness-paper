@@ -8,15 +8,5 @@
    "15_gpu_qwen30b_runs"
   ],
   "launched": "2026-12-21 05:58:50"
- },
- "rv-llama8b-topup": {
-  "id": "pear3ovkwlhjew",
-  "gpu": "NVIDIA L40S",
-  "cost_per_hr": 1.09,
-  "host": "pear3ovkwlhjew-8000.proxy.runpod.net",
-  "notebooks": [
-   "13_gpu_llama_runs"
-  ],
-  "launched": "2026-12-21 12:12:11"
  }
 }

@@ -5,7 +5,7 @@ repeats ($R'$) after the first two repeats agree (Eq.~\ref{eq:selectivity}); $m$
 $k_{R'}$: error rate of the $R'$ gate's kept set. Predictions of Proposition~\ref{prop:equal} ($\lambda_T>\lambda_{R'}$)
 and Proposition~\ref{prop:matched} (Eq.~\ref{eq:matched}), and the observed winner at matched escalation under the
 gate's rank-by-agreement rule (difference in wrong answers kept, points; negative favours $T$). Split: share of 500
-random half splits in which the rule estimated on one half predicts the winner on the other half. Leave-one-configuration-out needs four repeats for at least three configurations (runs 11--15 add them); it is reported when those runs are in.}
+random half splits in which the rule estimated on one half predicts the winner on the other half. Leave one configuration out: 6 of 7 correct, 95\% CI [42, 100].}
 \label{tab:dependence-oos}
 \begin{tabular}{@{}lrrrrrccccc@{}}
 \toprule
@@ -13,6 +13,11 @@ Configuration & $\lambda_T$ & $\lambda_{R'}$ & $m_T$ & $m_{R'}$ & $k_{R'}$ & Pro
 \midrule
 Qwen3-8B (T=0.6) & 4.98 & 3.07 & 9.8 & 6.2 & 12.5 & $T$ & $T$ & $T$ (-7.0) & 98 & 100 \\
 Phi-4 (T=1.0) & 2.34 & 2.95 & 12.1 & 8.8 & 11.7 & $R'$ & $T$ & $T$ (-0.4) & 22 & 29 \\
+Phi-4 (T=0.6) & 3.78 & 3.50 & 12.0 & 8.4 & 13.1 & $T$ & $T$ & $T$ (-3.5) & 70 & 100 \\
+Phi-4 (T=0.3) & 3.00 & 2.26 & 13.4 & 8.0 & 15.8 & $T$ & $T$ & $T$ (-5.1) & 92 & 100 \\
+Llama-3.2-3B & 1.36 & 0.68 & 17.3 & 7.2 & 67.0 & $T$ & $T$ & $T$ (-2.1) & 100 & 100 \\
+Llama-3.1-8B & 2.24 & 1.97 & 14.8 & 9.4 & 25.3 & $T$ & $T$ & $T$ (-2.8) & 74 & 100 \\
+Gemma-3-12B & 3.32 & 2.61 & 12.8 & 8.3 & 14.0 & $T$ & $T$ & $T$ (-3.7) & 89 & 100 \\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -25,7 +25,9 @@ from stats_common import (DOMAINS, STRONG, EXTRA, agree, auroc, boot, empty, fra
 
 RUNS = Path(os.environ.get("RUNS_DIR", ROOT / "data/runs"))
 MAIN = {"Qwen3-8B": "data/more_qwen3_8b", "Phi-4": "data/more_phi4"}
-SEEDS = {"Qwen3-8B": ["qwen_seed2"], "Phi-4": ["phi_seed2", "phi_seed3"]}
+SEEDS = {"Qwen3-8B": ["qwen_seed2", "qwen_seed3"], "Phi-4": ["phi_seed2", "phi_seed3"],
+         "Llama-3.2-3B": ["llama3b_seed2", "llama3b_seed3"], "Llama-3.1-8B": ["llama8b_seed2", "llama8b_seed3"],
+         "Gemma-3-12B": ["gemma12b_seed2", "gemma12b_seed3"], "Qwen3-30B-A3B": ["qwen30b_seed2", "qwen30b_seed3"]}
 TEMPS = {"Phi-4": {"0.3": "phi_t03", "0.6": "phi_t06", "1.0 (default)": "MAIN"},
          "Qwen3-8B": {"0.6 (default)": "MAIN", "1.0": "qwen_t10"}}
 NEW = {"Llama-3.2-3B": "llama3b", "Llama-3.1-8B": "llama8b", "Gemma-3-12B": "gemma12b",
@@ -152,7 +154,8 @@ S = {}
 # A. seeds
 S["seeds"] = {}
 for m, names in SEEDS.items():
-    runs = [("main", heldout(MAIN[m]))] + [(nm, heldout(RUNS / nm)) for nm in names]
+    first = MAIN[m] if m in MAIN else RUNS / NEW[m]
+    runs = [("main", heldout(first))] + [(nm, heldout(RUNS / nm)) for nm in names]
     runs = [(nm, r) for nm, r in runs if r]
     if len(runs) < 2:
         continue
