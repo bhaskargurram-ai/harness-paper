@@ -38,6 +38,8 @@ PODS = {
     "rv-dev": (["16_gpu_dev_split"], A100),
     "rv-api": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier", "22_cpu_leakage_entities"],
                ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
+    # GPT-6.1 answers for notebook 20 (the Claude answers are seeded from data/review_runs/rv-gpt)
+    "rv-gpt": (["20_api_hosted_fresh_and_code"], ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
     # API notebooks alone (notebook 22 already finished on rv-api)
     "rv-api2": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier"],
                ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
@@ -76,6 +78,7 @@ def launch(names):
         if name in state:
             print(name, "already launched:", state[name]["id"]); continue
         notebooks, gpus = PODS[name]
+        env_pod = env + [{"key": "POD_NAME", "value": name}]
         start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q) "
                  f"&& cd harness-paper && python scripts/runpod_runner.py {' '.join(notebooks)} "
                  f"> /workspace/runner.log 2>&1; sleep infinity'")
@@ -86,7 +89,7 @@ def launch(names):
                              { id machine { gpuDisplayName } costPerHr } }""",
                           {"i": {"cloudType": "ALL", "gpuCount": 1, "gpuTypeId": gpu, "name": name,
                                  "imageName": IMAGE, "containerDiskInGb": 60, "volumeInGb": 150,
-                                 "volumeMountPath": "/workspace", "ports": "8000/http", "env": env,
+                                 "volumeMountPath": "/workspace", "ports": "8000/http", "env": env_pod,
                                  "dockerArgs": start}})["podFindAndDeployOnDemand"]
                 state[name] = {"id": pod["id"], "gpu": gpu, "cost_per_hr": pod.get("costPerHr"),
                                "host": f"{pod['id']}-8000.proxy.runpod.net", "notebooks": notebooks,

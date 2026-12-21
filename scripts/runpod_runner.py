@@ -55,6 +55,10 @@ def setup(notebooks):
     sh(f"pip install -q {pkgs}", cwd=ROOT, check=True)
     if any(n.startswith("22") for n in notebooks):
         sh("pip install -q presidio-analyzer spacy && python -m spacy download en_core_web_lg", check=True)
+    # results from an earlier pod, committed under data/review_runs/<pod>/review_runs, so finished items are skipped
+    seed = f"{ROOT}/data/review_runs/{os.environ.get('POD_NAME', '')}/review_runs"
+    if os.environ.get("POD_NAME") and os.path.isdir(seed):
+        shutil.copytree(seed, RES, dirs_exist_ok=True)
     os.environ["DH_CACHE"] = f"{BASE}/cache"
     os.environ["BIRD_DIR"] = bird = f"{BASE}/bird_minidev"
     if not os.path.exists(bird + "/mini_dev_sqlite.json"):
