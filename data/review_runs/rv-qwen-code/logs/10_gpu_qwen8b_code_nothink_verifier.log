@@ -1,0 +1,22 @@
+=== 10_gpu_qwen8b_code_nothink_verifier: # @title GPU check: stop if the memory is below what this notebook needs
+NVIDIA A100 80GB PCIe, 81920 MiB
+=== 10_gpu_qwen8b_code_nothink_verifier: # @title vLLM server helper and job runner
+=== 10_gpu_qwen8b_code_nothink_verifier: # @title R6b: code domain, Qwen3-8B (base, 4 repeats, 2 transformed, self-tests, self-verdict, P(True)); cap 150 min
+  400/442 items, 3769s
+  420/442 items, 3957s
+  440/442 items, 4339s
+serving Qwen/Qwen3-8B
+05:21 start code_qwen
+06:33 done code_qwen 442 rows, 73 min
+=== 10_gpu_qwen8b_code_nothink_verifier: # @title R7d: Qwen3-8B without reasoning, five answers per task, held-out and fresh tasks; cap 60 min
+  1440/1488 items, 1519s
+  1460/1488 items, 1572s
+  1480/1488 items, 1624s
+06:33 start qwen_nothink
+07:01 done qwen_nothink 1488 rows, 28 min
+=== 10_gpu_qwen8b_code_nothink_verifier: # @title R7b (local): Qwen3-8B's verdict on Phi-4's stored base answers; cap 60 min
+  1240/1288 items, 2368s
+  1260/1288 items, 2409s
+  1280/1288 items, 2461s
+07:01 start verify_phi_by_qwen
+07:45 done verify_phi_by_qwen 1288 rows, 43 min

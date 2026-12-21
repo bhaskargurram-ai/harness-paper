@@ -1,0 +1,96 @@
+Generating train split:   0%|          | 0/10178 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 10178/10178 [00:00<00:00, 103513.84 examples/s]
+Generating test split:   0%|          | 0/1273 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1273/1273 [00:00<00:00, 133167.45 examples/s]
+medicine: 0 done, 200 to run
+Generating train split:   0%|          | 0/198 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 198/198 [00:00<00:00, 5752.47 examples/s]
+science: 0 done, 98 to run
+sql: 0 done, 200 to run
+finance: 0 done, 200 to run
+planning: 0 done, 200 to run
+Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 51896.86 examples/s]
+math: 0 done, 200 to run
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1265.10 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 47093.59 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1645.60 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 51283.11 examples/s]
+Generating train split:   0%|          | 0/4 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4/4 [00:00<00:00, 487.78 examples/s]
+Generating test split:   0%|          | 0/50 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 50/50 [00:00<00:00, 28301.65 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1522.77 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 48198.73 examples/s]
+Generating train split:   0%|          | 0/6 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 6/6 [00:00<00:00, 976.67 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 21028.57 examples/s]
+law: 0 done, 190 to run
+fresh: 0 done, 200 to run
+  20/1488 items, 24s
+  40/1488 items, 42s
+  60/1488 items, 61s
+  80/1488 items, 79s
+  100/1488 items, 98s
+  120/1488 items, 115s
+  140/1488 items, 132s
+  160/1488 items, 147s
+  180/1488 items, 164s
+  200/1488 items, 187s
+  220/1488 items, 204s
+  240/1488 items, 222s
+  260/1488 items, 236s
+  280/1488 items, 255s
+  300/1488 items, 271s
+  320/1488 items, 290s
+  340/1488 items, 308s
+  360/1488 items, 326s
+  380/1488 items, 344s
+  400/1488 items, 359s
+  420/1488 items, 374s
+  440/1488 items, 393s
+  460/1488 items, 410s
+  480/1488 items, 430s
+  500/1488 items, 447s
+  520/1488 items, 463s
+  540/1488 items, 486s
+  560/1488 items, 504s
+  580/1488 items, 524s
+  600/1488 items, 542s
+  620/1488 items, 558s
+  640/1488 items, 580s
+  660/1488 items, 598s
+  680/1488 items, 616s
+  700/1488 items, 632s
+  720/1488 items, 652s
+  740/1488 items, 668s
+  760/1488 items, 679s
+  780/1488 items, 697s
+  800/1488 items, 710s
+  820/1488 items, 723s
+  840/1488 items, 736s
+  860/1488 items, 749s
+  880/1488 items, 767s
+  900/1488 items, 778s
+  920/1488 items, 792s
+  940/1488 items, 808s
+  960/1488 items, 828s
+  980/1488 items, 844s
+  1000/1488 items, 859s
+  1020/1488 items, 874s
+  1040/1488 items, 887s
+  1060/1488 items, 901s
+  1080/1488 items, 917s
+  1100/1488 items, 932s
+  1120/1488 items, 945s
+  1140/1488 items, 960s
+  1160/1488 items, 980s
+  1180/1488 items, 992s
+  1200/1488 items, 1010s
+  1220/1488 items, 1024s
+  1240/1488 items, 1040s
+  1260/1488 items, 1060s
+  1280/1488 items, 1086s
+  1300/1488 items, 1145s
+  1320/1488 items, 1208s
+  1340/1488 items, 1263s
+  1360/1488 items, 1309s
+  1380/1488 items, 1354s
+  1400/1488 items, 1410s
+  1420/1488 items, 1466s
+  1440/1488 items, 1519s
+  1460/1488 items, 1572s
+  1480/1488 items, 1624s

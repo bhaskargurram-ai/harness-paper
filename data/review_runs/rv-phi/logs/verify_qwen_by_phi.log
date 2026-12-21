@@ -1,0 +1,86 @@
+Generating train split:   0%|          | 0/10178 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 10178/10178 [00:00<00:00, 111492.31 examples/s]
+Generating test split:   0%|          | 0/1273 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1273/1273 [00:00<00:00, 150188.43 examples/s]
+medicine: 0 done, 200 to run
+Generating train split:   0%|          | 0/198 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 198/198 [00:00<00:00, 6539.72 examples/s]
+science: 0 done, 98 to run
+sql: 0 done, 200 to run
+finance: 0 done, 200 to run
+planning: 0 done, 200 to run
+Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 74267.02 examples/s]
+math: 0 done, 200 to run
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 856.02 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 26769.16 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1046.12 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 26042.97 examples/s]
+Generating train split:   0%|          | 0/4 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4/4 [00:00<00:00, 302.74 examples/s]
+Generating test split:   0%|          | 0/50 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 50/50 [00:00<00:00, 10149.80 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1149.25 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 23503.74 examples/s]
+Generating train split:   0%|          | 0/6 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 6/6 [00:00<00:00, 1461.60 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 29215.60 examples/s]
+law: 0 done, 190 to run
+extend: 1288 stored items
+  20/1288 items, 28s
+  40/1288 items, 47s
+  60/1288 items, 72s
+  80/1288 items, 96s
+  100/1288 items, 116s
+  120/1288 items, 142s
+  140/1288 items, 163s
+  160/1288 items, 184s
+  180/1288 items, 202s
+  200/1288 items, 226s
+  220/1288 items, 250s
+  240/1288 items, 269s
+  260/1288 items, 292s
+  280/1288 items, 313s
+  300/1288 items, 333s
+  320/1288 items, 356s
+  340/1288 items, 375s
+  360/1288 items, 395s
+  380/1288 items, 415s
+  400/1288 items, 432s
+  420/1288 items, 452s
+  440/1288 items, 471s
+  460/1288 items, 490s
+  480/1288 items, 509s
+  500/1288 items, 530s
+  520/1288 items, 549s
+  540/1288 items, 570s
+  560/1288 items, 600s
+  580/1288 items, 619s
+  600/1288 items, 639s
+  620/1288 items, 658s
+  640/1288 items, 677s
+  660/1288 items, 700s
+  680/1288 items, 718s
+  700/1288 items, 740s
+  720/1288 items, 762s
+  740/1288 items, 784s
+  760/1288 items, 804s
+  780/1288 items, 826s
+  800/1288 items, 845s
+  820/1288 items, 863s
+  840/1288 items, 885s
+  860/1288 items, 904s
+  880/1288 items, 925s
+  900/1288 items, 948s
+  920/1288 items, 969s
+  940/1288 items, 991s
+  960/1288 items, 1011s
+  980/1288 items, 1033s
+  1000/1288 items, 1054s
+  1020/1288 items, 1075s
+  1040/1288 items, 1094s
+  1060/1288 items, 1115s
+  1080/1288 items, 1136s
+  1100/1288 items, 1157s
+  1120/1288 items, 1182s
+  1140/1288 items, 1204s
+  1160/1288 items, 1224s
+  1180/1288 items, 1241s
+  1200/1288 items, 1264s
+  1220/1288 items, 1282s
+  1240/1288 items, 1301s
+  1260/1288 items, 1324s
+  1280/1288 items, 1346s

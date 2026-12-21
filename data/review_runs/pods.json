@@ -1,0 +1,32 @@
+{
+ "rv-qwen30b": {
+  "id": "f00a9hp2k974rh",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "cost_per_hr": 2.09,
+  "host": "f00a9hp2k974rh-8000.proxy.runpod.net",
+  "notebooks": [
+   "15_gpu_qwen30b_runs"
+  ],
+  "launched": "2026-12-21 05:58:50"
+ },
+ "rv-llama8b-topup": {
+  "id": "pear3ovkwlhjew",
+  "gpu": "NVIDIA L40S",
+  "cost_per_hr": 1.09,
+  "host": "pear3ovkwlhjew-8000.proxy.runpod.net",
+  "notebooks": [
+   "13_gpu_llama_runs"
+  ],
+  "launched": "2026-12-21 12:12:11"
+ },
+ "rv-devphi": {
+  "id": "t59zu8z10xl66k",
+  "gpu": "NVIDIA L40S",
+  "cost_per_hr": 1.09,
+  "host": "t59zu8z10xl66k-8000.proxy.runpod.net",
+  "notebooks": [
+   "16_gpu_dev_split"
+  ],
+  "launched": "2026-12-21 12:13:27"
+ }
+}

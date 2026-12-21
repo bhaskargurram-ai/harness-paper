@@ -1,0 +1,27 @@
+=== 12_gpu_phi4_code_verifier_temps: # @title GPU check: stop if the memory is below what this notebook needs
+NVIDIA L40S, 46068 MiB
+=== 12_gpu_phi4_code_verifier_temps: # @title vLLM server helper and job runner
+=== 12_gpu_phi4_code_verifier_temps: # @title R6b: code domain, Phi-4; cap 90 min
+  400/442 items, 1250s
+  420/442 items, 1274s
+  440/442 items, 1296s
+serving microsoft/phi-4
+05:19 start code_phi
+05:40 done code_phi 442 rows, 22 min
+=== 12_gpu_phi4_code_verifier_temps: # @title R7b (local): Phi-4's verdict on Qwen3-8B's stored base answers; cap 45 min
+  1240/1288 items, 1301s
+  1260/1288 items, 1324s
+  1280/1288 items, 1346s
+05:40 start verify_qwen_by_phi
+06:03 done verify_qwen_by_phi 1288 rows, 23 min
+=== 12_gpu_phi4_code_verifier_temps: # @title R2: two more repeats for the temperature 0.3 and 0.6 runs; cap 40 min each
+  1240/1288 items, 1455s
+  1260/1288 items, 1484s
+  1280/1288 items, 1512s
+  1240/1288 items, 1479s
+  1260/1288 items, 1502s
+  1280/1288 items, 1536s
+06:03 start phi_t03_more
+06:30 done phi_t03_more 1288 rows, 27 min
+06:30 start phi_t06_more
+06:56 done phi_t06_more 1288 rows, 26 min

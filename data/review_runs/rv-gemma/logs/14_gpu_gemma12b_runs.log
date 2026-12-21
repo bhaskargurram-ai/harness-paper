@@ -1,0 +1,21 @@
+=== 14_gpu_gemma12b_runs: # @title GPU check: stop if the memory is below what this notebook needs
+NVIDIA RTX 6000 Ada Generation, 49140 MiB
+=== 14_gpu_gemma12b_runs: # @title vLLM server helper and job runner
+=== 14_gpu_gemma12b_runs: # @title R5b: gemma12b runs 2 and 3 (five answers per task); cap 100 min each
+  1440/1488 items, 3208s
+  1460/1488 items, 3332s
+  1480/1488 items, 3449s
+  1440/1488 items, 3190s
+  1460/1488 items, 3312s
+  1480/1488 items, 3448s
+serving google/gemma-3-12b-it
+05:22 start gemma12b_seed2
+06:21 done gemma12b_seed2 1488 rows, 59 min
+06:21 start gemma12b_seed3
+07:19 done gemma12b_seed3 1488 rows, 58 min
+=== 14_gpu_gemma12b_runs: # @title R2: two more repeats on gemma12b's first run (for its repeat selectivity); cap 50 min
+  1240/1288 items, 1399s
+  1260/1288 items, 1428s
+  1280/1288 items, 1460s
+07:19 start gemma12b_more
+07:44 done gemma12b_more 1288 rows, 25 min

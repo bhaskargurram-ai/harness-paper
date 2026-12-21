@@ -1,0 +1,73 @@
+=== 16_gpu_dev_split: # @title GPU check: stop if the memory is below what this notebook needs
+NVIDIA A100 80GB PCIe, 81920 MiB
+=== 16_gpu_dev_split: # @title vLLM server helper and job runner
+=== 16_gpu_dev_split: # @title R3: Qwen3-8B on the development split (five answers per task); cap 150 min
+  660/700 items, 4878s
+  680/700 items, 4987s
+  700/700 items, 5170s
+serving Qwen/Qwen3-8B
+05:19 start dev_qwen
+06:45 done dev_qwen 700 rows, 86 min
+=== 16_gpu_dev_split: # @title R3: Phi-4 on the development split (five answers per task); cap 45 min
+  File "/usr/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1514, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/lib/python3.11/dist-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/usr/local/lib/python3.11/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+    async with build_async_engine_client(
+  File "/usr/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 60, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+    async_llm = AsyncLLM.from_vllm_config(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/v1/engine/async_llm.py", line 265, in from_vllm_config
+    return cls(
+           ^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/v1/engine/async_llm.py", line 194, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/v1/engine/core_client.py", line 183, in make_async_mp_client
+    return AsyncMPClient(
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/vllm/v1/engine/core_client.py", line 1195, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/dist-packages/vllm/v1/engine/core_client.py", line 729, in __init__
+    with launch_core_engines(
+  File "/usr/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/usr/local/lib/python3.11/dist-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines
+    wait_for_engine_startup(
+  File "/usr/local/lib/python3.11/dist-packages/vllm/v1/engine/utils.py", line 1477, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+
+Traceback (most recent call last):
+  File "/tmp/16_gpu_dev_split.py", line 65, in <module>
+    job("dev_phi", "microsoft/phi-4", 16384, 4000, 45, "--mode gate", domains="medicine science sql finance planning math law", lo=0, hi=100)
+  File "/tmp/16_gpu_dev_split.py", line 42, in job
+    serve(model, ctx)
+  File "/tmp/16_gpu_dev_split.py", line 36, in serve
+    print(open(log.name).read()[-3000:]); raise RuntimeError("vLLM did not start")
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: vLLM did not start
+=== 16_gpu_dev_split: # @title GPU check: stop if the memory is below what this notebook needs
+NVIDIA A100 80GB PCIe, 81920 MiB
+=== 16_gpu_dev_split: # @title vLLM server helper and job runner
+=== 16_gpu_dev_split: # @title R3: Qwen3-8B on the development split (five answers per task); cap 150 min

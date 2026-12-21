@@ -1,0 +1,21 @@
+=== 13_gpu_llama_runs: # @title GPU check: stop if the memory is below what this notebook needs
+NVIDIA A40, 46068 MiB
+=== 13_gpu_llama_runs: # @title vLLM server helper and job runner
+=== 13_gpu_llama_runs: # @title R5b: llama3b runs 2 and 3 (five answers per task); cap 50 min each
+  1440/1488 items, 2101s
+  1460/1488 items, 2167s
+  1480/1488 items, 2220s
+  1440/1488 items, 2091s
+  1460/1488 items, 2143s
+  1480/1488 items, 2212s
+serving meta-llama/Llama-3.2-3B-Instruct
+06:22 start llama3b_seed2
+07:01 done llama3b_seed2 1488 rows, 38 min
+07:01 start llama3b_seed3
+07:38 done llama3b_seed3 1488 rows, 38 min
+=== 13_gpu_llama_runs: # @title R2: two more repeats on llama3b's first run (for its repeat selectivity); cap 25 min
+  1240/1288 items, 872s
+  1260/1288 items, 889s
+  1280/1288 items, 922s
+07:38 start llama3b_more
+07:55 done llama3b_more 1288 rows, 16 min

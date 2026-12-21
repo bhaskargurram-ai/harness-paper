@@ -1,0 +1,15 @@
+{
+ "stage": "finished",
+ "notebooks": [
+  "11_gpu_qwen8b_third_run"
+ ],
+ "done": true,
+ "updated": "2026-12-21 10:04:45",
+ "rows": {
+  "qwen_seed3/": 1488,
+  "qwen_t10_more/": 832
+ },
+ "returncodes": {
+  "11_gpu_qwen8b_third_run": 0
+ }
+}
