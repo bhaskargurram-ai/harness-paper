@@ -50,7 +50,7 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Done (Sections 3.6 and 5.4, Table~\ref{tab:risk}, abstract). See R1.3.}
 
 \rc{6. Document hosted model identifiers, dates, prices, prompts, templates; archive artifacts with a DOI; disclose the post-hoc parsing change's effect.}
-\ra{Appendix A gives every prompt and template verbatim, and Appendix B the hosted models' API identifiers, interfaces, reasoning settings, output limits, prices, call month, token use, durations, and total cost. The repository archives every hosted response with its token counts, cost, and duration. Table~\ref{tab:fence} shows the parsing change before and after. The change made the gate slightly more lenient, which works against it. A versioned release will be archived on Zenodo with a DOI before publication; the DOI will be added to the data availability statement.}
+\ra{Appendix A gives every prompt and template verbatim, and Appendix B the hosted models' API identifiers, interfaces, reasoning settings, output limits, prices, call month, token use, durations, and total cost. The repository archives every hosted response with its token counts, cost, and duration. Table~\ref{tab:fence} shows the parsing change before and after. The change made the gate slightly more lenient, which works against it. Release v1.0.0 is archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25488834}), and the DOI is given in the data availability statement.}
 
 \rc{7. Fix equations, tables, notation and layout; add Threats to Validity, Highlights, ethics paragraph.}
 \ra{Done. See R1.8 and R3.4.}
@@ -167,7 +167,7 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Appendix A gives all of them verbatim.}
 
 \rc{W9 / Q5. Independent work; archive code, outputs, prompts and model IDs with a DOI.}
-\ra{The repository contains the code, all per-task outputs including hosted responses, and the statistics behind every table. A tagged release will be archived on Zenodo, and its DOI will be added before publication.}
+\ra{The repository contains the code, all per-task outputs including hosted responses, and the statistics behind every table. Release v1.0.0 is archived on Zenodo with the DOI \url{https://doi.org/10.5281/zenodo.25488834}.}
 
 \rc{Q2. Why unanimity rather than a graded rule; per-domain thresholds by risk class?}
 \ra{Appendix D shows that unanimity gave the most accurate cascade in every domain for both models. Graded rules kept far more wrong answers (for Qwen3-8B, 40\% at four of five and 53\% at three of five, against 23\%). For risk classes, Section 3.6 offers learn-then-test calibration to a target error, and Table~\ref{tab:guide} recommends escalating whole high-risk domains.}

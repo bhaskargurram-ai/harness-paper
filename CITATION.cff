@@ -8,3 +8,6 @@ authors:
     orcid: "https://orcid.org/0009-0005-2947-102X"
 repository-code: "https://github.com/bhaskargurram-ai/harness-paper"
 type: software
+license: MIT
+version: v1.0.0
+doi: 10.5281/zenodo.25488834
