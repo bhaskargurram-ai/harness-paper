@@ -1,0 +1,334 @@
+=== 20_api_hosted_fresh_and_code: # @title Pre-check. Stop if it prints PRE-CHECK FAILED.
+Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 57868.43 examples/s]
+OK   math      300 items, gold scores 1.0, nonsense scores 0.0
+OK   code      300 items, reference solutions pass hidden tests
+OK   sql       300 items, gold scores 1.0, nonsense scores 0.0
+OK   finance   300 items, gold scores 1.0, nonsense scores 0.0
+OK   medicine  300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/4 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4/4 [00:00<00:00, 570.34 examples/s]
+Generating test split:   0%|          | 0/50 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 50/50 [00:00<00:00, 10694.30 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1175.53 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 24546.23 examples/s]
+Generating train split:   0%|          | 0/6 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 6/6 [00:00<00:00, 1448.31 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 27052.60 examples/s]
+OK   law       290 items, gold scores 1.0, nonsense scores 0.0
+OK   hotpot    300 items, gold scores 1.0, nonsense scores 0.0
+FAIL ifeval
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/preflight.py", line 55, in main
+    print(f"OK   {d:9s} {check_domain(d, a.n)}", flush=True)
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/preflight.py", line 35, in check_domain
+    s = score(items[0], "ok")
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/scorers.py", line 127, in score
+    from lm_eval.tasks.ifeval.utils import process_results
+ModuleNotFoundError: No module named 'lm_eval'
+
+OK   planning  300 items, gold scores 1.0, nonsense scores 0.0
+OK   science   198 items, gold scores 1.0, nonsense scores 0.0
+OK   anthropic:claude-haiku-5-5 replied 'OK' (26 in, 4 out)
+OK   anthropic:claude-haiku-5-5 tool loop: 1 tool call(s), answer '90.00006'
+OK   anthropic:claude-opus-5-5 replied 'OK' (26 in, 4 out)
+OK   anthropic:claude-opus-5-5 tool loop: 1 tool call(s), answer '90.00005670'
+FAIL openai:gpt-6.1-sol
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/preflight.py", line 61, in main
+    r = make_model(spec).chat("You are a connection test.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+
+PRE-CHECK FAILED: ifeval, openai:gpt-6.1-sol. Do not start paid runs; paste this output in the thread.
+=== 20_api_hosted_fresh_and_code: # @title Jobs (model -> parallel calls; lower the numbers if the log shows many rate-limit waits)
+=== 20_api_hosted_fresh_and_code: # @title Start every job in parallel (returns at once; the next cell shows progress)
+started fresh_claude-haiku-5-5
+started code_claude-haiku-5-5
+started fresh_claude-opus-5-5
+started code_claude-opus-5-5
+started fresh_gpt-6.1-sol
+started code_gpt-6.1-sol
+=== 20_api_hosted_fresh_and_code: # @title Progress (updates every 60 s until every job finishes; safe to interrupt and rerun)
+  50/200
+  75/442
+  50/200
+  25/442
+/workspace/domainharness/review_runs/hosted/fresh/openai_gpt-6.1-sol__cot.jsonl: 0 done, 200 to run
+/workspace/domainharness/review_runs/hosted/code/openai_gpt-6.1-sol__cot.jsonl: 0 done, 442 to run
+  150/200
+  175/442
+  100/200
+  100/442
+/workspace/domainharness/review_runs/hosted/fresh/openai_gpt-6.1-sol__cot.jsonl: 0 done, 200 to run
+/workspace/domainharness/review_runs/hosted/code/openai_gpt-6.1-sol__cot.jsonl: 0 done, 442 to run
+  175/200
+  325/442
+  175/200
+  225/442
+/workspace/domainharness/review_runs/hosted/fresh/openai_gpt-6.1-sol__cot.jsonl: 0 done, 200 to run
+/workspace/domainharness/review_runs/hosted/code/openai_gpt-6.1-sol__cot.jsonl: 0 done, 442 to run
+  175/200
+  400/442
+  200/200
+  400/442
+/workspace/domainharness/review_runs/hosted/fresh/openai_gpt-6.1-sol__cot.jsonl: 0 done, 200 to run
+/workspace/domainharness/review_runs/hosted/code/openai_gpt-6.1-sol__cot.jsonl: 0 done, 442 to run
+  175/200
+  400/442
+  200/200
+  425/442
+/workspace/domainharness/review_runs/hosted/fresh/openai_gpt-6.1-sol__cot.jsonl: 0 done, 200 to run
+/workspace/domainharness/review_runs/hosted/code/openai_gpt-6.1-sol__cot.jsonl: 0 done, 442 to run
+  175/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            running
+fresh_claude-opus-5-5            running
+code_claude-opus-5-5             running
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            running
+fresh_claude-opus-5-5            running
+code_claude-opus-5-5             running
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  122 rows
+  /hosted/fresh/                                                 128 rows
+  /verify_phi_by_haiku/                                           12 rows
+  /verify_qwen_by_haiku/                                          20 rows
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            running
+fresh_claude-opus-5-5            running
+code_claude-opus-5-5             running
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  302 rows
+  /hosted/fresh/                                                 291 rows
+  /verify_phi_by_haiku/                                           33 rows
+  /verify_qwen_by_haiku/                                          41 rows
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            running
+fresh_claude-opus-5-5            running
+code_claude-opus-5-5             running
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  564 rows
+  /hosted/fresh/                                                 389 rows
+  /verify_phi_by_haiku/                                           57 rows
+  /verify_qwen_by_haiku/                                          67 rows
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            running
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             running
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  832 rows
+  /hosted/fresh/                                                 399 rows
+  /verify_phi_by_haiku/                                          121 rows
+  /verify_qwen_by_haiku/                                         120 rows
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            running
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  860 rows
+  /hosted/fresh/                                                 399 rows
+  /verify_phi_by_haiku/                                          246 rows
+  /verify_qwen_by_haiku/                                         255 rows
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 399 rows
+  /verify_phi_by_haiku/                                          346 rows
+  /verify_qwen_by_haiku/                                         384 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          478 rows
+  /verify_qwen_by_haiku/                                         550 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          591 rows
+  /verify_qwen_by_haiku/                                         683 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          708 rows
+  /verify_qwen_by_haiku/                                         842 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          872 rows
+  /verify_qwen_by_haiku/                                        1017 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                         1037 rows
+  /verify_qwen_by_haiku/                                        1195 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                         1211 rows
+  /verify_qwen_by_haiku/                                        1288 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                         1288 rows
+  /verify_qwen_by_haiku/                                        1288 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                         1288 rows
+  /verify_qwen_by_haiku/                                        1288 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+
+  200/200
+  425/442
+  200/200
+  425/442
+
+

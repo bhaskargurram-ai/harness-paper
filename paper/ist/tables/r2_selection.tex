@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Choices made after held-out results were seen, and a selection-aware estimate. Rows: agreement threshold
+(base answer plus agreeing additional answers) with and without the rule that an empty SQL result agrees with nothing.
+Kept err.: error among kept answers; WK: wrong answers kept; Casc.: cascade accuracy with Claude Opus 5.5. The last row
+selects, on a random half of the held-out tasks, the option with the most coverage whose kept error is at most 10\%,
+and evaluates it on the other half (Qwen3-8B: final rule chosen in 32\%, unanimity without the empty rule in 67\%; Phi-4: final rule chosen in 84\%, unanimity without the empty rule in 16\%).}
+\label{tab:selection}
+\begin{tabular}{@{}l|rrrr|rrrr@{}}
+\toprule
+& \multicolumn{4}{c|}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4}\\
+Rule & Kept & Kept err. & WK & Casc. & Kept & Kept err. & WK & Casc.\\
+\midrule
+$\geq$3 of 5 & 84.8 & 16.9 & 53.2 & 83.8 & 72.9 & 20.4 & 41.1 & 82.3 \\
+$\geq$3 of 5, empty rule & 83.4 & 15.5 & 48.0 & 85.0 & 71.7 & 19.2 & 37.9 & 83.5 \\
+$\geq$4 of 5 & 77.1 & 13.9 & 39.9 & 86.0 & 61.5 & 15.5 & 26.3 & 86.6 \\
+$\geq$4 of 5, empty rule & 76.2 & 12.8 & 36.4 & 86.8 & 60.8 & 14.6 & 24.4 & 87.3 \\
+5 of 5 & 65.0 & 9.6 & 23.1 & 89.4 & 45.8 & 11.4 & 14.3 & 89.7 \\
+5 of 5, empty rule (final) & 64.6 & 9.0 & 21.7 & 89.7 & 45.3 & 10.3 & 12.8 & 90.2 \\
+\midrule Selected on a random half, tested on the other (500 splits) & 64.9 & 9.5 & 22.9 & 89.4 & 45.4 & 10.5 & 13.2 & 90.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,2401 @@
+/workspace/domainharness/review_runs/hosted/fresh/openai_gpt-6.1-sol__cot.jsonl: 0 done, 200 to run
+failed fresh_124:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_125:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_126:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_128:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_129:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_130:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_131:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_132:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_133:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_134:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_135:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_136:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_137:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_138:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_140:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_141:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_142:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_143:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_148:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_144:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_149:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_151:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_152:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_153:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_154:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_156:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_161:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_158:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_162:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_163:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_164:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_166:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_169:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_170:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_171:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_173:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_174:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_176:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_175:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_177:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_178:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_179:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_180:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_186:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_187:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_188:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_189:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+failed fresh_190:
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/run.py", line 132, in main
+    res = fut.result()
+          ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 127, in start
+    return solve(it)
+           ^^^^^^^^^
+  File "/workspace/harness-paper/dh/run.py", line 108, in solve
+    return getattr(baselines, a.condition)(model, card, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 30, in cot
+    text = _one(model, card, item.prompt + "\n\nThink step by step, then give the final answer.", u, t, "cot")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/baselines.py", line 16, in _one
+    r = model.chat(PLAIN_SYS.format(fmt=card.answer_format), [{"role": "user", "content": prompt}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+

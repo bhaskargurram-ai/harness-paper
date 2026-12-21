@@ -41,6 +41,8 @@ COT = "\n\nThink step by step, then give the final answer."
 MAX_OUT = int(os.environ.get("DH_PROBE_MAX_TOKENS", "8000"))  # lower for short-context models
 # Sampling override for the temperature sweep; unset = the settings shipped with the model (vLLM generation_config).
 TEMP = os.environ.get("DH_TEMPERATURE")
+# "0" switches reasoning off for every call (the non-reasoning configuration, review item R7d).
+THINK_OFF = os.environ.get("DH_THINK", "1") == "0"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 
@@ -48,7 +50,10 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 8000, logprobs: bool = False):
     """One call. Returns (text, output_tokens, first-token top logprobs or None).
     Self-hosted models are called directly so reasoning can be switched off for short helper calls."""
-    client = getattr(model, "client", None)
+    if THINK_OFF:
+        think = False
+    from .models import OpenAICompatModel
+    client = getattr(model, "client", None) if isinstance(model, OpenAICompatModel) else None  # hosted Claude: chat()
     if client is None or getattr(model, "responses", False):
         r = model.chat(system, [{"role": "user", "content": user}])
         return r.text, r.output_tokens, None
@@ -211,6 +216,11 @@ RESTATE = {
         "Rewrite this question in different words without changing what it asks for. Keep every name, value and "
         "condition. Do not answer it. Output only the rewritten question.",
     ],
+    "code": [
+        "Rewrite this programming task in different words without changing what the function must do. Keep the "
+        "function name, its signature and every example exactly as given. Do not write the code. Output only the "
+        "rewritten task.",
+    ],
 }
 
 
@@ -229,9 +239,76 @@ def _restate(model, domain: str, prompt: str, which: int):
     return (text, (lambda a: a)) if text else None
 
 
+# ------------------------------------------------------------------ code generation (review item R6b)
+CODE_NAME = "target_function"
+
+
+def _split_args(sig: str) -> list[str]:
+    """Top-level comma split of a parameter list (commas inside brackets belong to type hints)."""
+    out, depth, cur = [], 0, ""
+    for ch in sig:
+        depth += ch in "([{"
+        depth -= ch in ")]}"
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    return [x for x in (out + [cur]) if x.strip()]
+
+
+def _code_rename(item):
+    """T1: consistent renaming of the function and of its parameters (names of three or more characters).
+    Calls are positional, so mapping back only needs the function's original name."""
+    entry = item.meta["entry_point"]
+    p = re.sub(rf"\b{re.escape(entry)}\b", CODE_NAME, item.prompt)
+    m = re.search(rf"def {CODE_NAME}\s*\((.*?)\)\s*(?:->[^:]*)?:", p, re.S)
+    if m:
+        for i, a in enumerate(_split_args(m.group(1))):
+            name = a.split(":")[0].split("=")[0].strip().lstrip("*")
+            if len(name) >= 3 and name.isidentifier() and name not in ("self", "cls"):
+                p = re.sub(rf"\b{re.escape(name)}\b", f"arg{i}", p)
+    return p, (lambda a: re.sub(rf"\b{CODE_NAME}\b", entry, a))
+
+
+def _code_examples_reversed(item):
+    """T2: the worked examples (docstring >>> blocks, or the listed asserts) in reverse order; the answer is
+    unchanged. Returns None when the task shows fewer than two examples."""
+    p = item.prompt
+    if "Your code should pass these tests:\n" in p:  # MBPP: one assert per line after the marker
+        head, tests = p.split("Your code should pass these tests:\n", 1)
+        lines = [l for l in tests.splitlines() if l.strip()]
+        if len(lines) < 2:
+            return None
+        return head + "Your code should pass these tests:\n" + "\n".join(lines[::-1]), (lambda a: a)
+    lines = p.splitlines()
+    blocks, i = [], 0
+    while i < len(lines):  # a block: one '>>>' line and the output lines under it
+        if lines[i].strip().startswith(">>>"):
+            j = i + 1
+            while (j < len(lines) and lines[j].strip() and not lines[j].strip().startswith(">>>")
+                   and '"""' not in lines[j] and "'''" not in lines[j]):
+                j += 1
+            blocks.append((i, j))
+            i = j
+        else:
+            i += 1
+    if len(blocks) < 2:
+        return None
+    rev = [lines[a:b] for a, b in blocks][::-1]
+    new, pos = [], 0
+    for (a, b), chunk in zip(blocks, rev):
+        new += lines[pos:a] + chunk
+        pos = b
+    new += lines[pos:]
+    return "\n".join(new), (lambda a: a)
+
+
 def variant(model, item, i: int):
     """The i-th transformed prompt (0 or 1) and a function mapping its answer back to the original task."""
     d, p = item.domain, item.prompt
+    if d == "code":
+        return _code_rename(item) if i == 0 else (_code_examples_reversed(item) or _restate(model, d, p, 0))
     if d in ("medicine", "science"):
         return _mcq_variant(p, [[3, 2, 1, 0], [2, 3, 0, 1]][i])
     if d == "planning":
@@ -329,6 +406,96 @@ def _sql_key(item, query: str) -> str:
     return hashlib.md5(repr(sorted(set(rows), key=repr)).encode()).hexdigest()
 
 
+# Differential execution: each program is run on the same inputs (the calls shown in the task plus inputs the
+# model writes from the signature, never the hidden tests); two programs agree when every output and every
+# raised exception type match. A program that does not load agrees with nothing.
+CODE_RUNNER = r"""
+import json as _json, signal as _signal
+def _alarm(*_):
+    raise TimeoutError()
+_signal.signal(_signal.SIGALRM, _alarm)
+_ns, _res = {{"__name__": "answer"}}, []
+try:
+    _signal.alarm(5)
+    exec(compile({program!r}, "answer", "exec"), _ns)
+    _signal.alarm(0)
+    _f = _ns[{entry!r}]
+except BaseException as _e:
+    print("@@LOAD_FAIL@@", type(_e).__name__)
+    raise SystemExit(0)
+for _src in {calls!r}:
+    try:
+        _signal.alarm(2)
+        _args = eval(_src, dict(_ns))
+        _out = _f(*_args) if isinstance(_args, tuple) else _f(_args)
+        _signal.alarm(0)
+        _res.append("R:" + repr(_out)[:2000])
+    except BaseException as _e:
+        _signal.alarm(0)
+        _res.append("E:" + type(_e).__name__)
+print("@@KEY@@" + _json.dumps(_res))
+"""
+INPUTS_PROMPT = ("Write {k} different, valid inputs for calling the function below, covering typical and edge cases. "
+                 "Do not implement the function. Give a Python list of argument tuples (one tuple per call, "
+                 "even for one argument) inside <answer></answer>, using only literals.")
+
+
+def _code_calls(item, model=None, k: int = 8) -> list[str]:
+    """Argument tuples (as source text) shared by every arm of one task."""
+    import ast
+    entry, calls = item.meta["entry_point"], []
+    try:
+        for node in ast.walk(ast.parse(item.ctx.get("tests") or "")):
+            if isinstance(node, ast.Call) and getattr(node.func, "id", None) == entry and not node.keywords:
+                calls.append("(" + "".join(ast.unparse(a) + ", " for a in node.args) + ")")
+    except SyntaxError:
+        pass
+    if model is not None:
+        text, _, _ = ask(model, INPUTS_PROMPT.format(k=k), item.prompt, think=False, max_tokens=1500)
+        try:
+            for t in ast.literal_eval(read_answer(text, "ifeval").strip())[:k]:
+                calls.append(repr(t if isinstance(t, tuple) else (t,)))
+        except Exception:  # noqa: BLE001 - unreadable inputs: the shown examples alone are used
+            pass
+    return list(dict.fromkeys(calls))
+
+
+def _code_key(item, program: str, calls: list[str]) -> str:
+    if not (program or "").strip():
+        return ""
+    import subprocess
+    import tempfile
+    src = CODE_RUNNER.format(program=program, entry=item.meta["entry_point"], calls=calls)
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "run.py"
+        f.write_text(src)
+        try:
+            p = subprocess.run([sys.executable, "-I", str(f)], capture_output=True, text=True, cwd=d,
+                               timeout=10 + 3 * len(calls), env={"PYTHONHASHSEED": "0", "PATH": os.environ.get("PATH", "")})
+        except subprocess.TimeoutExpired:
+            return ""  # a program that hangs agrees with nothing
+    m = re.search(r"@@KEY@@(.*)", p.stdout)
+    if not m:
+        return ""
+    return hashlib.md5(m.group(1).encode()).hexdigest()
+
+
+SELFTEST_PROMPT = ("Write 5 assert statements that a correct implementation of the function below must pass, "
+                   "covering typical and edge cases. Do not implement the function. Put only the asserts inside "
+                   "<answer></answer>, one per line, with no markdown fences.")
+
+
+def code_selftest(model, item, ans: str):
+    """Self-generated tests (the code-cascade baseline): the share of the model's own asserts the answer passes."""
+    from .tools import run_python
+    text, out, _ = ask(model, SELFTEST_PROMPT, item.prompt)
+    tests = [l.strip() for l in read_answer(text, "ifeval").splitlines() if l.strip().startswith("assert")]
+    if not tests or not ans:
+        return None, out
+    ok = sum("SELFTEST_OK" in run_python(ans + "\n\n" + t + "\nprint('SELFTEST_OK')", timeout=10) for t in tests)
+    return ok / len(tests), out
+
+
 def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, extras: bool = True,
                mode: str = "") -> dict:
     """mode "" or "core": the original runs. "gate": only the five answers (seed and temperature reruns).
@@ -352,9 +519,13 @@ def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, ex
     futs = {"base": calls.submit(solve, item.prompt), "sc1": calls.submit(solve, item.prompt),
             "sc2": calls.submit(solve, item.prompt), "mr1": calls.submit(transformed, 0),
             "mr2": calls.submit(transformed, 1)}
-    if extras:
+    if d == "code":  # four repeats in the same pass, so every repeat-based baseline is on the same outputs
+        futs["sc3"], futs["sc4"] = calls.submit(solve, item.prompt), calls.submit(solve, item.prompt)
+        fut_calls = calls.submit(_code_calls, item, model)
+    elif extras:
         futs["alt"] = calls.submit(alt_route, model, card, item, sys_prompt)
     base = futs["base"].result()
+    fut_selftest = calls.submit(code_selftest, model, item, base[0]) if d == "code" and base[0] else None
     fut_check = calls.submit(self_check, model, item, base[0]) if base[0] and mode != "gate" else None
     fut_ptrue = calls.submit(p_true, model, item, base[0]) if base[0] and (extras or mode == "full") else None
     fut_stated = calls.submit(stated_confidence, model, item, base[0]) if base[0] and mode == "full" else None
@@ -365,6 +536,12 @@ def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, ex
     if d == "sql":
         row["keys"] = {k: (None if v[0] is None else _sql_key(item, v[0])) for k, v in arms.items()}
         row["gold_key"] = _sql_key(item, item.gold)
+    if d == "code":
+        shared = fut_calls.result()
+        row["n_inputs"] = len(shared)
+        row["keys"] = {k: (None if v[0] is None else _code_key(item, v[0], shared)) for k, v in arms.items()}
+        st = fut_selftest.result() if fut_selftest else (None, 0)
+        row["selftest"], row["out_tokens"]["selftest"] = st
     check = fut_check.result() if fut_check else (None, 0, "")
     row["selfcheck"] = check[0]
     row["out_tokens"]["selfcheck"] = check[1]
@@ -493,6 +670,19 @@ def rev_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dict
     return row
 
 
+# ------------------------------------------------------------------ verifier baselines (review item R7b)
+def verify_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dict:
+    """Another model's verdict on the stored base answer of a small model: a step-by-step correct/incorrect
+    verdict and P(yes). With a hosted model every task leaves the premises; with a second local model none does."""
+    base = stored["answers"].get("base") or ""
+    t0 = time.time()
+    fv = calls.submit(self_check, model, item, base) if base else None
+    fp = calls.submit(p_true, model, item, base) if base else None
+    v = fv.result() if fv else (None, 0, "")
+    return {"id": stored["id"], "domain": stored["domain"], "verdict": v[0], "out_tokens": v[1],
+            "vptrue": fp.result() if fp else None, "seconds": round(time.time() - t0, 2)}
+
+
 # ------------------------------------------------------------------ comparing answers (main thread)
 def same(domain: str, a, b) -> bool:
     if not a or not b:
@@ -506,15 +696,15 @@ def same(domain: str, a, b) -> bool:
         return _letter(a) == _letter(b) != ""
     if domain == "planning":
         return _calendar(a) is not None and _calendar(a) == _calendar(b)
-    if domain == "sql":
-        return a == b  # row-set keys
+    if domain in ("sql", "code"):
+        return a == b  # row-set keys / behaviour keys
     return normalize(domain, a) == normalize(domain, b)
 
 
 def finish(item, row: dict) -> dict:
     """Score every arm against the gold answer and group the arms' answers into agreement clusters."""
     d = item.domain
-    vals = row["keys"] if d == "sql" else row["answers"]
+    vals = row["keys"] if d in ("sql", "code") else row["answers"]
     correct, cluster, reps = {}, {}, []
     for k, a in vals.items():
         if a is None:
@@ -522,8 +712,9 @@ def finish(item, row: dict) -> dict:
         if d == "sql":
             correct[k] = float(bool(a) and a == row["gold_key"])
         else:
+            ans = row["answers"][k] if d == "code" else a
             try:
-                correct[k] = score(item, a)["score"] if a else 0.0
+                correct[k] = score(item, ans)["score"] if ans else 0.0
             except Exception:  # noqa: BLE001
                 correct[k] = 0.0
         if not a:
@@ -558,6 +749,7 @@ def main(argv=None):
                     help="only base, same-prompt repeats, transformed versions and the self-check verdict")
     ap.add_argument("--more", help="folder of stored probe rows: add two more repeats and two confidence baselines")
     ap.add_argument("--rev", help="folder of stored probe rows: add the revision baselines (rev_item)")
+    ap.add_argument("--verify", help="folder of stored probe rows: this model's verdict on their base answers")
     ap.add_argument("--mode", default="", choices=["", "core", "gate", "full"],
                     help="gate: five answers only (seed/temperature reruns); full: plus three one-call confidences")
     ap.add_argument("--latency", type=int, default=0,
@@ -572,7 +764,7 @@ def main(argv=None):
     work = []
     for d in a.domains:
         try:
-            items = load(d, a.hi, skip=a.lo)
+            items = load(d, a.hi if a.hi > 0 else None, skip=a.lo)
         except Exception as e:  # noqa: BLE001 - a missing dataset must not stop the other domains
             print(f"skip {d}: {repr(e)[:200]}", file=sys.stderr)
             continue
@@ -596,7 +788,7 @@ def main(argv=None):
         return latency(model, work, a.latency, out)
 
     stored = {}
-    src = a.more or a.rev
+    src = a.more or a.rev or a.verify
     if src:
         for p in Path(src).glob("*.jsonl"):
             for l in p.read_text().splitlines():
@@ -610,7 +802,7 @@ def main(argv=None):
     calls = ThreadPoolExecutor(a.workers)
     with ThreadPoolExecutor(max(4, a.workers // 5)) as pool:  # 5 answers per item are in flight at once
         if src:
-            fn = more_item if a.more else rev_item
+            fn = more_item if a.more else rev_item if a.rev else verify_item
             futs = {pool.submit(fn, model, card, it, stored[(it.domain, str(it.id))], calls): (it, path)
                     for it, card, path in work}
         else:
@@ -622,7 +814,7 @@ def main(argv=None):
             for i, fut in enumerate(as_completed(futs, timeout=a.minutes * 60 or None), 1):
                 it, path = futs[fut]
                 try:
-                    row = finish(it, fut.result())
+                    row = fut.result() if a.verify else finish(it, fut.result())
                 except Exception:  # noqa: BLE001
                     print(f"failed {it.id}:\n{traceback.format_exc()[-600:]}", file=sys.stderr)
                     continue

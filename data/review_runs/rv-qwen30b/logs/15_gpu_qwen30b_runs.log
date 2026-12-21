@@ -1,0 +1,7 @@
+=== 15_gpu_qwen30b_runs: # @title GPU check: stop if the memory is below what this notebook needs
+NVIDIA A100 80GB PCIe, 81920 MiB
+=== 15_gpu_qwen30b_runs: # @title vLLM server helper and job runner
+=== 15_gpu_qwen30b_runs: # @title R5b: qwen30b runs 2 and 3 (five answers per task); cap 330 min each (5.6 tasks/min on an A100 80GB: 120 min covered under half)
+  1440/1488 items, 17750s
+  1460/1488 items, 18480s
+  1480/1488 items, 19205s

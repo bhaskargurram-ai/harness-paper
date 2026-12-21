@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Risk control on the seven-answer score, calibrated on a random half and tested on the other (300 splits).
+Each cell: kept share / error among kept answers / share of splits whose test-half kept error exceeds $\alpha$ (\%).
+LTT: learn-then-test with a Clopper--Pearson bound, fixed-sequence from strict to lenient, $\delta=0.1$, pooled or per
+domain (violation averaged over domains). Conformal: conformal selection with Benjamini--Hochberg at level $\alpha$,
+which controls the expected kept error (false-discovery rate), not its tail.}
+\label{tab:risk2}
+\begin{tabular}{@{}r|rrr|rrr@{}}
+\toprule
+& \multicolumn{3}{c|}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4}\\
+$\alpha$ & LTT pooled & LTT per domain & Conformal & LTT pooled & LTT per domain & Conformal\\
+\midrule
+0.05 & 0.0/0.0/0 & 13.9/1.7/4 & 0.0/0.0/0 & 0.0/0.0/0 & 1.0/0.7/6 & 0.0/0.0/0 \\
+0.1 & 8.2/1.4/13 & 37.0/4.1/7 & 43.6/6.7/17 & 1.1/0.3/3 & 12.2/5.3/13 & 19.3/5.0/38 \\
+0.15 & 68.0/11.0/1 & 51.6/6.4/6 & 76.3/13.7/24 & 44.8/10.7/3 & 30.7/8.6/6 & 55.3/12.8/10 \\
+\bottomrule
+\end{tabular}
+\end{table*}

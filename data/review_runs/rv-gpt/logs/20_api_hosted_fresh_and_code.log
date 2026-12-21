@@ -1,0 +1,114 @@
+=== 20_api_hosted_fresh_and_code: # @title Pre-check. Stop if it prints PRE-CHECK FAILED.
+Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 61514.49 examples/s]
+OK   math      300 items, gold scores 1.0, nonsense scores 0.0
+Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 3473.81 examples/s]
+Generating test split:   0%|          | 0/378 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 378/378 [00:00<00:00, 20240.61 examples/s]
+OK   code      300 items, reference solutions pass hidden tests
+OK   sql       300 items, gold scores 1.0, nonsense scores 0.0
+OK   finance   300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/10178 [00:00<?, ? examples/s]Generating train split:  65%|██████▍   | 6588/10178 [00:00<00:00, 51020.57 examples/s]Generating train split: 100%|██████████| 10178/10178 [00:00<00:00, 54307.60 examples/s]
+Generating test split:   0%|          | 0/1273 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1273/1273 [00:00<00:00, 112279.70 examples/s]
+OK   medicine  300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 804.28 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 24354.19 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1075.41 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 24479.36 examples/s]
+Generating train split:   0%|          | 0/4 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4/4 [00:00<00:00, 894.74 examples/s]
+Generating test split:   0%|          | 0/50 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 50/50 [00:00<00:00, 13600.21 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1284.31 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 26832.25 examples/s]
+Generating train split:   0%|          | 0/6 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 6/6 [00:00<00:00, 1587.45 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 28943.22 examples/s]
+OK   law       290 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/90447 [00:00<?, ? examples/s]Generating train split:   1%|          | 1000/90447 [00:00<00:09, 9927.56 examples/s]Generating train split:   7%|▋         | 6000/90447 [00:00<00:03, 27261.18 examples/s]Generating train split:  10%|▉         | 9000/90447 [00:00<00:03, 26328.02 examples/s]Generating train split:  14%|█▍        | 13000/90447 [00:00<00:02, 27894.75 examples/s]Generating train split:  19%|█▉        | 17000/90447 [00:00<00:02, 28748.84 examples/s]Generating train split:  22%|██▏       | 20000/90447 [00:00<00:02, 27088.24 examples/s]Generating train split:  27%|██▋       | 24000/90447 [00:00<00:02, 29298.64 examples/s]Generating train split:  30%|██▉       | 27000/90447 [00:00<00:02, 27239.11 examples/s]Generating train split:  34%|███▍      | 31000/90447 [00:01<00:02, 28461.53 examples/s]Generating train split:  39%|███▊      | 35000/90447 [00:01<00:01, 28890.42 examples/s]Generating train split:  42%|████▏     | 38000/90447 [00:01<00:01, 27231.01 examples/s]Generating train split:  46%|████▋     | 42000/90447 [00:01<00:01, 28123.80 examples/s]Generating train split:  51%|█████     | 46224/90447 [00:01<00:01, 25592.41 examples/s]Generating train split:  56%|█████▌    | 50224/90447 [00:01<00:01, 27008.93 examples/s]Generating train split:  60%|█████▉    | 54224/90447 [00:02<00:01, 25656.42 examples/s]Generating train split:  64%|██████▍   | 58224/90447 [00:02<00:01, 25926.71 examples/s]Generating train split:  69%|██████▉   | 62224/90447 [00:02<00:01, 26649.47 examples/s]Generating train split:  72%|███████▏  | 65224/90447 [00:02<00:00, 25611.28 examples/s]Generating train split:  77%|███████▋  | 69224/90447 [00:02<00:00, 27234.29 examples/s]Generating train split:  80%|███████▉  | 72224/90447 [00:02<00:00, 26645.23 examples/s]Generating train split:  84%|████████▍ | 76224/90447 [00:02<00:00, 28485.57 examples/s]Generating train split:  89%|████████▊ | 80224/90447 [00:02<00:00, 29037.87 examples/s]Generating train split:  92%|█████████▏| 83224/90447 [00:03<00:00, 26490.81 examples/s]Generating train split:  96%|█████████▋| 87224/90447 [00:03<00:00, 26685.18 examples/s]Generating train split: 100%|██████████| 90447/90447 [00:03<00:00, 26801.70 examples/s]Generating train split: 100%|██████████| 90447/90447 [00:03<00:00, 27003.70 examples/s]
+Generating validation split:   0%|          | 0/7405 [00:00<?, ? examples/s]Generating validation split:  41%|████      | 3000/7405 [00:00<00:00, 22139.64 examples/s]Generating validation split: 100%|██████████| 7405/7405 [00:00<00:00, 30132.66 examples/s]Generating validation split: 100%|██████████| 7405/7405 [00:00<00:00, 28825.53 examples/s]
+OK   hotpot    300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/541 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 541/541 [00:00<00:00, 17703.97 examples/s]
+FAIL ifeval
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/preflight.py", line 55, in main
+    print(f"OK   {d:9s} {check_domain(d, a.n)}", flush=True)
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/preflight.py", line 35, in check_domain
+    s = score(items[0], "ok")
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/scorers.py", line 127, in score
+    from lm_eval.tasks.ifeval.utils import process_results
+ModuleNotFoundError: No module named 'lm_eval'
+
+OK   planning  300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/198 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 198/198 [00:00<00:00, 8983.91 examples/s]
+OK   science   198 items, gold scores 1.0, nonsense scores 0.0
+OK   anthropic:claude-haiku-5-5 replied 'OK' (26 in, 4 out)
+OK   anthropic:claude-haiku-5-5 tool loop: 1 tool call(s), answer '90.00006'
+OK   anthropic:claude-opus-5-5 replied 'OK' (26 in, 4 out)
+OK   anthropic:claude-opus-5-5 tool loop: 1 tool call(s), answer '90.0001'
+OK   openai:gpt-6.1-sol replied 'OK' (23 in, 5 out)
+OK   openai:gpt-6.1-sol tool loop: 1 tool call(s), answer '90.00005670004138'
+
+PRE-CHECK FAILED: ifeval. Do not start paid runs; paste this output in the thread.
+=== 20_api_hosted_fresh_and_code: # @title Jobs (model -> parallel calls; lower the numbers if the log shows many rate-limit waits)
+=== 20_api_hosted_fresh_and_code: # @title Start every job in parallel (returns at once; the next cell shows progress)
+started fresh_claude-haiku-5-5
+started code_claude-haiku-5-5
+started fresh_claude-opus-5-5
+started code_claude-opus-5-5
+started fresh_gpt-6.1-sol
+started code_gpt-6.1-sol
+=== 20_api_hosted_fresh_and_code: # @title Progress (updates every 60 s until every job finishes; safe to interrupt and rerun)
+/workspace/domainharness/review_runs/hosted/fresh/anthropic_claude-haiku-5-5__cot.jsonl: 200 done, 0 to run
+/workspace/domainharness/review_runs/hosted/code/anthropic_claude-haiku-5-5__cot.jsonl: 442 done, 0 to run
+/workspace/domainharness/review_runs/hosted/fresh/anthropic_claude-opus-5-5__cot.jsonl: 200 done, 0 to run
+/workspace/domainharness/review_runs/hosted/code/anthropic_claude-opus-5-5__cot.jsonl: 442 done, 0 to run
+  150/200
+  100/442
+/workspace/domainharness/review_runs/hosted/fresh/anthropic_claude-haiku-5-5__cot.jsonl: 200 done, 0 to run
+/workspace/domainharness/review_runs/hosted/code/anthropic_claude-haiku-5-5__cot.jsonl: 442 done, 0 to run
+/workspace/domainharness/review_runs/hosted/fresh/anthropic_claude-opus-5-5__cot.jsonl: 200 done, 0 to run
+/workspace/domainharness/review_runs/hosted/code/anthropic_claude-opus-5-5__cot.jsonl: 442 done, 0 to run
+  200/200
+  350/442
+/workspace/domainharness/review_runs/hosted/fresh/anthropic_claude-haiku-5-5__cot.jsonl: 200 done, 0 to run
+/workspace/domainharness/review_runs/hosted/code/anthropic_claude-haiku-5-5__cot.jsonl: 442 done, 0 to run
+/workspace/domainharness/review_runs/hosted/fresh/anthropic_claude-opus-5-5__cot.jsonl: 200 done, 0 to run
+/workspace/domainharness/review_runs/hosted/code/anthropic_claude-opus-5-5__cot.jsonl: 442 done, 0 to run
+  200/200
+  425/442
+fresh_claude-haiku-5-5           running
+code_claude-haiku-5-5            running
+fresh_claude-opus-5-5            running
+code_claude-opus-5-5             running
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                running
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                  991 rows
+  /hosted/fresh/                                                 550 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                finished
+code_gpt-6.1-sol                 running
+  /hosted/code/                                                 1254 rows
+  /hosted/fresh/                                                 600 rows
+fresh_claude-haiku-5-5           finished
+code_claude-haiku-5-5            finished
+fresh_claude-opus-5-5            finished
+code_claude-opus-5-5             finished
+fresh_gpt-6.1-sol                finished
+code_gpt-6.1-sol                 finished
+  /hosted/code/                                                 1326 rows
+  /hosted/fresh/                                                 600 rows
+=== 20_api_hosted_fresh_and_code: # @title Pre-check. Stop if it prints PRE-CHECK FAILED.
+OK   math      300 items, gold scores 1.0, nonsense scores 0.0
+OK   code      300 items, reference solutions pass hidden tests
+OK   sql       300 items, gold scores 1.0, nonsense scores 0.0
+OK   finance   300 items, gold scores 1.0, nonsense scores 0.0
+OK   medicine  300 items, gold scores 1.0, nonsense scores 0.0

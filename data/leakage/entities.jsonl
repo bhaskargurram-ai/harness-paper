@@ -1,0 +1,1288 @@
+{"id": "medqa-1060", "domain": "medicine", "chars": 684, "tokens": 171, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 6}
+{"id": "medqa-989", "domain": "medicine", "chars": 1056, "tokens": 264, "entities": {"DATE_TIME": 5}, "org": 3, "rubric": 7}
+{"id": "medqa-24", "domain": "medicine", "chars": 1301, "tokens": 325, "entities": {"DATE_TIME": 8, "NRP": 1}, "org": 0, "rubric": 10}
+{"id": "medqa-565", "domain": "medicine", "chars": 1120, "tokens": 280, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 2, "rubric": 6}
+{"id": "medqa-439", "domain": "medicine", "chars": 1011, "tokens": 252, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-670", "domain": "medicine", "chars": 733, "tokens": 183, "entities": {"NRP": 1}, "org": 1, "rubric": 0}
+{"id": "medqa-592", "domain": "medicine", "chars": 539, "tokens": 134, "entities": {"DATE_TIME": 2, "PERSON": 2}, "org": 0, "rubric": 6}
+{"id": "medqa-539", "domain": "medicine", "chars": 814, "tokens": 203, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 6}
+{"id": "medqa-516", "domain": "medicine", "chars": 759, "tokens": 189, "entities": {"DATE_TIME": 1}, "org": 3, "rubric": 3}
+{"id": "medqa-108", "domain": "medicine", "chars": 668, "tokens": 167, "entities": {"DATE_TIME": 3, "PERSON": 2}, "org": 0, "rubric": 7}
+{"id": "medqa-968", "domain": "medicine", "chars": 1025, "tokens": 256, "entities": {"DATE_TIME": 3, "PERSON": 2}, "org": 2, "rubric": 7}
+{"id": "medqa-668", "domain": "medicine", "chars": 489, "tokens": 122, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-419", "domain": "medicine", "chars": 791, "tokens": 197, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 5}
+{"id": "medqa-1020", "domain": "medicine", "chars": 1125, "tokens": 281, "entities": {"DATE_TIME": 6}, "org": 1, "rubric": 8}
+{"id": "medqa-94", "domain": "medicine", "chars": 1016, "tokens": 254, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-951", "domain": "medicine", "chars": 773, "tokens": 193, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 1, "rubric": 4}
+{"id": "medqa-467", "domain": "medicine", "chars": 641, "tokens": 160, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 5}
+{"id": "medqa-288", "domain": "medicine", "chars": 771, "tokens": 192, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 6}
+{"id": "medqa-84", "domain": "medicine", "chars": 1077, "tokens": 269, "entities": {"DATE_TIME": 8, "NRP": 1}, "org": 0, "rubric": 10}
+{"id": "medqa-998", "domain": "medicine", "chars": 528, "tokens": 132, "entities": {"DATE_TIME": 1, "NRP": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-584", "domain": "medicine", "chars": 880, "tokens": 220, "entities": {"DATE_TIME": 1, "LOCATION": 1, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-216", "domain": "medicine", "chars": 941, "tokens": 235, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-756", "domain": "medicine", "chars": 796, "tokens": 199, "entities": {"DATE_TIME": 3, "PERSON": 3}, "org": 1, "rubric": 8}
+{"id": "medqa-1005", "domain": "medicine", "chars": 1210, "tokens": 302, "entities": {"DATE_TIME": 5, "NRP": 1}, "org": 3, "rubric": 7}
+{"id": "medqa-740", "domain": "medicine", "chars": 530, "tokens": 132, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 6}
+{"id": "medqa-319", "domain": "medicine", "chars": 1210, "tokens": 302, "entities": {"DATE_TIME": 7}, "org": 1, "rubric": 10}
+{"id": "medqa-631", "domain": "medicine", "chars": 1081, "tokens": 270, "entities": {"DATE_TIME": 5, "LOCATION": 1, "PERSON": 1}, "org": 3, "rubric": 9}
+{"id": "medqa-634", "domain": "medicine", "chars": 1009, "tokens": 252, "entities": {"DATE_TIME": 5, "PERSON": 1, "NRP": 1}, "org": 1, "rubric": 8}
+{"id": "medqa-867", "domain": "medicine", "chars": 1326, "tokens": 331, "entities": {"DATE_TIME": 10}, "org": 2, "rubric": 12}
+{"id": "medqa-311", "domain": "medicine", "chars": 661, "tokens": 165, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-1003", "domain": "medicine", "chars": 812, "tokens": 203, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 5}
+{"id": "medqa-944", "domain": "medicine", "chars": 915, "tokens": 228, "entities": {"DATE_TIME": 5, "PERSON": 1}, "org": 1, "rubric": 8}
+{"id": "medqa-779", "domain": "medicine", "chars": 754, "tokens": 188, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-217", "domain": "medicine", "chars": 764, "tokens": 191, "entities": {"DATE_TIME": 7}, "org": 0, "rubric": 9}
+{"id": "medqa-175", "domain": "medicine", "chars": 1024, "tokens": 256, "entities": {"DATE_TIME": 3}, "org": 2, "rubric": 5}
+{"id": "medqa-586", "domain": "medicine", "chars": 448, "tokens": 112, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 5}
+{"id": "medqa-368", "domain": "medicine", "chars": 820, "tokens": 205, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 6}
+{"id": "medqa-857", "domain": "medicine", "chars": 829, "tokens": 207, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 2, "rubric": 4}
+{"id": "medqa-1267", "domain": "medicine", "chars": 913, "tokens": 228, "entities": {"DATE_TIME": 5, "LOCATION": 1}, "org": 0, "rubric": 8}
+{"id": "medqa-897", "domain": "medicine", "chars": 1009, "tokens": 252, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-826", "domain": "medicine", "chars": 860, "tokens": 215, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 6}
+{"id": "medqa-1115", "domain": "medicine", "chars": 1279, "tokens": 319, "entities": {"DATE_TIME": 2, "NRP": 2}, "org": 1, "rubric": 4}
+{"id": "medqa-790", "domain": "medicine", "chars": 551, "tokens": 137, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 2}
+{"id": "medqa-320", "domain": "medicine", "chars": 675, "tokens": 168, "entities": {"DATE_TIME": 5}, "org": 1, "rubric": 7}
+{"id": "medqa-1013", "domain": "medicine", "chars": 1043, "tokens": 260, "entities": {"DATE_TIME": 9, "LOCATION": 1, "NRP": 1}, "org": 0, "rubric": 12}
+{"id": "medqa-757", "domain": "medicine", "chars": 1065, "tokens": 266, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 3, "rubric": 4}
+{"id": "medqa-643", "domain": "medicine", "chars": 746, "tokens": 186, "entities": {"DATE_TIME": 2, "NRP": 2}, "org": 1, "rubric": 4}
+{"id": "medqa-708", "domain": "medicine", "chars": 814, "tokens": 203, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 5, "rubric": 4}
+{"id": "medqa-1038", "domain": "medicine", "chars": 915, "tokens": 228, "entities": {"DATE_TIME": 2, "PERSON": 1, "NRP": 1}, "org": 2, "rubric": 5}
+{"id": "medqa-1066", "domain": "medicine", "chars": 665, "tokens": 166, "entities": {"DATE_TIME": 3, "LOCATION": 2}, "org": 0, "rubric": 7}
+{"id": "medqa-357", "domain": "medicine", "chars": 636, "tokens": 159, "entities": {"DATE_TIME": 1, "NRP": 1}, "org": 1, "rubric": 3}
+{"id": "medqa-479", "domain": "medicine", "chars": 700, "tokens": 175, "entities": {"DATE_TIME": 3, "LOCATION": 1, "NRP": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-1098", "domain": "medicine", "chars": 634, "tokens": 158, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 1, "rubric": 6}
+{"id": "medqa-763", "domain": "medicine", "chars": 717, "tokens": 179, "entities": {"DATE_TIME": 1, "PERSON": 1}, "org": 2, "rubric": 4}
+{"id": "medqa-35", "domain": "medicine", "chars": 668, "tokens": 167, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-284", "domain": "medicine", "chars": 1204, "tokens": 301, "entities": {"DATE_TIME": 4}, "org": 2, "rubric": 5}
+{"id": "medqa-372", "domain": "medicine", "chars": 1054, "tokens": 263, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 2, "rubric": 6}
+{"id": "medqa-611", "domain": "medicine", "chars": 958, "tokens": 239, "entities": {"DATE_TIME": 3, "LOCATION": 1, "NRP": 1}, "org": 1, "rubric": 6}
+{"id": "medqa-259", "domain": "medicine", "chars": 760, "tokens": 190, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-1063", "domain": "medicine", "chars": 746, "tokens": 186, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-1256", "domain": "medicine", "chars": 948, "tokens": 237, "entities": {"DATE_TIME": 3, "PERSON": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-337", "domain": "medicine", "chars": 1187, "tokens": 296, "entities": {"DATE_TIME": 5}, "org": 0, "rubric": 8}
+{"id": "medqa-891", "domain": "medicine", "chars": 968, "tokens": 242, "entities": {"DATE_TIME": 5, "NRP": 1}, "org": 0, "rubric": 7}
+{"id": "medqa-943", "domain": "medicine", "chars": 295, "tokens": 73, "entities": {}, "org": 0, "rubric": 0}
+{"id": "medqa-16", "domain": "medicine", "chars": 1086, "tokens": 271, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-1102", "domain": "medicine", "chars": 1192, "tokens": 298, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 3, "rubric": 5}
+{"id": "medqa-946", "domain": "medicine", "chars": 1018, "tokens": 254, "entities": {"DATE_TIME": 4, "PERSON": 1}, "org": 1, "rubric": 7}
+{"id": "medqa-1021", "domain": "medicine", "chars": 879, "tokens": 219, "entities": {"DATE_TIME": 6, "PERSON": 1, "NRP": 1}, "org": 0, "rubric": 9}
+{"id": "medqa-139", "domain": "medicine", "chars": 583, "tokens": 145, "entities": {"DATE_TIME": 1, "NRP": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-58", "domain": "medicine", "chars": 1267, "tokens": 316, "entities": {"DATE_TIME": 6, "LOCATION": 1, "PERSON": 1}, "org": 4, "rubric": 10}
+{"id": "medqa-91", "domain": "medicine", "chars": 824, "tokens": 206, "entities": {"DATE_TIME": 2, "LOCATION": 2, "PERSON": 1, "NRP": 1}, "org": 0, "rubric": 8}
+{"id": "medqa-547", "domain": "medicine", "chars": 1239, "tokens": 309, "entities": {"DATE_TIME": 5, "PERSON": 1}, "org": 2, "rubric": 8}
+{"id": "medqa-192", "domain": "medicine", "chars": 685, "tokens": 171, "entities": {}, "org": 0, "rubric": 0}
+{"id": "medqa-1141", "domain": "medicine", "chars": 955, "tokens": 238, "entities": {"DATE_TIME": 8, "NRP": 1}, "org": 0, "rubric": 11}
+{"id": "medqa-282", "domain": "medicine", "chars": 642, "tokens": 160, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 4}
+{"id": "medqa-287", "domain": "medicine", "chars": 1260, "tokens": 315, "entities": {"DATE_TIME": 9}, "org": 0, "rubric": 11}
+{"id": "medqa-640", "domain": "medicine", "chars": 1072, "tokens": 268, "entities": {"DATE_TIME": 5}, "org": 3, "rubric": 7}
+{"id": "medqa-750", "domain": "medicine", "chars": 774, "tokens": 193, "entities": {"DATE_TIME": 1, "LOCATION": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-663", "domain": "medicine", "chars": 651, "tokens": 162, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-1198", "domain": "medicine", "chars": 1068, "tokens": 267, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-335", "domain": "medicine", "chars": 569, "tokens": 142, "entities": {"DATE_TIME": 1, "NRP": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-576", "domain": "medicine", "chars": 1012, "tokens": 253, "entities": {"DATE_TIME": 5, "NRP": 1}, "org": 1, "rubric": 7}
+{"id": "medqa-1170", "domain": "medicine", "chars": 960, "tokens": 240, "entities": {"DATE_TIME": 4, "LOCATION": 1}, "org": 0, "rubric": 8}
+{"id": "medqa-878", "domain": "medicine", "chars": 887, "tokens": 221, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-55", "domain": "medicine", "chars": 779, "tokens": 194, "entities": {"DATE_TIME": 5, "PERSON": 1, "NRP": 1}, "org": 0, "rubric": 7}
+{"id": "medqa-661", "domain": "medicine", "chars": 654, "tokens": 163, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-1158", "domain": "medicine", "chars": 1391, "tokens": 347, "entities": {"DATE_TIME": 3, "PERSON": 2}, "org": 2, "rubric": 7}
+{"id": "medqa-1143", "domain": "medicine", "chars": 691, "tokens": 172, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 6}
+{"id": "medqa-593", "domain": "medicine", "chars": 903, "tokens": 225, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-719", "domain": "medicine", "chars": 390, "tokens": 97, "entities": {}, "org": 0, "rubric": 0}
+{"id": "medqa-423", "domain": "medicine", "chars": 1376, "tokens": 344, "entities": {"DATE_TIME": 6, "NRP": 1}, "org": 5, "rubric": 8}
+{"id": "medqa-879", "domain": "medicine", "chars": 1198, "tokens": 299, "entities": {"DATE_TIME": 7, "NRP": 2}, "org": 5, "rubric": 9}
+{"id": "medqa-787", "domain": "medicine", "chars": 607, "tokens": 151, "entities": {"DATE_TIME": 3, "NRP": 1, "LOCATION": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-1208", "domain": "medicine", "chars": 594, "tokens": 148, "entities": {"DATE_TIME": 7, "NRP": 1}, "org": 1, "rubric": 15}
+{"id": "medqa-1237", "domain": "medicine", "chars": 1058, "tokens": 264, "entities": {"DATE_TIME": 8, "LOCATION": 1, "NRP": 2}, "org": 1, "rubric": 11}
+{"id": "medqa-69", "domain": "medicine", "chars": 863, "tokens": 215, "entities": {"DATE_TIME": 4, "LOCATION": 1}, "org": 1, "rubric": 7}
+{"id": "medqa-350", "domain": "medicine", "chars": 1124, "tokens": 281, "entities": {"DATE_TIME": 6, "NRP": 1}, "org": 2, "rubric": 8}
+{"id": "medqa-1119", "domain": "medicine", "chars": 974, "tokens": 243, "entities": {"DATE_TIME": 2, "PERSON": 1}, "org": 2, "rubric": 5}
+{"id": "medqa-137", "domain": "medicine", "chars": 1102, "tokens": 275, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 6}
+{"id": "medqa-828", "domain": "medicine", "chars": 827, "tokens": 206, "entities": {"DATE_TIME": 4}, "org": 3, "rubric": 6}
+{"id": "medqa-1054", "domain": "medicine", "chars": 1047, "tokens": 261, "entities": {"DATE_TIME": 2, "PERSON": 1}, "org": 1, "rubric": 4}
+{"id": "medqa-940", "domain": "medicine", "chars": 475, "tokens": 118, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 3}
+{"id": "medqa-289", "domain": "medicine", "chars": 753, "tokens": 188, "entities": {"DATE_TIME": 2, "LOCATION": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-383", "domain": "medicine", "chars": 1013, "tokens": 253, "entities": {"DATE_TIME": 6, "LOCATION": 1, "PERSON": 1}, "org": 0, "rubric": 10}
+{"id": "medqa-1234", "domain": "medicine", "chars": 780, "tokens": 195, "entities": {"DATE_TIME": 2, "PERSON": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-928", "domain": "medicine", "chars": 1008, "tokens": 252, "entities": {"DATE_TIME": 2, "PERSON": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-51", "domain": "medicine", "chars": 794, "tokens": 198, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-201", "domain": "medicine", "chars": 623, "tokens": 155, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-993", "domain": "medicine", "chars": 1137, "tokens": 284, "entities": {"DATE_TIME": 5, "NRP": 1}, "org": 1, "rubric": 7}
+{"id": "medqa-231", "domain": "medicine", "chars": 715, "tokens": 178, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-400", "domain": "medicine", "chars": 968, "tokens": 242, "entities": {"DATE_TIME": 5, "PERSON": 1, "LOCATION": 1}, "org": 1, "rubric": 9}
+{"id": "medqa-435", "domain": "medicine", "chars": 664, "tokens": 166, "entities": {"DATE_TIME": 3, "PERSON": 1, "NRP": 2}, "org": 0, "rubric": 5}
+{"id": "medqa-772", "domain": "medicine", "chars": 763, "tokens": 190, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 6}
+{"id": "medqa-411", "domain": "medicine", "chars": 747, "tokens": 186, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 3}
+{"id": "medqa-81", "domain": "medicine", "chars": 647, "tokens": 161, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-90", "domain": "medicine", "chars": 822, "tokens": 205, "entities": {"DATE_TIME": 3, "LOCATION": 2, "NRP": 1}, "org": 0, "rubric": 7}
+{"id": "medqa-295", "domain": "medicine", "chars": 471, "tokens": 117, "entities": {"DATE_TIME": 2, "PERSON": 1, "LOCATION": 1}, "org": 1, "rubric": 6}
+{"id": "medqa-359", "domain": "medicine", "chars": 373, "tokens": 93, "entities": {"DATE_TIME": 1, "LOCATION": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-294", "domain": "medicine", "chars": 369, "tokens": 92, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "medqa-934", "domain": "medicine", "chars": 858, "tokens": 214, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-1203", "domain": "medicine", "chars": 1241, "tokens": 310, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-549", "domain": "medicine", "chars": 773, "tokens": 193, "entities": {"DATE_TIME": 2, "PERSON": 1}, "org": 1, "rubric": 5}
+{"id": "medqa-1132", "domain": "medicine", "chars": 1777, "tokens": 444, "entities": {"DATE_TIME": 11}, "org": 0, "rubric": 13}
+{"id": "medqa-623", "domain": "medicine", "chars": 626, "tokens": 156, "entities": {}, "org": 1, "rubric": 0}
+{"id": "medqa-932", "domain": "medicine", "chars": 1017, "tokens": 254, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 3, "rubric": 6}
+{"id": "medqa-929", "domain": "medicine", "chars": 729, "tokens": 182, "entities": {"DATE_TIME": 2}, "org": 1, "rubric": 4}
+{"id": "medqa-679", "domain": "medicine", "chars": 827, "tokens": 206, "entities": {"DATE_TIME": 1, "PERSON": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-498", "domain": "medicine", "chars": 807, "tokens": 201, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 6}
+{"id": "medqa-109", "domain": "medicine", "chars": 964, "tokens": 241, "entities": {"DATE_TIME": 5, "PERSON": 1}, "org": 2, "rubric": 8}
+{"id": "medqa-615", "domain": "medicine", "chars": 793, "tokens": 198, "entities": {"DATE_TIME": 4, "PERSON": 1}, "org": 0, "rubric": 7}
+{"id": "medqa-1213", "domain": "medicine", "chars": 815, "tokens": 203, "entities": {"DATE_TIME": 3, "PERSON": 2}, "org": 0, "rubric": 7}
+{"id": "medqa-257", "domain": "medicine", "chars": 638, "tokens": 159, "entities": {"DATE_TIME": 1, "PERSON": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-410", "domain": "medicine", "chars": 648, "tokens": 162, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 2, "rubric": 5}
+{"id": "medqa-1148", "domain": "medicine", "chars": 391, "tokens": 97, "entities": {}, "org": 0, "rubric": 4}
+{"id": "medqa-894", "domain": "medicine", "chars": 637, "tokens": 159, "entities": {"DATE_TIME": 3, "LOCATION": 1, "NRP": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-247", "domain": "medicine", "chars": 831, "tokens": 207, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 5}
+{"id": "medqa-678", "domain": "medicine", "chars": 838, "tokens": 209, "entities": {"DATE_TIME": 7}, "org": 4, "rubric": 7}
+{"id": "medqa-925", "domain": "medicine", "chars": 679, "tokens": 169, "entities": {"DATE_TIME": 1, "PERSON": 2}, "org": 1, "rubric": 6}
+{"id": "medqa-766", "domain": "medicine", "chars": 698, "tokens": 174, "entities": {"DATE_TIME": 1, "NRP": 2}, "org": 1, "rubric": 4}
+{"id": "medqa-927", "domain": "medicine", "chars": 970, "tokens": 242, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 1, "rubric": 6}
+{"id": "medqa-658", "domain": "medicine", "chars": 884, "tokens": 221, "entities": {"DATE_TIME": 1}, "org": 3, "rubric": 1}
+{"id": "medqa-726", "domain": "medicine", "chars": 702, "tokens": 175, "entities": {"DATE_TIME": 3, "PERSON": 1}, "org": 1, "rubric": 6}
+{"id": "medqa-1195", "domain": "medicine", "chars": 934, "tokens": 233, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-820", "domain": "medicine", "chars": 755, "tokens": 188, "entities": {"DATE_TIME": 2, "PERSON": 2}, "org": 4, "rubric": 6}
+{"id": "medqa-948", "domain": "medicine", "chars": 872, "tokens": 218, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 6}
+{"id": "medqa-744", "domain": "medicine", "chars": 1027, "tokens": 256, "entities": {"DATE_TIME": 11, "PERSON": 2}, "org": 1, "rubric": 14}
+{"id": "medqa-1037", "domain": "medicine", "chars": 711, "tokens": 177, "entities": {"DATE_TIME": 2, "NRP": 1, "PERSON": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-1080", "domain": "medicine", "chars": 570, "tokens": 142, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 4}
+{"id": "medqa-833", "domain": "medicine", "chars": 1089, "tokens": 272, "entities": {"DATE_TIME": 4, "LOCATION": 1}, "org": 1, "rubric": 7}
+{"id": "medqa-316", "domain": "medicine", "chars": 733, "tokens": 183, "entities": {"DATE_TIME": 2}, "org": 1, "rubric": 4}
+{"id": "medqa-12", "domain": "medicine", "chars": 581, "tokens": 145, "entities": {"DATE_TIME": 2, "PERSON": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-962", "domain": "medicine", "chars": 1417, "tokens": 354, "entities": {"DATE_TIME": 6, "NRP": 1}, "org": 0, "rubric": 8}
+{"id": "medqa-185", "domain": "medicine", "chars": 1236, "tokens": 309, "entities": {"DATE_TIME": 4, "PERSON": 1}, "org": 0, "rubric": 7}
+{"id": "medqa-768", "domain": "medicine", "chars": 1479, "tokens": 369, "entities": {"DATE_TIME": 4, "PERSON": 1, "LOCATION": 2}, "org": 2, "rubric": 9}
+{"id": "medqa-657", "domain": "medicine", "chars": 1968, "tokens": 492, "entities": {"DATE_TIME": 7, "NRP": 1}, "org": 0, "rubric": 9}
+{"id": "medqa-1035", "domain": "medicine", "chars": 704, "tokens": 176, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 5}
+{"id": "medqa-37", "domain": "medicine", "chars": 526, "tokens": 131, "entities": {"DATE_TIME": 1}, "org": 2, "rubric": 3}
+{"id": "medqa-518", "domain": "medicine", "chars": 1364, "tokens": 341, "entities": {"DATE_TIME": 6, "LOCATION": 1, "PERSON": 1}, "org": 5, "rubric": 10}
+{"id": "medqa-275", "domain": "medicine", "chars": 860, "tokens": 215, "entities": {"DATE_TIME": 4}, "org": 2, "rubric": 6}
+{"id": "medqa-122", "domain": "medicine", "chars": 878, "tokens": 219, "entities": {"DATE_TIME": 4, "LOCATION": 1}, "org": 2, "rubric": 6}
+{"id": "medqa-176", "domain": "medicine", "chars": 430, "tokens": 107, "entities": {"LOCATION": 2}, "org": 0, "rubric": 2}
+{"id": "medqa-246", "domain": "medicine", "chars": 932, "tokens": 233, "entities": {"DATE_TIME": 6, "NRP": 1}, "org": 0, "rubric": 8}
+{"id": "medqa-453", "domain": "medicine", "chars": 1021, "tokens": 255, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-362", "domain": "medicine", "chars": 688, "tokens": 172, "entities": {"DATE_TIME": 6, "PERSON": 1}, "org": 0, "rubric": 9}
+{"id": "medqa-512", "domain": "medicine", "chars": 774, "tokens": 193, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 0, "rubric": 7}
+{"id": "medqa-1011", "domain": "medicine", "chars": 1011, "tokens": 252, "entities": {"DATE_TIME": 4, "PERSON": 1, "NRP": 1}, "org": 2, "rubric": 7}
+{"id": "medqa-939", "domain": "medicine", "chars": 435, "tokens": 108, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-712", "domain": "medicine", "chars": 1418, "tokens": 354, "entities": {"DATE_TIME": 8, "NRP": 1}, "org": 1, "rubric": 10}
+{"id": "medqa-96", "domain": "medicine", "chars": 1099, "tokens": 274, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 5}
+{"id": "medqa-177", "domain": "medicine", "chars": 823, "tokens": 205, "entities": {"DATE_TIME": 5, "NRP": 1}, "org": 0, "rubric": 7}
+{"id": "medqa-603", "domain": "medicine", "chars": 617, "tokens": 154, "entities": {"DATE_TIME": 4, "NRP": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-1189", "domain": "medicine", "chars": 790, "tokens": 197, "entities": {"DATE_TIME": 3, "LOCATION": 2}, "org": 0, "rubric": 7}
+{"id": "medqa-475", "domain": "medicine", "chars": 721, "tokens": 180, "entities": {"DATE_TIME": 3, "PERSON": 1}, "org": 1, "rubric": 6}
+{"id": "medqa-916", "domain": "medicine", "chars": 936, "tokens": 234, "entities": {"DATE_TIME": 7, "NRP": 1}, "org": 2, "rubric": 9}
+{"id": "medqa-628", "domain": "medicine", "chars": 1535, "tokens": 383, "entities": {"DATE_TIME": 4}, "org": 6, "rubric": 6}
+{"id": "medqa-422", "domain": "medicine", "chars": 1490, "tokens": 372, "entities": {"DATE_TIME": 5}, "org": 1, "rubric": 7}
+{"id": "medqa-1261", "domain": "medicine", "chars": 1056, "tokens": 264, "entities": {"DATE_TIME": 3, "PERSON": 2, "NRP": 1}, "org": 5, "rubric": 7}
+{"id": "medqa-14", "domain": "medicine", "chars": 756, "tokens": 189, "entities": {"PERSON": 1, "NRP": 1}, "org": 0, "rubric": 1}
+{"id": "medqa-1092", "domain": "medicine", "chars": 984, "tokens": 246, "entities": {"DATE_TIME": 2, "PERSON": 1}, "org": 0, "rubric": 5}
+{"id": "medqa-1024", "domain": "medicine", "chars": 519, "tokens": 129, "entities": {"DATE_TIME": 2}, "org": 1, "rubric": 4}
+{"id": "medqa-233", "domain": "medicine", "chars": 450, "tokens": 112, "entities": {"DATE_TIME": 1, "LOCATION": 1}, "org": 2, "rubric": 3}
+{"id": "medqa-274", "domain": "medicine", "chars": 651, "tokens": 162, "entities": {"DATE_TIME": 3, "PERSON": 2}, "org": 0, "rubric": 7}
+{"id": "medqa-1180", "domain": "medicine", "chars": 622, "tokens": 155, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-163", "domain": "medicine", "chars": 820, "tokens": 205, "entities": {"DATE_TIME": 2, "LOCATION": 1, "PERSON": 1, "NRP": 2}, "org": 3, "rubric": 6}
+{"id": "medqa-1028", "domain": "medicine", "chars": 838, "tokens": 209, "entities": {"DATE_TIME": 3, "PERSON": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-796", "domain": "medicine", "chars": 882, "tokens": 220, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "medqa-173", "domain": "medicine", "chars": 616, "tokens": 154, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 4}
+{"id": "medqa-98", "domain": "medicine", "chars": 491, "tokens": 122, "entities": {"DATE_TIME": 3, "PERSON": 1}, "org": 1, "rubric": 6}
+{"id": "medqa-742", "domain": "medicine", "chars": 701, "tokens": 175, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 7}
+{"id": "medqa-292", "domain": "medicine", "chars": 535, "tokens": 133, "entities": {"DATE_TIME": 3, "PERSON": 1}, "org": 0, "rubric": 6}
+{"id": "medqa-1004", "domain": "medicine", "chars": 1464, "tokens": 366, "entities": {"DATE_TIME": 5, "PERSON": 1, "NRP": 1}, "org": 1, "rubric": 8}
+{"id": "medqa-604", "domain": "medicine", "chars": 544, "tokens": 136, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 4}
+{"id": "medqa-824", "domain": "medicine", "chars": 714, "tokens": 178, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 0, "rubric": 4}
+{"id": "medqa-219", "domain": "medicine", "chars": 1101, "tokens": 275, "entities": {"DATE_TIME": 5, "NRP": 1}, "org": 1, "rubric": 8}
+{"id": "medqa-32", "domain": "medicine", "chars": 872, "tokens": 218, "entities": {"DATE_TIME": 4, "LOCATION": 1, "PERSON": 1}, "org": 0, "rubric": 8}
+{"id": "medqa-420", "domain": "medicine", "chars": 555, "tokens": 138, "entities": {"DATE_TIME": 1, "NRP": 1}, "org": 1, "rubric": 3}
+{"id": "medqa-399", "domain": "medicine", "chars": 1613, "tokens": 403, "entities": {"DATE_TIME": 6, "NRP": 1}, "org": 0, "rubric": 9}
+{"id": "medqa-759", "domain": "medicine", "chars": 1060, "tokens": 265, "entities": {"DATE_TIME": 2, "LOCATION": 1, "PERSON": 1}, "org": 4, "rubric": 6}
+{"id": "medqa-959", "domain": "medicine", "chars": 839, "tokens": 209, "entities": {"DATE_TIME": 1, "NRP": 1}, "org": 0, "rubric": 3}
+{"id": "medqa-179", "domain": "medicine", "chars": 948, "tokens": 237, "entities": {"DATE_TIME": 3, "PERSON": 1}, "org": 1, "rubric": 7}
+{"id": "gpqa-69", "domain": "science", "chars": 416, "tokens": 104, "entities": {}, "org": 1, "rubric": 0}
+{"id": "gpqa-89", "domain": "science", "chars": 318, "tokens": 79, "entities": {}, "org": 5, "rubric": 0}
+{"id": "gpqa-196", "domain": "science", "chars": 424, "tokens": 106, "entities": {"DATE_TIME": 6}, "org": 4, "rubric": 0}
+{"id": "gpqa-155", "domain": "science", "chars": 780, "tokens": 195, "entities": {"LOCATION": 2, "PERSON": 1, "NRP": 1}, "org": 8, "rubric": 0}
+{"id": "gpqa-19", "domain": "science", "chars": 614, "tokens": 153, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-146", "domain": "science", "chars": 203, "tokens": 50, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-96", "domain": "science", "chars": 984, "tokens": 246, "entities": {"PERSON": 3, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-86", "domain": "science", "chars": 606, "tokens": 151, "entities": {"DATE_TIME": 1}, "org": 6, "rubric": 0}
+{"id": "gpqa-150", "domain": "science", "chars": 434, "tokens": 108, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 0}
+{"id": "gpqa-8", "domain": "science", "chars": 373, "tokens": 93, "entities": {"PERSON": 1, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-60", "domain": "science", "chars": 484, "tokens": 121, "entities": {}, "org": 1, "rubric": 0}
+{"id": "gpqa-33", "domain": "science", "chars": 1037, "tokens": 259, "entities": {"PERSON": 1, "NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-171", "domain": "science", "chars": 589, "tokens": 147, "entities": {}, "org": 4, "rubric": 0}
+{"id": "gpqa-78", "domain": "science", "chars": 651, "tokens": 162, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-4", "domain": "science", "chars": 1004, "tokens": 251, "entities": {"DATE_TIME": 7, "LOCATION": 1, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-118", "domain": "science", "chars": 488, "tokens": 122, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-105", "domain": "science", "chars": 710, "tokens": 177, "entities": {"NRP": 2}, "org": 2, "rubric": 0}
+{"id": "gpqa-180", "domain": "science", "chars": 757, "tokens": 189, "entities": {"LOCATION": 1}, "org": 3, "rubric": 0}
+{"id": "gpqa-161", "domain": "science", "chars": 275, "tokens": 68, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-175", "domain": "science", "chars": 726, "tokens": 181, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 0}
+{"id": "gpqa-30", "domain": "science", "chars": 274, "tokens": 68, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-128", "domain": "science", "chars": 719, "tokens": 179, "entities": {"LOCATION": 1, "NRP": 2}, "org": 4, "rubric": 0}
+{"id": "gpqa-40", "domain": "science", "chars": 359, "tokens": 89, "entities": {"NRP": 1, "DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-49", "domain": "science", "chars": 578, "tokens": 144, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-152", "domain": "science", "chars": 1231, "tokens": 307, "entities": {"PERSON": 2, "NRP": 1, "DATE_TIME": 4}, "org": 1, "rubric": 0}
+{"id": "gpqa-76", "domain": "science", "chars": 1097, "tokens": 274, "entities": {"PERSON": 2, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-11", "domain": "science", "chars": 232, "tokens": 58, "entities": {"PERSON": 1}, "org": 10, "rubric": 0}
+{"id": "gpqa-159", "domain": "science", "chars": 555, "tokens": 138, "entities": {}, "org": 1, "rubric": 0}
+{"id": "gpqa-73", "domain": "science", "chars": 425, "tokens": 106, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-162", "domain": "science", "chars": 314, "tokens": 78, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-186", "domain": "science", "chars": 956, "tokens": 239, "entities": {"URL": 1, "LOCATION": 1, "DATE_TIME": 1}, "org": 9, "rubric": 0}
+{"id": "gpqa-31", "domain": "science", "chars": 266, "tokens": 66, "entities": {"PERSON": 1}, "org": 2, "rubric": 0}
+{"id": "gpqa-74", "domain": "science", "chars": 1902, "tokens": 475, "entities": {"NRP": 2}, "org": 2, "rubric": 0}
+{"id": "gpqa-189", "domain": "science", "chars": 891, "tokens": 222, "entities": {"DATE_TIME": 7}, "org": 2, "rubric": 0}
+{"id": "gpqa-27", "domain": "science", "chars": 672, "tokens": 168, "entities": {"NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-125", "domain": "science", "chars": 756, "tokens": 189, "entities": {}, "org": 9, "rubric": 0}
+{"id": "gpqa-192", "domain": "science", "chars": 262, "tokens": 65, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-81", "domain": "science", "chars": 1251, "tokens": 312, "entities": {"PERSON": 1, "NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-20", "domain": "science", "chars": 810, "tokens": 202, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-153", "domain": "science", "chars": 557, "tokens": 139, "entities": {"DATE_TIME": 3}, "org": 2, "rubric": 0}
+{"id": "gpqa-114", "domain": "science", "chars": 541, "tokens": 135, "entities": {"PERSON": 2}, "org": 0, "rubric": 0}
+{"id": "gpqa-139", "domain": "science", "chars": 799, "tokens": 199, "entities": {"PERSON": 2}, "org": 0, "rubric": 0}
+{"id": "gpqa-36", "domain": "science", "chars": 299, "tokens": 74, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-61", "domain": "science", "chars": 410, "tokens": 102, "entities": {"DATE_TIME": 1, "PERSON": 2, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-56", "domain": "science", "chars": 376, "tokens": 94, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-48", "domain": "science", "chars": 901, "tokens": 225, "entities": {"DATE_TIME": 2}, "org": 2, "rubric": 0}
+{"id": "gpqa-16", "domain": "science", "chars": 229, "tokens": 57, "entities": {}, "org": 2, "rubric": 0}
+{"id": "gpqa-83", "domain": "science", "chars": 501, "tokens": 125, "entities": {}, "org": 1, "rubric": 0}
+{"id": "gpqa-62", "domain": "science", "chars": 566, "tokens": 141, "entities": {}, "org": 3, "rubric": 0}
+{"id": "gpqa-85", "domain": "science", "chars": 707, "tokens": 176, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-126", "domain": "science", "chars": 210, "tokens": 52, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-0", "domain": "science", "chars": 312, "tokens": 78, "entities": {}, "org": 3, "rubric": 0}
+{"id": "gpqa-102", "domain": "science", "chars": 604, "tokens": 151, "entities": {"PERSON": 2}, "org": 0, "rubric": 0}
+{"id": "gpqa-23", "domain": "science", "chars": 742, "tokens": 185, "entities": {"PERSON": 1}, "org": 2, "rubric": 0}
+{"id": "gpqa-3", "domain": "science", "chars": 508, "tokens": 127, "entities": {"LOCATION": 1, "NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-140", "domain": "science", "chars": 154, "tokens": 38, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-15", "domain": "science", "chars": 355, "tokens": 88, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-193", "domain": "science", "chars": 386, "tokens": 96, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 3, "rubric": 0}
+{"id": "gpqa-133", "domain": "science", "chars": 174, "tokens": 43, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-113", "domain": "science", "chars": 323, "tokens": 80, "entities": {}, "org": 2, "rubric": 0}
+{"id": "gpqa-188", "domain": "science", "chars": 141, "tokens": 35, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-141", "domain": "science", "chars": 254, "tokens": 63, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-52", "domain": "science", "chars": 584, "tokens": 146, "entities": {}, "org": 5, "rubric": 0}
+{"id": "gpqa-163", "domain": "science", "chars": 706, "tokens": 176, "entities": {"DATE_TIME": 2, "NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-156", "domain": "science", "chars": 809, "tokens": 202, "entities": {}, "org": 6, "rubric": 0}
+{"id": "gpqa-80", "domain": "science", "chars": 383, "tokens": 95, "entities": {}, "org": 3, "rubric": 0}
+{"id": "gpqa-111", "domain": "science", "chars": 588, "tokens": 147, "entities": {"PERSON": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-90", "domain": "science", "chars": 490, "tokens": 122, "entities": {"NRP": 1, "PERSON": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-173", "domain": "science", "chars": 578, "tokens": 144, "entities": {}, "org": 2, "rubric": 0}
+{"id": "gpqa-143", "domain": "science", "chars": 253, "tokens": 63, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-120", "domain": "science", "chars": 565, "tokens": 141, "entities": {"NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-84", "domain": "science", "chars": 837, "tokens": 209, "entities": {"LOCATION": 5, "NRP": 1}, "org": 4, "rubric": 0}
+{"id": "gpqa-18", "domain": "science", "chars": 1372, "tokens": 343, "entities": {"PERSON": 1, "NRP": 1}, "org": 2, "rubric": 0}
+{"id": "gpqa-25", "domain": "science", "chars": 847, "tokens": 211, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 0}
+{"id": "gpqa-79", "domain": "science", "chars": 178, "tokens": 44, "entities": {}, "org": 2, "rubric": 0}
+{"id": "gpqa-37", "domain": "science", "chars": 757, "tokens": 189, "entities": {}, "org": 9, "rubric": 0}
+{"id": "gpqa-154", "domain": "science", "chars": 1092, "tokens": 273, "entities": {"DATE_TIME": 10, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-136", "domain": "science", "chars": 508, "tokens": 127, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-64", "domain": "science", "chars": 580, "tokens": 145, "entities": {"NRP": 1}, "org": 2, "rubric": 0}
+{"id": "gpqa-158", "domain": "science", "chars": 608, "tokens": 152, "entities": {"DATE_TIME": 1, "LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-24", "domain": "science", "chars": 872, "tokens": 218, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-183", "domain": "science", "chars": 841, "tokens": 210, "entities": {}, "org": 11, "rubric": 0}
+{"id": "gpqa-72", "domain": "science", "chars": 339, "tokens": 84, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-35", "domain": "science", "chars": 436, "tokens": 109, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-129", "domain": "science", "chars": 282, "tokens": 70, "entities": {}, "org": 1, "rubric": 0}
+{"id": "gpqa-55", "domain": "science", "chars": 562, "tokens": 140, "entities": {"NRP": 1}, "org": 2, "rubric": 0}
+{"id": "gpqa-149", "domain": "science", "chars": 412, "tokens": 103, "entities": {"DATE_TIME": 6}, "org": 1, "rubric": 0}
+{"id": "gpqa-91", "domain": "science", "chars": 320, "tokens": 80, "entities": {}, "org": 3, "rubric": 0}
+{"id": "gpqa-122", "domain": "science", "chars": 603, "tokens": 150, "entities": {"DATE_TIME": 1}, "org": 6, "rubric": 0}
+{"id": "gpqa-77", "domain": "science", "chars": 1247, "tokens": 311, "entities": {}, "org": 0, "rubric": 0}
+{"id": "gpqa-103", "domain": "science", "chars": 675, "tokens": 168, "entities": {"NRP": 1}, "org": 3, "rubric": 0}
+{"id": "gpqa-124", "domain": "science", "chars": 635, "tokens": 158, "entities": {"PERSON": 2, "NRP": 1}, "org": 4, "rubric": 0}
+{"id": "gpqa-130", "domain": "science", "chars": 940, "tokens": 235, "entities": {}, "org": 3, "rubric": 0}
+{"id": "gpqa-66", "domain": "science", "chars": 659, "tokens": 164, "entities": {"LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "gpqa-10", "domain": "science", "chars": 1416, "tokens": 354, "entities": {"NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-107", "domain": "science", "chars": 479, "tokens": 119, "entities": {"PERSON": 1, "NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-194", "domain": "science", "chars": 579, "tokens": 144, "entities": {"DATE_TIME": 1, "LOCATION": 1, "NRP": 1}, "org": 1, "rubric": 0}
+{"id": "gpqa-98", "domain": "science", "chars": 801, "tokens": 200, "entities": {}, "org": 5, "rubric": 0}
+{"id": "472", "domain": "sql", "chars": 5116, "tokens": 1279, "entities": {"NRP": 3}, "org": 1, "rubric": 106}
+{"id": "25", "domain": "sql", "chars": 4243, "tokens": 1060, "entities": {"LOCATION": 1}, "org": 1, "rubric": 71}
+{"id": "1130", "domain": "sql", "chars": 7623, "tokens": 1905, "entities": {}, "org": 1, "rubric": 195}
+{"id": "859", "domain": "sql", "chars": 5746, "tokens": 1436, "entities": {"PERSON": 2, "URL": 2}, "org": 1, "rubric": 63}
+{"id": "819", "domain": "sql", "chars": 2739, "tokens": 684, "entities": {"URL": 4}, "org": 1, "rubric": 29}
+{"id": "1500", "domain": "sql", "chars": 1407, "tokens": 351, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 24}
+{"id": "1037", "domain": "sql", "chars": 7769, "tokens": 1942, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 195}
+{"id": "898", "domain": "sql", "chars": 5788, "tokens": 1447, "entities": {"NRP": 3, "URL": 1}, "org": 1, "rubric": 63}
+{"id": "669", "domain": "sql", "chars": 4759, "tokens": 1189, "entities": {"PERSON": 1}, "org": 2, "rubric": 60}
+{"id": "1122", "domain": "sql", "chars": 7508, "tokens": 1877, "entities": {}, "org": 1, "rubric": 195}
+{"id": "989", "domain": "sql", "chars": 5705, "tokens": 1426, "entities": {"DATE_TIME": 1, "URL": 1}, "org": 2, "rubric": 63}
+{"id": "595", "domain": "sql", "chars": 4796, "tokens": 1199, "entities": {}, "org": 2, "rubric": 60}
+{"id": "1030", "domain": "sql", "chars": 7607, "tokens": 1901, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 195}
+{"id": "412", "domain": "sql", "chars": 5119, "tokens": 1279, "entities": {"NRP": 3, "PERSON": 1}, "org": 1, "rubric": 106}
+{"id": "798", "domain": "sql", "chars": 2598, "tokens": 649, "entities": {"PERSON": 6}, "org": 1, "rubric": 29}
+{"id": "427", "domain": "sql", "chars": 5102, "tokens": 1275, "entities": {}, "org": 1, "rubric": 106}
+{"id": "1103", "domain": "sql", "chars": 7556, "tokens": 1889, "entities": {"DATE_TIME": 3, "PERSON": 3}, "org": 1, "rubric": 195}
+{"id": "1078", "domain": "sql", "chars": 7536, "tokens": 1884, "entities": {"PERSON": 2}, "org": 1, "rubric": 195}
+{"id": "37", "domain": "sql", "chars": 4249, "tokens": 1062, "entities": {"LOCATION": 1}, "org": 1, "rubric": 71}
+{"id": "981", "domain": "sql", "chars": 5806, "tokens": 1451, "entities": {"DATE_TIME": 1, "URL": 2}, "org": 1, "rubric": 63}
+{"id": "1275", "domain": "sql", "chars": 3417, "tokens": 854, "entities": {}, "org": 3, "rubric": 57}
+{"id": "904", "domain": "sql", "chars": 5774, "tokens": 1443, "entities": {"PERSON": 3, "URL": 2}, "org": 1, "rubric": 63}
+{"id": "189", "domain": "sql", "chars": 3217, "tokens": 804, "entities": {}, "org": 1, "rubric": 47}
+{"id": "327", "domain": "sql", "chars": 1259, "tokens": 314, "entities": {}, "org": 1, "rubric": 11}
+{"id": "753", "domain": "sql", "chars": 2574, "tokens": 643, "entities": {}, "org": 1, "rubric": 29}
+{"id": "1352", "domain": "sql", "chars": 2497, "tokens": 624, "entities": {}, "org": 1, "rubric": 49}
+{"id": "902", "domain": "sql", "chars": 5772, "tokens": 1443, "entities": {"PERSON": 2, "URL": 2}, "org": 1, "rubric": 63}
+{"id": "1411", "domain": "sql", "chars": 2501, "tokens": 625, "entities": {"PERSON": 3}, "org": 1, "rubric": 49}
+{"id": "1340", "domain": "sql", "chars": 2637, "tokens": 659, "entities": {"DATE_TIME": 3}, "org": 2, "rubric": 49}
+{"id": "531", "domain": "sql", "chars": 4798, "tokens": 1199, "entities": {"PERSON": 4}, "org": 2, "rubric": 60}
+{"id": "1473", "domain": "sql", "chars": 1428, "tokens": 357, "entities": {"DATE_TIME": 6}, "org": 2, "rubric": 24}
+{"id": "32", "domain": "sql", "chars": 4338, "tokens": 1084, "entities": {}, "org": 1, "rubric": 71}
+{"id": "945", "domain": "sql", "chars": 5646, "tokens": 1411, "entities": {"LOCATION": 4}, "org": 1, "rubric": 63}
+{"id": "1378", "domain": "sql", "chars": 2428, "tokens": 607, "entities": {}, "org": 1, "rubric": 49}
+{"id": "194", "domain": "sql", "chars": 3250, "tokens": 812, "entities": {}, "org": 1, "rubric": 47}
+{"id": "466", "domain": "sql", "chars": 5125, "tokens": 1281, "entities": {"PERSON": 4}, "org": 1, "rubric": 106}
+{"id": "118", "domain": "sql", "chars": 3300, "tokens": 825, "entities": {}, "org": 1, "rubric": 47}
+{"id": "1252", "domain": "sql", "chars": 3281, "tokens": 820, "entities": {}, "org": 1, "rubric": 57}
+{"id": "743", "domain": "sql", "chars": 2824, "tokens": 706, "entities": {}, "org": 3, "rubric": 29}
+{"id": "115", "domain": "sql", "chars": 3358, "tokens": 839, "entities": {"LOCATION": 1}, "org": 2, "rubric": 47}
+{"id": "1185", "domain": "sql", "chars": 3531, "tokens": 882, "entities": {"DATE_TIME": 15}, "org": 1, "rubric": 57}
+{"id": "1146", "domain": "sql", "chars": 7604, "tokens": 1901, "entities": {}, "org": 1, "rubric": 195}
+{"id": "897", "domain": "sql", "chars": 5792, "tokens": 1448, "entities": {"URL": 2}, "org": 1, "rubric": 63}
+{"id": "1376", "domain": "sql", "chars": 2526, "tokens": 631, "entities": {}, "org": 1, "rubric": 49}
+{"id": "915", "domain": "sql", "chars": 5682, "tokens": 1420, "entities": {"URL": 1}, "org": 1, "rubric": 63}
+{"id": "1486", "domain": "sql", "chars": 1337, "tokens": 334, "entities": {"NRP": 1}, "org": 1, "rubric": 24}
+{"id": "1479", "domain": "sql", "chars": 1299, "tokens": 324, "entities": {"DATE_TIME": 1}, "org": 2, "rubric": 24}
+{"id": "950", "domain": "sql", "chars": 5627, "tokens": 1406, "entities": {}, "org": 1, "rubric": 63}
+{"id": "1344", "domain": "sql", "chars": 2464, "tokens": 616, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 49}
+{"id": "347", "domain": "sql", "chars": 5215, "tokens": 1303, "entities": {"PERSON": 2}, "org": 1, "rubric": 106}
+{"id": "1168", "domain": "sql", "chars": 3493, "tokens": 873, "entities": {"DATE_TIME": 2}, "org": 3, "rubric": 57}
+{"id": "791", "domain": "sql", "chars": 2462, "tokens": 615, "entities": {}, "org": 1, "rubric": 29}
+{"id": "736", "domain": "sql", "chars": 2483, "tokens": 620, "entities": {}, "org": 1, "rubric": 29}
+{"id": "1404", "domain": "sql", "chars": 2478, "tokens": 619, "entities": {"DATE_TIME": 2}, "org": 1, "rubric": 49}
+{"id": "366", "domain": "sql", "chars": 5024, "tokens": 1256, "entities": {"PERSON": 2}, "org": 1, "rubric": 106}
+{"id": "1247", "domain": "sql", "chars": 3422, "tokens": 855, "entities": {}, "org": 5, "rubric": 57}
+{"id": "1422", "domain": "sql", "chars": 2405, "tokens": 601, "entities": {}, "org": 1, "rubric": 49}
+{"id": "1480", "domain": "sql", "chars": 1417, "tokens": 354, "entities": {"DATE_TIME": 3}, "org": 2, "rubric": 24}
+{"id": "349", "domain": "sql", "chars": 5133, "tokens": 1283, "entities": {}, "org": 1, "rubric": 106}
+{"id": "1208", "domain": "sql", "chars": 3373, "tokens": 843, "entities": {}, "org": 2, "rubric": 57}
+{"id": "1257", "domain": "sql", "chars": 3317, "tokens": 829, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 57}
+{"id": "909", "domain": "sql", "chars": 5843, "tokens": 1460, "entities": {"LOCATION": 2, "NRP": 1, "URL": 1}, "org": 2, "rubric": 63}
+{"id": "716", "domain": "sql", "chars": 4875, "tokens": 1218, "entities": {}, "org": 1, "rubric": 60}
+{"id": "112", "domain": "sql", "chars": 3196, "tokens": 799, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 47}
+{"id": "1464", "domain": "sql", "chars": 2561, "tokens": 640, "entities": {"DATE_TIME": 1, "PERSON": 1}, "org": 1, "rubric": 49}
+{"id": "77", "domain": "sql", "chars": 4299, "tokens": 1074, "entities": {"PERSON": 1, "LOCATION": 1, "DATE_TIME": 4}, "org": 2, "rubric": 71}
+{"id": "129", "domain": "sql", "chars": 3289, "tokens": 822, "entities": {"DATE_TIME": 2}, "org": 2, "rubric": 47}
+{"id": "1312", "domain": "sql", "chars": 2454, "tokens": 613, "entities": {"PERSON": 3}, "org": 1, "rubric": 49}
+{"id": "861", "domain": "sql", "chars": 5704, "tokens": 1426, "entities": {"LOCATION": 1, "US_DRIVER_LICENSE": 1}, "org": 4, "rubric": 63}
+{"id": "1526", "domain": "sql", "chars": 1398, "tokens": 349, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 24}
+{"id": "152", "domain": "sql", "chars": 3303, "tokens": 825, "entities": {"DATE_TIME": 3}, "org": 2, "rubric": 47}
+{"id": "750", "domain": "sql", "chars": 2492, "tokens": 623, "entities": {}, "org": 1, "rubric": 29}
+{"id": "775", "domain": "sql", "chars": 2654, "tokens": 663, "entities": {"URL": 1}, "org": 1, "rubric": 29}
+{"id": "847", "domain": "sql", "chars": 5740, "tokens": 1435, "entities": {}, "org": 2, "rubric": 63}
+{"id": "1380", "domain": "sql", "chars": 2462, "tokens": 615, "entities": {}, "org": 1, "rubric": 49}
+{"id": "879", "domain": "sql", "chars": 5656, "tokens": 1414, "entities": {"PERSON": 1}, "org": 1, "rubric": 63}
+{"id": "1152", "domain": "sql", "chars": 3466, "tokens": 866, "entities": {}, "org": 6, "rubric": 57}
+{"id": "862", "domain": "sql", "chars": 5753, "tokens": 1438, "entities": {"DATE_TIME": 1, "URL": 1}, "org": 2, "rubric": 63}
+{"id": "1141", "domain": "sql", "chars": 7589, "tokens": 1897, "entities": {}, "org": 4, "rubric": 195}
+{"id": "930", "domain": "sql", "chars": 5755, "tokens": 1438, "entities": {"PERSON": 2, "URL": 2}, "org": 1, "rubric": 63}
+{"id": "1476", "domain": "sql", "chars": 1499, "tokens": 374, "entities": {"DATE_TIME": 4}, "org": 4, "rubric": 24}
+{"id": "990", "domain": "sql", "chars": 5820, "tokens": 1455, "entities": {"DATE_TIME": 1, "URL": 1}, "org": 1, "rubric": 63}
+{"id": "1515", "domain": "sql", "chars": 1261, "tokens": 315, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 24}
+{"id": "391", "domain": "sql", "chars": 5128, "tokens": 1282, "entities": {}, "org": 1, "rubric": 106}
+{"id": "352", "domain": "sql", "chars": 5085, "tokens": 1271, "entities": {"NRP": 2}, "org": 1, "rubric": 106}
+{"id": "99", "domain": "sql", "chars": 3265, "tokens": 816, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 47}
+{"id": "173", "domain": "sql", "chars": 3209, "tokens": 802, "entities": {}, "org": 1, "rubric": 47}
+{"id": "1493", "domain": "sql", "chars": 1418, "tokens": 354, "entities": {"DATE_TIME": 2, "URL": 1}, "org": 1, "rubric": 24}
+{"id": "1255", "domain": "sql", "chars": 3314, "tokens": 828, "entities": {}, "org": 5, "rubric": 57}
+{"id": "988", "domain": "sql", "chars": 5892, "tokens": 1473, "entities": {"NRP": 1, "DATE_TIME": 3, "URL": 2}, "org": 1, "rubric": 63}
+{"id": "1156", "domain": "sql", "chars": 3291, "tokens": 822, "entities": {"DATE_TIME": 1}, "org": 2, "rubric": 57}
+{"id": "1281", "domain": "sql", "chars": 3372, "tokens": 843, "entities": {}, "org": 1, "rubric": 57}
+{"id": "1484", "domain": "sql", "chars": 1563, "tokens": 390, "entities": {"LOCATION": 6}, "org": 2, "rubric": 24}
+{"id": "219", "domain": "sql", "chars": 1324, "tokens": 331, "entities": {}, "org": 1, "rubric": 11}
+{"id": "877", "domain": "sql", "chars": 5737, "tokens": 1434, "entities": {}, "org": 2, "rubric": 63}
+{"id": "98", "domain": "sql", "chars": 3242, "tokens": 810, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 47}
+{"id": "737", "domain": "sql", "chars": 2417, "tokens": 604, "entities": {}, "org": 1, "rubric": 29}
+{"id": "48", "domain": "sql", "chars": 4251, "tokens": 1062, "entities": {"LOCATION": 1}, "org": 6, "rubric": 71}
+{"id": "1036", "domain": "sql", "chars": 7781, "tokens": 1945, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 195}
+{"id": "273", "domain": "sql", "chars": 1319, "tokens": 329, "entities": {}, "org": 1, "rubric": 11}
+{"id": "955", "domain": "sql", "chars": 5761, "tokens": 1440, "entities": {"DATE_TIME": 4, "URL": 1}, "org": 1, "rubric": 63}
+{"id": "972", "domain": "sql", "chars": 5745, "tokens": 1436, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 63}
+{"id": "415", "domain": "sql", "chars": 5174, "tokens": 1293, "entities": {}, "org": 1, "rubric": 106}
+{"id": "465", "domain": "sql", "chars": 5110, "tokens": 1277, "entities": {"NRP": 3}, "org": 2, "rubric": 106}
+{"id": "948", "domain": "sql", "chars": 5638, "tokens": 1409, "entities": {"NRP": 2}, "org": 1, "rubric": 63}
+{"id": "368", "domain": "sql", "chars": 5074, "tokens": 1268, "entities": {}, "org": 2, "rubric": 106}
+{"id": "544", "domain": "sql", "chars": 4898, "tokens": 1224, "entities": {}, "org": 1, "rubric": 60}
+{"id": "788", "domain": "sql", "chars": 2667, "tokens": 666, "entities": {}, "org": 3, "rubric": 29}
+{"id": "47", "domain": "sql", "chars": 4322, "tokens": 1080, "entities": {"DATE_TIME": 5, "LOCATION": 1}, "org": 2, "rubric": 71}
+{"id": "479", "domain": "sql", "chars": 5178, "tokens": 1294, "entities": {"LOCATION": 1, "PERSON": 2}, "org": 1, "rubric": 106}
+{"id": "549", "domain": "sql", "chars": 4795, "tokens": 1198, "entities": {}, "org": 3, "rubric": 60}
+{"id": "937", "domain": "sql", "chars": 5718, "tokens": 1429, "entities": {"DATE_TIME": 1, "URL": 1}, "org": 2, "rubric": 63}
+{"id": "629", "domain": "sql", "chars": 4795, "tokens": 1198, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 60}
+{"id": "792", "domain": "sql", "chars": 2483, "tokens": 620, "entities": {}, "org": 1, "rubric": 29}
+{"id": "685", "domain": "sql", "chars": 4887, "tokens": 1221, "entities": {}, "org": 4, "rubric": 60}
+{"id": "977", "domain": "sql", "chars": 5725, "tokens": 1431, "entities": {}, "org": 1, "rubric": 63}
+{"id": "1076", "domain": "sql", "chars": 7849, "tokens": 1962, "entities": {"PERSON": 4}, "org": 1, "rubric": 195}
+{"id": "719", "domain": "sql", "chars": 2594, "tokens": 648, "entities": {}, "org": 2, "rubric": 29}
+{"id": "40", "domain": "sql", "chars": 4179, "tokens": 1044, "entities": {"LOCATION": 2}, "org": 1, "rubric": 71}
+{"id": "586", "domain": "sql", "chars": 4859, "tokens": 1214, "entities": {}, "org": 3, "rubric": 60}
+{"id": "1243", "domain": "sql", "chars": 3463, "tokens": 865, "entities": {"DATE_TIME": 3}, "org": 4, "rubric": 57}
+{"id": "213", "domain": "sql", "chars": 1294, "tokens": 323, "entities": {"NRP": 3}, "org": 1, "rubric": 11}
+{"id": "1389", "domain": "sql", "chars": 2408, "tokens": 602, "entities": {}, "org": 1, "rubric": 49}
+{"id": "733", "domain": "sql", "chars": 2573, "tokens": 643, "entities": {"URL": 1}, "org": 3, "rubric": 29}
+{"id": "117", "domain": "sql", "chars": 3328, "tokens": 832, "entities": {}, "org": 1, "rubric": 47}
+{"id": "1162", "domain": "sql", "chars": 3380, "tokens": 845, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 57}
+{"id": "1148", "domain": "sql", "chars": 7595, "tokens": 1898, "entities": {}, "org": 1, "rubric": 195}
+{"id": "1368", "domain": "sql", "chars": 2417, "tokens": 604, "entities": {"UK_NHS": 1, "PHONE_NUMBER": 1}, "org": 1, "rubric": 49}
+{"id": "1092", "domain": "sql", "chars": 7590, "tokens": 1897, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 195}
+{"id": "249", "domain": "sql", "chars": 1154, "tokens": 288, "entities": {}, "org": 1, "rubric": 11}
+{"id": "797", "domain": "sql", "chars": 2589, "tokens": 647, "entities": {"PERSON": 1, "URL": 2}, "org": 1, "rubric": 29}
+{"id": "340", "domain": "sql", "chars": 5047, "tokens": 1261, "entities": {}, "org": 1, "rubric": 106}
+{"id": "928", "domain": "sql", "chars": 5730, "tokens": 1432, "entities": {"DATE_TIME": 1, "NRP": 1, "URL": 1}, "org": 2, "rubric": 63}
+{"id": "1229", "domain": "sql", "chars": 3412, "tokens": 853, "entities": {"DATE_TIME": 2}, "org": 1, "rubric": 57}
+{"id": "872", "domain": "sql", "chars": 5710, "tokens": 1427, "entities": {"US_DRIVER_LICENSE": 1}, "org": 5, "rubric": 63}
+{"id": "704", "domain": "sql", "chars": 4760, "tokens": 1190, "entities": {}, "org": 2, "rubric": 60}
+{"id": "1150", "domain": "sql", "chars": 3368, "tokens": 842, "entities": {"DATE_TIME": 6}, "org": 1, "rubric": 57}
+{"id": "201", "domain": "sql", "chars": 1272, "tokens": 318, "entities": {}, "org": 1, "rubric": 11}
+{"id": "1323", "domain": "sql", "chars": 2507, "tokens": 626, "entities": {}, "org": 1, "rubric": 49}
+{"id": "79", "domain": "sql", "chars": 4251, "tokens": 1062, "entities": {"LOCATION": 2}, "org": 2, "rubric": 71}
+{"id": "665", "domain": "sql", "chars": 4837, "tokens": 1209, "entities": {"DATE_TIME": 3}, "org": 2, "rubric": 60}
+{"id": "100", "domain": "sql", "chars": 3244, "tokens": 811, "entities": {"DATE_TIME": 1, "LOCATION": 1}, "org": 1, "rubric": 47}
+{"id": "963", "domain": "sql", "chars": 5650, "tokens": 1412, "entities": {"NRP": 1}, "org": 1, "rubric": 63}
+{"id": "1002", "domain": "sql", "chars": 5738, "tokens": 1434, "entities": {}, "org": 1, "rubric": 63}
+{"id": "1091", "domain": "sql", "chars": 7597, "tokens": 1899, "entities": {"DATE_TIME": 3, "URL": 1}, "org": 4, "rubric": 195}
+{"id": "1175", "domain": "sql", "chars": 3363, "tokens": 840, "entities": {"DATE_TIME": 1}, "org": 2, "rubric": 57}
+{"id": "1139", "domain": "sql", "chars": 7774, "tokens": 1943, "entities": {"DATE_TIME": 3, "NRP": 2, "URL": 1}, "org": 4, "rubric": 195}
+{"id": "1432", "domain": "sql", "chars": 2551, "tokens": 637, "entities": {}, "org": 1, "rubric": 49}
+{"id": "1102", "domain": "sql", "chars": 7696, "tokens": 1924, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 195}
+{"id": "1171", "domain": "sql", "chars": 3353, "tokens": 838, "entities": {"DATE_TIME": 6}, "org": 1, "rubric": 57}
+{"id": "473", "domain": "sql", "chars": 5108, "tokens": 1277, "entities": {"PERSON": 3, "LOCATION": 2}, "org": 1, "rubric": 106}
+{"id": "27", "domain": "sql", "chars": 4298, "tokens": 1074, "entities": {"DATE_TIME": 2}, "org": 1, "rubric": 71}
+{"id": "880", "domain": "sql", "chars": 5976, "tokens": 1494, "entities": {"PERSON": 4, "URL": 2}, "org": 2, "rubric": 63}
+{"id": "578", "domain": "sql", "chars": 4861, "tokens": 1215, "entities": {}, "org": 4, "rubric": 60}
+{"id": "1331", "domain": "sql", "chars": 2466, "tokens": 616, "entities": {}, "org": 2, "rubric": 49}
+{"id": "1058", "domain": "sql", "chars": 7682, "tokens": 1920, "entities": {}, "org": 1, "rubric": 195}
+{"id": "633", "domain": "sql", "chars": 4816, "tokens": 1204, "entities": {}, "org": 3, "rubric": 60}
+{"id": "701", "domain": "sql", "chars": 4928, "tokens": 1232, "entities": {"URL": 2}, "org": 1, "rubric": 60}
+{"id": "1346", "domain": "sql", "chars": 2434, "tokens": 608, "entities": {"PERSON": 2}, "org": 1, "rubric": 49}
+{"id": "978", "domain": "sql", "chars": 5705, "tokens": 1426, "entities": {"LOCATION": 4}, "org": 1, "rubric": 63}
+{"id": "764", "domain": "sql", "chars": 2482, "tokens": 620, "entities": {}, "org": 1, "rubric": 29}
+{"id": "1149", "domain": "sql", "chars": 3413, "tokens": 853, "entities": {}, "org": 1, "rubric": 57}
+{"id": "604", "domain": "sql", "chars": 4913, "tokens": 1228, "entities": {}, "org": 1, "rubric": 60}
+{"id": "892", "domain": "sql", "chars": 5731, "tokens": 1432, "entities": {"URL": 2}, "org": 1, "rubric": 63}
+{"id": "344", "domain": "sql", "chars": 5107, "tokens": 1276, "entities": {}, "org": 1, "rubric": 106}
+{"id": "1107", "domain": "sql", "chars": 7599, "tokens": 1899, "entities": {"PERSON": 3}, "org": 1, "rubric": 195}
+{"id": "212", "domain": "sql", "chars": 1239, "tokens": 309, "entities": {}, "org": 1, "rubric": 11}
+{"id": "910", "domain": "sql", "chars": 5697, "tokens": 1424, "entities": {"LOCATION": 1, "URL": 1}, "org": 4, "rubric": 63}
+{"id": "128", "domain": "sql", "chars": 3219, "tokens": 804, "entities": {}, "org": 1, "rubric": 47}
+{"id": "1481", "domain": "sql", "chars": 1808, "tokens": 452, "entities": {"DATE_TIME": 12}, "org": 7, "rubric": 24}
+{"id": "1169", "domain": "sql", "chars": 3424, "tokens": 856, "entities": {}, "org": 4, "rubric": 57}
+{"id": "26", "domain": "sql", "chars": 4263, "tokens": 1065, "entities": {"LOCATION": 2, "DATE_TIME": 1}, "org": 1, "rubric": 71}
+{"id": "1394", "domain": "sql", "chars": 2428, "tokens": 607, "entities": {}, "org": 2, "rubric": 49}
+{"id": "94", "domain": "sql", "chars": 3427, "tokens": 856, "entities": {}, "org": 1, "rubric": 47}
+{"id": "766", "domain": "sql", "chars": 2527, "tokens": 631, "entities": {}, "org": 1, "rubric": 29}
+{"id": "1145", "domain": "sql", "chars": 7590, "tokens": 1897, "entities": {"DATE_TIME": 3, "URL": 1}, "org": 1, "rubric": 195}
+{"id": "1155", "domain": "sql", "chars": 3230, "tokens": 807, "entities": {}, "org": 1, "rubric": 57}
+{"id": "1153", "domain": "sql", "chars": 3268, "tokens": 817, "entities": {}, "org": 1, "rubric": 57}
+{"id": "1533", "domain": "sql", "chars": 1379, "tokens": 344, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 24}
+{"id": "528", "domain": "sql", "chars": 5208, "tokens": 1302, "entities": {"DATE_TIME": 3, "URL": 2}, "org": 1, "rubric": 106}
+{"id": "1164", "domain": "sql", "chars": 3300, "tokens": 825, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 57}
+{"id": "994", "domain": "sql", "chars": 5737, "tokens": 1434, "entities": {"DATE_TIME": 4}, "org": 3, "rubric": 63}
+{"id": "137", "domain": "sql", "chars": 3218, "tokens": 804, "entities": {}, "org": 2, "rubric": 47}
+{"id": "136", "domain": "sql", "chars": 3252, "tokens": 813, "entities": {"DATE_TIME": 3}, "org": 1, "rubric": 47}
+{"id": "1209", "domain": "sql", "chars": 3402, "tokens": 850, "entities": {}, "org": 2, "rubric": 57}
+{"id": "576", "domain": "sql", "chars": 4762, "tokens": 1190, "entities": {}, "org": 2, "rubric": 60}
+{"id": "533", "domain": "sql", "chars": 4769, "tokens": 1192, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 60}
+{"id": "169", "domain": "sql", "chars": 3275, "tokens": 818, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 47}
+{"id": "717", "domain": "sql", "chars": 2485, "tokens": 621, "entities": {}, "org": 1, "rubric": 29}
+{"id": "739", "domain": "sql", "chars": 2549, "tokens": 637, "entities": {}, "org": 1, "rubric": 29}
+{"id": "547", "domain": "sql", "chars": 4797, "tokens": 1199, "entities": {}, "org": 1, "rubric": 60}
+{"id": "1179", "domain": "sql", "chars": 3425, "tokens": 856, "entities": {"DATE_TIME": 6}, "org": 7, "rubric": 57}
+{"id": "954", "domain": "sql", "chars": 5864, "tokens": 1466, "entities": {"NRP": 1, "DATE_TIME": 6}, "org": 1, "rubric": 63}
+{"id": "846", "domain": "sql", "chars": 5838, "tokens": 1459, "entities": {"US_DRIVER_LICENSE": 2}, "org": 2, "rubric": 63}
+{"id": "206", "domain": "sql", "chars": 1177, "tokens": 294, "entities": {}, "org": 1, "rubric": 11}
+{"id": "1338", "domain": "sql", "chars": 2542, "tokens": 635, "entities": {"DATE_TIME": 4}, "org": 1, "rubric": 49}
+{"id": "231", "domain": "sql", "chars": 1299, "tokens": 324, "entities": {"PERSON": 2}, "org": 1, "rubric": 11}
+{"id": "424", "domain": "sql", "chars": 5105, "tokens": 1276, "entities": {}, "org": 1, "rubric": 106}
+{"id": "440", "domain": "sql", "chars": 4998, "tokens": 1249, "entities": {}, "org": 1, "rubric": 106}
+{"id": "405", "domain": "sql", "chars": 5102, "tokens": 1275, "entities": {"NRP": 4}, "org": 2, "rubric": 106}
+{"id": "AWK/2013/page_122.pdf-1", "domain": "finance", "chars": 3512, "tokens": 878, "entities": {"DATE_TIME": 19, "LOCATION": 3}, "org": 2, "rubric": 2}
+{"id": "ILMN/2003/page_58.pdf-2", "domain": "finance", "chars": 1440, "tokens": 360, "entities": {"DATE_TIME": 12}, "org": 2, "rubric": 2}
+{"id": "ZBH/2015/page_57.pdf-3", "domain": "finance", "chars": 6128, "tokens": 1532, "entities": {"DATE_TIME": 42}, "org": 6, "rubric": 6}
+{"id": "ANSS/2016/page_47.pdf-1", "domain": "finance", "chars": 3084, "tokens": 771, "entities": {"DATE_TIME": 27, "LOCATION": 2}, "org": 1, "rubric": 1}
+{"id": "HOLX/2009/page_127.pdf-1", "domain": "finance", "chars": 3583, "tokens": 895, "entities": {"LOCATION": 3, "DATE_TIME": 3}, "org": 2, "rubric": 2}
+{"id": "TMUS/2017/page_29.pdf-2", "domain": "finance", "chars": 3961, "tokens": 990, "entities": {"DATE_TIME": 5, "LOCATION": 3}, "org": 1, "rubric": 1}
+{"id": "AON/2018/page_87.pdf-4", "domain": "finance", "chars": 3626, "tokens": 906, "entities": {"DATE_TIME": 30, "LOCATION": 10}, "org": 3, "rubric": 3}
+{"id": "JPM/2008/page_117.pdf-2", "domain": "finance", "chars": 6774, "tokens": 1693, "entities": {"DATE_TIME": 14, "PERSON": 5}, "org": 8, "rubric": 8}
+{"id": "DVN/2014/page_87.pdf-2", "domain": "finance", "chars": 3546, "tokens": 886, "entities": {"DATE_TIME": 24, "PERSON": 4}, "org": 6, "rubric": 6}
+{"id": "PNC/2007/page_92.pdf-2", "domain": "finance", "chars": 3490, "tokens": 872, "entities": {"DATE_TIME": 18}, "org": 0, "rubric": 0}
+{"id": "MKTX/2012/page_42.pdf-2", "domain": "finance", "chars": 2356, "tokens": 589, "entities": {"DATE_TIME": 22}, "org": 1, "rubric": 1}
+{"id": "PNC/2012/page_247.pdf-4", "domain": "finance", "chars": 5733, "tokens": 1433, "entities": {"DATE_TIME": 16, "LOCATION": 2}, "org": 12, "rubric": 12}
+{"id": "CMCSA/2008/page_36.pdf-2", "domain": "finance", "chars": 4816, "tokens": 1204, "entities": {"DATE_TIME": 21}, "org": 4, "rubric": 4}
+{"id": "AMT/2014/page_149.pdf-2", "domain": "finance", "chars": 3906, "tokens": 976, "entities": {"DATE_TIME": 20, "LOCATION": 6}, "org": 3, "rubric": 3}
+{"id": "HUM/2009/page_105.pdf-2", "domain": "finance", "chars": 3504, "tokens": 876, "entities": {"DATE_TIME": 15, "LOCATION": 1}, "org": 3, "rubric": 3}
+{"id": "PPG/2012/page_29.pdf-2", "domain": "finance", "chars": 6682, "tokens": 1670, "entities": {"DATE_TIME": 63, "NRP": 3, "LOCATION": 9}, "org": 7, "rubric": 7}
+{"id": "AMT/2016/page_125.pdf-3", "domain": "finance", "chars": 4787, "tokens": 1196, "entities": {"DATE_TIME": 47, "LOCATION": 2}, "org": 0, "rubric": 0}
+{"id": "GS/2013/page_220.pdf-3", "domain": "finance", "chars": 1868, "tokens": 467, "entities": {"DATE_TIME": 21}, "org": 5, "rubric": 5}
+{"id": "JPM/2010/page_273.pdf-1", "domain": "finance", "chars": 5373, "tokens": 1343, "entities": {"DATE_TIME": 21, "LOCATION": 13, "PERSON": 1}, "org": 21, "rubric": 21}
+{"id": "GPN/2010/page_87.pdf-3", "domain": "finance", "chars": 3710, "tokens": 927, "entities": {"DATE_TIME": 26, "NRP": 1}, "org": 2, "rubric": 2}
+{"id": "SNA/2012/page_110.pdf-1", "domain": "finance", "chars": 4343, "tokens": 1085, "entities": {"DATE_TIME": 32}, "org": 1, "rubric": 1}
+{"id": "FIS/2016/page_9.pdf-1", "domain": "finance", "chars": 4267, "tokens": 1066, "entities": {"DATE_TIME": 3, "NRP": 1}, "org": 1, "rubric": 1}
+{"id": "GS/2013/page_149.pdf-1", "domain": "finance", "chars": 4954, "tokens": 1238, "entities": {"DATE_TIME": 5}, "org": 1, "rubric": 1}
+{"id": "AMT/2007/page_29.pdf-2", "domain": "finance", "chars": 3592, "tokens": 898, "entities": {"LOCATION": 24, "NRP": 1}, "org": 8, "rubric": 8}
+{"id": "UNP/2011/page_24.pdf-2", "domain": "finance", "chars": 4742, "tokens": 1185, "entities": {"DATE_TIME": 18, "LOCATION": 2}, "org": 3, "rubric": 3}
+{"id": "GS/2017/page_179.pdf-2", "domain": "finance", "chars": 5407, "tokens": 1351, "entities": {"DATE_TIME": 23, "LOCATION": 2}, "org": 12, "rubric": 12}
+{"id": "JPM/2003/page_106.pdf-4", "domain": "finance", "chars": 6568, "tokens": 1642, "entities": {"PERSON": 8, "DATE_TIME": 27}, "org": 9, "rubric": 9}
+{"id": "SNA/2013/page_34.pdf-1", "domain": "finance", "chars": 1621, "tokens": 405, "entities": {"DATE_TIME": 20, "LOCATION": 1}, "org": 8, "rubric": 8}
+{"id": "AMT/2014/page_160.pdf-3", "domain": "finance", "chars": 3276, "tokens": 819, "entities": {"DATE_TIME": 14, "LOCATION": 2}, "org": 10, "rubric": 10}
+{"id": "ADBE/2008/page_89.pdf-3", "domain": "finance", "chars": 4394, "tokens": 1098, "entities": {"DATE_TIME": 23, "LOCATION": 9}, "org": 4, "rubric": 4}
+{"id": "ETFC/2007/page_18.pdf-2", "domain": "finance", "chars": 4421, "tokens": 1105, "entities": {"DATE_TIME": 16, "LOCATION": 23, "PERSON": 5}, "org": 11, "rubric": 11}
+{"id": "ADI/2019/page_29.pdf-1", "domain": "finance", "chars": 3012, "tokens": 753, "entities": {"DATE_TIME": 15}, "org": 0, "rubric": 0}
+{"id": "BLL/2010/page_37.pdf-3", "domain": "finance", "chars": 4116, "tokens": 1029, "entities": {"DATE_TIME": 16, "LOCATION": 4}, "org": 1, "rubric": 1}
+{"id": "BLL/2011/page_32.pdf-4", "domain": "finance", "chars": 5295, "tokens": 1323, "entities": {"DATE_TIME": 23, "NRP": 3, "LOCATION": 4}, "org": 0, "rubric": 0}
+{"id": "GS/2013/page_72.pdf-2", "domain": "finance", "chars": 5157, "tokens": 1289, "entities": {"DATE_TIME": 19, "PERSON": 2, "LOCATION": 6}, "org": 13, "rubric": 13}
+{"id": "HIG/2011/page_53.pdf-1", "domain": "finance", "chars": 4592, "tokens": 1148, "entities": {"LOCATION": 11, "DATE_TIME": 17}, "org": 0, "rubric": 0}
+{"id": "HIG/2004/page_140.pdf-2", "domain": "finance", "chars": 6990, "tokens": 1747, "entities": {"DATE_TIME": 17}, "org": 5, "rubric": 5}
+{"id": "GS/2012/page_142.pdf-2", "domain": "finance", "chars": 5571, "tokens": 1392, "entities": {"DATE_TIME": 7}, "org": 2, "rubric": 2}
+{"id": "CDW/2017/page_38.pdf-2", "domain": "finance", "chars": 2736, "tokens": 684, "entities": {"DATE_TIME": 10}, "org": 0, "rubric": 0}
+{"id": "DG/2005/page_44.pdf-1", "domain": "finance", "chars": 4908, "tokens": 1227, "entities": {"DATE_TIME": 18, "LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "IP/2009/page_45.pdf-4", "domain": "finance", "chars": 5810, "tokens": 1452, "entities": {"DATE_TIME": 31, "LOCATION": 1, "US_SSN": 1}, "org": 6, "rubric": 6}
+{"id": "JPM/2012/page_140.pdf-1", "domain": "finance", "chars": 3279, "tokens": 819, "entities": {"DATE_TIME": 18, "LOCATION": 2}, "org": 1, "rubric": 1}
+{"id": "MAR/2018/page_43.pdf-1", "domain": "finance", "chars": 4610, "tokens": 1152, "entities": {"DATE_TIME": 44}, "org": 1, "rubric": 1}
+{"id": "CME/2010/page_69.pdf-4", "domain": "finance", "chars": 4739, "tokens": 1184, "entities": {"DATE_TIME": 29, "LOCATION": 1}, "org": 5, "rubric": 5}
+{"id": "STT/2011/page_69.pdf-2", "domain": "finance", "chars": 4583, "tokens": 1145, "entities": {"DATE_TIME": 34}, "org": 0, "rubric": 0}
+{"id": "PNC/2014/page_111.pdf-2", "domain": "finance", "chars": 4721, "tokens": 1180, "entities": {"DATE_TIME": 28}, "org": 5, "rubric": 5}
+{"id": "PNC/2012/page_68.pdf-1", "domain": "finance", "chars": 5715, "tokens": 1428, "entities": {"DATE_TIME": 22}, "org": 10, "rubric": 10}
+{"id": "ETR/2016/page_23.pdf-3", "domain": "finance", "chars": 3854, "tokens": 963, "entities": {"LOCATION": 8, "DATE_TIME": 21, "PERSON": 1}, "org": 12, "rubric": 12}
+{"id": "FIS/2012/page_48.pdf-4", "domain": "finance", "chars": 1650, "tokens": 412, "entities": {"DATE_TIME": 7, "NRP": 1, "LOCATION": 2}, "org": 0, "rubric": 0}
+{"id": "GS/2012/page_189.pdf-3", "domain": "finance", "chars": 5168, "tokens": 1292, "entities": {"LOCATION": 4, "DATE_TIME": 18}, "org": 45, "rubric": 45}
+{"id": "BLK/2015/page_124.pdf-2", "domain": "finance", "chars": 6006, "tokens": 1501, "entities": {"DATE_TIME": 37}, "org": 6, "rubric": 6}
+{"id": "UNP/2007/page_25.pdf-1", "domain": "finance", "chars": 4160, "tokens": 1040, "entities": {"DATE_TIME": 27, "LOCATION": 2}, "org": 5, "rubric": 5}
+{"id": "ETR/2017/page_143.pdf-1", "domain": "finance", "chars": 4043, "tokens": 1010, "entities": {"DATE_TIME": 23, "PERSON": 4, "LOCATION": 5, "NRP": 3}, "org": 22, "rubric": 22}
+{"id": "BLK/2017/page_121.pdf-1", "domain": "finance", "chars": 6015, "tokens": 1503, "entities": {"DATE_TIME": 49, "LOCATION": 2}, "org": 4, "rubric": 4}
+{"id": "NWS/2017/page_119.pdf-1", "domain": "finance", "chars": 3320, "tokens": 830, "entities": {"DATE_TIME": 8, "LOCATION": 3, "URL": 3}, "org": 2, "rubric": 2}
+{"id": "ETR/2008/page_298.pdf-2", "domain": "finance", "chars": 3883, "tokens": 970, "entities": {"LOCATION": 14, "DATE_TIME": 20, "PERSON": 1}, "org": 11, "rubric": 11}
+{"id": "DISH/2010/page_117.pdf-1", "domain": "finance", "chars": 2530, "tokens": 632, "entities": {"DATE_TIME": 11}, "org": 0, "rubric": 0}
+{"id": "IP/2006/page_31.pdf-3", "domain": "finance", "chars": 5256, "tokens": 1314, "entities": {"DATE_TIME": 59, "LOCATION": 13, "NRP": 5}, "org": 2, "rubric": 2}
+{"id": "GS/2014/page_165.pdf-2", "domain": "finance", "chars": 4266, "tokens": 1066, "entities": {"DATE_TIME": 18, "LOCATION": 2}, "org": 10, "rubric": 10}
+{"id": "STT/2011/page_69.pdf-1", "domain": "finance", "chars": 4576, "tokens": 1144, "entities": {"DATE_TIME": 35}, "org": 0, "rubric": 0}
+{"id": "LMT/2014/page_77.pdf-3", "domain": "finance", "chars": 4861, "tokens": 1215, "entities": {"DATE_TIME": 20}, "org": 5, "rubric": 5}
+{"id": "HUM/2017/page_118.pdf-2", "domain": "finance", "chars": 614, "tokens": 153, "entities": {"DATE_TIME": 9}, "org": 1, "rubric": 1}
+{"id": "VRTX/2006/page_111.pdf-1", "domain": "finance", "chars": 3207, "tokens": 801, "entities": {"LOCATION": 2, "DATE_TIME": 23}, "org": 2, "rubric": 2}
+{"id": "C/2008/page_65.pdf-2", "domain": "finance", "chars": 6470, "tokens": 1617, "entities": {"DATE_TIME": 25, "LOCATION": 17, "PERSON": 1}, "org": 10, "rubric": 10}
+{"id": "MAR/2018/page_43.pdf-2", "domain": "finance", "chars": 4586, "tokens": 1146, "entities": {"DATE_TIME": 44}, "org": 1, "rubric": 1}
+{"id": "AON/2010/page_86.pdf-2", "domain": "finance", "chars": 3110, "tokens": 777, "entities": {"DATE_TIME": 7, "PERSON": 1}, "org": 4, "rubric": 4}
+{"id": "UNP/2009/page_35.pdf-1", "domain": "finance", "chars": 3898, "tokens": 974, "entities": {"DATE_TIME": 39, "URL": 1}, "org": 1, "rubric": 1}
+{"id": "AAL/2013/page_172.pdf-3", "domain": "finance", "chars": 5848, "tokens": 1462, "entities": {"DATE_TIME": 15, "NRP": 6, "PERSON": 1}, "org": 31, "rubric": 31}
+{"id": "ABMD/2007/page_78.pdf-3", "domain": "finance", "chars": 5345, "tokens": 1336, "entities": {"DATE_TIME": 29, "PERSON": 1, "LOCATION": 1}, "org": 3, "rubric": 3}
+{"id": "MRO/2004/page_125.pdf-2", "domain": "finance", "chars": 1773, "tokens": 443, "entities": {"DATE_TIME": 12}, "org": 0, "rubric": 0}
+{"id": "JKHY/2019/page_18.pdf-1", "domain": "finance", "chars": 2724, "tokens": 681, "entities": {"DATE_TIME": 17}, "org": 25, "rubric": 25}
+{"id": "AAL/2010/page_72.pdf-2", "domain": "finance", "chars": 3382, "tokens": 845, "entities": {"DATE_TIME": 14, "PERSON": 1, "LOCATION": 2}, "org": 3, "rubric": 3}
+{"id": "C/2008/page_22.pdf-2", "domain": "finance", "chars": 4442, "tokens": 1110, "entities": {"LOCATION": 12, "DATE_TIME": 21, "NRP": 2}, "org": 39, "rubric": 39}
+{"id": "GRMN/2008/page_85.pdf-1", "domain": "finance", "chars": 4073, "tokens": 1018, "entities": {"DATE_TIME": 20}, "org": 0, "rubric": 0}
+{"id": "ABMD/2012/page_41.pdf-4", "domain": "finance", "chars": 1691, "tokens": 422, "entities": {"DATE_TIME": 11, "LOCATION": 4, "NRP": 1}, "org": 1, "rubric": 1}
+{"id": "BLL/2011/page_32.pdf-2", "domain": "finance", "chars": 5315, "tokens": 1328, "entities": {"DATE_TIME": 23, "NRP": 3, "LOCATION": 4}, "org": 0, "rubric": 0}
+{"id": "JPM/2014/page_70.pdf-2", "domain": "finance", "chars": 5846, "tokens": 1461, "entities": {"DATE_TIME": 42, "PERSON": 2}, "org": 10, "rubric": 10}
+{"id": "GPN/2008/page_78.pdf-2", "domain": "finance", "chars": 2971, "tokens": 742, "entities": {"DATE_TIME": 9, "LOCATION": 7, "NRP": 1}, "org": 3, "rubric": 3}
+{"id": "GPN/2013/page_92.pdf-1", "domain": "finance", "chars": 2985, "tokens": 746, "entities": {"DATE_TIME": 14, "LOCATION": 3, "NRP": 2, "PERSON": 1}, "org": 2, "rubric": 2}
+{"id": "RSG/2015/page_98.pdf-2", "domain": "finance", "chars": 4134, "tokens": 1033, "entities": {"DATE_TIME": 9, "LOCATION": 2}, "org": 0, "rubric": 0}
+{"id": "PPG/2006/page_42.pdf-1", "domain": "finance", "chars": 6234, "tokens": 1558, "entities": {"DATE_TIME": 30}, "org": 7, "rubric": 7}
+{"id": "MRK/2013/page_125.pdf-4", "domain": "finance", "chars": 5111, "tokens": 1277, "entities": {"DATE_TIME": 38, "NRP": 1, "LOCATION": 1}, "org": 13, "rubric": 13}
+{"id": "MRO/2013/page_39.pdf-3", "domain": "finance", "chars": 4909, "tokens": 1227, "entities": {"LOCATION": 15, "DATE_TIME": 23, "PERSON": 2}, "org": 6, "rubric": 6}
+{"id": "AON/2015/page_96.pdf-4", "domain": "finance", "chars": 3703, "tokens": 925, "entities": {"DATE_TIME": 29, "LOCATION": 5}, "org": 1, "rubric": 1}
+{"id": "STT/2007/page_111.pdf-2", "domain": "finance", "chars": 4221, "tokens": 1055, "entities": {"DATE_TIME": 13, "LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "JPM/2012/page_140.pdf-2", "domain": "finance", "chars": 3266, "tokens": 816, "entities": {"DATE_TIME": 18, "LOCATION": 2}, "org": 1, "rubric": 1}
+{"id": "IPG/2006/page_77.pdf-1", "domain": "finance", "chars": 4607, "tokens": 1151, "entities": {"DATE_TIME": 24}, "org": 1, "rubric": 1}
+{"id": "DRE/2005/page_30.pdf-1", "domain": "finance", "chars": 5696, "tokens": 1424, "entities": {"DATE_TIME": 13, "LOCATION": 2}, "org": 3, "rubric": 3}
+{"id": "ANET/2015/page_156.pdf-1", "domain": "finance", "chars": 3310, "tokens": 827, "entities": {"DATE_TIME": 14}, "org": 0, "rubric": 0}
+{"id": "PNC/2008/page_122.pdf-2", "domain": "finance", "chars": 6181, "tokens": 1545, "entities": {"DATE_TIME": 25}, "org": 5, "rubric": 5}
+{"id": "CDW/2017/page_38.pdf-1", "domain": "finance", "chars": 2736, "tokens": 684, "entities": {"DATE_TIME": 10}, "org": 0, "rubric": 0}
+{"id": "SNA/2013/page_83.pdf-3", "domain": "finance", "chars": 5409, "tokens": 1352, "entities": {"DATE_TIME": 15, "LOCATION": 3}, "org": 0, "rubric": 0}
+{"id": "AON/2018/page_87.pdf-1", "domain": "finance", "chars": 3669, "tokens": 917, "entities": {"DATE_TIME": 30, "LOCATION": 10}, "org": 3, "rubric": 3}
+{"id": "RCL/2012/page_75.pdf-2", "domain": "finance", "chars": 5260, "tokens": 1315, "entities": {"DATE_TIME": 16, "LOCATION": 1, "URL": 1}, "org": 7, "rubric": 7}
+{"id": "IPG/2006/page_77.pdf-4", "domain": "finance", "chars": 4585, "tokens": 1146, "entities": {"DATE_TIME": 24}, "org": 1, "rubric": 1}
+{"id": "C/2008/page_44.pdf-1", "domain": "finance", "chars": 2979, "tokens": 744, "entities": {"DATE_TIME": 16, "NRP": 1, "LOCATION": 1}, "org": 2, "rubric": 2}
+{"id": "C/2009/page_45.pdf-2", "domain": "finance", "chars": 5186, "tokens": 1296, "entities": {"DATE_TIME": 32, "LOCATION": 1}, "org": 8, "rubric": 8}
+{"id": "AON/2015/page_96.pdf-3", "domain": "finance", "chars": 3703, "tokens": 925, "entities": {"DATE_TIME": 29, "LOCATION": 5}, "org": 1, "rubric": 1}
+{"id": "AAL/2013/page_18.pdf-2", "domain": "finance", "chars": 5926, "tokens": 1481, "entities": {"DATE_TIME": 22, "NRP": 4, "LOCATION": 2}, "org": 8, "rubric": 8}
+{"id": "TMUS/2017/page_29.pdf-1", "domain": "finance", "chars": 3966, "tokens": 991, "entities": {"DATE_TIME": 5, "LOCATION": 3}, "org": 1, "rubric": 1}
+{"id": "HWM/2017/page_42.pdf-2", "domain": "finance", "chars": 1668, "tokens": 417, "entities": {"DATE_TIME": 14}, "org": 10, "rubric": 10}
+{"id": "DG/2005/page_44.pdf-2", "domain": "finance", "chars": 4865, "tokens": 1216, "entities": {"DATE_TIME": 19, "LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "AAPL/2003/page_48.pdf-1", "domain": "finance", "chars": 5881, "tokens": 1470, "entities": {"DATE_TIME": 14, "LOCATION": 3}, "org": 2, "rubric": 2}
+{"id": "UNP/2011/page_33.pdf-1", "domain": "finance", "chars": 4863, "tokens": 1215, "entities": {"DATE_TIME": 46}, "org": 0, "rubric": 0}
+{"id": "AMAT/2013/page_37.pdf-2", "domain": "finance", "chars": 2741, "tokens": 685, "entities": {"DATE_TIME": 27}, "org": 7, "rubric": 7}
+{"id": "MSI/2008/page_69.pdf-1", "domain": "finance", "chars": 5147, "tokens": 1286, "entities": {"DATE_TIME": 23, "LOCATION": 6, "PERSON": 1}, "org": 3, "rubric": 3}
+{"id": "C/2018/page_175.pdf-2", "domain": "finance", "chars": 2519, "tokens": 629, "entities": {"DATE_TIME": 5}, "org": 2, "rubric": 2}
+{"id": "JPM/2010/page_281.pdf-1", "domain": "finance", "chars": 2839, "tokens": 709, "entities": {"DATE_TIME": 11}, "org": 4, "rubric": 4}
+{"id": "ALXN/2016/page_153.pdf-3", "domain": "finance", "chars": 5210, "tokens": 1302, "entities": {"DATE_TIME": 48, "LOCATION": 1}, "org": 1, "rubric": 1}
+{"id": "DISCA/2014/page_64.pdf-2", "domain": "finance", "chars": 3212, "tokens": 803, "entities": {"DATE_TIME": 22}, "org": 6, "rubric": 6}
+{"id": "WRK/2018/page_107.pdf-1", "domain": "finance", "chars": 4797, "tokens": 1199, "entities": {"DATE_TIME": 27, "LOCATION": 6}, "org": 2, "rubric": 2}
+{"id": "RSG/2018/page_135.pdf-2", "domain": "finance", "chars": 3424, "tokens": 856, "entities": {"DATE_TIME": 14, "LOCATION": 2}, "org": 0, "rubric": 0}
+{"id": "CME/2010/page_123.pdf-4", "domain": "finance", "chars": 2600, "tokens": 650, "entities": {"DATE_TIME": 4}, "org": 6, "rubric": 6}
+{"id": "PNC/2012/page_100.pdf-1", "domain": "finance", "chars": 3746, "tokens": 936, "entities": {"DATE_TIME": 9}, "org": 4, "rubric": 4}
+{"id": "AMT/2012/page_118.pdf-3", "domain": "finance", "chars": 3538, "tokens": 884, "entities": {"LOCATION": 4, "DATE_TIME": 12, "NRP": 1}, "org": 0, "rubric": 0}
+{"id": "CDNS/2015/page_30.pdf-3", "domain": "finance", "chars": 1771, "tokens": 442, "entities": {"DATE_TIME": 21}, "org": 1, "rubric": 1}
+{"id": "DVN/2012/page_77.pdf-1", "domain": "finance", "chars": 2805, "tokens": 701, "entities": {"DATE_TIME": 18, "PERSON": 6}, "org": 4, "rubric": 4}
+{"id": "RSG/2016/page_139.pdf-2", "domain": "finance", "chars": 3194, "tokens": 798, "entities": {"DATE_TIME": 30}, "org": 1, "rubric": 1}
+{"id": "ETR/2013/page_21.pdf-4", "domain": "finance", "chars": 3223, "tokens": 805, "entities": {"DATE_TIME": 17, "LOCATION": 6}, "org": 8, "rubric": 8}
+{"id": "KHC/2018/page_132.pdf-1", "domain": "finance", "chars": 3601, "tokens": 900, "entities": {"DATE_TIME": 30, "LOCATION": 2}, "org": 2, "rubric": 2}
+{"id": "NCLH/2018/page_64.pdf-2", "domain": "finance", "chars": 4994, "tokens": 1248, "entities": {"DATE_TIME": 33, "NRP": 2, "LOCATION": 4}, "org": 2, "rubric": 2}
+{"id": "CME/2017/page_89.pdf-4", "domain": "finance", "chars": 4001, "tokens": 1000, "entities": {"LOCATION": 4, "DATE_TIME": 25}, "org": 1, "rubric": 1}
+{"id": "ETR/2004/page_239.pdf-2", "domain": "finance", "chars": 2776, "tokens": 694, "entities": {"DATE_TIME": 16, "LOCATION": 1}, "org": 4, "rubric": 4}
+{"id": "GS/2013/page_149.pdf-2", "domain": "finance", "chars": 4918, "tokens": 1229, "entities": {"DATE_TIME": 5}, "org": 1, "rubric": 1}
+{"id": "INTC/2013/page_31.pdf-3", "domain": "finance", "chars": 1280, "tokens": 320, "entities": {"LOCATION": 5, "DATE_TIME": 13}, "org": 4, "rubric": 4}
+{"id": "MRO/2004/page_46.pdf-3", "domain": "finance", "chars": 4004, "tokens": 1001, "entities": {"DATE_TIME": 22, "LOCATION": 4}, "org": 4, "rubric": 4}
+{"id": "JPM/2010/page_273.pdf-2", "domain": "finance", "chars": 5386, "tokens": 1346, "entities": {"DATE_TIME": 23, "LOCATION": 13, "PERSON": 1}, "org": 20, "rubric": 20}
+{"id": "AWK/2017/page_148.pdf-4", "domain": "finance", "chars": 3323, "tokens": 830, "entities": {"DATE_TIME": 13}, "org": 0, "rubric": 0}
+{"id": "ETR/2016/page_374.pdf-3", "domain": "finance", "chars": 2566, "tokens": 641, "entities": {"DATE_TIME": 11, "LOCATION": 1}, "org": 4, "rubric": 4}
+{"id": "BKR/2017/page_56.pdf-4", "domain": "finance", "chars": 4215, "tokens": 1053, "entities": {"DATE_TIME": 29, "LOCATION": 5}, "org": 7, "rubric": 7}
+{"id": "AMAT/2018/page_33.pdf-1", "domain": "finance", "chars": 2041, "tokens": 510, "entities": {"DATE_TIME": 23}, "org": 4, "rubric": 4}
+{"id": "INTC/2013/page_31.pdf-4", "domain": "finance", "chars": 1282, "tokens": 320, "entities": {"LOCATION": 6, "DATE_TIME": 12}, "org": 3, "rubric": 3}
+{"id": "ADBE/2008/page_89.pdf-1", "domain": "finance", "chars": 4261, "tokens": 1065, "entities": {"DATE_TIME": 23, "LOCATION": 9}, "org": 4, "rubric": 4}
+{"id": "CDNS/2018/page_66.pdf-4", "domain": "finance", "chars": 3895, "tokens": 973, "entities": {"DATE_TIME": 17, "LOCATION": 1, "PERSON": 1}, "org": 4, "rubric": 4}
+{"id": "AES/2010/page_227.pdf-3", "domain": "finance", "chars": 3235, "tokens": 808, "entities": {"DATE_TIME": 22, "LOCATION": 2}, "org": 5, "rubric": 5}
+{"id": "AAPL/2004/page_68.pdf-1", "domain": "finance", "chars": 3972, "tokens": 993, "entities": {"DATE_TIME": 17, "LOCATION": 2}, "org": 0, "rubric": 0}
+{"id": "AMT/2008/page_107.pdf-3", "domain": "finance", "chars": 8186, "tokens": 2046, "entities": {"DATE_TIME": 70}, "org": 4, "rubric": 4}
+{"id": "IP/2009/page_84.pdf-2", "domain": "finance", "chars": 5268, "tokens": 1317, "entities": {"DATE_TIME": 29, "LOCATION": 12}, "org": 2, "rubric": 2}
+{"id": "HUM/2017/page_118.pdf-4", "domain": "finance", "chars": 586, "tokens": 146, "entities": {"DATE_TIME": 10}, "org": 1, "rubric": 1}
+{"id": "ETR/2015/page_17.pdf-2", "domain": "finance", "chars": 3120, "tokens": 780, "entities": {"LOCATION": 5, "DATE_TIME": 14}, "org": 11, "rubric": 11}
+{"id": "UNP/2010/page_21.pdf-1", "domain": "finance", "chars": 2433, "tokens": 608, "entities": {"DATE_TIME": 21}, "org": 2, "rubric": 2}
+{"id": "AON/2015/page_96.pdf-2", "domain": "finance", "chars": 3711, "tokens": 927, "entities": {"DATE_TIME": 29, "LOCATION": 4}, "org": 1, "rubric": 1}
+{"id": "BLL/2012/page_31.pdf-3", "domain": "finance", "chars": 1210, "tokens": 302, "entities": {"DATE_TIME": 13, "PERSON": 1}, "org": 1, "rubric": 1}
+{"id": "AWK/2017/page_148.pdf-2", "domain": "finance", "chars": 3293, "tokens": 823, "entities": {"DATE_TIME": 11}, "org": 0, "rubric": 0}
+{"id": "MO/2014/page_39.pdf-1", "domain": "finance", "chars": 6338, "tokens": 1584, "entities": {"DATE_TIME": 47, "PERSON": 2, "LOCATION": 3}, "org": 22, "rubric": 22}
+{"id": "MRO/2013/page_19.pdf-4", "domain": "finance", "chars": 5184, "tokens": 1296, "entities": {"DATE_TIME": 18, "LOCATION": 17, "NRP": 1}, "org": 2, "rubric": 2}
+{"id": "MAS/2012/page_26.pdf-2", "domain": "finance", "chars": 2155, "tokens": 538, "entities": {"DATE_TIME": 18}, "org": 9, "rubric": 9}
+{"id": "SNA/2007/page_49.pdf-4", "domain": "finance", "chars": 5103, "tokens": 1275, "entities": {"DATE_TIME": 50}, "org": 2, "rubric": 2}
+{"id": "PPG/2012/page_29.pdf-3", "domain": "finance", "chars": 6719, "tokens": 1679, "entities": {"DATE_TIME": 63, "NRP": 3, "LOCATION": 9}, "org": 7, "rubric": 7}
+{"id": "IP/2006/page_38.pdf-1", "domain": "finance", "chars": 5623, "tokens": 1405, "entities": {"DATE_TIME": 36, "LOCATION": 1, "URL": 1}, "org": 5, "rubric": 5}
+{"id": "C/2018/page_175.pdf-3", "domain": "finance", "chars": 2519, "tokens": 629, "entities": {"DATE_TIME": 5}, "org": 2, "rubric": 2}
+{"id": "BKR/2017/page_56.pdf-2", "domain": "finance", "chars": 4258, "tokens": 1064, "entities": {"DATE_TIME": 29, "LOCATION": 5}, "org": 8, "rubric": 8}
+{"id": "GPN/2013/page_87.pdf-3", "domain": "finance", "chars": 2922, "tokens": 730, "entities": {"DATE_TIME": 28}, "org": 0, "rubric": 0}
+{"id": "AMT/2016/page_125.pdf-2", "domain": "finance", "chars": 4838, "tokens": 1209, "entities": {"DATE_TIME": 47, "LOCATION": 2}, "org": 0, "rubric": 0}
+{"id": "UPS/2007/page_49.pdf-4", "domain": "finance", "chars": 4249, "tokens": 1062, "entities": {"DATE_TIME": 23}, "org": 9, "rubric": 9}
+{"id": "AMT/2014/page_149.pdf-1", "domain": "finance", "chars": 3870, "tokens": 967, "entities": {"DATE_TIME": 20, "LOCATION": 7}, "org": 3, "rubric": 3}
+{"id": "GS/2013/page_126.pdf-1", "domain": "finance", "chars": 3480, "tokens": 870, "entities": {"LOCATION": 2, "DATE_TIME": 15, "NRP": 1}, "org": 1, "rubric": 1}
+{"id": "HWM/2018/page_96.pdf-1", "domain": "finance", "chars": 1435, "tokens": 358, "entities": {"DATE_TIME": 13}, "org": 0, "rubric": 0}
+{"id": "JPM/2015/page_137.pdf-4", "domain": "finance", "chars": 5631, "tokens": 1407, "entities": {"DATE_TIME": 13, "NRP": 1, "LOCATION": 1}, "org": 2, "rubric": 2}
+{"id": "ETR/2013/page_21.pdf-1", "domain": "finance", "chars": 3212, "tokens": 803, "entities": {"DATE_TIME": 17, "LOCATION": 6}, "org": 9, "rubric": 9}
+{"id": "ABMD/2007/page_78.pdf-2", "domain": "finance", "chars": 5369, "tokens": 1342, "entities": {"DATE_TIME": 30, "PERSON": 1, "LOCATION": 1}, "org": 3, "rubric": 3}
+{"id": "HOLX/2009/page_151.pdf-2", "domain": "finance", "chars": 3818, "tokens": 954, "entities": {"DATE_TIME": 20}, "org": 2, "rubric": 2}
+{"id": "MRO/2004/page_125.pdf-1", "domain": "finance", "chars": 1796, "tokens": 449, "entities": {"DATE_TIME": 11}, "org": 0, "rubric": 0}
+{"id": "DG/2010/page_136.pdf-2", "domain": "finance", "chars": 3375, "tokens": 843, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 0}
+{"id": "PNC/2015/page_93.pdf-2", "domain": "finance", "chars": 5647, "tokens": 1411, "entities": {"DATE_TIME": 29}, "org": 3, "rubric": 3}
+{"id": "HUM/2014/page_44.pdf-1", "domain": "finance", "chars": 1035, "tokens": 258, "entities": {"DATE_TIME": 10}, "org": 1, "rubric": 1}
+{"id": "KHC/2018/page_132.pdf-2", "domain": "finance", "chars": 3615, "tokens": 903, "entities": {"DATE_TIME": 33, "LOCATION": 2}, "org": 2, "rubric": 2}
+{"id": "LMT/2015/page_89.pdf-3", "domain": "finance", "chars": 5244, "tokens": 1311, "entities": {"LOCATION": 2, "DATE_TIME": 23}, "org": 8, "rubric": 8}
+{"id": "GS/2014/page_40.pdf-2", "domain": "finance", "chars": 5399, "tokens": 1349, "entities": {"DATE_TIME": 37, "LOCATION": 4}, "org": 5, "rubric": 5}
+{"id": "HST/2018/page_135.pdf-1", "domain": "finance", "chars": 3023, "tokens": 755, "entities": {"LOCATION": 2, "DATE_TIME": 18}, "org": 4, "rubric": 4}
+{"id": "C/2009/page_197.pdf-1", "domain": "finance", "chars": 3717, "tokens": 929, "entities": {"DATE_TIME": 11, "LOCATION": 3}, "org": 0, "rubric": 0}
+{"id": "MKTX/2004/page_99.pdf-2", "domain": "finance", "chars": 4051, "tokens": 1012, "entities": {"DATE_TIME": 21}, "org": 1, "rubric": 1}
+{"id": "MO/2014/page_62.pdf-3", "domain": "finance", "chars": 2204, "tokens": 551, "entities": {"DATE_TIME": 25}, "org": 7, "rubric": 7}
+{"id": "ZBH/2008/page_57.pdf-4", "domain": "finance", "chars": 6646, "tokens": 1661, "entities": {"DATE_TIME": 21, "LOCATION": 1}, "org": 7, "rubric": 7}
+{"id": "AWK/2012/page_117.pdf-3", "domain": "finance", "chars": 3326, "tokens": 831, "entities": {"DATE_TIME": 17, "LOCATION": 3}, "org": 2, "rubric": 2}
+{"id": "ETR/2011/page_301.pdf-2", "domain": "finance", "chars": 4673, "tokens": 1168, "entities": {"LOCATION": 18, "DATE_TIME": 18}, "org": 21, "rubric": 21}
+{"id": "PM/2017/page_32.pdf-1", "domain": "finance", "chars": 6312, "tokens": 1578, "entities": {"DATE_TIME": 16, "LOCATION": 3}, "org": 2, "rubric": 2}
+{"id": "HOLX/2007/page_93.pdf-2", "domain": "finance", "chars": 4001, "tokens": 1000, "entities": {"DATE_TIME": 18, "URL": 1}, "org": 3, "rubric": 3}
+{"id": "AMT/2005/page_102.pdf-1", "domain": "finance", "chars": 4670, "tokens": 1167, "entities": {"DATE_TIME": 37}, "org": 1, "rubric": 1}
+{"id": "HOLX/2006/page_100.pdf-1", "domain": "finance", "chars": 3968, "tokens": 992, "entities": {"DATE_TIME": 7, "LOCATION": 6}, "org": 5, "rubric": 5}
+{"id": "FIS/2017/page_64.pdf-2", "domain": "finance", "chars": 4121, "tokens": 1030, "entities": {"DATE_TIME": 19, "LOCATION": 4, "NRP": 4}, "org": 1, "rubric": 1}
+{"id": "BLL/2010/page_35.pdf-2", "domain": "finance", "chars": 4459, "tokens": 1114, "entities": {"PERSON": 1, "DATE_TIME": 18, "LOCATION": 15}, "org": 2, "rubric": 2}
+{"id": "UA/2011/page_69.pdf-2", "domain": "finance", "chars": 4284, "tokens": 1071, "entities": {"DATE_TIME": 26}, "org": 0, "rubric": 0}
+{"id": "AMT/2006/page_113.pdf-1", "domain": "finance", "chars": 4489, "tokens": 1122, "entities": {"DATE_TIME": 29}, "org": 3, "rubric": 3}
+{"id": "FIS/2006/page_31.pdf-1", "domain": "finance", "chars": 3106, "tokens": 776, "entities": {"LOCATION": 16, "DATE_TIME": 7, "NRP": 1}, "org": 4, "rubric": 4}
+{"id": "CME/2010/page_123.pdf-2", "domain": "finance", "chars": 2654, "tokens": 663, "entities": {"DATE_TIME": 4}, "org": 6, "rubric": 6}
+{"id": "FIS/2017/page_64.pdf-1", "domain": "finance", "chars": 4140, "tokens": 1035, "entities": {"DATE_TIME": 19, "LOCATION": 4, "NRP": 4}, "org": 1, "rubric": 1}
+{"id": "ILMN/2008/page_86.pdf-2", "domain": "finance", "chars": 3803, "tokens": 950, "entities": {"DATE_TIME": 21, "LOCATION": 2}, "org": 2, "rubric": 2}
+{"id": "AES/2001/page_85.pdf-4", "domain": "finance", "chars": 4016, "tokens": 1004, "entities": {"DATE_TIME": 20}, "org": 1, "rubric": 1}
+{"id": "MRO/2003/page_84.pdf-3", "domain": "finance", "chars": 4508, "tokens": 1127, "entities": {"DATE_TIME": 14, "PERSON": 1}, "org": 4, "rubric": 4}
+{"id": "AMT/2003/page_27.pdf-3", "domain": "finance", "chars": 3473, "tokens": 868, "entities": {"LOCATION": 27, "DATE_TIME": 4}, "org": 3, "rubric": 3}
+{"id": "PNC/2012/page_68.pdf-2", "domain": "finance", "chars": 5752, "tokens": 1438, "entities": {"DATE_TIME": 23}, "org": 10, "rubric": 10}
+{"id": "ETR/2004/page_212.pdf-4", "domain": "finance", "chars": 2408, "tokens": 602, "entities": {"DATE_TIME": 21}, "org": 2, "rubric": 2}
+{"id": "RSG/2009/page_140.pdf-2", "domain": "finance", "chars": 2381, "tokens": 595, "entities": {"DATE_TIME": 14}, "org": 2, "rubric": 2}
+{"id": "ANET/2015/page_156.pdf-2", "domain": "finance", "chars": 3283, "tokens": 820, "entities": {"DATE_TIME": 12}, "org": 0, "rubric": 0}
+{"id": "AAPL/2006/page_131.pdf-1", "domain": "finance", "chars": 3050, "tokens": 762, "entities": {"PERSON": 20, "DATE_TIME": 7, "LOCATION": 4}, "org": 8, "rubric": 8}
+{"id": "HOLX/2007/page_93.pdf-1", "domain": "finance", "chars": 4033, "tokens": 1008, "entities": {"DATE_TIME": 18, "URL": 1}, "org": 3, "rubric": 3}
+{"id": "C/2015/page_96.pdf-3", "domain": "finance", "chars": 4939, "tokens": 1234, "entities": {"DATE_TIME": 30, "LOCATION": 5}, "org": 18, "rubric": 18}
+{"id": "JPM/2010/page_281.pdf-2", "domain": "finance", "chars": 2920, "tokens": 730, "entities": {"DATE_TIME": 11}, "org": 5, "rubric": 5}
+{"id": "PNC/2012/page_174.pdf-4", "domain": "finance", "chars": 4830, "tokens": 1207, "entities": {"DATE_TIME": 14}, "org": 0, "rubric": 0}
+{"id": "calendar_scheduling_example_125", "domain": "planning", "chars": 1036, "tokens": 259, "entities": {"PERSON": 9, "DATE_TIME": 16}, "org": 0, "rubric": 9}
+{"id": "calendar_scheduling_example_275", "domain": "planning", "chars": 1104, "tokens": 276, "entities": {"PERSON": 10, "DATE_TIME": 18}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_295", "domain": "planning", "chars": 1050, "tokens": 262, "entities": {"PERSON": 10, "DATE_TIME": 17}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_68", "domain": "planning", "chars": 947, "tokens": 236, "entities": {"PERSON": 6, "DATE_TIME": 12}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_201", "domain": "planning", "chars": 1030, "tokens": 257, "entities": {"PERSON": 8, "DATE_TIME": 16}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_753", "domain": "planning", "chars": 1003, "tokens": 250, "entities": {"PERSON": 4, "DATE_TIME": 23}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_944", "domain": "planning", "chars": 1454, "tokens": 363, "entities": {"PERSON": 5, "DATE_TIME": 34}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_599", "domain": "planning", "chars": 813, "tokens": 203, "entities": {"PERSON": 2, "DATE_TIME": 11}, "org": 2, "rubric": 2}
+{"id": "calendar_scheduling_example_477", "domain": "planning", "chars": 1186, "tokens": 296, "entities": {"PERSON": 12, "DATE_TIME": 17}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_567", "domain": "planning", "chars": 923, "tokens": 230, "entities": {"PERSON": 2, "LOCATION": 3, "DATE_TIME": 13}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_144", "domain": "planning", "chars": 939, "tokens": 234, "entities": {"PERSON": 8, "DATE_TIME": 16}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_25", "domain": "planning", "chars": 947, "tokens": 236, "entities": {"PERSON": 7, "DATE_TIME": 13}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_987", "domain": "planning", "chars": 1311, "tokens": 327, "entities": {"PERSON": 5, "DATE_TIME": 28}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_762", "domain": "planning", "chars": 1115, "tokens": 278, "entities": {"PERSON": 4, "DATE_TIME": 24}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_566", "domain": "planning", "chars": 798, "tokens": 199, "entities": {"PERSON": 4, "DATE_TIME": 11}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_301", "domain": "planning", "chars": 1220, "tokens": 305, "entities": {"PERSON": 12, "DATE_TIME": 20}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_45", "domain": "planning", "chars": 904, "tokens": 226, "entities": {"DATE_TIME": 10, "PERSON": 3}, "org": 1, "rubric": 3}
+{"id": "calendar_scheduling_example_539", "domain": "planning", "chars": 843, "tokens": 210, "entities": {"PERSON": 5, "DATE_TIME": 12}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_562", "domain": "planning", "chars": 786, "tokens": 196, "entities": {"PERSON": 4, "DATE_TIME": 11}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_339", "domain": "planning", "chars": 1211, "tokens": 302, "entities": {"PERSON": 12, "DATE_TIME": 21}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_595", "domain": "planning", "chars": 954, "tokens": 238, "entities": {"PERSON": 4, "DATE_TIME": 10}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_781", "domain": "planning", "chars": 1111, "tokens": 277, "entities": {"PERSON": 5, "DATE_TIME": 22}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_168", "domain": "planning", "chars": 972, "tokens": 243, "entities": {"PERSON": 7, "DATE_TIME": 16}, "org": 1, "rubric": 7}
+{"id": "calendar_scheduling_example_538", "domain": "planning", "chars": 775, "tokens": 193, "entities": {"PERSON": 4, "DATE_TIME": 11}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_321", "domain": "planning", "chars": 1178, "tokens": 294, "entities": {"PERSON": 8, "DATE_TIME": 18}, "org": 2, "rubric": 8}
+{"id": "calendar_scheduling_example_930", "domain": "planning", "chars": 1495, "tokens": 373, "entities": {"PERSON": 6, "DATE_TIME": 34}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_985", "domain": "planning", "chars": 1247, "tokens": 311, "entities": {"PERSON": 4, "DATE_TIME": 31}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_330", "domain": "planning", "chars": 1227, "tokens": 306, "entities": {"PERSON": 9, "DATE_TIME": 19}, "org": 1, "rubric": 9}
+{"id": "calendar_scheduling_example_513", "domain": "planning", "chars": 846, "tokens": 211, "entities": {"PERSON": 2, "DATE_TIME": 9}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_623", "domain": "planning", "chars": 1041, "tokens": 260, "entities": {"PERSON": 5, "DATE_TIME": 19}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_69", "domain": "planning", "chars": 861, "tokens": 215, "entities": {"PERSON": 6, "DATE_TIME": 12}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_815", "domain": "planning", "chars": 1217, "tokens": 304, "entities": {"PERSON": 5, "DATE_TIME": 20}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_945", "domain": "planning", "chars": 1461, "tokens": 365, "entities": {"PERSON": 5, "DATE_TIME": 32}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_769", "domain": "planning", "chars": 897, "tokens": 224, "entities": {"PERSON": 5, "DATE_TIME": 15}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_730", "domain": "planning", "chars": 1042, "tokens": 260, "entities": {"PERSON": 3, "DATE_TIME": 21}, "org": 2, "rubric": 3}
+{"id": "calendar_scheduling_example_743", "domain": "planning", "chars": 886, "tokens": 221, "entities": {"PERSON": 4, "DATE_TIME": 19}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_885", "domain": "planning", "chars": 1066, "tokens": 266, "entities": {"PERSON": 3, "DATE_TIME": 19}, "org": 0, "rubric": 3}
+{"id": "calendar_scheduling_example_479", "domain": "planning", "chars": 1215, "tokens": 303, "entities": {"PERSON": 13, "DATE_TIME": 22}, "org": 0, "rubric": 13}
+{"id": "calendar_scheduling_example_175", "domain": "planning", "chars": 1122, "tokens": 280, "entities": {"PERSON": 8, "DATE_TIME": 17}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_484", "domain": "planning", "chars": 1215, "tokens": 303, "entities": {"PERSON": 12, "LOCATION": 2, "DATE_TIME": 20}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_804", "domain": "planning", "chars": 1347, "tokens": 336, "entities": {"PERSON": 5, "DATE_TIME": 30}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_139", "domain": "planning", "chars": 1058, "tokens": 264, "entities": {"PERSON": 8, "DATE_TIME": 16}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_356", "domain": "planning", "chars": 1286, "tokens": 321, "entities": {"PERSON": 10, "DATE_TIME": 20}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_29", "domain": "planning", "chars": 862, "tokens": 215, "entities": {"PERSON": 6, "DATE_TIME": 13}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_995", "domain": "planning", "chars": 1504, "tokens": 376, "entities": {"PERSON": 6, "DATE_TIME": 35}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_55", "domain": "planning", "chars": 798, "tokens": 199, "entities": {"PERSON": 6, "DATE_TIME": 10}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_668", "domain": "planning", "chars": 1033, "tokens": 258, "entities": {"LOCATION": 2, "PERSON": 2, "DATE_TIME": 17}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_398", "domain": "planning", "chars": 1253, "tokens": 313, "entities": {"PERSON": 11, "NRP": 1, "DATE_TIME": 19}, "org": 0, "rubric": 11}
+{"id": "calendar_scheduling_example_855", "domain": "planning", "chars": 1330, "tokens": 332, "entities": {"PERSON": 5, "DATE_TIME": 38}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_628", "domain": "planning", "chars": 868, "tokens": 217, "entities": {"PERSON": 4, "DATE_TIME": 14}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_422", "domain": "planning", "chars": 1197, "tokens": 299, "entities": {"PERSON": 10, "LOCATION": 1, "DATE_TIME": 19}, "org": 1, "rubric": 10}
+{"id": "calendar_scheduling_example_273", "domain": "planning", "chars": 1055, "tokens": 263, "entities": {"PERSON": 8, "DATE_TIME": 16, "LOCATION": 1}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_123", "domain": "planning", "chars": 943, "tokens": 235, "entities": {"PERSON": 7, "DATE_TIME": 14}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_352", "domain": "planning", "chars": 1321, "tokens": 330, "entities": {"PERSON": 11, "DATE_TIME": 21}, "org": 0, "rubric": 11}
+{"id": "calendar_scheduling_example_270", "domain": "planning", "chars": 1081, "tokens": 270, "entities": {"PERSON": 11, "DATE_TIME": 17}, "org": 0, "rubric": 11}
+{"id": "calendar_scheduling_example_850", "domain": "planning", "chars": 1066, "tokens": 266, "entities": {"PERSON": 3, "LOCATION": 2, "DATE_TIME": 20}, "org": 0, "rubric": 3}
+{"id": "calendar_scheduling_example_329", "domain": "planning", "chars": 1119, "tokens": 279, "entities": {"PERSON": 12, "DATE_TIME": 23}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_653", "domain": "planning", "chars": 952, "tokens": 238, "entities": {"PERSON": 4, "DATE_TIME": 17}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_87", "domain": "planning", "chars": 931, "tokens": 232, "entities": {"PERSON": 6, "DATE_TIME": 14}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_116", "domain": "planning", "chars": 1032, "tokens": 258, "entities": {"PERSON": 8, "DATE_TIME": 18}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_957", "domain": "planning", "chars": 1672, "tokens": 418, "entities": {"PERSON": 3, "DATE_TIME": 39}, "org": 1, "rubric": 3}
+{"id": "calendar_scheduling_example_44", "domain": "planning", "chars": 916, "tokens": 229, "entities": {"PERSON": 7, "DATE_TIME": 14}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_372", "domain": "planning", "chars": 1215, "tokens": 303, "entities": {"PERSON": 9, "DATE_TIME": 20, "LOCATION": 1}, "org": 2, "rubric": 9}
+{"id": "calendar_scheduling_example_638", "domain": "planning", "chars": 965, "tokens": 241, "entities": {"PERSON": 4, "DATE_TIME": 16}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_918", "domain": "planning", "chars": 1405, "tokens": 351, "entities": {"PERSON": 6, "DATE_TIME": 33}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_634", "domain": "planning", "chars": 929, "tokens": 232, "entities": {"PERSON": 6, "DATE_TIME": 18}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_114", "domain": "planning", "chars": 1026, "tokens": 256, "entities": {"PERSON": 7, "DATE_TIME": 16}, "org": 1, "rubric": 7}
+{"id": "calendar_scheduling_example_471", "domain": "planning", "chars": 1372, "tokens": 343, "entities": {"PERSON": 9, "LOCATION": 4, "DATE_TIME": 26}, "org": 0, "rubric": 9}
+{"id": "calendar_scheduling_example_390", "domain": "planning", "chars": 1200, "tokens": 300, "entities": {"PERSON": 8, "DATE_TIME": 19}, "org": 2, "rubric": 8}
+{"id": "calendar_scheduling_example_977", "domain": "planning", "chars": 1552, "tokens": 388, "entities": {"LOCATION": 4, "DATE_TIME": 36, "PERSON": 1}, "org": 0, "rubric": 1}
+{"id": "calendar_scheduling_example_283", "domain": "planning", "chars": 1028, "tokens": 257, "entities": {"PERSON": 9, "DATE_TIME": 15}, "org": 1, "rubric": 9}
+{"id": "calendar_scheduling_example_999", "domain": "planning", "chars": 1435, "tokens": 358, "entities": {"PERSON": 4, "DATE_TIME": 34}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_798", "domain": "planning", "chars": 1139, "tokens": 284, "entities": {"PERSON": 4, "DATE_TIME": 21}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_217", "domain": "planning", "chars": 1066, "tokens": 266, "entities": {"PERSON": 10, "DATE_TIME": 15}, "org": 1, "rubric": 10}
+{"id": "calendar_scheduling_example_861", "domain": "planning", "chars": 1372, "tokens": 343, "entities": {"PERSON": 2, "DATE_TIME": 26}, "org": 1, "rubric": 2}
+{"id": "calendar_scheduling_example_933", "domain": "planning", "chars": 1386, "tokens": 346, "entities": {"PERSON": 4, "DATE_TIME": 29}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_368", "domain": "planning", "chars": 1249, "tokens": 312, "entities": {"PERSON": 12, "DATE_TIME": 24}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_303", "domain": "planning", "chars": 1130, "tokens": 282, "entities": {"PERSON": 8, "LOCATION": 3, "DATE_TIME": 17}, "org": 1, "rubric": 8}
+{"id": "calendar_scheduling_example_52", "domain": "planning", "chars": 834, "tokens": 208, "entities": {"PERSON": 5, "DATE_TIME": 13}, "org": 1, "rubric": 5}
+{"id": "calendar_scheduling_example_660", "domain": "planning", "chars": 955, "tokens": 238, "entities": {"PERSON": 5, "DATE_TIME": 15}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_437", "domain": "planning", "chars": 1250, "tokens": 312, "entities": {"PERSON": 14, "DATE_TIME": 22}, "org": 0, "rubric": 14}
+{"id": "calendar_scheduling_example_402", "domain": "planning", "chars": 1269, "tokens": 317, "entities": {"PERSON": 13, "DATE_TIME": 20}, "org": 0, "rubric": 13}
+{"id": "calendar_scheduling_example_826", "domain": "planning", "chars": 1186, "tokens": 296, "entities": {"PERSON": 5, "DATE_TIME": 23}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_450", "domain": "planning", "chars": 1365, "tokens": 341, "entities": {"PERSON": 14, "DATE_TIME": 22}, "org": 0, "rubric": 14}
+{"id": "calendar_scheduling_example_739", "domain": "planning", "chars": 1128, "tokens": 282, "entities": {"LOCATION": 3, "PERSON": 3, "DATE_TIME": 20}, "org": 0, "rubric": 3}
+{"id": "calendar_scheduling_example_646", "domain": "planning", "chars": 949, "tokens": 237, "entities": {"PERSON": 3, "DATE_TIME": 17}, "org": 0, "rubric": 3}
+{"id": "calendar_scheduling_example_698", "domain": "planning", "chars": 1072, "tokens": 268, "entities": {"PERSON": 5, "DATE_TIME": 18}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_473", "domain": "planning", "chars": 1311, "tokens": 327, "entities": {"PERSON": 14, "DATE_TIME": 21}, "org": 0, "rubric": 14}
+{"id": "calendar_scheduling_example_94", "domain": "planning", "chars": 949, "tokens": 237, "entities": {"PERSON": 7, "DATE_TIME": 14}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_671", "domain": "planning", "chars": 1025, "tokens": 256, "entities": {"PERSON": 5, "DATE_TIME": 20}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_113", "domain": "planning", "chars": 1054, "tokens": 263, "entities": {"PERSON": 6, "NRP": 2, "DATE_TIME": 18}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_263", "domain": "planning", "chars": 1143, "tokens": 285, "entities": {"PERSON": 7, "LOCATION": 2, "DATE_TIME": 15}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_21", "domain": "planning", "chars": 852, "tokens": 213, "entities": {"PERSON": 6, "DATE_TIME": 12}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_90", "domain": "planning", "chars": 930, "tokens": 232, "entities": {"PERSON": 7, "DATE_TIME": 15}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_745", "domain": "planning", "chars": 1354, "tokens": 338, "entities": {"PERSON": 5, "DATE_TIME": 26}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_511", "domain": "planning", "chars": 865, "tokens": 216, "entities": {"PERSON": 3, "DATE_TIME": 12}, "org": 2, "rubric": 3}
+{"id": "calendar_scheduling_example_108", "domain": "planning", "chars": 1056, "tokens": 264, "entities": {"PERSON": 7, "DATE_TIME": 16}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_706", "domain": "planning", "chars": 1133, "tokens": 283, "entities": {"PERSON": 4, "DATE_TIME": 22}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_304", "domain": "planning", "chars": 1273, "tokens": 318, "entities": {"PERSON": 12, "DATE_TIME": 20}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_783", "domain": "planning", "chars": 1361, "tokens": 340, "entities": {"PERSON": 6, "DATE_TIME": 26}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_609", "domain": "planning", "chars": 1027, "tokens": 256, "entities": {"PERSON": 5, "DATE_TIME": 16}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_140", "domain": "planning", "chars": 1041, "tokens": 260, "entities": {"PERSON": 6, "LOCATION": 2, "DATE_TIME": 18}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_974", "domain": "planning", "chars": 1291, "tokens": 322, "entities": {"PERSON": 5, "DATE_TIME": 26}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_214", "domain": "planning", "chars": 1153, "tokens": 288, "entities": {"PERSON": 9, "DATE_TIME": 15, "LOCATION": 1}, "org": 0, "rubric": 9}
+{"id": "calendar_scheduling_example_211", "domain": "planning", "chars": 1076, "tokens": 269, "entities": {"PERSON": 10, "DATE_TIME": 17}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_364", "domain": "planning", "chars": 1132, "tokens": 283, "entities": {"LOCATION": 2, "PERSON": 10, "DATE_TIME": 20}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_732", "domain": "planning", "chars": 1135, "tokens": 283, "entities": {"PERSON": 4, "DATE_TIME": 21}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_877", "domain": "planning", "chars": 1433, "tokens": 358, "entities": {"PERSON": 6, "DATE_TIME": 30}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_644", "domain": "planning", "chars": 1050, "tokens": 262, "entities": {"PERSON": 3, "DATE_TIME": 19}, "org": 0, "rubric": 3}
+{"id": "calendar_scheduling_example_842", "domain": "planning", "chars": 1385, "tokens": 346, "entities": {"PERSON": 4, "DATE_TIME": 28}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_443", "domain": "planning", "chars": 1164, "tokens": 291, "entities": {"PERSON": 13, "DATE_TIME": 19}, "org": 0, "rubric": 13}
+{"id": "calendar_scheduling_example_337", "domain": "planning", "chars": 1142, "tokens": 285, "entities": {"PERSON": 9, "DATE_TIME": 16}, "org": 1, "rubric": 9}
+{"id": "calendar_scheduling_example_11", "domain": "planning", "chars": 898, "tokens": 224, "entities": {"PERSON": 6, "DATE_TIME": 17}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_438", "domain": "planning", "chars": 1262, "tokens": 315, "entities": {"PERSON": 10, "NRP": 2, "DATE_TIME": 20, "LOCATION": 1}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_512", "domain": "planning", "chars": 880, "tokens": 220, "entities": {"PERSON": 5, "DATE_TIME": 11}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_916", "domain": "planning", "chars": 1240, "tokens": 310, "entities": {"PERSON": 4, "DATE_TIME": 29, "LOCATION": 1}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_242", "domain": "planning", "chars": 1078, "tokens": 269, "entities": {"PERSON": 8, "DATE_TIME": 17}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_848", "domain": "planning", "chars": 1362, "tokens": 340, "entities": {"PERSON": 6, "DATE_TIME": 30}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_519", "domain": "planning", "chars": 786, "tokens": 196, "entities": {"PERSON": 4, "DATE_TIME": 11}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_60", "domain": "planning", "chars": 923, "tokens": 230, "entities": {"PERSON": 7, "DATE_TIME": 14}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_750", "domain": "planning", "chars": 1166, "tokens": 291, "entities": {"PERSON": 6, "DATE_TIME": 26}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_363", "domain": "planning", "chars": 1226, "tokens": 306, "entities": {"PERSON": 11, "DATE_TIME": 18}, "org": 0, "rubric": 11}
+{"id": "calendar_scheduling_example_746", "domain": "planning", "chars": 1118, "tokens": 279, "entities": {"PERSON": 5, "DATE_TIME": 17}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_57", "domain": "planning", "chars": 919, "tokens": 229, "entities": {"LOCATION": 2, "PERSON": 5, "DATE_TIME": 13}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_205", "domain": "planning", "chars": 1110, "tokens": 277, "entities": {"PERSON": 10, "DATE_TIME": 17}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_554", "domain": "planning", "chars": 820, "tokens": 205, "entities": {"PERSON": 4, "DATE_TIME": 12}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_787", "domain": "planning", "chars": 1209, "tokens": 302, "entities": {"PERSON": 5, "DATE_TIME": 25}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_563", "domain": "planning", "chars": 840, "tokens": 210, "entities": {"PERSON": 2, "DATE_TIME": 11}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_280", "domain": "planning", "chars": 1094, "tokens": 273, "entities": {"PERSON": 7, "DATE_TIME": 18}, "org": 1, "rubric": 7}
+{"id": "calendar_scheduling_example_78", "domain": "planning", "chars": 853, "tokens": 213, "entities": {"PERSON": 6, "DATE_TIME": 12}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_882", "domain": "planning", "chars": 1414, "tokens": 353, "entities": {"LOCATION": 3, "PERSON": 3, "DATE_TIME": 28}, "org": 0, "rubric": 3}
+{"id": "calendar_scheduling_example_948", "domain": "planning", "chars": 1256, "tokens": 314, "entities": {"LOCATION": 2, "PERSON": 2, "DATE_TIME": 25}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_26", "domain": "planning", "chars": 824, "tokens": 206, "entities": {"PERSON": 6, "DATE_TIME": 12}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_575", "domain": "planning", "chars": 882, "tokens": 220, "entities": {"PERSON": 5, "DATE_TIME": 13}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_331", "domain": "planning", "chars": 1228, "tokens": 307, "entities": {"PERSON": 11, "DATE_TIME": 18}, "org": 1, "rubric": 11}
+{"id": "calendar_scheduling_example_353", "domain": "planning", "chars": 1184, "tokens": 296, "entities": {"PERSON": 8, "NRP": 2, "DATE_TIME": 21}, "org": 1, "rubric": 8}
+{"id": "calendar_scheduling_example_385", "domain": "planning", "chars": 1233, "tokens": 308, "entities": {"PERSON": 12, "DATE_TIME": 21}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_472", "domain": "planning", "chars": 1359, "tokens": 339, "entities": {"PERSON": 12, "DATE_TIME": 26}, "org": 2, "rubric": 12}
+{"id": "calendar_scheduling_example_598", "domain": "planning", "chars": 860, "tokens": 215, "entities": {"PERSON": 4, "DATE_TIME": 13}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_806", "domain": "planning", "chars": 1355, "tokens": 338, "entities": {"PERSON": 4, "DATE_TIME": 26}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_955", "domain": "planning", "chars": 1491, "tokens": 372, "entities": {"PERSON": 6, "DATE_TIME": 35}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_467", "domain": "planning", "chars": 1383, "tokens": 345, "entities": {"PERSON": 10, "NRP": 2, "DATE_TIME": 27}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_299", "domain": "planning", "chars": 1140, "tokens": 285, "entities": {"PERSON": 9, "DATE_TIME": 19}, "org": 0, "rubric": 9}
+{"id": "calendar_scheduling_example_726", "domain": "planning", "chars": 1128, "tokens": 282, "entities": {"PERSON": 5, "DATE_TIME": 19}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_705", "domain": "planning", "chars": 979, "tokens": 244, "entities": {"PERSON": 4, "DATE_TIME": 17}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_92", "domain": "planning", "chars": 834, "tokens": 208, "entities": {"PERSON": 6, "DATE_TIME": 13}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_704", "domain": "planning", "chars": 1115, "tokens": 278, "entities": {"PERSON": 6, "DATE_TIME": 18}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_442", "domain": "planning", "chars": 1406, "tokens": 351, "entities": {"PERSON": 12, "LOCATION": 2, "DATE_TIME": 24}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_393", "domain": "planning", "chars": 1084, "tokens": 271, "entities": {"PERSON": 12, "DATE_TIME": 18}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_607", "domain": "planning", "chars": 1042, "tokens": 260, "entities": {"PERSON": 5, "DATE_TIME": 18}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_577", "domain": "planning", "chars": 802, "tokens": 200, "entities": {"LOCATION": 2, "PERSON": 2, "DATE_TIME": 11}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_181", "domain": "planning", "chars": 1062, "tokens": 265, "entities": {"PERSON": 9, "DATE_TIME": 15}, "org": 0, "rubric": 9}
+{"id": "calendar_scheduling_example_88", "domain": "planning", "chars": 846, "tokens": 211, "entities": {"PERSON": 5, "DATE_TIME": 11, "LOCATION": 1}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_417", "domain": "planning", "chars": 1283, "tokens": 320, "entities": {"PERSON": 10, "DATE_TIME": 21}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_378", "domain": "planning", "chars": 1304, "tokens": 326, "entities": {"PERSON": 10, "DATE_TIME": 24}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_232", "domain": "planning", "chars": 1061, "tokens": 265, "entities": {"PERSON": 8, "DATE_TIME": 18}, "org": 1, "rubric": 8}
+{"id": "calendar_scheduling_example_592", "domain": "planning", "chars": 748, "tokens": 187, "entities": {"PERSON": 4, "DATE_TIME": 10}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_374", "domain": "planning", "chars": 1196, "tokens": 299, "entities": {"PERSON": 7, "LOCATION": 2, "DATE_TIME": 18}, "org": 2, "rubric": 7}
+{"id": "calendar_scheduling_example_748", "domain": "planning", "chars": 1284, "tokens": 321, "entities": {"PERSON": 4, "DATE_TIME": 24}, "org": 1, "rubric": 4}
+{"id": "calendar_scheduling_example_755", "domain": "planning", "chars": 1201, "tokens": 300, "entities": {"PERSON": 4, "DATE_TIME": 26}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_873", "domain": "planning", "chars": 982, "tokens": 245, "entities": {"PERSON": 3, "DATE_TIME": 18}, "org": 0, "rubric": 3}
+{"id": "calendar_scheduling_example_605", "domain": "planning", "chars": 1062, "tokens": 265, "entities": {"PERSON": 6, "DATE_TIME": 18}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_947", "domain": "planning", "chars": 1225, "tokens": 306, "entities": {"PERSON": 4, "DATE_TIME": 31}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_334", "domain": "planning", "chars": 1217, "tokens": 304, "entities": {"PERSON": 12, "DATE_TIME": 19}, "org": 0, "rubric": 12}
+{"id": "calendar_scheduling_example_104", "domain": "planning", "chars": 1077, "tokens": 269, "entities": {"PERSON": 8, "DATE_TIME": 17}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_742", "domain": "planning", "chars": 1144, "tokens": 286, "entities": {"PERSON": 4, "DATE_TIME": 20}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_106", "domain": "planning", "chars": 983, "tokens": 245, "entities": {"PERSON": 5, "LOCATION": 2, "DATE_TIME": 13}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_767", "domain": "planning", "chars": 960, "tokens": 240, "entities": {"PERSON": 2, "LOCATION": 2, "DATE_TIME": 19}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_278", "domain": "planning", "chars": 1111, "tokens": 277, "entities": {"PERSON": 10, "DATE_TIME": 18}, "org": 0, "rubric": 10}
+{"id": "calendar_scheduling_example_187", "domain": "planning", "chars": 1078, "tokens": 269, "entities": {"PERSON": 8, "DATE_TIME": 17}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_558", "domain": "planning", "chars": 790, "tokens": 197, "entities": {"PERSON": 5, "DATE_TIME": 11}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_5", "domain": "planning", "chars": 1037, "tokens": 259, "entities": {"PERSON": 4, "LOCATION": 3, "DATE_TIME": 15}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_863", "domain": "planning", "chars": 1253, "tokens": 313, "entities": {"PERSON": 4, "DATE_TIME": 28}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_178", "domain": "planning", "chars": 957, "tokens": 239, "entities": {"PERSON": 7, "DATE_TIME": 18}, "org": 1, "rubric": 7}
+{"id": "calendar_scheduling_example_176", "domain": "planning", "chars": 963, "tokens": 240, "entities": {"PERSON": 8, "DATE_TIME": 16}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_284", "domain": "planning", "chars": 1057, "tokens": 264, "entities": {"PERSON": 8, "DATE_TIME": 16}, "org": 1, "rubric": 8}
+{"id": "calendar_scheduling_example_667", "domain": "planning", "chars": 952, "tokens": 238, "entities": {"PERSON": 4, "DATE_TIME": 16}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_902", "domain": "planning", "chars": 1571, "tokens": 392, "entities": {"PERSON": 4, "DATE_TIME": 31}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_590", "domain": "planning", "chars": 815, "tokens": 203, "entities": {"PERSON": 4, "DATE_TIME": 11}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_983", "domain": "planning", "chars": 1405, "tokens": 351, "entities": {"PERSON": 4, "DATE_TIME": 37}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_758", "domain": "planning", "chars": 1130, "tokens": 282, "entities": {"PERSON": 4, "DATE_TIME": 23}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_129", "domain": "planning", "chars": 1093, "tokens": 273, "entities": {"PERSON": 7, "DATE_TIME": 17}, "org": 0, "rubric": 7}
+{"id": "calendar_scheduling_example_166", "domain": "planning", "chars": 933, "tokens": 233, "entities": {"PERSON": 8, "DATE_TIME": 13}, "org": 0, "rubric": 8}
+{"id": "calendar_scheduling_example_254", "domain": "planning", "chars": 988, "tokens": 247, "entities": {"PERSON": 9, "DATE_TIME": 12}, "org": 0, "rubric": 9}
+{"id": "calendar_scheduling_example_536", "domain": "planning", "chars": 908, "tokens": 227, "entities": {"PERSON": 5, "DATE_TIME": 13}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_612", "domain": "planning", "chars": 1018, "tokens": 254, "entities": {"PERSON": 4, "DATE_TIME": 16}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_845", "domain": "planning", "chars": 1191, "tokens": 297, "entities": {"PERSON": 2, "NRP": 2, "DATE_TIME": 25}, "org": 0, "rubric": 2}
+{"id": "calendar_scheduling_example_686", "domain": "planning", "chars": 1020, "tokens": 255, "entities": {"PERSON": 5, "DATE_TIME": 20}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_685", "domain": "planning", "chars": 973, "tokens": 243, "entities": {"PERSON": 5, "DATE_TIME": 15}, "org": 1, "rubric": 5}
+{"id": "calendar_scheduling_example_522", "domain": "planning", "chars": 877, "tokens": 219, "entities": {"PERSON": 5, "DATE_TIME": 13}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_943", "domain": "planning", "chars": 1413, "tokens": 353, "entities": {"PERSON": 4, "DATE_TIME": 32}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_50", "domain": "planning", "chars": 818, "tokens": 204, "entities": {"PERSON": 6, "DATE_TIME": 10}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_680", "domain": "planning", "chars": 885, "tokens": 221, "entities": {"PERSON": 4, "DATE_TIME": 16}, "org": 0, "rubric": 4}
+{"id": "calendar_scheduling_example_978", "domain": "planning", "chars": 1446, "tokens": 361, "entities": {"PERSON": 5, "DATE_TIME": 35}, "org": 0, "rubric": 5}
+{"id": "calendar_scheduling_example_990", "domain": "planning", "chars": 1266, "tokens": 316, "entities": {"PERSON": 6, "DATE_TIME": 30}, "org": 0, "rubric": 6}
+{"id": "calendar_scheduling_example_451", "domain": "planning", "chars": 1370, "tokens": 342, "entities": {"PERSON": 14, "DATE_TIME": 23}, "org": 0, "rubric": 14}
+{"id": "calendar_scheduling_example_496", "domain": "planning", "chars": 1213, "tokens": 303, "entities": {"PERSON": 14, "DATE_TIME": 21}, "org": 0, "rubric": 14}
+{"id": "calendar_scheduling_example_289", "domain": "planning", "chars": 1071, "tokens": 267, "entities": {"PERSON": 8, "DATE_TIME": 15}, "org": 1, "rubric": 8}
+{"id": "calendar_scheduling_example_416", "domain": "planning", "chars": 1331, "tokens": 332, "entities": {"PERSON": 13, "DATE_TIME": 21}, "org": 0, "rubric": 13}
+{"id": "calendar_scheduling_example_74", "domain": "planning", "chars": 882, "tokens": 220, "entities": {"PERSON": 7, "DATE_TIME": 13}, "org": 0, "rubric": 7}
+{"id": "test/algebra/101.json", "domain": "math", "chars": 103, "tokens": 25, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/731.json", "domain": "math", "chars": 426, "tokens": 106, "entities": {"LOCATION": 1}, "org": 1, "rubric": 0}
+{"id": "test/algebra/478.json", "domain": "math", "chars": 251, "tokens": 62, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/183.json", "domain": "math", "chars": 136, "tokens": 34, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/90.json", "domain": "math", "chars": 210, "tokens": 52, "entities": {"LOCATION": 1}, "org": 1, "rubric": 0}
+{"id": "test/precalculus/1303.json", "domain": "math", "chars": 254, "tokens": 63, "entities": {"LOCATION": 3}, "org": 1, "rubric": 0}
+{"id": "test/intermediate_algebra/2022.json", "domain": "math", "chars": 218, "tokens": 54, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1555.json", "domain": "math", "chars": 104, "tokens": 26, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/algebra/509.json", "domain": "math", "chars": 140, "tokens": 35, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1356.json", "domain": "math", "chars": 315, "tokens": 78, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/337.json", "domain": "math", "chars": 98, "tokens": 24, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/954.json", "domain": "math", "chars": 238, "tokens": 59, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 0}
+{"id": "test/algebra/246.json", "domain": "math", "chars": 72, "tokens": 18, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1187.json", "domain": "math", "chars": 349, "tokens": 87, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/precalculus/1172.json", "domain": "math", "chars": 316, "tokens": 79, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/427.json", "domain": "math", "chars": 107, "tokens": 26, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1410.json", "domain": "math", "chars": 96, "tokens": 24, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1519.json", "domain": "math", "chars": 46, "tokens": 11, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/13.json", "domain": "math", "chars": 115, "tokens": 28, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/prealgebra/153.json", "domain": "math", "chars": 98, "tokens": 24, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/algebra/2232.json", "domain": "math", "chars": 60, "tokens": 15, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/541.json", "domain": "math", "chars": 249, "tokens": 62, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/561.json", "domain": "math", "chars": 195, "tokens": 48, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1553.json", "domain": "math", "chars": 359, "tokens": 89, "entities": {}, "org": 2, "rubric": 0}
+{"id": "test/algebra/524.json", "domain": "math", "chars": 75, "tokens": 18, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1454.json", "domain": "math", "chars": 148, "tokens": 37, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/263.json", "domain": "math", "chars": 326, "tokens": 81, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/intermediate_algebra/207.json", "domain": "math", "chars": 115, "tokens": 28, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/algebra/24.json", "domain": "math", "chars": 166, "tokens": 41, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/1172.json", "domain": "math", "chars": 375, "tokens": 93, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2584.json", "domain": "math", "chars": 113, "tokens": 28, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2789.json", "domain": "math", "chars": 59, "tokens": 14, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/282.json", "domain": "math", "chars": 1700, "tokens": 425, "entities": {"LOCATION": 1, "PERSON": 2}, "org": 4, "rubric": 0}
+{"id": "test/precalculus/1105.json", "domain": "math", "chars": 79, "tokens": 19, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/615.json", "domain": "math", "chars": 166, "tokens": 41, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1992.json", "domain": "math", "chars": 43, "tokens": 10, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/1252.json", "domain": "math", "chars": 189, "tokens": 47, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2251.json", "domain": "math", "chars": 52, "tokens": 13, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/149.json", "domain": "math", "chars": 73, "tokens": 18, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/number_theory/22.json", "domain": "math", "chars": 149, "tokens": 37, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/873.json", "domain": "math", "chars": 109, "tokens": 27, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/598.json", "domain": "math", "chars": 60, "tokens": 15, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/291.json", "domain": "math", "chars": 294, "tokens": 73, "entities": {"PERSON": 8}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/951.json", "domain": "math", "chars": 47, "tokens": 11, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1555.json", "domain": "math", "chars": 51, "tokens": 12, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/1032.json", "domain": "math", "chars": 99, "tokens": 24, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1349.json", "domain": "math", "chars": 731, "tokens": 182, "entities": {"LOCATION": 1, "PERSON": 1}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/89.json", "domain": "math", "chars": 107, "tokens": 26, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/45.json", "domain": "math", "chars": 86, "tokens": 21, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/826.json", "domain": "math", "chars": 164, "tokens": 41, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/algebra/892.json", "domain": "math", "chars": 254, "tokens": 63, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/prealgebra/1787.json", "domain": "math", "chars": 80, "tokens": 20, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/1009.json", "domain": "math", "chars": 309, "tokens": 77, "entities": {"PERSON": 1}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1747.json", "domain": "math", "chars": 30, "tokens": 7, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1078.json", "domain": "math", "chars": 104, "tokens": 26, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/1060.json", "domain": "math", "chars": 72, "tokens": 18, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/46.json", "domain": "math", "chars": 55, "tokens": 13, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1622.json", "domain": "math", "chars": 177, "tokens": 44, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/1281.json", "domain": "math", "chars": 473, "tokens": 118, "entities": {"LOCATION": 2, "PERSON": 1}, "org": 3, "rubric": 0}
+{"id": "test/intermediate_algebra/582.json", "domain": "math", "chars": 386, "tokens": 96, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/prealgebra/505.json", "domain": "math", "chars": 42, "tokens": 10, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/1201.json", "domain": "math", "chars": 85, "tokens": 21, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1529.json", "domain": "math", "chars": 66, "tokens": 16, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1252.json", "domain": "math", "chars": 277, "tokens": 69, "entities": {"PERSON": 6}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1004.json", "domain": "math", "chars": 39, "tokens": 9, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/679.json", "domain": "math", "chars": 402, "tokens": 100, "entities": {"PERSON": 6, "DATE_TIME": 2}, "org": 0, "rubric": 0}
+{"id": "test/geometry/477.json", "domain": "math", "chars": 186, "tokens": 46, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/864.json", "domain": "math", "chars": 69, "tokens": 17, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1214.json", "domain": "math", "chars": 29, "tokens": 7, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1388.json", "domain": "math", "chars": 231, "tokens": 57, "entities": {"PERSON": 1}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1128.json", "domain": "math", "chars": 552, "tokens": 138, "entities": {"PERSON": 5}, "org": 0, "rubric": 0}
+{"id": "test/geometry/483.json", "domain": "math", "chars": 139, "tokens": 34, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/346.json", "domain": "math", "chars": 69, "tokens": 17, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1908.json", "domain": "math", "chars": 69, "tokens": 17, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/572.json", "domain": "math", "chars": 34, "tokens": 8, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/2196.json", "domain": "math", "chars": 91, "tokens": 22, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1849.json", "domain": "math", "chars": 152, "tokens": 38, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/978.json", "domain": "math", "chars": 97, "tokens": 24, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/686.json", "domain": "math", "chars": 177, "tokens": 44, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/102.json", "domain": "math", "chars": 139, "tokens": 34, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/number_theory/572.json", "domain": "math", "chars": 54, "tokens": 13, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/975.json", "domain": "math", "chars": 90, "tokens": 22, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/607.json", "domain": "math", "chars": 90, "tokens": 22, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/14.json", "domain": "math", "chars": 261, "tokens": 65, "entities": {"PERSON": 4}, "org": 2, "rubric": 0}
+{"id": "test/counting_and_probability/1014.json", "domain": "math", "chars": 180, "tokens": 45, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/752.json", "domain": "math", "chars": 110, "tokens": 27, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1981.json", "domain": "math", "chars": 166, "tokens": 41, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/737.json", "domain": "math", "chars": 215, "tokens": 53, "entities": {"DATE_TIME": 2}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1733.json", "domain": "math", "chars": 522, "tokens": 130, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/989.json", "domain": "math", "chars": 94, "tokens": 23, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/2046.json", "domain": "math", "chars": 34, "tokens": 8, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1063.json", "domain": "math", "chars": 168, "tokens": 42, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1139.json", "domain": "math", "chars": 512, "tokens": 128, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/65.json", "domain": "math", "chars": 113, "tokens": 28, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1422.json", "domain": "math", "chars": 171, "tokens": 42, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1930.json", "domain": "math", "chars": 537, "tokens": 134, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/452.json", "domain": "math", "chars": 164, "tokens": 41, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/prealgebra/805.json", "domain": "math", "chars": 487, "tokens": 121, "entities": {"DATE_TIME": 3, "PERSON": 5}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1297.json", "domain": "math", "chars": 183, "tokens": 45, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1640.json", "domain": "math", "chars": 128, "tokens": 32, "entities": {"LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/190.json", "domain": "math", "chars": 123, "tokens": 30, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/intermediate_algebra/1354.json", "domain": "math", "chars": 146, "tokens": 36, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/intermediate_algebra/955.json", "domain": "math", "chars": 148, "tokens": 37, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1865.json", "domain": "math", "chars": 569, "tokens": 142, "entities": {"LOCATION": 1, "NRP": 4}, "org": 1, "rubric": 0}
+{"id": "test/prealgebra/1961.json", "domain": "math", "chars": 319, "tokens": 79, "entities": {"PERSON": 2}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1353.json", "domain": "math", "chars": 204, "tokens": 51, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/465.json", "domain": "math", "chars": 309, "tokens": 77, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/260.json", "domain": "math", "chars": 630, "tokens": 157, "entities": {}, "org": 2, "rubric": 0}
+{"id": "test/number_theory/342.json", "domain": "math", "chars": 38, "tokens": 9, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/849.json", "domain": "math", "chars": 50, "tokens": 12, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/446.json", "domain": "math", "chars": 70, "tokens": 17, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1436.json", "domain": "math", "chars": 170, "tokens": 42, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/geometry/465.json", "domain": "math", "chars": 719, "tokens": 179, "entities": {"LOCATION": 2, "NRP": 1, "URL": 3}, "org": 3, "rubric": 0}
+{"id": "test/precalculus/768.json", "domain": "math", "chars": 158, "tokens": 39, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1730.json", "domain": "math", "chars": 166, "tokens": 41, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/441.json", "domain": "math", "chars": 268, "tokens": 67, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/intermediate_algebra/1408.json", "domain": "math", "chars": 118, "tokens": 29, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1787.json", "domain": "math", "chars": 258, "tokens": 64, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/algebra/2476.json", "domain": "math", "chars": 252, "tokens": 63, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/algebra/2735.json", "domain": "math", "chars": 76, "tokens": 19, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1898.json", "domain": "math", "chars": 162, "tokens": 40, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1960.json", "domain": "math", "chars": 85, "tokens": 21, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1168.json", "domain": "math", "chars": 188, "tokens": 47, "entities": {"PERSON": 2}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1458.json", "domain": "math", "chars": 78, "tokens": 19, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/1128.json", "domain": "math", "chars": 138, "tokens": 34, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/353.json", "domain": "math", "chars": 271, "tokens": 67, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/1113.json", "domain": "math", "chars": 73, "tokens": 18, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 0}
+{"id": "test/prealgebra/1388.json", "domain": "math", "chars": 61, "tokens": 15, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/172.json", "domain": "math", "chars": 260, "tokens": 65, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/121.json", "domain": "math", "chars": 165, "tokens": 41, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/631.json", "domain": "math", "chars": 240, "tokens": 60, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1338.json", "domain": "math", "chars": 76, "tokens": 19, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2102.json", "domain": "math", "chars": 294, "tokens": 73, "entities": {"PERSON": 2}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/515.json", "domain": "math", "chars": 120, "tokens": 30, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/109.json", "domain": "math", "chars": 109, "tokens": 27, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/858.json", "domain": "math", "chars": 72, "tokens": 18, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/192.json", "domain": "math", "chars": 42, "tokens": 10, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/1291.json", "domain": "math", "chars": 145, "tokens": 36, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1072.json", "domain": "math", "chars": 159, "tokens": 39, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1425.json", "domain": "math", "chars": 78, "tokens": 19, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/216.json", "domain": "math", "chars": 157, "tokens": 39, "entities": {"NRP": 2}, "org": 1, "rubric": 0}
+{"id": "test/counting_and_probability/1003.json", "domain": "math", "chars": 572, "tokens": 143, "entities": {"DATE_TIME": 4}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/1056.json", "domain": "math", "chars": 265, "tokens": 66, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2626.json", "domain": "math", "chars": 301, "tokens": 75, "entities": {"DATE_TIME": 3}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/986.json", "domain": "math", "chars": 305, "tokens": 76, "entities": {}, "org": 3, "rubric": 0}
+{"id": "test/algebra/2023.json", "domain": "math", "chars": 132, "tokens": 33, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/841.json", "domain": "math", "chars": 107, "tokens": 26, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2253.json", "domain": "math", "chars": 227, "tokens": 56, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/precalculus/117.json", "domain": "math", "chars": 531, "tokens": 132, "entities": {"LOCATION": 1}, "org": 2, "rubric": 0}
+{"id": "test/prealgebra/1761.json", "domain": "math", "chars": 142, "tokens": 35, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/prealgebra/1298.json", "domain": "math", "chars": 64, "tokens": 16, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2430.json", "domain": "math", "chars": 158, "tokens": 39, "entities": {"LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/591.json", "domain": "math", "chars": 113, "tokens": 28, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/791.json", "domain": "math", "chars": 118, "tokens": 29, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/119.json", "domain": "math", "chars": 84, "tokens": 21, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/477.json", "domain": "math", "chars": 209, "tokens": 52, "entities": {"NRP": 1}, "org": 0, "rubric": 0}
+{"id": "test/geometry/73.json", "domain": "math", "chars": 144, "tokens": 36, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/801.json", "domain": "math", "chars": 265, "tokens": 66, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/930.json", "domain": "math", "chars": 290, "tokens": 72, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1837.json", "domain": "math", "chars": 135, "tokens": 33, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/913.json", "domain": "math", "chars": 184, "tokens": 46, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/47.json", "domain": "math", "chars": 152, "tokens": 38, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/870.json", "domain": "math", "chars": 171, "tokens": 42, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/508.json", "domain": "math", "chars": 104, "tokens": 26, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/116.json", "domain": "math", "chars": 26, "tokens": 6, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/621.json", "domain": "math", "chars": 133, "tokens": 33, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/132.json", "domain": "math", "chars": 44, "tokens": 11, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/234.json", "domain": "math", "chars": 94, "tokens": 23, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/1090.json", "domain": "math", "chars": 217, "tokens": 54, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/515.json", "domain": "math", "chars": 104, "tokens": 26, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/357.json", "domain": "math", "chars": 63, "tokens": 15, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1779.json", "domain": "math", "chars": 619, "tokens": 154, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/intermediate_algebra/956.json", "domain": "math", "chars": 113, "tokens": 28, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/846.json", "domain": "math", "chars": 177, "tokens": 44, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/634.json", "domain": "math", "chars": 86, "tokens": 21, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/991.json", "domain": "math", "chars": 118, "tokens": 29, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/algebra/2700.json", "domain": "math", "chars": 340, "tokens": 85, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1035.json", "domain": "math", "chars": 187, "tokens": 46, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/counting_and_probability/666.json", "domain": "math", "chars": 342, "tokens": 85, "entities": {"NRP": 1, "LOCATION": 2}, "org": 0, "rubric": 0}
+{"id": "test/algebra/114.json", "domain": "math", "chars": 75, "tokens": 18, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/307.json", "domain": "math", "chars": 136, "tokens": 34, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/prealgebra/874.json", "domain": "math", "chars": 495, "tokens": 123, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 0}
+{"id": "test/intermediate_algebra/101.json", "domain": "math", "chars": 66, "tokens": 16, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/1082.json", "domain": "math", "chars": 143, "tokens": 35, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/431.json", "domain": "math", "chars": 36, "tokens": 9, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/1108.json", "domain": "math", "chars": 220, "tokens": 55, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/1097.json", "domain": "math", "chars": 156, "tokens": 39, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/1930.json", "domain": "math", "chars": 188, "tokens": 47, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/geometry/229.json", "domain": "math", "chars": 296, "tokens": 74, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/geometry/473.json", "domain": "math", "chars": 92, "tokens": 23, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/965.json", "domain": "math", "chars": 211, "tokens": 52, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/counting_and_probability/377.json", "domain": "math", "chars": 183, "tokens": 45, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/183.json", "domain": "math", "chars": 115, "tokens": 28, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/659.json", "domain": "math", "chars": 237, "tokens": 59, "entities": {}, "org": 1, "rubric": 0}
+{"id": "test/number_theory/928.json", "domain": "math", "chars": 162, "tokens": 40, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/intermediate_algebra/428.json", "domain": "math", "chars": 55, "tokens": 13, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/precalculus/681.json", "domain": "math", "chars": 44, "tokens": 11, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "test/algebra/1303.json", "domain": "math", "chars": 86, "tokens": 21, "entities": {}, "org": 0, "rubric": 0}
+{"id": "test/geometry/538.json", "domain": "math", "chars": 210, "tokens": 52, "entities": {"LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "test/number_theory/820.json", "domain": "math", "chars": 152, "tokens": 38, "entities": {}, "org": 0, "rubric": 0}
+{"id": "abercrombie-10", "domain": "law", "chars": 192, "tokens": 48, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-52", "domain": "law", "chars": 215, "tokens": 53, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-83", "domain": "law", "chars": 192, "tokens": 48, "entities": {"PERSON": 1}, "org": 1, "rubric": 2}
+{"id": "abercrombie-22", "domain": "law", "chars": 201, "tokens": 50, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-90", "domain": "law", "chars": 186, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-79", "domain": "law", "chars": 182, "tokens": 45, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-54", "domain": "law", "chars": 208, "tokens": 52, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-59", "domain": "law", "chars": 181, "tokens": 45, "entities": {}, "org": 2, "rubric": 2}
+{"id": "abercrombie-37", "domain": "law", "chars": 196, "tokens": 49, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-70", "domain": "law", "chars": 193, "tokens": 48, "entities": {"LOCATION": 1}, "org": 1, "rubric": 1}
+{"id": "abercrombie-57", "domain": "law", "chars": 196, "tokens": 49, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-94", "domain": "law", "chars": 182, "tokens": 45, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-82", "domain": "law", "chars": 199, "tokens": 49, "entities": {}, "org": 2, "rubric": 2}
+{"id": "abercrombie-89", "domain": "law", "chars": 205, "tokens": 51, "entities": {"PERSON": 1}, "org": 1, "rubric": 2}
+{"id": "abercrombie-28", "domain": "law", "chars": 184, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-34", "domain": "law", "chars": 184, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-72", "domain": "law", "chars": 188, "tokens": 47, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-43", "domain": "law", "chars": 192, "tokens": 48, "entities": {}, "org": 2, "rubric": 2}
+{"id": "abercrombie-14", "domain": "law", "chars": 190, "tokens": 47, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-80", "domain": "law", "chars": 203, "tokens": 50, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-69", "domain": "law", "chars": 200, "tokens": 50, "entities": {}, "org": 2, "rubric": 2}
+{"id": "abercrombie-4", "domain": "law", "chars": 225, "tokens": 56, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-20", "domain": "law", "chars": 185, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-15", "domain": "law", "chars": 179, "tokens": 44, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-21", "domain": "law", "chars": 187, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-31", "domain": "law", "chars": 192, "tokens": 48, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-84", "domain": "law", "chars": 197, "tokens": 49, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-63", "domain": "law", "chars": 185, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-66", "domain": "law", "chars": 185, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-71", "domain": "law", "chars": 195, "tokens": 48, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-50", "domain": "law", "chars": 195, "tokens": 48, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-76", "domain": "law", "chars": 191, "tokens": 47, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-25", "domain": "law", "chars": 193, "tokens": 48, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-93", "domain": "law", "chars": 199, "tokens": 49, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-46", "domain": "law", "chars": 200, "tokens": 50, "entities": {}, "org": 2, "rubric": 2}
+{"id": "abercrombie-92", "domain": "law", "chars": 187, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-0", "domain": "law", "chars": 199, "tokens": 49, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-35", "domain": "law", "chars": 204, "tokens": 51, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-88", "domain": "law", "chars": 197, "tokens": 49, "entities": {}, "org": 1, "rubric": 1}
+{"id": "abercrombie-3", "domain": "law", "chars": 184, "tokens": 46, "entities": {}, "org": 1, "rubric": 1}
+{"id": "hearsay-10", "domain": "law", "chars": 236, "tokens": 59, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-52", "domain": "law", "chars": 324, "tokens": 81, "entities": {"PERSON": 5}, "org": 1, "rubric": 6}
+{"id": "hearsay-82", "domain": "law", "chars": 245, "tokens": 61, "entities": {"PERSON": 5}, "org": 1, "rubric": 6}
+{"id": "hearsay-22", "domain": "law", "chars": 250, "tokens": 62, "entities": {"PERSON": 4}, "org": 1, "rubric": 5}
+{"id": "hearsay-81", "domain": "law", "chars": 240, "tokens": 60, "entities": {"PERSON": 3, "LOCATION": 1}, "org": 1, "rubric": 4}
+{"id": "hearsay-78", "domain": "law", "chars": 242, "tokens": 60, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "hearsay-92", "domain": "law", "chars": 252, "tokens": 63, "entities": {"PERSON": 4, "DATE_TIME": 1}, "org": 1, "rubric": 5}
+{"id": "hearsay-58", "domain": "law", "chars": 242, "tokens": 60, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-37", "domain": "law", "chars": 268, "tokens": 67, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-59", "domain": "law", "chars": 254, "tokens": 63, "entities": {"PERSON": 5}, "org": 1, "rubric": 6}
+{"id": "hearsay-56", "domain": "law", "chars": 242, "tokens": 60, "entities": {"PERSON": 3}, "org": 1, "rubric": 4}
+{"id": "hearsay-93", "domain": "law", "chars": 249, "tokens": 62, "entities": {"PERSON": 5}, "org": 1, "rubric": 6}
+{"id": "hearsay-69", "domain": "law", "chars": 223, "tokens": 55, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-54", "domain": "law", "chars": 354, "tokens": 88, "entities": {}, "org": 1, "rubric": 1}
+{"id": "hearsay-88", "domain": "law", "chars": 292, "tokens": 73, "entities": {"PERSON": 4}, "org": 1, "rubric": 5}
+{"id": "hearsay-34", "domain": "law", "chars": 259, "tokens": 64, "entities": {"PERSON": 5}, "org": 1, "rubric": 6}
+{"id": "hearsay-71", "domain": "law", "chars": 402, "tokens": 100, "entities": {"PERSON": 6}, "org": 1, "rubric": 7}
+{"id": "hearsay-43", "domain": "law", "chars": 238, "tokens": 59, "entities": {"PERSON": 2}, "org": 2, "rubric": 4}
+{"id": "hearsay-14", "domain": "law", "chars": 316, "tokens": 79, "entities": {"PERSON": 2, "DATE_TIME": 1}, "org": 1, "rubric": 3}
+{"id": "hearsay-79", "domain": "law", "chars": 251, "tokens": 62, "entities": {"PERSON": 3}, "org": 1, "rubric": 4}
+{"id": "hearsay-75", "domain": "law", "chars": 227, "tokens": 56, "entities": {"PERSON": 2}, "org": 2, "rubric": 4}
+{"id": "hearsay-4", "domain": "law", "chars": 234, "tokens": 58, "entities": {"PERSON": 1}, "org": 1, "rubric": 2}
+{"id": "hearsay-20", "domain": "law", "chars": 230, "tokens": 57, "entities": {}, "org": 1, "rubric": 1}
+{"id": "hearsay-15", "domain": "law", "chars": 284, "tokens": 71, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-21", "domain": "law", "chars": 289, "tokens": 72, "entities": {}, "org": 1, "rubric": 1}
+{"id": "hearsay-31", "domain": "law", "chars": 213, "tokens": 53, "entities": {"PERSON": 1}, "org": 1, "rubric": 2}
+{"id": "hearsay-73", "domain": "law", "chars": 247, "tokens": 61, "entities": {"PERSON": 3}, "org": 1, "rubric": 4}
+{"id": "hearsay-63", "domain": "law", "chars": 208, "tokens": 52, "entities": {}, "org": 1, "rubric": 1}
+{"id": "hearsay-89", "domain": "law", "chars": 230, "tokens": 57, "entities": {"PERSON": 3}, "org": 1, "rubric": 4}
+{"id": "hearsay-70", "domain": "law", "chars": 244, "tokens": 61, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-50", "domain": "law", "chars": 339, "tokens": 84, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-67", "domain": "law", "chars": 255, "tokens": 63, "entities": {"PERSON": 4}, "org": 1, "rubric": 5}
+{"id": "hearsay-25", "domain": "law", "chars": 225, "tokens": 56, "entities": {"PERSON": 3}, "org": 1, "rubric": 4}
+{"id": "hearsay-46", "domain": "law", "chars": 284, "tokens": 71, "entities": {"PERSON": 4}, "org": 1, "rubric": 5}
+{"id": "hearsay-91", "domain": "law", "chars": 236, "tokens": 59, "entities": {"PERSON": 1}, "org": 1, "rubric": 2}
+{"id": "hearsay-0", "domain": "law", "chars": 229, "tokens": 57, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-35", "domain": "law", "chars": 215, "tokens": 53, "entities": {"PERSON": 3}, "org": 1, "rubric": 4}
+{"id": "hearsay-87", "domain": "law", "chars": 244, "tokens": 61, "entities": {"PERSON": 1}, "org": 1, "rubric": 2}
+{"id": "hearsay-3", "domain": "law", "chars": 226, "tokens": 56, "entities": {"PERSON": 2}, "org": 1, "rubric": 3}
+{"id": "hearsay-16", "domain": "law", "chars": 248, "tokens": 62, "entities": {}, "org": 1, "rubric": 1}
+{"id": "personal_jurisdiction-10", "domain": "law", "chars": 463, "tokens": 115, "entities": {"LOCATION": 6, "PERSON": 7}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-21", "domain": "law", "chars": 498, "tokens": 124, "entities": {"LOCATION": 6, "PERSON": 8}, "org": 0, "rubric": 8}
+{"id": "personal_jurisdiction-46", "domain": "law", "chars": 402, "tokens": 100, "entities": {"PERSON": 5, "LOCATION": 5}, "org": 0, "rubric": 5}
+{"id": "personal_jurisdiction-3", "domain": "law", "chars": 410, "tokens": 102, "entities": {"PERSON": 5, "LOCATION": 9}, "org": 0, "rubric": 5}
+{"id": "personal_jurisdiction-9", "domain": "law", "chars": 465, "tokens": 116, "entities": {"LOCATION": 6, "PERSON": 7}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-4", "domain": "law", "chars": 444, "tokens": 111, "entities": {"PERSON": 5, "LOCATION": 9}, "org": 0, "rubric": 5}
+{"id": "personal_jurisdiction-41", "domain": "law", "chars": 398, "tokens": 99, "entities": {"PERSON": 5, "LOCATION": 4}, "org": 0, "rubric": 5}
+{"id": "personal_jurisdiction-42", "domain": "law", "chars": 430, "tokens": 107, "entities": {"PERSON": 6, "LOCATION": 5}, "org": 0, "rubric": 6}
+{"id": "personal_jurisdiction-39", "domain": "law", "chars": 465, "tokens": 116, "entities": {"LOCATION": 8, "PERSON": 6}, "org": 0, "rubric": 6}
+{"id": "personal_jurisdiction-17", "domain": "law", "chars": 444, "tokens": 111, "entities": {"LOCATION": 4, "PERSON": 7}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-29", "domain": "law", "chars": 650, "tokens": 162, "entities": {"LOCATION": 10, "PERSON": 7, "DATE_TIME": 1}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-45", "domain": "law", "chars": 414, "tokens": 103, "entities": {"PERSON": 5, "LOCATION": 4}, "org": 0, "rubric": 5}
+{"id": "personal_jurisdiction-6", "domain": "law", "chars": 407, "tokens": 101, "entities": {"PERSON": 5, "LOCATION": 9}, "org": 0, "rubric": 5}
+{"id": "personal_jurisdiction-35", "domain": "law", "chars": 442, "tokens": 110, "entities": {"LOCATION": 8, "PERSON": 6}, "org": 0, "rubric": 6}
+{"id": "personal_jurisdiction-18", "domain": "law", "chars": 466, "tokens": 116, "entities": {"LOCATION": 4, "PERSON": 7}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-8", "domain": "law", "chars": 368, "tokens": 92, "entities": {"LOCATION": 4, "PERSON": 4}, "org": 0, "rubric": 4}
+{"id": "personal_jurisdiction-44", "domain": "law", "chars": 431, "tokens": 107, "entities": {"PERSON": 6, "LOCATION": 5}, "org": 0, "rubric": 6}
+{"id": "personal_jurisdiction-13", "domain": "law", "chars": 431, "tokens": 107, "entities": {"LOCATION": 5, "PERSON": 9}, "org": 0, "rubric": 9}
+{"id": "personal_jurisdiction-37", "domain": "law", "chars": 461, "tokens": 115, "entities": {"LOCATION": 8, "PERSON": 6}, "org": 0, "rubric": 6}
+{"id": "personal_jurisdiction-22", "domain": "law", "chars": 412, "tokens": 103, "entities": {"LOCATION": 4, "PERSON": 7}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-30", "domain": "law", "chars": 650, "tokens": 162, "entities": {"LOCATION": 10, "PERSON": 7, "DATE_TIME": 1}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-19", "domain": "law", "chars": 473, "tokens": 118, "entities": {"LOCATION": 6, "PERSON": 7}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-25", "domain": "law", "chars": 655, "tokens": 163, "entities": {"LOCATION": 10, "PERSON": 7, "DATE_TIME": 1}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-31", "domain": "law", "chars": 648, "tokens": 162, "entities": {"LOCATION": 9, "PERSON": 7, "DATE_TIME": 1}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-32", "domain": "law", "chars": 654, "tokens": 163, "entities": {"LOCATION": 9, "PERSON": 7, "DATE_TIME": 1}, "org": 1, "rubric": 8}
+{"id": "personal_jurisdiction-16", "domain": "law", "chars": 463, "tokens": 115, "entities": {"LOCATION": 4, "PERSON": 7}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-2", "domain": "law", "chars": 489, "tokens": 122, "entities": {"PERSON": 6, "LOCATION": 10}, "org": 0, "rubric": 6}
+{"id": "personal_jurisdiction-26", "domain": "law", "chars": 655, "tokens": 163, "entities": {"LOCATION": 10, "PERSON": 7, "DATE_TIME": 1}, "org": 0, "rubric": 7}
+{"id": "personal_jurisdiction-48", "domain": "law", "chars": 444, "tokens": 111, "entities": {"PERSON": 6, "LOCATION": 10}, "org": 0, "rubric": 6}
+{"id": "personal_jurisdiction-24", "domain": "law", "chars": 653, "tokens": 163, "entities": {"LOCATION": 10, "PERSON": 7, "DATE_TIME": 1}, "org": 0, "rubric": 7}
+{"id": "proa-10", "domain": "law", "chars": 270, "tokens": 67, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-52", "domain": "law", "chars": 316, "tokens": 79, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-83", "domain": "law", "chars": 219, "tokens": 54, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-22", "domain": "law", "chars": 315, "tokens": 78, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-90", "domain": "law", "chars": 479, "tokens": 119, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-79", "domain": "law", "chars": 354, "tokens": 88, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-54", "domain": "law", "chars": 225, "tokens": 56, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-59", "domain": "law", "chars": 295, "tokens": 73, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-37", "domain": "law", "chars": 379, "tokens": 94, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-70", "domain": "law", "chars": 218, "tokens": 54, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-57", "domain": "law", "chars": 254, "tokens": 63, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-94", "domain": "law", "chars": 385, "tokens": 96, "entities": {}, "org": 3, "rubric": 3}
+{"id": "proa-82", "domain": "law", "chars": 313, "tokens": 78, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-89", "domain": "law", "chars": 253, "tokens": 63, "entities": {}, "org": 1, "rubric": 1}
+{"id": "proa-28", "domain": "law", "chars": 332, "tokens": 83, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-34", "domain": "law", "chars": 279, "tokens": 69, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-72", "domain": "law", "chars": 543, "tokens": 135, "entities": {"LOCATION": 1}, "org": 1, "rubric": 1}
+{"id": "proa-43", "domain": "law", "chars": 337, "tokens": 84, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "proa-14", "domain": "law", "chars": 336, "tokens": 84, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-80", "domain": "law", "chars": 463, "tokens": 115, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-69", "domain": "law", "chars": 631, "tokens": 157, "entities": {}, "org": 1, "rubric": 1}
+{"id": "proa-4", "domain": "law", "chars": 266, "tokens": 66, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-20", "domain": "law", "chars": 545, "tokens": 136, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "proa-15", "domain": "law", "chars": 233, "tokens": 58, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-21", "domain": "law", "chars": 257, "tokens": 64, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-31", "domain": "law", "chars": 310, "tokens": 77, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-84", "domain": "law", "chars": 300, "tokens": 75, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-63", "domain": "law", "chars": 224, "tokens": 56, "entities": {"DATE_TIME": 1}, "org": 0, "rubric": 0}
+{"id": "proa-66", "domain": "law", "chars": 330, "tokens": 82, "entities": {"LOCATION": 1}, "org": 0, "rubric": 0}
+{"id": "proa-71", "domain": "law", "chars": 573, "tokens": 143, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-50", "domain": "law", "chars": 306, "tokens": 76, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-76", "domain": "law", "chars": 277, "tokens": 69, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-25", "domain": "law", "chars": 283, "tokens": 70, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-93", "domain": "law", "chars": 326, "tokens": 81, "entities": {"DATE_TIME": 1}, "org": 1, "rubric": 1}
+{"id": "proa-46", "domain": "law", "chars": 271, "tokens": 67, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-92", "domain": "law", "chars": 405, "tokens": 101, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-0", "domain": "law", "chars": 266, "tokens": 66, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-35", "domain": "law", "chars": 346, "tokens": 86, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-88", "domain": "law", "chars": 507, "tokens": 126, "entities": {}, "org": 0, "rubric": 0}
+{"id": "proa-3", "domain": "law", "chars": 253, "tokens": 63, "entities": {}, "org": 0, "rubric": 0}
+{"id": "ucc_v_common_law-10", "domain": "law", "chars": 204, "tokens": 51, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-52", "domain": "law", "chars": 221, "tokens": 55, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-82", "domain": "law", "chars": 239, "tokens": 59, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-22", "domain": "law", "chars": 218, "tokens": 54, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-81", "domain": "law", "chars": 220, "tokens": 55, "entities": {}, "org": 4, "rubric": 4}
+{"id": "ucc_v_common_law-78", "domain": "law", "chars": 227, "tokens": 56, "entities": {}, "org": 4, "rubric": 4}
+{"id": "ucc_v_common_law-92", "domain": "law", "chars": 282, "tokens": 70, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-58", "domain": "law", "chars": 226, "tokens": 56, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-37", "domain": "law", "chars": 211, "tokens": 52, "entities": {}, "org": 4, "rubric": 4}
+{"id": "ucc_v_common_law-59", "domain": "law", "chars": 216, "tokens": 54, "entities": {"PERSON": 1}, "org": 2, "rubric": 3}
+{"id": "ucc_v_common_law-56", "domain": "law", "chars": 225, "tokens": 56, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-93", "domain": "law", "chars": 309, "tokens": 77, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-69", "domain": "law", "chars": 224, "tokens": 56, "entities": {"PERSON": 2}, "org": 3, "rubric": 5}
+{"id": "ucc_v_common_law-54", "domain": "law", "chars": 225, "tokens": 56, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-88", "domain": "law", "chars": 214, "tokens": 53, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-34", "domain": "law", "chars": 189, "tokens": 47, "entities": {"PERSON": 1}, "org": 4, "rubric": 5}
+{"id": "ucc_v_common_law-71", "domain": "law", "chars": 225, "tokens": 56, "entities": {}, "org": 4, "rubric": 4}
+{"id": "ucc_v_common_law-43", "domain": "law", "chars": 221, "tokens": 55, "entities": {"PERSON": 1}, "org": 4, "rubric": 5}
+{"id": "ucc_v_common_law-14", "domain": "law", "chars": 198, "tokens": 49, "entities": {"PERSON": 1}, "org": 4, "rubric": 5}
+{"id": "ucc_v_common_law-79", "domain": "law", "chars": 202, "tokens": 50, "entities": {}, "org": 5, "rubric": 5}
+{"id": "ucc_v_common_law-75", "domain": "law", "chars": 230, "tokens": 57, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-4", "domain": "law", "chars": 234, "tokens": 58, "entities": {"LOCATION": 1}, "org": 3, "rubric": 3}
+{"id": "ucc_v_common_law-20", "domain": "law", "chars": 194, "tokens": 48, "entities": {"LOCATION": 2}, "org": 3, "rubric": 3}
+{"id": "ucc_v_common_law-15", "domain": "law", "chars": 206, "tokens": 51, "entities": {"PERSON": 2}, "org": 3, "rubric": 5}
+{"id": "ucc_v_common_law-21", "domain": "law", "chars": 200, "tokens": 50, "entities": {}, "org": 4, "rubric": 4}
+{"id": "ucc_v_common_law-31", "domain": "law", "chars": 230, "tokens": 57, "entities": {"PERSON": 1, "LOCATION": 1, "DATE_TIME": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-73", "domain": "law", "chars": 191, "tokens": 47, "entities": {"PERSON": 2}, "org": 3, "rubric": 5}
+{"id": "ucc_v_common_law-63", "domain": "law", "chars": 211, "tokens": 52, "entities": {"PERSON": 2}, "org": 3, "rubric": 5}
+{"id": "ucc_v_common_law-89", "domain": "law", "chars": 209, "tokens": 52, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-70", "domain": "law", "chars": 224, "tokens": 56, "entities": {"LOCATION": 1}, "org": 4, "rubric": 4}
+{"id": "ucc_v_common_law-50", "domain": "law", "chars": 203, "tokens": 50, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-67", "domain": "law", "chars": 221, "tokens": 55, "entities": {"PERSON": 2}, "org": 3, "rubric": 5}
+{"id": "ucc_v_common_law-25", "domain": "law", "chars": 220, "tokens": 55, "entities": {"PERSON": 3}, "org": 3, "rubric": 6}
+{"id": "ucc_v_common_law-46", "domain": "law", "chars": 211, "tokens": 52, "entities": {"PERSON": 1}, "org": 3, "rubric": 4}
+{"id": "ucc_v_common_law-91", "domain": "law", "chars": 230, "tokens": 57, "entities": {"LOCATION": 1, "PERSON": 1}, "org": 2, "rubric": 3}
+{"id": "ucc_v_common_law-0", "domain": "law", "chars": 255, "tokens": 63, "entities": {"PERSON": 3}, "org": 4, "rubric": 7}
+{"id": "ucc_v_common_law-35", "domain": "law", "chars": 196, "tokens": 49, "entities": {"LOCATION": 1}, "org": 3, "rubric": 3}
+{"id": "ucc_v_common_law-87", "domain": "law", "chars": 250, "tokens": 62, "entities": {}, "org": 4, "rubric": 4}
+{"id": "ucc_v_common_law-3", "domain": "law", "chars": 204, "tokens": 51, "entities": {"PERSON": 2}, "org": 3, "rubric": 5}
+{"id": "ucc_v_common_law-16", "domain": "law", "chars": 315, "tokens": 78, "entities": {"LOCATION": 1, "PERSON": 3}, "org": 3, "rubric": 6}

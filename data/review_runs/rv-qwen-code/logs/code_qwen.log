@@ -1,0 +1,25 @@
+Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 5862.06 examples/s]
+Generating test split:   0%|          | 0/378 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 378/378 [00:00<00:00, 35963.41 examples/s]
+code: 0 done, 442 to run
+  20/442 items, 278s
+  40/442 items, 468s
+  60/442 items, 687s
+  80/442 items, 858s
+  100/442 items, 1058s
+  120/442 items, 1172s
+  140/442 items, 1374s
+  160/442 items, 1560s
+  180/442 items, 1712s
+  200/442 items, 1929s
+  220/442 items, 2076s
+  240/442 items, 2242s
+  260/442 items, 2419s
+  280/442 items, 2609s
+  300/442 items, 2800s
+  320/442 items, 2989s
+  340/442 items, 3175s
+  360/442 items, 3359s
+  380/442 items, 3571s
+  400/442 items, 3769s
+  420/442 items, 3957s
+  440/442 items, 4339s

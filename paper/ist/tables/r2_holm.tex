@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Cascade accuracy of the gate minus each alternative at matched escalation with Claude Opus 5.5 (points),
+with bootstrap $p$-values and Holm adjustment over the whole family of 66 comparisons
+(gates $\times$ small models $\times$ hosted models; Benjamini--Hochberg values are in the replication package).
+$^\dagger$: Holm-adjusted $p<0.05$.}
+\label{tab:holm}
+\begin{tabular}{@{}l|rrrr|rrrr@{}}
+\toprule
+& \multicolumn{4}{c|}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4}\\
+Alternative gate & Diff. & 95\% CI & $p$ & Holm & Diff. & 95\% CI & $p$ & Holm\\
+\midrule
+stated confidence & +6.0 & [4.6, 7.4] & 0.000 & 0.000$^\dagger$ & +8.2 & [6.6, 9.8] & 0.000 & 0.000$^\dagger$ \\
+P(True) & +5.1 & [3.8, 6.4] & 0.000 & 0.000$^\dagger$ & +6.6 & [5.1, 8.1] & 0.000 & 0.000$^\dagger$ \\
+self-verdict & +4.7 & [3.5, 5.9] & 0.000 & 0.000$^\dagger$ & +5.5 & [4.4, 6.6] & 0.000 & 0.000$^\dagger$ \\
+two repeats & +2.6 & [1.8, 3.4] & 0.000 & 0.000$^\dagger$ & +1.4 & [0.7, 2.1] & 0.000 & 0.000$^\dagger$ \\
+two transformed & +0.6 & [-0.1, 1.2] & 0.074 & 1.000 & +1.0 & [0.4, 1.6] & 0.001 & 0.025$^\dagger$ \\
+four repeats & +1.5 & [0.7, 2.4] & 0.000 & 0.000$^\dagger$ & +0.1 & [-0.7, 0.9] & 0.747 & 1.000 \\
+semantic entropy (five samples) & +1.5 & [0.7, 2.4] & 0.000 & 0.000$^\dagger$ & +0.1 & [-0.7, 0.9] & 0.747 & 1.000 \\
+semantic entropy (same five answers) & +0.0 & [0.0, 0.1] & 1.000 & 1.000 & +0.1 & [0.0, 0.3] & 0.984 & 1.000 \\
+answer exists & +6.5 & [5.3, 7.6] & 0.000 & 0.000$^\dagger$ & +10.4 & [9.4, 11.5] & 0.000 & 0.000$^\dagger$ \\
+neutral rewordings (CARGO-style) & +1.5 & [0.6, 2.3] & 0.000 & 0.000$^\dagger$ & +0.8 & [0.0, 1.5] & 0.047 & 0.987 \\
+mean of four self-verdicts & +3.1 & [2.0, 4.3] & 0.000 & 0.000$^\dagger$ & +3.0 & [2.1, 4.1] & 0.000 & 0.000$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,14 @@
+{
+ "stage": "finished",
+ "notebooks": [
+  "16_gpu_dev_split"
+ ],
+ "done": true,
+ "updated": "2026-12-21 12:41:49",
+ "rows": {
+  "dev_phi/": 700
+ },
+ "returncodes": {
+  "16_gpu_dev_split": 0
+ }
+}

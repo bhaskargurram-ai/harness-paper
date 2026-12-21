@@ -1,0 +1,181 @@
+=== 21_api_hosted_verifier: # @title Pre-check. Stop if it prints PRE-CHECK FAILED.
+OK   math      300 items, gold scores 1.0, nonsense scores 0.0
+Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 4253.83 examples/s]
+Generating test split:   0%|          | 0/378 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 378/378 [00:00<00:00, 17015.98 examples/s]
+OK   code      300 items, reference solutions pass hidden tests
+OK   sql       300 items, gold scores 1.0, nonsense scores 0.0
+OK   finance   300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/10178 [00:00<?, ? examples/s]Generating train split:  65%|██████▍   | 6588/10178 [00:00<00:00, 63813.79 examples/s]Generating train split: 100%|██████████| 10178/10178 [00:00<00:00, 58106.74 examples/s]
+Generating test split:   0%|          | 0/1273 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1273/1273 [00:00<00:00, 114095.97 examples/s]
+OK   medicine  300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 837.19 examples/s]
+Generating test split:   0%|          | 0/95 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 95/95 [00:00<00:00, 24634.24 examples/s]
+Generating train split:   0%|          | 0/5 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5/5 [00:00<00:00, 1095.52 examples/s]
+Generating test split:   0%|          | 0/94 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 94/94 [00:00<00:00, 24225.17 examples/s]
+OK   law       290 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/90447 [00:00<?, ? examples/s]Generating train split:   1%|          | 1000/90447 [00:00<00:09, 9473.43 examples/s]Generating train split:   6%|▌         | 5000/90447 [00:00<00:03, 22661.83 examples/s]Generating train split:  10%|▉         | 9000/90447 [00:00<00:03, 23760.76 examples/s]Generating train split:  14%|█▍        | 13000/90447 [00:00<00:02, 27017.70 examples/s]Generating train split:  19%|█▉        | 17000/90447 [00:00<00:02, 28754.63 examples/s]Generating train split:  22%|██▏       | 20000/90447 [00:00<00:02, 28399.73 examples/s]Generating train split:  27%|██▋       | 24000/90447 [00:00<00:02, 29906.17 examples/s]Generating train split:  30%|██▉       | 27000/90447 [00:01<00:02, 27665.16 examples/s]Generating train split:  34%|███▍      | 31000/90447 [00:01<00:02, 28703.59 examples/s]Generating train split:  39%|███▊      | 35000/90447 [00:01<00:01, 28742.67 examples/s]Generating train split:  42%|████▏     | 38000/90447 [00:01<00:01, 26905.35 examples/s]Generating train split:  46%|████▋     | 42000/90447 [00:01<00:01, 28489.26 examples/s]Generating train split:  51%|█████     | 46224/90447 [00:01<00:01, 24915.46 examples/s]Generating train split:  57%|█████▋    | 51224/90447 [00:01<00:01, 28143.95 examples/s]Generating train split:  60%|█████▉    | 54224/90447 [00:02<00:01, 25916.99 examples/s]Generating train split:  65%|██████▌   | 59224/90447 [00:02<00:01, 29844.94 examples/s]Generating train split:  70%|██████▉   | 63224/90447 [00:02<00:00, 29126.37 examples/s]Generating train split:  74%|███████▍  | 67224/90447 [00:02<00:00, 29230.37 examples/s]Generating train split:  79%|███████▊  | 71224/90447 [00:02<00:00, 29560.71 examples/s]Generating train split:  82%|████████▏ | 74224/90447 [00:02<00:00, 27393.52 examples/s]Generating train split:  88%|████████▊ | 79224/90447 [00:02<00:00, 30062.03 examples/s]Generating train split:  92%|█████████▏| 83224/90447 [00:02<00:00, 28612.22 examples/s]Generating train split:  96%|█████████▋| 87224/90447 [00:03<00:00, 28252.58 examples/s]Generating train split: 100%|██████████| 90447/90447 [00:03<00:00, 28024.20 examples/s]
+Generating validation split:   0%|          | 0/7405 [00:00<?, ? examples/s]Generating validation split:  41%|████      | 3000/7405 [00:00<00:00, 21429.87 examples/s]Generating validation split: 100%|██████████| 7405/7405 [00:00<00:00, 32170.71 examples/s]Generating validation split: 100%|██████████| 7405/7405 [00:00<00:00, 30275.12 examples/s]
+OK   hotpot    300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/541 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 541/541 [00:00<00:00, 17212.85 examples/s]
+FAIL ifeval
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/preflight.py", line 55, in main
+    print(f"OK   {d:9s} {check_domain(d, a.n)}", flush=True)
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/preflight.py", line 35, in check_domain
+    s = score(items[0], "ok")
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/scorers.py", line 127, in score
+    from lm_eval.tasks.ifeval.utils import process_results
+ModuleNotFoundError: No module named 'lm_eval'
+
+OK   planning  300 items, gold scores 1.0, nonsense scores 0.0
+Generating train split:   0%|          | 0/198 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 198/198 [00:00<00:00, 10156.69 examples/s]
+OK   science   198 items, gold scores 1.0, nonsense scores 0.0
+OK   anthropic:claude-haiku-5-5 replied 'OK' (26 in, 4 out)
+OK   anthropic:claude-haiku-5-5 tool loop: 1 tool call(s), answer '90.00'
+OK   anthropic:claude-opus-5-5 replied 'OK' (26 in, 4 out)
+OK   anthropic:claude-opus-5-5 tool loop: 1 tool call(s), answer '90.00005670'
+FAIL openai:gpt-6.1-sol
+Traceback (most recent call last):
+  File "/workspace/harness-paper/dh/preflight.py", line 61, in main
+    r = make_model(spec).chat("You are a connection test.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 233, in chat
+    return self._chat_responses(system, messages, max_tokens, tools, allow_tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in _chat_responses
+    resp = _patient(lambda: self.client.responses.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 85, in _patient
+    return call()
+           ^^^^^^
+  File "/workspace/harness-paper/dh/models.py", line 209, in <lambda>
+    resp = _patient(lambda: self.client.responses.create(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/resources/responses/responses.py", line 1446, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1875, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1504, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/openai/_base_client.py", line 1634, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+
+
+PRE-CHECK FAILED: ifeval, openai:gpt-6.1-sol. Do not start paid runs; paste this output in the thread.
+=== 21_api_hosted_verifier: # @title Jobs
+=== 21_api_hosted_verifier: # @title Start every job in parallel (returns at once; the next cell shows progress)
+started verify_qwen_by_haiku
+started verify_phi_by_haiku
+=== 21_api_hosted_verifier: # @title Progress (updates every 60 s until every job finishes; safe to interrupt and rerun)
+  20/1288 items, 44s
+extend: 1288 stored items
+  40/1288 items, 101s
+  20/1288 items, 65s
+  60/1288 items, 153s
+  40/1288 items, 128s
+  100/1288 items, 215s
+  100/1288 items, 216s
+  240/1288 items, 283s
+  240/1288 items, 286s
+  360/1288 items, 341s
+  340/1288 items, 342s
+  540/1288 items, 405s
+  460/1288 items, 401s
+  660/1288 items, 460s
+  580/1288 items, 465s
+  820/1288 items, 523s
+  700/1288 items, 526s
+  1000/1288 items, 583s
+  860/1288 items, 584s
+  1180/1288 items, 644s
+  1020/1288 items, 643s
+  1280/1288 items, 679s
+  1200/1288 items, 706s
+  1280/1288 items, 679s
+  1280/1288 items, 733s
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  116 rows
+  /hosted/fresh/                                                 121 rows
+  /verify_phi_by_haiku/                                           10 rows
+  /verify_qwen_by_haiku/                                          20 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  295 rows
+  /hosted/fresh/                                                 283 rows
+  /verify_phi_by_haiku/                                           32 rows
+  /verify_qwen_by_haiku/                                          41 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  548 rows
+  /hosted/fresh/                                                 387 rows
+  /verify_phi_by_haiku/                                           56 rows
+  /verify_qwen_by_haiku/                                          65 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  823 rows
+  /hosted/fresh/                                                 398 rows
+  /verify_phi_by_haiku/                                          113 rows
+  /verify_qwen_by_haiku/                                         113 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  860 rows
+  /hosted/fresh/                                                 399 rows
+  /verify_phi_by_haiku/                                          241 rows
+  /verify_qwen_by_haiku/                                         247 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 399 rows
+  /verify_phi_by_haiku/                                          344 rows
+  /verify_qwen_by_haiku/                                         376 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          473 rows
+  /verify_qwen_by_haiku/                                         543 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          582 rows
+  /verify_qwen_by_haiku/                                         677 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          700 rows
+  /verify_qwen_by_haiku/                                         832 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                          865 rows
+  /verify_qwen_by_haiku/                                        1009 rows
+verify_qwen_by_haiku             running
+verify_phi_by_haiku              running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                         1028 rows
+  /verify_qwen_by_haiku/                                        1187 rows
+verify_qwen_by_haiku             finished
+verify_phi_by_haiku              running
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                         1202 rows
+  /verify_qwen_by_haiku/                                        1288 rows
+verify_qwen_by_haiku             finished
+verify_phi_by_haiku              finished
+  /hosted/code/                                                  884 rows
+  /hosted/fresh/                                                 400 rows
+  /verify_phi_by_haiku/                                         1288 rows
+  /verify_qwen_by_haiku/                                        1288 rows

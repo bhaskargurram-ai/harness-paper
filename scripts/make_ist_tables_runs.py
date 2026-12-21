@@ -107,7 +107,7 @@ write("runs_yue.tex", rows)
 
 # ---- seeds -------------------------------------------------------------------------------------------------
 rows = ""
-for m in ("Qwen3-8B", "Phi-4"):
+for m in ("Qwen3-8B", "Phi-4", *[x for x in NEW if x in RUN["seeds"]]):
     s = RUN["seeds"].get(m)
     if not s:
         rows += f"{m} & \\multicolumn{{6}}{{l}}{{\\emph{{repeat runs not yet available}}}} \\\\\n"
