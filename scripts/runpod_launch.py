@@ -41,6 +41,8 @@ PODS = {
     # notebook 13 split over two pods (CELL_FILTER picks the job cells)
     "rv-llama8b": (["13_gpu_llama_runs"], SMALL),
     "rv-llama3b": (["13_gpu_llama_runs"], SMALL),
+    # Phi-4 dev split alone: after the Qwen server, Phi-4 ran out of GPU memory on the same pod
+    "rv-devphi": (["16_gpu_dev_split"], L40S),
     # top-up of the Llama-3.1-8B jobs that hit their caps, seeded from data/review_runs/rv-llama8b-topup
     "rv-llama8b-topup": (["13_gpu_llama_runs"], L40S),
     # GPT-6.1 answers for notebook 20 (the Claude answers are seeded from data/review_runs/rv-gpt)
@@ -86,6 +88,8 @@ def launch(names):
         env_pod = env + [{"key": "POD_NAME", "value": name}]
         if name.startswith(("rv-llama8b", "rv-llama3b")):
             env_pod.append({"key": "CELL_FILTER", "value": name[3:10]})
+        if name == "rv-devphi":
+            env_pod.append({"key": "CELL_FILTER", "value": "Phi-4 on the development split"})
         start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q) "
                  f"&& cd harness-paper && python scripts/runpod_runner.py {' '.join(notebooks)} "
                  f"> /workspace/runner.log 2>&1; sleep infinity'")

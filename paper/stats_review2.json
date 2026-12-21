@@ -1023,6 +1023,114 @@
     "prop2_matches_random_fill": true,
     "prop2_matches_rank_rule": true,
     "prop1_matches_rank_rule": false
+   },
+   "Phi-4 (T=0.6)": {
+    "e": 0.1056,
+    "c": 0.5179,
+    "qE_T": 0.5074,
+    "qC_T": 0.8696,
+    "lambda_T": 3.777,
+    "r_T": 0.052,
+    "l_T": 0.0675,
+    "m_T": 0.1196,
+    "qE_R'": 0.6691,
+    "qC_R'": 0.9055,
+    "lambda_R'": 3.5032,
+    "r_R'": 0.0349,
+    "l_R'": 0.0489,
+    "m_R'": 0.0839,
+    "k_R'": 0.1309,
+    "k_T": 0.1063,
+    "prop2_T_wins": true,
+    "prop1_T_wins": true,
+    "n": 1288,
+    "actual_T_wins_rank_rule": true,
+    "wrong_kept_diff_rank_rule": -0.0348,
+    "wrong_kept_diff_random_fill": -0.0348,
+    "prop2_matches_random_fill": true,
+    "prop2_matches_rank_rule": true,
+    "prop1_matches_rank_rule": true
+   },
+   "Phi-4 (T=0.3)": {
+    "e": 0.1188,
+    "c": 0.5443,
+    "qE_T": 0.5556,
+    "qC_T": 0.8516,
+    "lambda_T": 2.9957,
+    "r_T": 0.0528,
+    "l_T": 0.0807,
+    "m_T": 0.1335,
+    "qE_R'": 0.7778,
+    "qC_R'": 0.9016,
+    "lambda_R'": 2.2576,
+    "r_R'": 0.0264,
+    "l_R'": 0.0536,
+    "m_R'": 0.08,
+    "k_R'": 0.1585,
+    "k_T": 0.1246,
+    "prop2_T_wins": true,
+    "prop1_T_wins": true,
+    "n": 1288,
+    "actual_T_wins_rank_rule": true,
+    "wrong_kept_diff_rank_rule": -0.0511,
+    "wrong_kept_diff_random_fill": -0.0511,
+    "prop2_matches_random_fill": true,
+    "prop2_matches_rank_rule": true,
+    "prop1_matches_rank_rule": true
+   },
+   "Llama-3.2-3B": {
+    "e": 0.1988,
+    "c": 0.111,
+    "qE_T": 0.3828,
+    "qC_T": 0.5455,
+    "lambda_T": 1.3578,
+    "r_T": 0.1227,
+    "l_T": 0.0505,
+    "m_T": 0.1731,
+    "qE_R'": 0.8008,
+    "qC_R'": 0.7063,
+    "lambda_R'": 0.6783,
+    "r_R'": 0.0396,
+    "l_R'": 0.0326,
+    "m_R'": 0.0722,
+    "k_R'": 0.6699,
+    "k_T": 0.5568,
+    "prop2_T_wins": true,
+    "prop1_T_wins": true,
+    "n": 1288,
+    "actual_T_wins_rank_rule": true,
+    "wrong_kept_diff_rank_rule": -0.021,
+    "wrong_kept_diff_random_fill": -0.021,
+    "prop2_matches_random_fill": true,
+    "prop2_matches_rank_rule": true,
+    "prop1_matches_rank_rule": true
+   },
+   "Gemma-3-12B": {
+    "e": 0.0893,
+    "c": 0.4224,
+    "qE_T": 0.4087,
+    "qC_T": 0.8217,
+    "lambda_T": 3.3162,
+    "r_T": 0.0528,
+    "l_T": 0.0753,
+    "m_T": 0.1281,
+    "qE_R'": 0.6696,
+    "qC_R'": 0.8732,
+    "lambda_R'": 2.6052,
+    "r_R'": 0.0295,
+    "l_R'": 0.0536,
+    "m_R'": 0.0831,
+    "k_R'": 0.1395,
+    "k_T": 0.0951,
+    "prop2_T_wins": true,
+    "prop1_T_wins": true,
+    "n": 1288,
+    "actual_T_wins_rank_rule": true,
+    "wrong_kept_diff_rank_rule": -0.0372,
+    "wrong_kept_diff_random_fill": -0.0372,
+    "prop2_matches_random_fill": true,
+    "prop2_matches_rank_rule": true,
+    "prop1_matches_rank_rule": true
    }
   },
   "within_config_split": {
@@ -1033,23 +1141,44 @@
    "Phi-4 (T=1.0)": {
     "prop1": 0.224,
     "prop2": 0.286
+   },
+   "Phi-4 (T=0.6)": {
+    "prop1": 0.698,
+    "prop2": 1.0
+   },
+   "Phi-4 (T=0.3)": {
+    "prop1": 0.92,
+    "prop2": 1.0
+   },
+   "Llama-3.2-3B": {
+    "prop1": 1.0,
+    "prop2": 1.0
+   },
+   "Gemma-3-12B": {
+    "prop1": 0.906,
+    "prop2": 1.0
    }
   },
   "split_accuracy_prop1": {
-   "accuracy": 0.604,
-   "n_predictions": 1000,
-   "configs": 2,
+   "accuracy": 0.7887,
+   "n_predictions": 3000,
+   "configs": 6,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
   },
   "split_accuracy_prop2": {
-   "accuracy": 0.642,
-   "n_predictions": 1000,
-   "configs": 2,
+   "accuracy": 0.8807,
+   "n_predictions": 3000,
+   "configs": 6,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
   },
   "leave_one_config_out": {
-   "n": 2,
-   "note": "needs at least three configurations with four repeats"
+   "correct": 5,
+   "n": 6,
+   "accuracy": 0.8333,
+   "cp95": [
+    0.3588,
+    0.9958
+   ]
   }
  },
  "R3_selection": {
@@ -1176,79 +1305,80 @@
    "Qwen3-8B": {
     "runs": [
      "MAIN",
-     "qwen_seed2"
+     "qwen_seed2",
+     "qwen_seed3"
     ],
     "n_tasks": 1288,
     "point_mean_over_runs": {
-     "kept": 0.6506,
-     "kept_sd": 0.0011,
-     "wrong_kept": 0.2528,
-     "wrong_kept_sd": 0.0305
+     "kept": 0.6509,
+     "kept_sd": 0.0009,
+     "wrong_kept": 0.2541,
+     "wrong_kept_sd": 0.0217
     },
     "ci": {
      "kept": [
-      0.6273,
-      0.6739
+      0.6266,
+      0.6731
      ],
      "kept_acc": [
-      0.8765,
-      0.9168
+      0.8718,
+      0.9118
      ],
      "wrong_kept": [
-      0.2075,
-      0.297
+      0.2119,
+      0.2983
      ],
      "cascade_Haiku 5.5": [
       0.8245,
-      0.8618
+      0.861
      ],
      "diff_cascade|two repeats|Haiku 5.5": [
-      0.001,
-      0.0144
+      0.0001,
+      0.0142
      ],
      "diff_cascade|two transformed|Haiku 5.5": [
-      -0.006,
-      0.0054
+      -0.0035,
+      0.0075
      ],
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": [
       0.0,
       0.0
      ],
      "cascade_GPT-6.1 Sol": [
-      0.8463,
-      0.882
+      0.8455,
+      0.8812
      ],
      "diff_cascade|two repeats|GPT-6.1 Sol": [
-      0.0037,
+      0.0035,
       0.0183
      ],
      "diff_cascade|two transformed|GPT-6.1 Sol": [
-      -0.003,
-      0.0087
+      -0.002,
+      0.0091
      ],
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": [
       0.0,
       0.0
      ],
      "cascade_Opus 5.5": [
-      0.8727,
-      0.9061
+      0.8711,
+      0.9045
      ],
      "diff_cascade|two repeats|Opus 5.5": [
-      0.009,
-      0.0249
+      0.0085,
+      0.0246
      ],
      "diff_wrong_kept|two repeats": [
-      -0.116,
-      -0.0576
+      -0.1104,
+      -0.0553
      ],
      "diff_cascade|two transformed|Opus 5.5": [
-      -0.0011,
-      0.0106
+      -0.0003,
+      0.0113
      ],
      "diff_wrong_kept|two transformed": [
-      -0.0527,
-      -0.0122
+      -0.0507,
+      -0.0118
      ],
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": [
       0.0,
@@ -1260,15 +1390,15 @@
      ]
     },
     "p": {
-     "diff_cascade|two repeats|Haiku 5.5": 0.022,
-     "diff_cascade|two transformed|Haiku 5.5": 0.993,
+     "diff_cascade|two repeats|Haiku 5.5": 0.047,
+     "diff_cascade|two transformed|Haiku 5.5": 0.524,
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": 1.0,
-     "diff_cascade|two repeats|GPT-6.1 Sol": 0.001,
-     "diff_cascade|two transformed|GPT-6.1 Sol": 0.335,
+     "diff_cascade|two repeats|GPT-6.1 Sol": 0.01,
+     "diff_cascade|two transformed|GPT-6.1 Sol": 0.264,
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": 1.0,
-     "diff_cascade|two repeats|Opus 5.5": 0.001,
+     "diff_cascade|two repeats|Opus 5.5": 0.0,
      "diff_wrong_kept|two repeats": 0.0,
-     "diff_cascade|two transformed|Opus 5.5": 0.122,
+     "diff_cascade|two transformed|Opus 5.5": 0.064,
      "diff_wrong_kept|two transformed": 0.0,
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": 1.0,
      "diff_wrong_kept|semantic entropy (same five answers)": 1.0
@@ -1378,79 +1508,81 @@
    },
    "Llama-3.2-3B": {
     "runs": [
-     "llama3b"
+     "llama3b",
+     "llama3b_seed2",
+     "llama3b_seed3"
     ],
     "n_tasks": 1288,
     "point_mean_over_runs": {
-     "kept": 0.1366,
-     "kept_sd": 0.0,
-     "wrong_kept": 0.1034,
-     "wrong_kept_sd": 0.0
+     "kept": 0.1403,
+     "kept_sd": 0.0044,
+     "wrong_kept": 0.1092,
+     "wrong_kept_sd": 0.0051
     },
     "ci": {
      "kept": [
-      0.1203,
-      0.153
+      0.1242,
+      0.1584
      ],
      "kept_acc": [
-      0.3737,
-      0.5111
+      0.3481,
+      0.4831
      ],
      "wrong_kept": [
-      0.0874,
-      0.1202
+      0.0927,
+      0.1271
      ],
      "cascade_Haiku 5.5": [
-      0.7663,
-      0.8059
+      0.7632,
+      0.8028
      ],
      "diff_cascade|two repeats|Haiku 5.5": [
-      -0.0012,
-      0.0148
+      -0.0019,
+      0.0142
      ],
      "diff_cascade|two transformed|Haiku 5.5": [
-      -0.0073,
-      0.0036
+      -0.0084,
+      0.0034
      ],
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": [
       0.0,
       0.0
      ],
      "cascade_GPT-6.1 Sol": [
-      0.7927,
-      0.8315
+      0.788,
+      0.8269
      ],
      "diff_cascade|two repeats|GPT-6.1 Sol": [
-      -0.001,
-      0.0154
+      -0.0017,
+      0.014
      ],
      "diff_cascade|two transformed|GPT-6.1 Sol": [
-      -0.0093,
-      0.0017
+      -0.0099,
+      0.002
      ],
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": [
       0.0,
       0.0
      ],
      "cascade_Opus 5.5": [
-      0.8323,
-      0.868
+      0.8276,
+      0.8626
      ],
      "diff_cascade|two repeats|Opus 5.5": [
-      0.0007,
-      0.0159
+      -0.0012,
+      0.0135
      ],
      "diff_wrong_kept|two repeats": [
-      -0.0258,
-      -0.0056
+      -0.0208,
+      -0.0012
      ],
      "diff_cascade|two transformed|Opus 5.5": [
-      -0.008,
-      0.0025
+      -0.0097,
+      0.0018
      ],
      "diff_wrong_kept|two transformed": [
-      -0.0035,
-      0.0108
+      -0.0034,
+      0.0115
      ],
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": [
       0.0,
@@ -1462,15 +1594,15 @@
      ]
     },
     "p": {
-     "diff_cascade|two repeats|Haiku 5.5": 0.1,
-     "diff_cascade|two transformed|Haiku 5.5": 0.505,
+     "diff_cascade|two repeats|Haiku 5.5": 0.152,
+     "diff_cascade|two transformed|Haiku 5.5": 0.405,
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": 1.0,
-     "diff_cascade|two repeats|GPT-6.1 Sol": 0.081,
-     "diff_cascade|two transformed|GPT-6.1 Sol": 0.173,
+     "diff_cascade|two repeats|GPT-6.1 Sol": 0.12,
+     "diff_cascade|two transformed|GPT-6.1 Sol": 0.163,
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": 1.0,
-     "diff_cascade|two repeats|Opus 5.5": 0.035,
-     "diff_wrong_kept|two repeats": 0.002,
-     "diff_cascade|two transformed|Opus 5.5": 0.302,
+     "diff_cascade|two repeats|Opus 5.5": 0.09,
+     "diff_wrong_kept|two repeats": 0.03,
+     "diff_cascade|two transformed|Opus 5.5": 0.188,
      "diff_wrong_kept|two transformed": 0.315,
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": 1.0,
      "diff_wrong_kept|semantic entropy (same five answers)": 1.0
@@ -1489,44 +1621,44 @@
     },
     "ci": {
      "kept": [
-      0.2127,
+      0.2135,
       0.2585
      ],
      "kept_acc": [
-      0.7716,
-      0.8571
+      0.7704,
+      0.8576
      ],
      "wrong_kept": [
-      0.0569,
-      0.0951
+      0.0577,
+      0.0952
      ],
      "cascade_Haiku 5.5": [
       0.8005,
-      0.8385
+      0.8401
      ],
      "diff_cascade|two repeats|Haiku 5.5": [
-      0.0147,
-      0.0298
+      0.0143,
+      0.0299
      ],
      "diff_cascade|two transformed|Haiku 5.5": [
-      -0.0011,
-      0.0116
+      -0.0013,
+      0.0119
      ],
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": [
       0.0,
       0.0
      ],
      "cascade_GPT-6.1 Sol": [
-      0.8315,
+      0.8323,
       0.868
      ],
      "diff_cascade|two repeats|GPT-6.1 Sol": [
-      0.0159,
-      0.0322
+      0.0164,
+      0.032
      ],
      "diff_cascade|two transformed|GPT-6.1 Sol": [
-      0.0003,
-      0.0132
+      0.0001,
+      0.0135
      ],
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": [
       0.0,
@@ -1534,23 +1666,23 @@
      ],
      "cascade_Opus 5.5": [
       0.8688,
-      0.9022
+      0.9037
      ],
      "diff_cascade|two repeats|Opus 5.5": [
-      0.0158,
+      0.0164,
       0.0321
      ],
      "diff_wrong_kept|two repeats": [
-      -0.0624,
-      -0.0348
+      -0.0627,
+      -0.0359
      ],
      "diff_cascade|two transformed|Opus 5.5": [
-      0.0002,
-      0.0125
+      0.0,
+      0.0128
      ],
      "diff_wrong_kept|two transformed": [
-      -0.0276,
-      -0.0069
+      -0.0274,
+      -0.0063
      ],
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": [
       0.0,
@@ -1563,94 +1695,96 @@
     },
     "p": {
      "diff_cascade|two repeats|Haiku 5.5": 0.0,
-     "diff_cascade|two transformed|Haiku 5.5": 0.114,
+     "diff_cascade|two transformed|Haiku 5.5": 0.117,
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": 1.0,
      "diff_cascade|two repeats|GPT-6.1 Sol": 0.0,
-     "diff_cascade|two transformed|GPT-6.1 Sol": 0.044,
+     "diff_cascade|two transformed|GPT-6.1 Sol": 0.047,
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": 1.0,
      "diff_cascade|two repeats|Opus 5.5": 0.0,
      "diff_wrong_kept|two repeats": 0.0,
-     "diff_cascade|two transformed|Opus 5.5": 0.043,
-     "diff_wrong_kept|two transformed": 0.0,
+     "diff_cascade|two transformed|Opus 5.5": 0.049,
+     "diff_wrong_kept|two transformed": 0.001,
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": 1.0,
      "diff_wrong_kept|semantic entropy (same five answers)": 1.0
     }
    },
    "Gemma-3-12B": {
     "runs": [
-     "gemma12b"
+     "gemma12b",
+     "gemma12b_seed2",
+     "gemma12b_seed3"
     ],
     "n_tasks": 1288,
     "point_mean_over_runs": {
-     "kept": 0.3835,
-     "kept_sd": 0.0,
-     "wrong_kept": 0.0798,
-     "wrong_kept_sd": 0.0
+     "kept": 0.3931,
+     "kept_sd": 0.0084,
+     "wrong_kept": 0.0875,
+     "wrong_kept_sd": 0.0087
     },
     "ci": {
      "kept": [
-      0.361,
-      0.4076
+      0.3703,
+      0.4154
      ],
      "kept_acc": [
-      0.8777,
-      0.9293
+      0.8752,
+      0.9278
      ],
      "wrong_kept": [
-      0.0592,
-      0.1029
+      0.0649,
+      0.1105
      ],
      "cascade_Haiku 5.5": [
-      0.816,
-      0.8525
+      0.8144,
+      0.8509
      ],
      "diff_cascade|two repeats|Haiku 5.5": [
-      0.0172,
-      0.0341
+      0.0174,
+      0.0346
      ],
      "diff_cascade|two transformed|Haiku 5.5": [
-      0.0021,
-      0.0145
+      0.0026,
+      0.0153
      ],
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": [
       0.0,
       0.0
      ],
      "cascade_GPT-6.1 Sol": [
-      0.8478,
-      0.882
+      0.8463,
+      0.8812
      ],
      "diff_cascade|two repeats|GPT-6.1 Sol": [
-      0.0194,
-      0.0363
+      0.0202,
+      0.0372
      ],
      "diff_cascade|two transformed|GPT-6.1 Sol": [
-      0.0065,
-      0.0184
+      0.005,
+      0.018
      ],
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": [
       0.0,
       0.0
      ],
      "cascade_Opus 5.5": [
-      0.8812,
-      0.913
+      0.882,
+      0.9138
      ],
      "diff_cascade|two repeats|Opus 5.5": [
-      0.0158,
-      0.0326
+      0.0187,
+      0.0357
      ],
      "diff_wrong_kept|two repeats": [
-      -0.0838,
-      -0.0493
+      -0.0891,
+      -0.0522
      ],
      "diff_cascade|two transformed|Opus 5.5": [
-      0.0049,
-      0.0181
+      0.0052,
+      0.018
      ],
      "diff_wrong_kept|two transformed": [
-      -0.0402,
-      -0.0149
+      -0.0437,
+      -0.0153
      ],
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": [
       0.0,
@@ -1663,7 +1797,7 @@
     },
     "p": {
      "diff_cascade|two repeats|Haiku 5.5": 0.0,
-     "diff_cascade|two transformed|Haiku 5.5": 0.011,
+     "diff_cascade|two transformed|Haiku 5.5": 0.004,
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": 1.0,
      "diff_cascade|two repeats|GPT-6.1 Sol": 0.0,
      "diff_cascade|two transformed|GPT-6.1 Sol": 0.0,
@@ -1689,68 +1823,68 @@
     },
     "ci": {
      "kept": [
-      0.6203,
+      0.6196,
       0.6638
      ],
      "kept_acc": [
-      0.9103,
-      0.9442
+      0.9091,
+      0.9448
      ],
      "wrong_kept": [
-      0.1447,
+      0.1429,
       0.2222
      ],
      "cascade_Haiku 5.5": [
-      0.8284,
-      0.8634
+      0.8269,
+      0.8641
      ],
      "diff_cascade|two repeats|Haiku 5.5": [
       0.0039,
-      0.0158
+      0.0157
      ],
      "diff_cascade|two transformed|Haiku 5.5": [
       -0.0021,
-      0.0103
+      0.0104
      ],
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": [
       0.0,
       0.0
      ],
      "cascade_GPT-6.1 Sol": [
-      0.847,
+      0.8463,
       0.8804
      ],
      "diff_cascade|two repeats|GPT-6.1 Sol": [
       0.0009,
-      0.0139
+      0.0135
      ],
      "diff_cascade|two transformed|GPT-6.1 Sol": [
       0.0015,
-      0.012
+      0.0125
      ],
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": [
       0.0,
       0.0
      ],
      "cascade_Opus 5.5": [
-      0.8804,
-      0.9115
+      0.8797,
+      0.9123
      ],
      "diff_cascade|two repeats|Opus 5.5": [
-      0.0034,
-      0.017
+      0.0036,
+      0.0171
      ],
      "diff_wrong_kept|two repeats": [
-      -0.099,
-      -0.0461
+      -0.102,
+      -0.0451
      ],
      "diff_cascade|two transformed|Opus 5.5": [
-      0.0027,
-      0.0125
+      0.0029,
+      0.0126
      ],
      "diff_wrong_kept|two transformed": [
-      -0.0647,
-      -0.0184
+      -0.063,
+      -0.0186
      ],
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": [
       0.0,
@@ -1763,14 +1897,14 @@
     },
     "p": {
      "diff_cascade|two repeats|Haiku 5.5": 0.0,
-     "diff_cascade|two transformed|Haiku 5.5": 0.212,
+     "diff_cascade|two transformed|Haiku 5.5": 0.211,
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": 1.0,
-     "diff_cascade|two repeats|GPT-6.1 Sol": 0.026,
-     "diff_cascade|two transformed|GPT-6.1 Sol": 0.009,
+     "diff_cascade|two repeats|GPT-6.1 Sol": 0.027,
+     "diff_cascade|two transformed|GPT-6.1 Sol": 0.014,
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": 1.0,
-     "diff_cascade|two repeats|Opus 5.5": 0.003,
+     "diff_cascade|two repeats|Opus 5.5": 0.0,
      "diff_wrong_kept|two repeats": 0.0,
-     "diff_cascade|two transformed|Opus 5.5": 0.0,
+     "diff_cascade|two transformed|Opus 5.5": 0.001,
      "diff_wrong_kept|two transformed": 0.0,
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": 1.0,
      "diff_wrong_kept|semantic entropy (same five answers)": 1.0
@@ -1783,16 +1917,16 @@
     {
      "model": "Qwen3-8B",
      "comparison": "diff_cascade|two repeats|Haiku 5.5",
-     "p": 0.022,
-     "holm": 0.748,
-     "bh": 0.0566
+     "p": 0.047,
+     "holm": 1.0,
+     "bh": 0.1103
     },
     {
      "model": "Qwen3-8B",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
-     "p": 0.993,
+     "p": 0.524,
      "holm": 1.0,
-     "bh": 1.0
+     "bh": 0.786
     },
     {
      "model": "Qwen3-8B",
@@ -1804,16 +1938,16 @@
     {
      "model": "Qwen3-8B",
      "comparison": "diff_cascade|two repeats|GPT-6.1 Sol",
-     "p": 0.001,
-     "holm": 0.043,
-     "bh": 0.0039
+     "p": 0.01,
+     "holm": 0.37,
+     "bh": 0.03
     },
     {
      "model": "Qwen3-8B",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
-     "p": 0.335,
+     "p": 0.264,
      "holm": 1.0,
-     "bh": 0.5321
+     "bh": 0.4193
     },
     {
      "model": "Qwen3-8B",
@@ -1825,16 +1959,16 @@
     {
      "model": "Qwen3-8B",
      "comparison": "diff_cascade|two repeats|Opus 5.5",
-     "p": 0.001,
-     "holm": 0.043,
-     "bh": 0.0039
+     "p": 0.0,
+     "holm": 0.0,
+     "bh": 0.0
     },
     {
      "model": "Qwen3-8B",
      "comparison": "diff_cascade|two transformed|Opus 5.5",
-     "p": 0.122,
+     "p": 0.064,
      "holm": 1.0,
-     "bh": 0.2196
+     "bh": 0.1371
     },
     {
      "model": "Qwen3-8B",
@@ -1854,7 +1988,7 @@
      "model": "Phi-4",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
      "p": 0.014,
-     "holm": 0.49,
+     "holm": 0.504,
      "bh": 0.0378
     },
     {
@@ -1875,7 +2009,7 @@
      "model": "Phi-4",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
      "p": 0.004,
-     "holm": 0.156,
+     "holm": 0.16,
      "bh": 0.0135
     },
     {
@@ -1896,7 +2030,7 @@
      "model": "Phi-4",
      "comparison": "diff_cascade|two transformed|Opus 5.5",
      "p": 0.001,
-     "holm": 0.043,
+     "holm": 0.042,
      "bh": 0.0039
     },
     {
@@ -1909,16 +2043,16 @@
     {
      "model": "Llama-3.2-3B",
      "comparison": "diff_cascade|two repeats|Haiku 5.5",
-     "p": 0.1,
+     "p": 0.152,
      "holm": 1.0,
-     "bh": 0.1929
+     "bh": 0.2736
     },
     {
      "model": "Llama-3.2-3B",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
-     "p": 0.505,
+     "p": 0.405,
      "holm": 1.0,
-     "bh": 0.7791
+     "bh": 0.6249
     },
     {
      "model": "Llama-3.2-3B",
@@ -1930,16 +2064,16 @@
     {
      "model": "Llama-3.2-3B",
      "comparison": "diff_cascade|two repeats|GPT-6.1 Sol",
-     "p": 0.081,
+     "p": 0.12,
      "holm": 1.0,
-     "bh": 0.162
+     "bh": 0.2234
     },
     {
      "model": "Llama-3.2-3B",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
-     "p": 0.173,
+     "p": 0.163,
      "holm": 1.0,
-     "bh": 0.3014
+     "bh": 0.2839
     },
     {
      "model": "Llama-3.2-3B",
@@ -1951,16 +2085,16 @@
     {
      "model": "Llama-3.2-3B",
      "comparison": "diff_cascade|two repeats|Opus 5.5",
-     "p": 0.035,
+     "p": 0.09,
      "holm": 1.0,
-     "bh": 0.0822
+     "bh": 0.18
     },
     {
      "model": "Llama-3.2-3B",
      "comparison": "diff_cascade|two transformed|Opus 5.5",
-     "p": 0.302,
+     "p": 0.188,
      "holm": 1.0,
-     "bh": 0.4942
+     "bh": 0.3172
     },
     {
      "model": "Llama-3.2-3B",
@@ -1979,9 +2113,9 @@
     {
      "model": "Llama-3.1-8B",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
-     "p": 0.114,
+     "p": 0.117,
      "holm": 1.0,
-     "bh": 0.2123
+     "bh": 0.2234
     },
     {
      "model": "Llama-3.1-8B",
@@ -2000,9 +2134,9 @@
     {
      "model": "Llama-3.1-8B",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
-     "p": 0.044,
+     "p": 0.047,
      "holm": 1.0,
-     "bh": 0.095
+     "bh": 0.1103
     },
     {
      "model": "Llama-3.1-8B",
@@ -2021,9 +2155,9 @@
     {
      "model": "Llama-3.1-8B",
      "comparison": "diff_cascade|two transformed|Opus 5.5",
-     "p": 0.043,
+     "p": 0.049,
      "holm": 1.0,
-     "bh": 0.095
+     "bh": 0.1103
     },
     {
      "model": "Llama-3.1-8B",
@@ -2042,9 +2176,9 @@
     {
      "model": "Gemma-3-12B",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
-     "p": 0.011,
-     "holm": 0.396,
-     "bh": 0.0313
+     "p": 0.004,
+     "holm": 0.16,
+     "bh": 0.0135
     },
     {
      "model": "Gemma-3-12B",
@@ -2105,9 +2239,9 @@
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
-     "p": 0.212,
+     "p": 0.211,
      "holm": 1.0,
-     "bh": 0.3578
+     "bh": 0.3453
     },
     {
      "model": "Qwen3-30B-A3B",
@@ -2119,16 +2253,16 @@
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two repeats|GPT-6.1 Sol",
-     "p": 0.026,
-     "holm": 0.858,
-     "bh": 0.0638
+     "p": 0.027,
+     "holm": 0.918,
+     "bh": 0.0694
     },
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
-     "p": 0.009,
-     "holm": 0.333,
-     "bh": 0.027
+     "p": 0.014,
+     "holm": 0.504,
+     "bh": 0.0378
     },
     {
      "model": "Qwen3-30B-A3B",
@@ -2140,16 +2274,16 @@
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two repeats|Opus 5.5",
-     "p": 0.003,
-     "holm": 0.12,
-     "bh": 0.0108
+     "p": 0.0,
+     "holm": 0.0,
+     "bh": 0.0
     },
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two transformed|Opus 5.5",
-     "p": 0.0,
-     "holm": 0.0,
-     "bh": 0.0
+     "p": 0.001,
+     "holm": 0.042,
+     "bh": 0.0039
     },
     {
      "model": "Qwen3-30B-A3B",
@@ -2166,90 +2300,90 @@
   "by_model": {
    "Qwen3-8B": {
     "stated confidence|Haiku 5.5": {
-     "diff": 0.0318,
+     "diff": 0.0314,
      "ci": [
-      0.0175,
-      0.0452
+      0.0176,
+      0.0437
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "P(True)|Haiku 5.5": {
-     "diff": 0.0395,
+     "diff": 0.0392,
      "ci": [
       0.0265,
-      0.0526
+      0.0518
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "self-verdict|Haiku 5.5": {
-     "diff": 0.0275,
+     "diff": 0.0273,
      "ci": [
-      0.0168,
-      0.0383
+      0.016,
+      0.0386
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "two repeats|Haiku 5.5": {
-     "diff": 0.0139,
+     "diff": 0.0137,
      "ci": [
-      0.0065,
-      0.0213
+      0.0061,
+      0.021
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "two transformed|Haiku 5.5": {
-     "diff": -0.0002,
+     "diff": -0.0003,
      "ci": [
       -0.0053,
-      0.0052
+      0.0047
      ],
-     "p": 0.935,
+     "p": 0.906,
      "holm": 1.0,
-     "bh": 1.0
+     "bh": 0.9966
     },
     "four repeats|Haiku 5.5": {
      "diff": 0.0067,
      "ci": [
       -0.0007,
-      0.0143
+      0.0142
      ],
-     "p": 0.073,
+     "p": 0.07,
      "holm": 1.0,
-     "bh": 0.1004
+     "bh": 0.0963
     },
     "semantic entropy (five samples)|Haiku 5.5": {
      "diff": 0.0067,
      "ci": [
       -0.0007,
-      0.0143
+      0.0142
      ],
-     "p": 0.073,
+     "p": 0.07,
      "holm": 1.0,
-     "bh": 0.1004
+     "bh": 0.0963
     },
     "semantic entropy (same five answers)|Haiku 5.5": {
      "diff": 0.0003,
      "ci": [
       0.0,
-      0.0016
+      0.0015
      ],
      "p": 1.0,
      "holm": 1.0,
      "bh": 1.0
     },
     "answer exists|Haiku 5.5": {
-     "diff": 0.0438,
+     "diff": 0.0436,
      "ci": [
-      0.0316,
-      0.0547
+      0.0319,
+      0.0548
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2258,88 +2392,88 @@
     "neutral rewordings (CARGO-style)|Haiku 5.5": {
      "diff": 0.0086,
      "ci": [
-      0.0017,
-      0.0161
+      0.0012,
+      0.0162
      ],
-     "p": 0.017,
-     "holm": 0.374,
-     "bh": 0.0249
+     "p": 0.026,
+     "holm": 0.572,
+     "bh": 0.0381
     },
     "mean of four self-verdicts|Haiku 5.5": {
      "diff": 0.0197,
      "ci": [
-      0.0091,
-      0.0305
+      0.0088,
+      0.0302
      ],
-     "p": 0.0,
-     "holm": 0.0,
-     "bh": 0.0
+     "p": 0.001,
+     "holm": 0.029,
+     "bh": 0.0016
     },
     "stated confidence|GPT-6.1 Sol": {
-     "diff": 0.0504,
+     "diff": 0.05,
      "ci": [
       0.0367,
-      0.0637
+      0.063
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "P(True)|GPT-6.1 Sol": {
-     "diff": 0.0508,
+     "diff": 0.0507,
      "ci": [
-      0.0379,
-      0.0639
+      0.0382,
+      0.063
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "self-verdict|GPT-6.1 Sol": {
-     "diff": 0.0364,
+     "diff": 0.0362,
      "ci": [
-      0.0254,
-      0.0479
+      0.0252,
+      0.0472
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "two repeats|GPT-6.1 Sol": {
-     "diff": 0.0204,
+     "diff": 0.0203,
      "ci": [
       0.0123,
-      0.029
+      0.0282
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "two transformed|GPT-6.1 Sol": {
-     "diff": 0.0038,
+     "diff": 0.0037,
      "ci": [
-      -0.0018,
-      0.0098
+      -0.0021,
+      0.0093
      ],
-     "p": 0.212,
+     "p": 0.214,
      "holm": 1.0,
-     "bh": 0.2744
+     "bh": 0.2769
     },
     "four repeats|GPT-6.1 Sol": {
-     "diff": 0.0131,
+     "diff": 0.0132,
      "ci": [
-      0.0052,
-      0.0217
+      0.0054,
+      0.0212
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "semantic entropy (five samples)|GPT-6.1 Sol": {
-     "diff": 0.0131,
+     "diff": 0.0132,
      "ci": [
-      0.0052,
-      0.0217
+      0.0054,
+      0.0212
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2356,10 +2490,10 @@
      "bh": 1.0
     },
     "answer exists|GPT-6.1 Sol": {
-     "diff": 0.053,
+     "diff": 0.0528,
      "ci": [
-      0.0416,
-      0.0642
+      0.0415,
+      0.0638
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2368,48 +2502,48 @@
     "neutral rewordings (CARGO-style)|GPT-6.1 Sol": {
      "diff": 0.0105,
      "ci": [
-      0.0032,
-      0.0187
+      0.0026,
+      0.0181
      ],
-     "p": 0.006,
-     "holm": 0.144,
-     "bh": 0.0092
+     "p": 0.009,
+     "holm": 0.216,
+     "bh": 0.0138
     },
     "mean of four self-verdicts|GPT-6.1 Sol": {
-     "diff": 0.0263,
+     "diff": 0.0262,
      "ci": [
-      0.0158,
-      0.0377
+      0.0152,
+      0.0368
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "stated confidence|Opus 5.5": {
-     "diff": 0.0604,
+     "diff": 0.0601,
      "ci": [
-      0.0456,
-      0.0741
+      0.0461,
+      0.0734
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "P(True)|Opus 5.5": {
-     "diff": 0.051,
+     "diff": 0.0508,
      "ci": [
-      0.0376,
-      0.0646
+      0.038,
+      0.0637
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "self-verdict|Opus 5.5": {
-     "diff": 0.0469,
+     "diff": 0.0468,
      "ci": [
       0.0353,
-      0.0587
+      0.0585
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2419,37 +2553,37 @@
      "diff": 0.0256,
      "ci": [
       0.0172,
-      0.0341
+      0.0342
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "two transformed|Opus 5.5": {
-     "diff": 0.0059,
+     "diff": 0.0058,
      "ci": [
-      -0.0007,
-      0.0125
+      -0.0005,
+      0.012
      ],
-     "p": 0.081,
+     "p": 0.073,
      "holm": 1.0,
-     "bh": 0.1069
+     "bh": 0.0983
     },
     "four repeats|Opus 5.5": {
-     "diff": 0.015,
+     "diff": 0.0151,
      "ci": [
       0.0068,
-      0.0237
+      0.0239
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "semantic entropy (five samples)|Opus 5.5": {
-     "diff": 0.015,
+     "diff": 0.0151,
      "ci": [
       0.0068,
-      0.0237
+      0.0239
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2459,17 +2593,17 @@
      "diff": 0.0002,
      "ci": [
       0.0,
-      0.0013
+      0.0011
      ],
      "p": 1.0,
      "holm": 1.0,
      "bh": 1.0
     },
     "answer exists|Opus 5.5": {
-     "diff": 0.0648,
+     "diff": 0.0647,
      "ci": [
-      0.053,
-      0.0758
+      0.0532,
+      0.0759
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2478,7 +2612,7 @@
     "neutral rewordings (CARGO-style)|Opus 5.5": {
      "diff": 0.0147,
      "ci": [
-      0.0065,
+      0.0061,
       0.0234
      ],
      "p": 0.0,
@@ -2486,10 +2620,10 @@
      "bh": 0.0
     },
     "mean of four self-verdicts|Opus 5.5": {
-     "diff": 0.0313,
+     "diff": 0.0312,
      "ci": [
-      0.0198,
-      0.0429
+      0.0199,
+      0.0426
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2500,8 +2634,8 @@
     "stated confidence|Haiku 5.5": {
      "diff": 0.0666,
      "ci": [
-      0.051,
-      0.083
+      0.0498,
+      0.0825
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2510,18 +2644,18 @@
     "P(True)|Haiku 5.5": {
      "diff": 0.0559,
      "ci": [
-      0.0408,
-      0.071
+      0.0398,
+      0.0712
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "self-verdict|Haiku 5.5": {
-     "diff": 0.0406,
+     "diff": 0.0407,
      "ci": [
-      0.0291,
-      0.0511
+      0.0296,
+      0.0518
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2531,107 +2665,107 @@
      "diff": 0.0068,
      "ci": [
       -0.0007,
-      0.014
+      0.0146
      ],
-     "p": 0.081,
+     "p": 0.079,
      "holm": 1.0,
-     "bh": 0.1069
+     "bh": 0.1043
     },
     "two transformed|Haiku 5.5": {
      "diff": 0.0069,
      "ci": [
-      0.0012,
-      0.0128
+      0.0014,
+      0.0124
      ],
-     "p": 0.012,
-     "holm": 0.276,
-     "bh": 0.018
+     "p": 0.016,
+     "holm": 0.368,
+     "bh": 0.024
     },
     "four repeats|Haiku 5.5": {
-     "diff": 0.0012,
+     "diff": 0.0011,
      "ci": [
-      -0.0067,
+      -0.0065,
       0.009
      ],
-     "p": 0.745,
+     "p": 0.793,
      "holm": 1.0,
-     "bh": 0.8435
+     "bh": 0.8871
     },
     "semantic entropy (five samples)|Haiku 5.5": {
-     "diff": 0.0012,
+     "diff": 0.0011,
      "ci": [
-      -0.0067,
+      -0.0065,
       0.009
      ],
-     "p": 0.745,
+     "p": 0.792,
      "holm": 1.0,
-     "bh": 0.8435
+     "bh": 0.8871
     },
     "semantic entropy (same five answers)|Haiku 5.5": {
      "diff": 0.0006,
      "ci": [
       0.0,
-      0.0028
+      0.003
      ],
      "p": 1.0,
      "holm": 1.0,
      "bh": 1.0
     },
     "answer exists|Haiku 5.5": {
-     "diff": 0.0877,
+     "diff": 0.0874,
      "ci": [
-      0.0767,
-      0.099
+      0.0755,
+      0.0992
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "neutral rewordings (CARGO-style)|Haiku 5.5": {
-     "diff": 0.0013,
+     "diff": 0.0012,
      "ci": [
-      -0.0062,
-      0.009
+      -0.0066,
+      0.0088
      ],
-     "p": 0.754,
+     "p": 0.731,
      "holm": 1.0,
-     "bh": 0.8435
+     "bh": 0.8772
     },
     "mean of four self-verdicts|Haiku 5.5": {
      "diff": 0.0162,
      "ci": [
-      0.0056,
-      0.0264
+      0.0063,
+      0.0263
      ],
-     "p": 0.005,
-     "holm": 0.125,
-     "bh": 0.0079
+     "p": 0.0,
+     "holm": 0.0,
+     "bh": 0.0
     },
     "stated confidence|GPT-6.1 Sol": {
      "diff": 0.0653,
      "ci": [
-      0.05,
-      0.0807
+      0.0496,
+      0.0814
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "P(True)|GPT-6.1 Sol": {
-     "diff": 0.0599,
+     "diff": 0.0596,
      "ci": [
-      0.0452,
-      0.0745
+      0.0445,
+      0.0748
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "self-verdict|GPT-6.1 Sol": {
-     "diff": 0.0442,
+     "diff": 0.0443,
      "ci": [
-      0.0331,
-      0.055
+      0.0328,
+      0.0556
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2640,78 +2774,78 @@
     "two repeats|GPT-6.1 Sol": {
      "diff": 0.0115,
      "ci": [
-      0.005,
-      0.018
+      0.0046,
+      0.0186
      ],
-     "p": 0.0,
-     "holm": 0.0,
-     "bh": 0.0
+     "p": 0.002,
+     "holm": 0.052,
+     "bh": 0.0031
     },
     "two transformed|GPT-6.1 Sol": {
      "diff": 0.01,
      "ci": [
-      0.0042,
-      0.0167
+      0.004,
+      0.0162
      ],
-     "p": 0.0,
-     "holm": 0.0,
-     "bh": 0.0
+     "p": 0.001,
+     "holm": 0.029,
+     "bh": 0.0016
     },
     "four repeats|GPT-6.1 Sol": {
-     "diff": 0.0019,
+     "diff": 0.0017,
      "ci": [
-      -0.0057,
-      0.0092
+      -0.0055,
+      0.0095
      ],
-     "p": 0.611,
+     "p": 0.635,
      "holm": 1.0,
-     "bh": 0.7468
+     "bh": 0.7761
     },
     "semantic entropy (five samples)|GPT-6.1 Sol": {
-     "diff": 0.0019,
+     "diff": 0.0017,
      "ci": [
-      -0.0057,
-      0.0092
+      -0.0055,
+      0.0095
      ],
-     "p": 0.611,
+     "p": 0.633,
      "holm": 1.0,
-     "bh": 0.7468
+     "bh": 0.7761
     },
     "semantic entropy (same five answers)|GPT-6.1 Sol": {
      "diff": 0.0006,
      "ci": [
       0.0,
-      0.0028
+      0.003
      ],
      "p": 1.0,
      "holm": 1.0,
      "bh": 1.0
     },
     "answer exists|GPT-6.1 Sol": {
-     "diff": 0.0927,
+     "diff": 0.0925,
      "ci": [
       0.0812,
-      0.1042
+      0.1044
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "neutral rewordings (CARGO-style)|GPT-6.1 Sol": {
-     "diff": 0.0029,
+     "diff": 0.0028,
      "ci": [
-      -0.0041,
-      0.0101
+      -0.0045,
+      0.0102
      ],
-     "p": 0.444,
+     "p": 0.431,
      "holm": 1.0,
-     "bh": 0.5635
+     "bh": 0.547
     },
     "mean of four self-verdicts|GPT-6.1 Sol": {
-     "diff": 0.02,
+     "diff": 0.0201,
      "ci": [
-      0.0098,
-      0.0305
+      0.0095,
+      0.0308
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2720,18 +2854,18 @@
     "stated confidence|Opus 5.5": {
      "diff": 0.0821,
      "ci": [
-      0.0663,
-      0.0985
+      0.066,
+      0.0987
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "P(True)|Opus 5.5": {
-     "diff": 0.066,
+     "diff": 0.0657,
      "ci": [
-      0.0513,
-      0.0812
+      0.0499,
+      0.0813
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2740,8 +2874,8 @@
     "self-verdict|Opus 5.5": {
      "diff": 0.0548,
      "ci": [
-      0.0434,
-      0.0656
+      0.0438,
+      0.0661
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2750,78 +2884,78 @@
     "two repeats|Opus 5.5": {
      "diff": 0.0142,
      "ci": [
-      0.007,
-      0.0216
+      0.0071,
+      0.0217
      ],
-     "p": 0.0,
-     "holm": 0.0,
-     "bh": 0.0
+     "p": 0.001,
+     "holm": 0.029,
+     "bh": 0.0016
     },
     "two transformed|Opus 5.5": {
      "diff": 0.0103,
      "ci": [
-      0.0045,
-      0.0167
+      0.0043,
+      0.0165
      ],
-     "p": 0.0,
-     "holm": 0.0,
-     "bh": 0.0
+     "p": 0.002,
+     "holm": 0.052,
+     "bh": 0.0031
     },
     "four repeats|Opus 5.5": {
-     "diff": 0.0013,
+     "diff": 0.0011,
      "ci": [
-      -0.0066,
-      0.0089
+      -0.0067,
+      0.0091
      ],
-     "p": 0.752,
+     "p": 0.788,
      "holm": 1.0,
-     "bh": 0.8435
+     "bh": 0.8871
     },
     "semantic entropy (five samples)|Opus 5.5": {
-     "diff": 0.0013,
+     "diff": 0.0011,
      "ci": [
-      -0.0066,
-      0.0089
+      -0.0067,
+      0.0091
      ],
-     "p": 0.752,
+     "p": 0.787,
      "holm": 1.0,
-     "bh": 0.8435
+     "bh": 0.8871
     },
     "semantic entropy (same five answers)|Opus 5.5": {
      "diff": 0.0006,
      "ci": [
       0.0,
-      0.0028
+      0.0029
      ],
      "p": 1.0,
      "holm": 1.0,
      "bh": 1.0
     },
     "answer exists|Opus 5.5": {
-     "diff": 0.1041,
+     "diff": 0.1039,
      "ci": [
-      0.0932,
-      0.1147
+      0.0928,
+      0.1153
      ],
      "p": 0.0,
      "holm": 0.0,
      "bh": 0.0
     },
     "neutral rewordings (CARGO-style)|Opus 5.5": {
-     "diff": 0.0076,
+     "diff": 0.0075,
      "ci": [
-      -0.0001,
-      0.0155
+      -0.0002,
+      0.0153
      ],
-     "p": 0.056,
+     "p": 0.057,
      "holm": 1.0,
-     "bh": 0.0803
+     "bh": 0.0818
     },
     "mean of four self-verdicts|Opus 5.5": {
-     "diff": 0.0301,
+     "diff": 0.0302,
      "ci": [
-      0.02,
-      0.0402
+      0.0197,
+      0.0408
      ],
      "p": 0.0,
      "holm": 0.0,
@@ -2873,7 +3007,7 @@
       "diff": 0.0132,
       "ci": [
        0.0006,
-       0.0256
+       0.026
       ]
      },
      "semantic entropy (same five answers)": {
@@ -2886,8 +3020,8 @@
      "two repeats": {
       "diff": 0.031,
       "ci": [
-       0.0188,
-       0.0437
+       0.019,
+       0.0432
       ]
      }
     }
@@ -2910,10 +3044,10 @@
     "cascade_macro_Opus 5.5": 0.8484,
     "ours_minus_opus_cascade": {
      "four repeats": {
-      "diff": -0.0001,
+      "diff": -0.0004,
       "ci": [
        -0.0129,
-       0.0126
+       0.0125
       ]
      },
      "semantic entropy (same five answers)": {
@@ -2924,10 +3058,10 @@
       ]
      },
      "two repeats": {
-      "diff": 0.0163,
+      "diff": 0.0165,
       "ci": [
-       0.0057,
-       0.0281
+       0.0052,
+       0.0276
       ]
      }
     }
@@ -3083,7 +3217,7 @@
   }
  },
  "R7c_leakage": {
-  "entities_available": false,
+  "entities_available": true,
   "models": {
    "Qwen3-8B": {
     "hosted_only_tokens_per_1000": 697881,
@@ -3093,33 +3227,69 @@
     "by_domain": {
      "medicine": {
       "escalated": 0.22,
-      "token_share_sent": 0.2322
+      "token_share_sent": 0.2322,
+      "rubric_share_sent": 0.2283,
+      "rubric_per_task": 5.87
      },
      "science": {
       "escalated": 0.8673,
-      "token_share_sent": 0.8823
+      "token_share_sent": 0.8823,
+      "rubric_share_sent": 0.0,
+      "rubric_per_task": 0.0
      },
      "sql": {
       "escalated": 0.48,
-      "token_share_sent": 0.4784
+      "token_share_sent": 0.4784,
+      "rubric_share_sent": 0.4627,
+      "rubric_per_task": 68.16
      },
      "finance": {
       "escalated": 0.275,
-      "token_share_sent": 0.281
+      "token_share_sent": 0.281,
+      "rubric_share_sent": 0.2372,
+      "rubric_per_task": 4.595
      },
      "planning": {
       "escalated": 0.43,
-      "token_share_sent": 0.4519
+      "token_share_sent": 0.4519,
+      "rubric_share_sent": 0.4165,
+      "rubric_per_task": 6.555
      },
      "math": {
       "escalated": 0.235,
-      "token_share_sent": 0.3483
+      "token_share_sent": 0.3483,
+      "rubric_share_sent": 0.0,
+      "rubric_per_task": 0.0
      },
      "law": {
       "escalated": 0.2,
-      "token_share_sent": 0.1981
+      "token_share_sent": 0.1981,
+      "rubric_share_sent": 0.2238,
+      "rubric_per_task": 2.963
      }
-    }
+    },
+    "entities_hosted_only_per_1000": 11058.2,
+    "entities_cascade_per_1000": 4001.6,
+    "entities_enrichment": 1.0334,
+    "entities_enrichment_ci": [
+     0.9491,
+     1.1181
+    ],
+    "entities_share_sent_ci": [
+     0.3226,
+     0.4042
+    ],
+    "rubric_hosted_only_per_1000": 13663.8,
+    "rubric_cascade_per_1000": 5796.6,
+    "rubric_enrichment": 1.2115,
+    "rubric_enrichment_ci": [
+     1.0551,
+     1.3705
+    ],
+    "rubric_share_sent_ci": [
+     0.3662,
+     0.4889
+    ]
    },
    "Phi-4": {
     "hosted_only_tokens_per_1000": 697881,
@@ -3129,33 +3299,69 @@
     "by_domain": {
      "medicine": {
       "escalated": 0.305,
-      "token_share_sent": 0.319
+      "token_share_sent": 0.319,
+      "rubric_share_sent": 0.3305,
+      "rubric_per_task": 5.87
      },
      "science": {
       "escalated": 0.6429,
-      "token_share_sent": 0.672
+      "token_share_sent": 0.672,
+      "rubric_share_sent": 0.0,
+      "rubric_per_task": 0.0
      },
      "sql": {
       "escalated": 0.665,
-      "token_share_sent": 0.6868
+      "token_share_sent": 0.6868,
+      "rubric_share_sent": 0.6824,
+      "rubric_per_task": 68.16
      },
      "finance": {
       "escalated": 0.395,
-      "token_share_sent": 0.3994
+      "token_share_sent": 0.3994,
+      "rubric_share_sent": 0.3156,
+      "rubric_per_task": 4.595
      },
      "planning": {
       "escalated": 0.93,
-      "token_share_sent": 0.9464
+      "token_share_sent": 0.9464,
+      "rubric_share_sent": 0.9497,
+      "rubric_per_task": 6.555
      },
      "math": {
       "escalated": 0.515,
-      "token_share_sent": 0.5851
+      "token_share_sent": 0.5851,
+      "rubric_share_sent": 0.0,
+      "rubric_per_task": 0.0
      },
      "law": {
       "escalated": 0.3842,
-      "token_share_sent": 0.3749
+      "token_share_sent": 0.3749,
+      "rubric_share_sent": 0.373,
+      "rubric_per_task": 2.963
      }
-    }
+    },
+    "entities_hosted_only_per_1000": 11058.2,
+    "entities_cascade_per_1000": 6885.9,
+    "entities_enrichment": 1.149,
+    "entities_enrichment_ci": [
+     1.091,
+     1.2055
+    ],
+    "entities_share_sent_ci": [
+     0.5857,
+     0.6561
+    ],
+    "rubric_hosted_only_per_1000": 13663.8,
+    "rubric_cascade_per_1000": 8878.9,
+    "rubric_enrichment": 1.1991,
+    "rubric_enrichment_ci": [
+     1.0974,
+     1.2981
+    ],
+    "rubric_share_sent_ci": [
+     0.5869,
+     0.7029
+    ]
    }
   }
  },
