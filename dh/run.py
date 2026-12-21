@@ -64,7 +64,7 @@ def matched_k(out: Path, domain: str, model: str) -> int:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--domain", required=True, choices=DOMAINS)
+    ap.add_argument("--domain", required=True, choices=DOMAINS + ["fresh"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--condition", required=True, choices=CONDITIONS)
     ap.add_argument("--ablation", default="none", choices=list(ABLATIONS))
@@ -88,11 +88,12 @@ def main(argv=None):
     path = out_path(Path(a.out), a.domain, a.model, a.condition, a.ablation, a.k)
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(l)["id"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()
-    items = load(a.domain, a.n, skip=a.skip) if a.skip else load(a.domain, a.n)
+    n = a.n if a.n > 0 else None  # --n 0: every item
+    items = load(a.domain, n, skip=a.skip) if a.skip else load(a.domain, n)
     items = [it for it in items if it.id not in done]
     print(f"{path}: {len(done)} done, {len(items)} to run", file=sys.stderr)
 
-    card = load_card(a.domain)
+    card = load_card("planning" if a.domain == "fresh" else a.domain)  # fresh items are scheduling tasks
     model = make_model(a.model)
     strong = make_model(a.strong) if a.strong else None
     opts = ABLATIONS[a.ablation]
