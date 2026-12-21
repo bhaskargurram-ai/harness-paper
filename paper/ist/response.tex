@@ -1,4 +1,8 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
 \usepackage[margin=2.3cm]{geometry}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -122,7 +126,7 @@ Several defects quoted by the reviewers came from the submitted PDF: a garbled E
 \ra{Addressed with the fresh tasks (see meta-review item 8) and in the Threats to Validity section, which notes that saturation shrinks the room for a shortfall in those domains.}
 
 \rc{W8. Only two small models; claims of applying to any pair of models; exam-style benchmarks. To move beyond exam-style benchmarks, we added a code-generation domain (442 HumanEval+ and MBPP+ problems, correctness by the hidden EvalPlus tests; Table~\ref{tab:code}). The gate kept 60\% (Qwen3-8B) and 42\% (Phi-4) of the problems at 89\% kept accuracy, and the Qwen3-8B cascade with Claude Opus~5.5 matched the hosted model alone (0.887 against 0.882). Four repeats were as good as the gate there, which we report.}
-\ra{Four small models were added (Section~\ref{sec:models}; Table~\ref{tab:models}). For Llama-3.2-3B, Llama-3.1-8B, and Gemma-3-12B the gate's AUROC was 0.68, 0.82, and 0.88, above every one-call confidence, and two transformed answers beat two further repeats at equal cost for all three. With the 3B model, fewer than half of the kept answers were correct, which the paper reports as a limit. For Qwen3-30B-A3B the gate's AUROC was 0.86 (best one-call confidence 0.75), and it kept 64\% of tasks at 93\% accuracy. The ``any pair of models'' claim is removed. ``Professional tasks'' is replaced by ``structured tasks'', and the exam-style nature of the benchmarks is stated under external validity.}
+\ra{Four small models were added (Section~\ref{sec:models}; Table~\ref{tab:models}). For Llama-3.2-3B, Llama-3.1-8B, and Gemma-3-12B the gate's AUROC was 0.68, 0.82, and 0.88, above every one-call confidence, and two transformed answers beat two further repeats at equal cost for all three. With the 3B model, fewer than half of the kept answers were correct, which the paper reports as a limit. For Qwen3-30B-A3B the gate's AUROC was 0.86 (best one-call confidence 0.75), and it kept 64\% of tasks at 93\% accuracy in its first run; its second and third runs were less favorable (AUROC 0.81 and 0.79, 29\% to 30\% of wrong answers kept), which the paper reports. The ``any pair of models'' claim is removed. ``Professional tasks'' is replaced by ``structured tasks'', and the exam-style nature of the benchmarks is stated under external validity.}
 
 \rc{W9. Latency: 81 s median under load; no single-user measurement; escalated tasks pay both.}
 \ra{We measured single-user latency, one task at a time with its five answers in parallel (Section~\ref{sec:rq5}): a median of 18.8 s per task for Phi-4 (90th percentile 31 s) and 99 s for Qwen3-8B, which reasons at length (90th percentile 195 s); an escalated task adds one hosted call of 2 to 4 s. The paper now recommends the gate for batch and asynchronous workloads and a short-reasoning small model for interactive use (Table~\ref{tab:guide}).}

@@ -227,6 +227,7 @@ out["R4_grid"] = R4
 try:
     import matplotlib
     matplotlib.use("Agg")
+    matplotlib.rcParams["pdf.fonttype"] = 42
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), constrained_layout=True)
     colors = {"none": "#7f7f7f", "T1": "#4c72b0", "T2": "#55a868", "T1+T2": "#c44e52"}
@@ -608,6 +609,7 @@ for sname, sdir in MAIN.items():
 try:
     import matplotlib
     matplotlib.use("Agg")
+    matplotlib.rcParams["pdf.fonttype"] = 42
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(2, 3, figsize=(10.5, 6), sharex=True, sharey=True, constrained_layout=True)
     for i, sname in enumerate(MAIN):

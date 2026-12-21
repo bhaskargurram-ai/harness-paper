@@ -639,6 +639,134 @@
      }
     }
    }
+  },
+  "Qwen3-30B-A3B": {
+   "runs": {
+    "main": {
+     "n": 1288,
+     "acc_alone": 0.7446,
+     "kept": 0.6421,
+     "kept_acc": 0.9274,
+     "wrong_kept": 0.1824,
+     "auroc": 0.8614,
+     "auroc_two_repeats": 0.818,
+     "auroc_two_transformed": 0.8314,
+     "empty": 76,
+     "cascade": {
+      "Haiku 5.5": 0.8463,
+      "GPT-6.1 Sol": 0.8641,
+      "Opus 5.5": 0.896
+     }
+    },
+    "qwen30b_seed2": {
+     "n": 1288,
+     "acc_alone": 0.7384,
+     "kept": 0.6894,
+     "kept_acc": 0.8908,
+     "wrong_kept": 0.2878,
+     "auroc": 0.8049,
+     "auroc_two_repeats": 0.7485,
+     "auroc_two_transformed": 0.776,
+     "empty": 56,
+     "cascade": {
+      "Haiku 5.5": 0.8401,
+      "GPT-6.1 Sol": 0.861,
+      "Opus 5.5": 0.8843
+     }
+    },
+    "qwen30b_seed3": {
+     "n": 1288,
+     "acc_alone": 0.7523,
+     "kept": 0.6902,
+     "kept_acc": 0.892,
+     "wrong_kept": 0.3009,
+     "auroc": 0.7911,
+     "auroc_two_repeats": 0.7349,
+     "auroc_two_transformed": 0.7613,
+     "empty": 53,
+     "cascade": {
+      "Haiku 5.5": 0.8408,
+      "GPT-6.1 Sol": 0.8602,
+      "Opus 5.5": 0.8843
+     }
+    }
+   },
+   "across_runs": {
+    "acc_alone": {
+     "mean": 0.7451,
+     "sd": 0.007,
+     "values": [
+      0.7446,
+      0.7384,
+      0.7523
+     ]
+    },
+    "kept": {
+     "mean": 0.6739,
+     "sd": 0.0275,
+     "values": [
+      0.6421,
+      0.6894,
+      0.6902
+     ]
+    },
+    "kept_acc": {
+     "mean": 0.9034,
+     "sd": 0.0208,
+     "values": [
+      0.9274,
+      0.8908,
+      0.892
+     ]
+    },
+    "wrong_kept": {
+     "mean": 0.257,
+     "sd": 0.065,
+     "values": [
+      0.1824,
+      0.2878,
+      0.3009
+     ]
+    },
+    "auroc": {
+     "mean": 0.8191,
+     "sd": 0.0372,
+     "values": [
+      0.8614,
+      0.8049,
+      0.7911
+     ]
+    },
+    "cascade": {
+     "Haiku 5.5": {
+      "mean": 0.8424,
+      "sd": 0.0034,
+      "values": [
+       0.8463,
+       0.8401,
+       0.8408
+      ]
+     },
+     "GPT-6.1 Sol": {
+      "mean": 0.8618,
+      "sd": 0.0021,
+      "values": [
+       0.8641,
+       0.861,
+       0.8602
+      ]
+     },
+     "Opus 5.5": {
+      "mean": 0.8882,
+      "sd": 0.0068,
+      "values": [
+       0.896,
+       0.8843,
+       0.8843
+      ]
+     }
+    }
+   }
   }
  },
  "temperature": {
@@ -1814,6 +1942,19 @@
     "auroc_two_repeats": 0.6223,
     "auroc_two_transformed": 0.7197,
     "empty": 0
+   }
+  },
+  "qwen30b_seed2": {
+   "gate": {
+    "n": 200,
+    "acc_alone": 0.46,
+    "kept": 0.265,
+    "kept_acc": 1.0,
+    "wrong_kept": 0.0,
+    "auroc": 0.979,
+    "auroc_two_repeats": 0.9303,
+    "auroc_two_transformed": 0.947,
+    "empty": 98
    }
   },
   "qwen_fresh": {
