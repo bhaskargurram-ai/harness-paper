@@ -5,7 +5,8 @@
     python scripts/runpod_launch.py fetch              # download finished results into data/review_runs/<pod>/
     python scripts/runpod_launch.py stop|terminate [pod ...]
 
-Needs RUNPOD_API_KEY; the pods get HF_TOKEN, ANTHROPIC_API_KEY and OPENAI_API_KEY from this environment.
+Needs RUNPOD_API_KEY; the pods get HF_TOKEN, OPENAI_API_KEY and ANTHROPIC_API_KEY (taken from DH_ANTHROPIC_API_KEY
+when that is set) from this environment.
 Pod ids are kept in data/review_runs/pods.json.
 """
 import json
@@ -60,8 +61,10 @@ def save(s):
 
 def launch(names):
     state = load()
-    env = [{"key": k, "value": os.environ[k]} for k in ("HF_TOKEN", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")
-           if os.environ.get(k)]
+    # the Anthropic key may be stored as DH_ANTHROPIC_API_KEY here; the pods read it as ANTHROPIC_API_KEY
+    keys = {"HF_TOKEN": os.environ.get("HF_TOKEN"), "OPENAI_API_KEY": os.environ.get("OPENAI_API_KEY"),
+            "ANTHROPIC_API_KEY": os.environ.get("DH_ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY")}
+    env = [{"key": k, "value": v} for k, v in keys.items() if v]
     for name in names:
         if name in state:
             print(name, "already launched:", state[name]["id"]); continue
