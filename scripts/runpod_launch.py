@@ -52,6 +52,8 @@ PODS = {
     # API notebooks alone (notebook 22 already finished on rv-api)
     "rv-api2": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier"],
                ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
+    # second-round review: restatement validity probe (hosted judge only)
+    "rv-probe": (["23_api_restatement_probe"], ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
 }
 
 

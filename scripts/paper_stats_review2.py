@@ -328,6 +328,32 @@ for cname, src in CONFIGS.items():
                             "prop2_matches_random_fill": bool(q["prop2_T_wins"] == (diff_fill < 0)),
                             "prop2_matches_rank_rule": bool(q["prop2_T_wins"] == win),
                             "prop1_matches_rank_rule": bool(q["prop1_T_wins"] == win)}
+# bootstrap 95% interval of lambda_T - lambda_R' per configuration (tasks resampled within domain)
+def _dlam_ci(rows, B=2000, seed=11):
+    E = np.array([r["correct"]["base"] < .5 for r in rows])
+    Rv = np.array([frac(r, R) == 1 for r in rows])
+    Tv = np.array([frac(r, T) == 1 for r in rows])
+    Pv = np.array([frac(r, RP) == 1 for r in rows])
+    dom = np.array([r["domain"] for r in rows])
+    groups = [np.where(dom == d)[0] for d in np.unique(dom)]
+    g = np.random.default_rng(seed)
+    out = []
+    for _ in range(B):
+        idx = np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])
+        e, rv = E[idx], Rv[idx]
+        lam = []
+        for X in (Tv[idx], Pv[idx]):
+            qE = (X & e & rv).sum() / max(1, (e & rv).sum())
+            qC = (X & ~e & rv).sum() / max(1, (~e & rv).sum())
+            lam.append((1 - qE) / (1 - qC) if qC < 1 else np.nan)
+        out.append(lam[0] - lam[1])
+    out = np.array(out)
+    out = out[np.isfinite(out)]
+    return [round(float(np.percentile(out, 2.5)), 3), round(float(np.percentile(out, 97.5)), 3)]
+
+
+for cname, rows in cfg_rows.items():
+    R2["configs"][cname]["dlambda_ci95"] = _dlam_ci(rows)
 # out of sample, within configuration: estimate on a random half, predict the sign on the other half
 rng = random.Random(7)
 oos = {}
@@ -392,7 +418,7 @@ for sname, sdir in MAIN.items():
             if rule:
                 keep = keep & ~empty_sql
             options[f">={k}of5{'+empty_rule' if rule else ''}"] = keep
-    final = ">=5of5+empty_rule"
+    final = ">=5of5"  # the reported gate; the empty-result rule is a sensitivity variant
 
     def stats(keep, idx):
         kp, c, s = keep[idx], corr[idx], st[idx]
