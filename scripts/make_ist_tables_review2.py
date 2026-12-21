@@ -36,7 +36,7 @@ for tname, rr in [("none", r) for r in range(1, 5)] + [("T1", 0), ("T2", 0), ("T
     label = {"none": "--", "T1": "$T_1$", "T2": "$T_2$", "T1+T2": "$T_1,T_2$"}[tname]
     row = f"{rr} & {label} & {1 + rr + (2 if tname == 'T1+T2' else 1 if tname != 'none' else 0)} & " + " & ".join(cells) + r" \\"
     if rr == 2 and tname == "T1+T2":
-        row = r"\rowcolor{black!8}" + row
+        row = row  # reported design, marked with a star (no shading)
     lines.append(row)
 write("grid", r"""
 \begin{table*}[t]
@@ -47,9 +47,9 @@ from measured output tokens including rewriting calls. WK: wrong answers kept un
 gate's escalation share (Qwen3-8B 35.0\%, Phi-4 54.2\%); Casc.: cascade accuracy with Claude Opus 5.5 at the gate's own
 unanimity point. $\star$: on the Pareto frontier of GPU-hours against cascade accuracy. Shaded: the five-call design.}
 \label{tab:grid}
-\begin{tabular}{@{}rlr|rrrrr|rrrrr@{}}
+\begin{tabular}{@{}rlrrrrrrrrrrr@{}}
 \toprule
-& & & \multicolumn{5}{c|}{Qwen3-8B} & \multicolumn{5}{c}{Phi-4}\\
+& & & \multicolumn{5}{c}{Qwen3-8B} & \multicolumn{5}{c}{Phi-4}\\
 $r$ & $T$ & calls & GPU-h & AUROC & WK & WK$_m$ & Casc. & GPU-h & AUROC & WK & WK$_m$ & Casc.\\
 \midrule
 """ + "\n".join(lines) + r"""
@@ -125,9 +125,9 @@ Kept err.: error among kept answers; WK: wrong answers kept; Casc.: cascade accu
 selects, on a random half of the held-out tasks, the option with the most coverage whose kept error is at most 10\%,
 and evaluates it on the other half (""" + sel + r""").}
 \label{tab:selection}
-\begin{tabular}{@{}l|rrrr|rrrr@{}}
+\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-& \multicolumn{4}{c|}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4}\\
+& \multicolumn{4}{c}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4}\\
 Rule & Kept & Kept err. & WK & Casc. & Kept & Kept err. & WK & Casc.\\
 \midrule
 """ + "\n".join(rows) + r"""
@@ -185,9 +185,9 @@ with bootstrap $p$-values and Holm adjustment over the whole family of """ + str
 (gates $\times$ small models $\times$ hosted models; Benjamini--Hochberg values are in the replication package).
 $^\dagger$: Holm-adjusted $p<0.05$.}
 \label{tab:holm}
-\begin{tabular}{@{}l|rrrr|rrrr@{}}
+\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-& \multicolumn{4}{c|}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4}\\
+& \multicolumn{4}{c}{Qwen3-8B} & \multicolumn{4}{c}{Phi-4}\\
 Alternative gate & Diff. & 95\% CI & $p$ & Holm & Diff. & 95\% CI & $p$ & Holm\\
 \midrule
 """ + "\n".join(rows) + r"""
@@ -246,9 +246,9 @@ of calling the hosted model on every task; below 1 the cascade is cheaper. GPU-h
 Rented prices are RunPod Secure Cloud on-demand rates after its September 2026 change. Break-even: the GPU price at
 which the cascade costs the same as the hosted model alone. Fig.~\ref{fig:breakeven} varies hosted prices by $\pm$50\%.}
 \label{tab:cost-scenarios}
-\begin{tabular}{@{}l|rrr|rrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-& \multicolumn{3}{c|}{Qwen3-8B cascade} & \multicolumn{3}{c}{Phi-4 cascade}\\
+& \multicolumn{3}{c}{Qwen3-8B cascade} & \multicolumn{3}{c}{Phi-4 cascade}\\
 Local hardware & Haiku 5.5 & GPT-6.1 Sol & Opus 5.5 & Haiku 5.5 & GPT-6.1 Sol & Opus 5.5\\
 \midrule
 """ + "\n".join(rows) + r"""
@@ -288,9 +288,9 @@ Phi-4 cascade """ + f"{tok['Phi-4']['cascade_tokens_per_1000'] / 1000:.0f}k" + r
       + (r" Sensitive: share of the per-domain rubric entities sent; All row: enrichment ratio (share of entities sent over share of tasks sent) with a bootstrap 95\% CI." if L["entities_available"]
          else r" Sensitive-entity counts are not available for this run.") + r"""}
 \label{tab:leakage}
-\begin{tabular}{@{}l|rr""" + ent_cols + "|rr" + ent_cols + r"""@{}}
+\begin{tabular}{@{}lrr""" + ent_cols + "rr" + ent_cols + r"""@{}}
 \toprule
-& \multicolumn{""" + str(2 + bool(ent_cols)) + r"""}{c|}{Qwen3-8B} & \multicolumn{""" + str(2 + bool(ent_cols)) + r"""}{c}{Phi-4}\\
+& \multicolumn{""" + str(2 + bool(ent_cols)) + r"""}{c}{Qwen3-8B} & \multicolumn{""" + str(2 + bool(ent_cols)) + r"""}{c}{Phi-4}\\
 Domain & Escalated & Tokens""" + ent_head + " & Escalated & Tokens" + ent_head + r"""\\
 \midrule
 """ + "\n".join(rows) + r"""
@@ -319,9 +319,9 @@ LTT: learn-then-test with a Clopper--Pearson bound, fixed-sequence from strict t
 domain (violation averaged over domains). Conformal: conformal selection with Benjamini--Hochberg at level $\alpha$,
 which controls the expected kept error (false-discovery rate), not its tail.}
 \label{tab:risk2}
-\begin{tabular}{@{}r|rrr|rrr@{}}
+\begin{tabular}{@{}rrrrrrr@{}}
 \toprule
-& \multicolumn{3}{c|}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4}\\
+& \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4}\\
 $\alpha$ & LTT pooled & LTT per domain & Conformal & LTT pooled & LTT per domain & Conformal\\
 \midrule
 """ + "\n".join(rows) + r"""
