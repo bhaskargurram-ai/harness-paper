@@ -7,7 +7,7 @@ The pod's start command clones this repository and calls
 It installs what the notebooks need, downloads BIRD, serves /workspace/domainharness on port 8000 (so the
 results can be fetched through the pod's proxy address), converts each notebook's job cells to plain Python and
 runs the notebooks one after another (GPU) or side by side (API and CPU). It writes status.json as it goes and
-results.zip at the end, and stops the pod three hours after finishing.
+results.zip at the end, and stops the pod 30 minutes after finishing.
 Keys come from the pod's environment: HF_TOKEN, ANTHROPIC_API_KEY, OPENAI_API_KEY.
 """
 import glob
@@ -119,9 +119,9 @@ def main(notebooks):
     shutil.make_archive(f"{BASE}/results", "zip", BASE, "review_runs")
     shutil.make_archive(f"{BASE}/logs", "zip", BASE, "logs")
     status(stage="finished", done=True, returncodes=results)
-    # stop (not terminate) the pod after three idle hours, so a forgotten pod does not keep billing GPU time;
+    # stop (not terminate) the pod after 30 idle minutes, so a forgotten pod does not keep billing GPU time;
     # /workspace is a volume, so the results survive the stop
-    time.sleep(3 * 3600)
+    time.sleep(30 * 60)
     pod = os.environ.get("RUNPOD_POD_ID")
     if pod:
         sh(f"runpodctl stop pod {pod}")
