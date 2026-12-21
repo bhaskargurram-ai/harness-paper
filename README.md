@@ -87,6 +87,18 @@ Every notebook writes to `MyDrive/domainharness/review_runs/` and zips its outpu
 | 21 | `21_api_hosted_verifier` | CPU | Claude Haiku 5.5 as a verifier of both small models |
 | 22 | `22_cpu_leakage_entities` | CPU | sensitive-entity counts (Presidio) for the leakage table |
 
+To run them on RunPod instead of Colab (one pod per GPU notebook, one small pod for 20-22):
+
+```
+python scripts/runpod_launch.py launch   # needs RUNPOD_API_KEY; passes HF_TOKEN, ANTHROPIC_API_KEY, OPENAI_API_KEY
+python scripts/runpod_launch.py status   # progress, read from each pod on port 8000
+python scripts/runpod_launch.py fetch    # results into data/review_runs/<pod>/
+python scripts/runpod_launch.py terminate
+```
+
+Each pod runs `scripts/runpod_runner.py`, which turns the notebooks' job cells into a plain script and stops the pod
+three hours after it finishes.
+
 Secrets: `HF_TOKEN` (10-15), `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` (20, 21). Copy the zips back into `data/`
 and rerun the two scripts above; the red `[...]` placeholders in `paper/ist/main.tex` mark where the results go.
 

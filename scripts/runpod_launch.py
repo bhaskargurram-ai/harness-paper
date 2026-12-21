@@ -1,0 +1,148 @@
+"""Launch, watch, fetch and stop the review-round pods on RunPod.
+
+    python scripts/runpod_launch.py launch [pod ...]   # start pods (all by default); prints their proxy hosts
+    python scripts/runpod_launch.py status             # stage and row counts of every pod
+    python scripts/runpod_launch.py fetch              # download finished results into data/review_runs/<pod>/
+    python scripts/runpod_launch.py stop|terminate [pod ...]
+
+Needs RUNPOD_API_KEY; the pods get HF_TOKEN, ANTHROPIC_API_KEY and OPENAI_API_KEY from this environment.
+Pod ids are kept in data/review_runs/pods.json.
+"""
+import json
+import os
+import sys
+import time
+import urllib.request
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = f"{ROOT}/data/review_runs/pods.json"
+BRANCH = "claude/review-gap-experiments"
+REPO = "https://github.com/bhaskargurram-ai/harness-paper"
+IMAGE = "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04"
+A100 = ["NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB", "NVIDIA H100 80GB HBM3", "NVIDIA H100 PCIe"]
+L40S = ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A40"] + A100
+SMALL = ["NVIDIA L4", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090", "NVIDIA RTX A4000"] + L40S
+
+# pod name -> (notebooks, GPU types in order of preference)
+PODS = {
+    "rv-qwen-code": (["10_gpu_qwen8b_code_nothink_verifier"], A100),
+    "rv-qwen-seed3": (["11_gpu_qwen8b_third_run"], A100),
+    "rv-phi": (["12_gpu_phi4_code_verifier_temps"], L40S),
+    "rv-llama": (["13_gpu_llama_runs"], SMALL),
+    "rv-gemma": (["14_gpu_gemma12b_runs"], L40S),
+    "rv-qwen30b": (["15_gpu_qwen30b_runs"], A100),
+    "rv-dev": (["16_gpu_dev_split"], A100),
+    "rv-api": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier", "22_cpu_leakage_entities"],
+               ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
+}
+
+
+def gql(query, variables=None):
+    key = os.environ["RUNPOD_API_KEY"]
+    req = urllib.request.Request("https://api.runpod.io/graphql",
+                                 data=json.dumps({"query": query, "variables": variables or {}}).encode(),
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    out = json.load(urllib.request.urlopen(req, timeout=60))
+    if out.get("errors"):
+        raise RuntimeError(out["errors"])
+    return out["data"]
+
+
+def load():
+    return json.load(open(STATE)) if os.path.exists(STATE) else {}
+
+
+def save(s):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    json.dump(s, open(STATE, "w"), indent=1)
+
+
+def launch(names):
+    state = load()
+    env = [{"key": k, "value": os.environ[k]} for k in ("HF_TOKEN", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")
+           if os.environ.get(k)]
+    for name in names:
+        if name in state:
+            print(name, "already launched:", state[name]["id"]); continue
+        notebooks, gpus = PODS[name]
+        start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q) "
+                 f"&& cd harness-paper && python scripts/runpod_runner.py {' '.join(notebooks)} "
+                 f"> /workspace/runner.log 2>&1; sleep infinity'")
+        last = None
+        for gpu in gpus:
+            try:
+                pod = gql("""mutation($i: PodFindAndDeployOnDemandInput) { podFindAndDeployOnDemand(input: $i)
+                             { id machine { gpuDisplayName } costPerHr } }""",
+                          {"i": {"cloudType": "ALL", "gpuCount": 1, "gpuTypeId": gpu, "name": name,
+                                 "imageName": IMAGE, "containerDiskInGb": 60, "volumeInGb": 150,
+                                 "volumeMountPath": "/workspace", "ports": "8000/http", "env": env,
+                                 "dockerArgs": start}})["podFindAndDeployOnDemand"]
+                state[name] = {"id": pod["id"], "gpu": gpu, "cost_per_hr": pod.get("costPerHr"),
+                               "host": f"{pod['id']}-8000.proxy.runpod.net", "notebooks": notebooks,
+                               "launched": time.strftime("%Y-%m-%d %H:%M:%S")}
+                save(state)
+                print(f"{name}: {pod['id']} on {gpu} at ${pod.get('costPerHr')}/h -> {state[name]['host']}")
+                break
+            except Exception as e:  # no capacity for this GPU type: try the next one
+                last = e
+        else:
+            print(name, "could not be placed:", last)
+
+
+def fetch_json(host, path):
+    return json.load(urllib.request.urlopen(f"https://{host}/{path}", timeout=30))
+
+
+def show_status():
+    for name, p in load().items():
+        try:
+            s = fetch_json(p["host"], "status.json")
+            rows = sum(s.get("rows", {}).values())
+            print(f"{name:<14} {p['gpu']:<26} {s.get('stage'):<40} {rows:>6} rows  updated {s.get('updated')}")
+        except Exception as e:
+            print(f"{name:<14} {p['gpu']:<26} not reachable yet ({type(e).__name__})")
+
+
+def fetch():
+    for name, p in load().items():
+        try:
+            s = fetch_json(p["host"], "status.json")
+        except Exception:
+            print(name, "not reachable"); continue
+        if not s.get("done"):
+            print(name, "not finished:", s.get("stage")); continue
+        out = f"{ROOT}/data/review_runs/{name}"
+        os.makedirs(out, exist_ok=True)
+        for f in ("results.zip", "logs.zip", "status.json"):
+            urllib.request.urlretrieve(f"https://{p['host']}/{f}", f"{out}/{f}")
+        zipfile.ZipFile(f"{out}/results.zip").extractall(out)
+        print(name, "fetched to", out)
+
+
+def stop(names, terminate=False):
+    state = load()
+    for name in names:
+        if name not in state:
+            continue
+        q = "podTerminate" if terminate else "podStop"
+        gql(f"mutation($i: PodTerminateInput!) {{ {q}(input: $i) }}" if terminate else
+            "mutation($i: PodStopInput!) { podStop(input: $i) { id desiredStatus } }", {"i": {"podId": state[name]["id"]}})
+        print(name, "terminated" if terminate else "stopped")
+        if terminate:
+            state.pop(name)
+    save(state)
+
+
+if __name__ == "__main__":
+    cmd, names = sys.argv[1], sys.argv[2:]
+    if cmd == "launch":
+        launch(names or list(PODS))
+    elif cmd == "status":
+        show_status()
+    elif cmd == "fetch":
+        fetch()
+    elif cmd in ("stop", "terminate"):
+        stop(names or list(load()), terminate=cmd == "terminate")
+    else:
+        print(__doc__)
