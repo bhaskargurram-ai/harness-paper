@@ -36,7 +36,7 @@
 \begin{abstract}
 \noindent\textbf{Context:} Hosted large language models (LLMs) are the most accurate on specialized reasoning tasks, but every call is billed and sends the task to an external provider. A cascade can answer part of the workload with a small local model, provided that a gate recognizes which of the small model's answers to trust.\\
 \textbf{Objective:} We evaluate a gate that needs no labeled data and reads only generated text, and we establish when, and at what risk, such a gate is worth deploying.\\
-\textbf{Method:} The small model answers the task, two repeats of it, and two transformed versions whose effect on the answer is known, such as reordered options, shifted times, or a restated question. The transformations act as metamorphic relations: the small model's answer is kept only if all five answers agree under a domain equivalence test after mapping back. On 1,288 held-out tasks from seven domains, we paired two small models (Qwen3-8B and Phi-4) with three hosted models. We compared the gate with nineteen alternatives, among them cost-matched confidence signals, semantic entropy, training-free agreement gates, simple heuristics, and trained routers. We also validated every relation and equivalence test, and repeated the gate over seeds, temperatures, four further small models, and 200 newly generated tasks. Intervals come from a two-level bootstrap over tasks and runs, and gate comparisons are Holm-adjusted. \pend{R6b/R7b: add ``a code-generation domain (HumanEval+ and MBPP+) and hosted and local verifier baselines'' once notebooks 10, 12, 20 and 21 are in.}\\
+\textbf{Method:} The small model answers the task, two repeats of it, and two transformed versions whose effect on the answer is known, such as reordered options, shifted times, or a restated question. The transformations act as metamorphic relations: the small model's answer is kept only if all five answers agree under a domain equivalence test after mapping back. On 1,288 held-out tasks from seven domains, we paired two small models (Qwen3-8B and Phi-4) with three hosted models. We compared the gate with nineteen alternatives, among them cost-matched confidence signals, semantic entropy, training-free agreement gates, simple heuristics, and trained routers. We also validated every relation and equivalence test, and repeated the gate over seeds, temperatures, four further small models, and 200 newly generated tasks. Intervals come from a two-level bootstrap over tasks and runs, and gate comparisons are Holm-adjusted. We also added a code-generation domain (442 HumanEval+ and MBPP+ problems) and local and hosted verifier baselines.\\
 \textbf{Results:} The cascades reached an accuracy of 0.84 to 0.90, against 0.85 to 0.92 for the hosted models alone. They answered 65\% (Qwen3-8B) and 46\% (Phi-4) of the tasks locally, so 35\% to 54\% of the tasks still reached the provider. Kept answers were 90\% and 89\% correct, but only 70\% in database querying. The gate kept 23\% and 14\% of the small models' wrong answers, far fewer than one-call and cost-matched confidence signals (every Holm-adjusted comparison significant). Against other agreement-based gates the margin was small and model-dependent: the gate outperformed four repeats and a neutral-rewording gate for Qwen3-8B but was statistically indistinguishable from both for Phi-4, and semantic entropy over the same five answers produced the same cascade. A router trained with labels on all signals did not do better at matched escalation. Transformations beat equal-cost repeats for Qwen3-8B, for Phi-4 at lower temperatures, and for three of four further small models. A descriptive error-dependence decomposition with a testable decision rule predicted the winner on held-out halves of the tasks in 98\% to 100\% of splits for Qwen3-8B but in under 30\% for Phi-4, where the two options differed by less than half a point. Cascade accuracy varied by about one point or less across runs. Total cost fell only against the most expensive hosted model, by 20\% to 31\%, and a single user waited a median of 19 s (Phi-4) to 99 s (Qwen3-8B) for a gated answer.\\
 \textbf{Conclusion:} Agreement under answer-mapped transformations is a strong label-free gate relative to confidence signals and a competitive one among agreement-based gates; its advantage over repeats depends on how the small model's errors depend on presentation. Whether a cascade built on it pays off depends on the small model, on how much error each domain tolerates, on hosted and hardware prices, and on the value of data locality. We give a decision guide for practitioners.
 \end{abstract}
@@ -328,7 +328,7 @@ Code-fence stripping & After & none & Table~\ref{tab:fence}; worked slightly aga
 
 \inputtab tables/r2_selection.tex
 
-\paragraph{Fresh tasks.} To address contamination, we generated 200 new calendar-scheduling tasks in the NATURAL PLAN format with a fixed random seed. Each task has random participants, busy blocks, and optional preferences, and exactly one feasible slot; a solver checked that the reference slot is the unique feasible one. These tasks cannot have appeared in any training corpus. The three hosted models answer them in the second revision, so that cascade accuracy can be computed where contamination is impossible. \pend{R6c: fill from notebook 20 (600 hosted calls).}
+\paragraph{Fresh tasks.} To address contamination, we generated 200 new calendar-scheduling tasks in the NATURAL PLAN format with a fixed random seed. Each task has random participants, busy blocks, and optional preferences, and exactly one feasible slot; a solver checked that the reference slot is the unique feasible one. These tasks cannot have appeared in any training corpus. The three hosted models answered them as well, so that cascade accuracy can be computed where contamination is impossible. All three answered all 200 tasks correctly, at a total cost of \$0.13 (Claude Haiku~5.5), \$0.42 (GPT-6.1 Sol), and \$3.57 (Claude Opus~5.5). Because the gate escalated 88\% (Qwen3-8B, 189 completed tasks) and 94.5\% (Phi-4) of the fresh tasks, the cascades reached 0.995 and 0.975 with any of the three (Table~\ref{tab:fresh}).
 
 \subsection{Models}\label{sec:models}
 
@@ -456,7 +456,30 @@ Small model & Alone & Kept & Kept acc. & Wrong kept & Ours & Self-verdict & P(Tr
 
 \inputtab tables/r2_nonsat.tex
 
-\paragraph{Code generation.} \pend{R6b: fill from notebooks 10, 12 and 20. HumanEval+ and MBPP+ (held-out items after the first 100), T1 = rename the entry point and parameters, T2 = reverse the order of the docstring examples (or restate when fewer than two), equivalence = identical outputs on the problem's example calls plus eight model-written inputs (differential testing), correctness = the hidden test suites. Report kept, kept accuracy, wrong kept, AUROC against the model's own unit tests, four repeats and semantic entropy, and the cascade with the three hosted models.}
+\paragraph{Code generation.} To test the gate on a software-engineering task, we added a code-generation domain from HumanEval+ and MBPP+ \citep{liu2023evalplus}. The held-out set has 442 problems: all 378 MBPP+ problems and the 64 HumanEval+ problems after the first 100, which were used during development. T1 renames the entry point and its parameters (the answer map renames them back), and T2 reverses the order of the docstring examples, or restates the problem when it has fewer than two. Two programs are equivalent when they return identical outputs on the problem's example calls and on eight inputs written by the model, a form of differential testing; correctness is the hidden EvalPlus test suite. Table~\ref{tab:code} gives the results. Qwen3-8B solved 76.5\% of the problems (92\% of HumanEval+, 74\% of MBPP+) and Phi-4 69.0\%; the hosted models solved 88.0\% to 88.2\%. The gate kept 60.4\% and 41.9\% of the problems with a kept accuracy of 88.8\% and 88.7\%, kept 28.9\% and 15.3\% of the wrong programs, and reached an AUROC of 0.782 and 0.831. Running the model's own unit tests (the examples in the prompt) was a weaker signal for Qwen3-8B (AUROC 0.719, 35.7\% wrong kept at matched escalation) and a comparable one for Phi-4 (0.815, 16.0\%). Unlike in the other domains, four repeats were as good as the gate: AUROC 0.805 and 0.829, with 25.1\% and 15.3\% wrong kept at matched escalation, and all intervals overlapped. The cascades with Claude Opus~5.5 reached 0.887 (Qwen3-8B) and 0.873 (Phi-4), against 0.882 for the hosted model alone, so on code the Qwen3-8B cascade matched the hosted model while answering 60\% of the problems locally. The renaming and example-order transformations thus add little over repeats for code, which the error-dependence model attributes to errors that are mostly sampling errors: a program that is wrong for one presentation is usually wrong in a different way on a repeat.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Code generation (442 HumanEval+ and MBPP+ problems). AUROC with a bootstrap 95\% CI; wrong kept (\%) and cascade accuracy with each hosted model at the gate's escalation (Qwen3-8B 39.6\%, Phi-4 58.1\%). Hosted alone: Haiku 0.882, GPT 0.880, Opus 0.882. Semantic entropy over the five answers ranks tasks as four repeats do at this escalation.}
+\label{tab:code}
+\begin{tabular}{@{}ll|r|r|rrr@{}}
+\toprule
+Model & Signal & AUROC & Wrong kept & Haiku & GPT & Opus\\
+\midrule
+Qwen3-8B & Our gate & 0.782 [0.73, 0.84] & 28.8 & 0.869 & 0.876 & 0.887 \\
+ & Own unit tests & 0.719 [0.67, 0.77] & 35.7 & 0.870 & 0.872 & 0.872 \\
+ & Four repeats & 0.805 [0.75, 0.86] & 25.1 & 0.874 & 0.880 & 0.892 \\
+ & Semantic entropy & 0.784 [0.74, 0.83] & 25.1 & 0.874 & 0.880 & 0.892 \\
+ & P(True) & 0.785 [0.73, 0.84] & 26.0 & 0.860 & 0.858 & 0.885 \\
+\midrule
+Phi-4 & Our gate & 0.831 [0.78, 0.88] & 15.3 & 0.864 & 0.869 & 0.873 \\
+ & Own unit tests & 0.815 [0.77, 0.86] & 16.0 & 0.872 & 0.872 & 0.884 \\
+ & Four repeats & 0.829 [0.78, 0.87] & 15.3 & 0.859 & 0.861 & 0.872 \\
+ & Semantic entropy & 0.790 [0.74, 0.84] & 15.3 & 0.859 & 0.861 & 0.872 \\
+ & P(True) & 0.668 [0.61, 0.72] & 27.7 & 0.821 & 0.821 & 0.837 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{RQ2: detecting wrong answers}\label{sec:rq2}
 
@@ -533,7 +556,32 @@ Gate & Calls & AUROC & Wrong kept & Cascade & AUROC & Wrong kept & Cascade \\
 
 \inputtab tables/r2_holm.tex
 
-\paragraph{Verifier baselines.} \pend{R7b: fill from notebooks 10, 12 and 21. Cross-model local verifier (Qwen3-8B judging Phi-4's stored answers and vice versa; verdict and P(True)) and a hosted verifier (Claude Haiku 5.5 judging both), as AUROC, wrong kept and cascade accuracy at matched escalation, with the verifier's cost added to the account. Non-reasoning Qwen3-8B (R7d, notebook 10): the same rows with thinking disabled.}
+\paragraph{Verifier baselines.} A common alternative to agreement is to ask a second model whether the answer is correct. We ran two verifiers on the stored answers of both small models: the other small model as a local verifier (Qwen3-8B judging Phi-4 and Phi-4 judging Qwen3-8B) and Claude Haiku~5.5 as a hosted verifier. Each returned a verdict and P(True), and we compare them with the gate at matched escalation in Table~\ref{tab:verifier}. The local verifiers were clearly weaker: for Qwen3-8B's answers, Phi-4's best signal reached an AUROC of 0.723 and kept 41.0\% of the wrong answers at the gate's escalation, against 0.823 and 23.1\% for the gate; for Phi-4's answers, Qwen3-8B's verdict reached 0.783 and 21.9\%, against 0.832 and 14.4\%. The hosted verdict did as well as the gate: AUROC 0.832 and 0.856, wrong kept 24.7\% and 13.9\%, and cascade accuracy with Claude Opus~5.5 of 0.899 and 0.901, against 0.894 and 0.897 for the gate. It costs little (\$0.65 and \$0.49 per 1{,}000 tasks), but it sends every task and every local answer to the provider, which removes the data-locality benefit that motivates a cascade. Where locality does not matter, a hosted verifier is therefore a strong alternative to the gate; where it does, the gate is the better of the options we tested.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Verifier baselines at the gate's escalation (Qwen3-8B 35.0\%, Phi-4 54.2\%). Wrong kept (\%) and cascade accuracy with Claude Opus~5.5 at matched escalation. Sent: share of tasks sent to a provider for verification.}
+\label{tab:verifier}
+\begin{tabular}{@{}ll|r|r|r|r@{}}
+\toprule
+Answers & Signal & AUROC & Wrong kept & Opus cascade & Sent\\
+\midrule
+Qwen3-8B & Our gate & 0.823 & 23.1 & 0.894 & 0\% \\
+ & Local verifier, Phi-4, verdict & 0.690 & 42.0 & 0.853 & 0\% \\
+ & Local verifier, Phi-4, P(True) & 0.723 & 41.0 & 0.856 & 0\% \\
+ & Hosted verifier, Haiku~5.5, verdict & 0.832 & 24.7 & 0.898 & 100\% \\
+ & Hosted verifier, Haiku~5.5, P(True) & 0.719 & 41.1 & 0.858 & 100\% \\
+\midrule
+Phi-4 & Our gate & 0.832 & 14.3 & 0.897 & 0\% \\
+ & Local verifier, Qwen3-8B, verdict & 0.783 & 21.9 & 0.875 & 0\% \\
+ & Local verifier, Qwen3-8B, P(True) & 0.675 & 28.9 & 0.846 & 0\% \\
+ & Hosted verifier, Haiku~5.5, verdict & 0.856 & 13.9 & 0.900 & 100\% \\
+ & Hosted verifier, Haiku~5.5, P(True) & 0.700 & 22.5 & 0.874 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reasoning off.} Qwen3-8B normally reasons before it answers. With reasoning disabled, it answered 59.2\% of the tasks correctly instead of 73.1\% and used about a fifth of the output tokens (540 against 2{,}632 per base answer). The gate remained as selective (AUROC 0.826 against 0.823) but escalated 56.9\% of the tasks instead of 35.0\%, keeping 13.5\% of the wrong answers at a kept accuracy of 87.2\%. The cascade with Claude Opus~5.5 reached 0.890 against 0.894. Disabling reasoning therefore trades local coverage for local compute at almost the same cascade accuracy.
 
 \subsection{RQ3: transformations against repeats}\label{sec:rq3}
 
@@ -723,7 +771,7 @@ Phi-4 & Opus 5.5 & 10.76 & 6.53 & 0.93 & 7.46 & 0.69 \\
 
 \paragraph{Energy.} At the L40S board power of 350 W, the local computation used at most 1.22 kWh (Qwen3-8B) and 0.30 kWh (Phi-4) per 1,000 tasks. We cannot measure the energy of hosted calls, so we make no comparison.
 
-\paragraph{Leakage.} Only kept tasks stay local. With Qwen3-8B, 35.0\% of the tasks still went to the provider, and with Phi-4, 54.2\%. The escalated share differed by domain: in medicine it was 22\% and 30.5\%, in database querying 48\% and 66.5\%, and in science 87\% and 64\%. Escalation also selects hard tasks, which may be the more sensitive ones: the escalated tasks carried 39.5\% and 58.3\% of the hosted-only input tokens, slightly more than their share of tasks (Table~\ref{tab:leakage}). \pend{R7c: sensitive-entity counts per domain (Presidio, notebook 22).} In a regulated setting, the cascade therefore reduces how much data leaves the premises, but it does not prevent it (Section~\ref{sec:ethics}).
+\paragraph{Leakage.} Only kept tasks stay local. With Qwen3-8B, 35.0\% of the tasks still went to the provider, and with Phi-4, 54.2\%. The escalated share differed by domain: in medicine it was 22\% and 30.5\%, in database querying 48\% and 66.5\%, and in science 87\% and 64\%. Escalation also selects hard tasks, which may be the more sensitive ones: the escalated tasks carried 39.5\% and 58.3\% of the hosted-only input tokens, slightly more than their share of tasks (Table~\ref{tab:leakage}). We also counted sensitive entities in every task text with Presidio and spaCy, together with a per-domain rubric (patient age, sex, names, places, and dates in medicine; company names in finance; party names in law; schema names in database querying; people's names in planning). The escalated tasks carried 42.4\% (Qwen3-8B) and 65.0\% (Phi-4) of the rubric entities, 1.21 [1.06, 1.37] and 1.20 [1.10, 1.30] times their share of tasks, and 36.2\% and 62.3\% of all detected entities (1.03 [0.95, 1.12] and 1.15 [1.09, 1.21] times). Within each domain, the share of rubric entities sent was close to the share of tasks sent (Table~\ref{tab:leakage}); the enrichment comes from the domain mix, because database querying, with 68 rubric entities per task, is escalated more often than the average domain. In a regulated setting, the cascade therefore reduces how much data leaves the premises, but it does not prevent it (Section~\ref{sec:ethics}).
 
 \inputtab tables/r2_leakage.tex
 
