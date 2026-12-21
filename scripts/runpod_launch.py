@@ -23,7 +23,8 @@ REPO = "https://github.com/bhaskargurram-ai/harness-paper"
 IMAGE = "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04"
 A100 = ["NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB", "NVIDIA H100 80GB HBM3", "NVIDIA H100 PCIe"]
 L40S = ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A40"] + A100
-SMALL = ["NVIDIA L4", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090", "NVIDIA RTX A4000"] + L40S
+# the L4 reports 23,034 MiB, below the 24 GB check in notebook 13, so it is left out
+SMALL = ["NVIDIA A40", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090"] + L40S
 
 # pod name -> (notebooks, GPU types in order of preference)
 PODS = {
