@@ -3,6 +3,7 @@
     python scripts/runpod_launch.py launch [pod ...]   # start pods (all by default); prints their proxy hosts
     python scripts/runpod_launch.py status             # stage and row counts of every pod
     python scripts/runpod_launch.py fetch              # download finished results into data/review_runs/<pod>/
+    python scripts/runpod_launch.py reap               # fetch finished pods, then terminate them
     python scripts/runpod_launch.py stop|terminate [pod ...]
 
 Needs RUNPOD_API_KEY; the pods get HF_TOKEN, OPENAI_API_KEY and ANTHROPIC_API_KEY (taken from DH_ANTHROPIC_API_KEY
@@ -99,8 +100,16 @@ def launch(names):
             print(name, "could not be placed:", last)
 
 
+UA = {"User-Agent": "curl/8.5.0"}  # the RunPod proxy (Cloudflare) refuses Python's default user agent
+
+
 def fetch_json(host, path):
-    return json.load(urllib.request.urlopen(f"https://{host}/{path}", timeout=30))
+    return json.load(urllib.request.urlopen(urllib.request.Request(f"https://{host}/{path}", headers=UA), timeout=30))
+
+
+def download(url, path):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r, open(path, "wb") as f:
+        f.write(r.read())
 
 
 def show_status():
@@ -114,6 +123,8 @@ def show_status():
 
 
 def fetch():
+    """Download every finished pod's results; returns the names fetched."""
+    got = []
     for name, p in load().items():
         try:
             s = fetch_json(p["host"], "status.json")
@@ -124,9 +135,11 @@ def fetch():
         out = f"{ROOT}/data/review_runs/{name}"
         os.makedirs(out, exist_ok=True)
         for f in ("results.zip", "logs.zip", "status.json"):
-            urllib.request.urlretrieve(f"https://{p['host']}/{f}", f"{out}/{f}")
+            download(f"https://{p['host']}/{f}", f"{out}/{f}")
         zipfile.ZipFile(f"{out}/results.zip").extractall(out)
         print(name, "fetched to", out)
+        got.append(name)
+    return got
 
 
 def stop(names, terminate=False):
@@ -151,6 +164,8 @@ if __name__ == "__main__":
         show_status()
     elif cmd == "fetch":
         fetch()
+    elif cmd == "reap":  # fetch finished pods, then terminate them
+        stop(fetch(), terminate=True)
     elif cmd in ("stop", "terminate"):
         stop(names or list(load()), terminate=cmd == "terminate")
     else:
