@@ -37,6 +37,9 @@ PODS = {
     "rv-dev": (["16_gpu_dev_split"], A100),
     "rv-api": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier", "22_cpu_leakage_entities"],
                ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
+    # API notebooks alone (notebook 22 already finished on rv-api)
+    "rv-api2": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier"],
+               ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
 }
 
 
