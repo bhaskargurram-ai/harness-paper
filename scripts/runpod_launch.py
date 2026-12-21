@@ -66,6 +66,8 @@ def launch(names):
     keys = {"HF_TOKEN": os.environ.get("HF_TOKEN"), "OPENAI_API_KEY": os.environ.get("OPENAI_API_KEY"),
             "ANTHROPIC_API_KEY": os.environ.get("DH_ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY")}
     env = [{"key": k, "value": v} for k, v in keys.items() if v]
+    # model weights go to the 150 GB volume: Qwen3-30B-A3B (~61 GB) does not fit on the 60 GB container disk
+    env.append({"key": "HF_HOME", "value": "/workspace/hf_home"})
     for name in names:
         if name in state:
             print(name, "already launched:", state[name]["id"]); continue
