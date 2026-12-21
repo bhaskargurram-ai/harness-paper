@@ -82,6 +82,7 @@ Every notebook writes to `MyDrive/domainharness/review_runs/` and zips its outpu
 | 13 | `13_gpu_llama_runs` | L4 | Llama-3.2-3B and Llama-3.1-8B runs 2 and 3, four repeats |
 | 14 | `14_gpu_gemma12b_runs` | A100 40GB | Gemma-3-12B runs 2 and 3, four repeats |
 | 15 | `15_gpu_qwen30b_runs` | A100 80GB | Qwen3-30B-A3B runs 2 and 3, four repeats |
+| 16 | `16_gpu_dev_split` | A100 40GB | Qwen3-8B and Phi-4 on the 700 development tasks (threshold chosen on dev only) |
 | 20 | `20_api_hosted_fresh_and_code` | CPU | three hosted models on the fresh tasks and on code |
 | 21 | `21_api_hosted_verifier` | CPU | Claude Haiku 5.5 as a verifier of both small models |
 | 22 | `22_cpu_leakage_entities` | CPU | sensitive-entity counts (Presidio) for the leakage table |

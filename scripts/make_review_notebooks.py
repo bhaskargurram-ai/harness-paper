@@ -167,6 +167,16 @@ gpu_notebook(
      ("R2: two more repeats for the temperature 0.3 and 0.6 runs; cap 40 min each",
       f'job("phi_t03_more", "{PHI}", 16384, 4000, 40, "--more data/runs/phi_t03", temp=0.3, domains="{SEVEN}")\n'
       f'job("phi_t06_more", "{PHI}", 16384, 4000, 40, "--more data/runs/phi_t06", temp=0.6, domains="{SEVEN}")')])
+gpu_notebook(
+    "16_gpu_dev_split.ipynb", "16 · GPU G: development-split outputs for the threshold check",
+    "Review item **R3, step 2**: the agreement threshold and the empty-result rule are chosen on the development "
+    "split alone (the first 100 items of each domain after the seeded shuffle; first 20 per LegalBench task) and then "
+    "applied once to the held-out tasks. This runs the five-answer gate for both main small models on those 700 "
+    "development tasks at their native temperatures. About 2.5 hours on an A100.", 40,
+    [("R3: Qwen3-8B on the development split (five answers per task); cap 150 min",
+      f'job("dev_qwen", "{Q8}", 32768, 8000, 150, "--mode gate", domains="{SEVEN}", lo=0, hi=100)'),
+     ("R3: Phi-4 on the development split (five answers per task); cap 45 min",
+      f'job("dev_phi", "{PHI}", 16384, 4000, 45, "--mode gate", domains="{SEVEN}", lo=0, hi=100)')])
 for fname, title, model, short, mem, ctx, mt, cap, hrs in [
         ("13_gpu_llama_runs.ipynb", "13 · GPU D: Llama-3.2-3B and Llama-3.1-8B, runs 2 and 3", None, None, 24, 16384, 4000, 50, "about 5 hours on an L4, 3 on an A100"),
         ("14_gpu_gemma12b_runs.ipynb", "14 · GPU E: Gemma-3-12B, runs 2 and 3", "google/gemma-3-12b-it", "gemma12b", 40, 16384, 4000, 100, "about 4 hours on an A100"),
