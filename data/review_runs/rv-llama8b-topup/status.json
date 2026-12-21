@@ -1,0 +1,16 @@
+{
+ "stage": "finished",
+ "notebooks": [
+  "13_gpu_llama_runs"
+ ],
+ "done": true,
+ "updated": "2026-12-21 13:06:48",
+ "rows": {
+  "llama8b_more/": 1288,
+  "llama8b_seed2/": 1488,
+  "llama8b_seed3/": 1488
+ },
+ "returncodes": {
+  "13_gpu_llama_runs": 0
+ }
+}
