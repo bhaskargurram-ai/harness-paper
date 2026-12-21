@@ -1,12 +1,1 @@
-{
- "rv-probe": {
-  "id": "srqvlf1s4dsdcb",
-  "gpu": "NVIDIA RTX A4000",
-  "cost_per_hr": 0.25,
-  "host": "srqvlf1s4dsdcb-8000.proxy.runpod.net",
-  "notebooks": [
-   "23_api_restatement_probe"
-  ],
-  "launched": "2026-12-21 17:02:25"
- }
-}
+{}

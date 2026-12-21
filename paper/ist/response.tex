@@ -13,7 +13,7 @@
 \usepackage[hidelinks]{hyperref}
 \newcommand{\pend}[1]{\textcolor{red}{[#1]}}
 \newcommand{\rc}[1]{\par\noindent\textbf{Comment.} \emph{#1}\par}
-\newcommand{\probeanswer}{\pend{probe result pending}}
+\newcommand{\probeanswer}{We ran the recommended independent check (Section~\ref{sec:validity}, new Table~\ref{tab:probe}). Claude Opus~5.5 judged, from the original and restated task alone and without any answer, whether each restatement asks exactly the same question. It judged all 116 restatements that caused a relation violation and a random sample of 285 of the other 1{,}084. Weighted to all 1{,}200 restatements, 91.6\% kept the task (95\% interval 88.8\% to 94.7\%), 93.5\% in mathematics and 87.8\% in database querying. Only 13 of the 116 violations (11\%) involved an invalid restatement, close to the 8\% among restatements without a violation, and for Phi-4 in mathematics only 3 of 65. Most violations in Table~\ref{tab:violation} therefore reflect model sensitivity to wording rather than invalid relations. The judge's named defects (changed requested quantity, dropped condition or diagram) are summarized in the text, and all judgements are in the replication package. We note that the judge is itself a model.}
 \newcommand{\ra}[1]{\noindent\textbf{Response.} #1\par\medskip}
 \title{Response to the reviewers\\[4pt]\large Manuscript: ``Agreement-gated cascades: training-free routing of tasks between small and large language models''\\ (revised title: ``Metamorphic agreement as a label-free gate for small-to-large language model cascades: an empirical study'')\\ Information and Software Technology}
 \author{Bhaskar Gurram}

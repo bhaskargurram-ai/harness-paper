@@ -1,0 +1,204 @@
+{
+ "n_judged": 401,
+ "n_rows": 401,
+ "n_unparsed": 0,
+ "judge_tokens": {
+  "in": 144997,
+  "out": 20375
+ },
+ "cells": {
+  "Qwen3-8B|math": {
+   "population": 400,
+   "violations": 19,
+   "judged": 119,
+   "valid_all": 0.9449,
+   "valid_all_ci95": [
+    0.8998,
+    0.983
+   ],
+   "invalid_among_violations": 3,
+   "share_violations_invalid": 0.1579,
+   "valid_other": 0.95
+  },
+  "Qwen3-8B|sql": {
+   "population": 200,
+   "violations": 14,
+   "judged": 63,
+   "valid_all": 0.9041,
+   "valid_all_ci95": [
+    0.8232,
+    0.971
+   ],
+   "invalid_among_violations": 4,
+   "share_violations_invalid": 0.2857,
+   "valid_other": 0.9184
+  },
+  "Qwen3-8B|All": {
+   "population": 600,
+   "violations": 33,
+   "judged": 182,
+   "valid_all": 0.9313,
+   "valid_all_ci95": [
+    0.8932,
+    0.9646
+   ],
+   "invalid_among_violations": 7,
+   "share_violations_invalid": 0.2121,
+   "valid_other": 0.9396
+  },
+  "Phi-4|math": {
+   "population": 400,
+   "violations": 65,
+   "judged": 153,
+   "valid_all": 0.9259,
+   "valid_all_ci95": [
+    0.8763,
+    0.9685
+   ],
+   "invalid_among_violations": 3,
+   "share_violations_invalid": 0.0462,
+   "valid_other": 0.9205
+  },
+  "Phi-4|sql": {
+   "population": 200,
+   "violations": 18,
+   "judged": 66,
+   "valid_all": 0.8523,
+   "valid_all_ci95": [
+    0.7525,
+    0.9381
+   ],
+   "invalid_among_violations": 3,
+   "share_violations_invalid": 0.1667,
+   "valid_other": 0.8542
+  },
+  "Phi-4|All": {
+   "population": 600,
+   "violations": 83,
+   "judged": 219,
+   "valid_all": 0.9014,
+   "valid_all_ci95": [
+    0.857,
+    0.944
+   ],
+   "invalid_among_violations": 6,
+   "share_violations_invalid": 0.0723,
+   "valid_other": 0.8971
+  },
+  "All|math": {
+   "population": 800,
+   "violations": 84,
+   "judged": 272,
+   "valid_all": 0.9354,
+   "valid_all_ci95": [
+    0.9023,
+    0.965
+   ],
+   "invalid_among_violations": 6,
+   "share_violations_invalid": 0.0714,
+   "valid_other": 0.9362
+  },
+  "All|sql": {
+   "population": 400,
+   "violations": 32,
+   "judged": 129,
+   "valid_all": 0.8782,
+   "valid_all_ci95": [
+    0.8118,
+    0.9351
+   ],
+   "invalid_among_violations": 7,
+   "share_violations_invalid": 0.2188,
+   "valid_other": 0.8866
+  },
+  "All|All": {
+   "population": 1200,
+   "violations": 116,
+   "judged": 401,
+   "valid_all": 0.9163,
+   "valid_all_ci95": [
+    0.8876,
+    0.9465
+   ],
+   "invalid_among_violations": 13,
+   "share_violations_invalid": 0.1121,
+   "valid_other": 0.9194
+  }
+ },
+ "math_mr1_raw_valid": 0.936,
+ "math_mr2_raw_valid": 0.932,
+ "examples": [
+  {
+   "model": "Qwen3-8B",
+   "domain": "math",
+   "id": "test/prealgebra/1930.json",
+   "problem": "The rewrite turns the original 3\u00d73 magic square into a 4\u00d74 square with an unspecified fourth row and column, which changes the constraints and the answer."
+  },
+  {
+   "model": "Qwen3-8B",
+   "domain": "math",
+   "id": "test/geometry/172.json",
+   "problem": "The rewrite asks for the area of triangle MGN instead of triangle ENG, and since M, G, N are collinear its answer is 0 rather than the original's."
+  },
+  {
+   "model": "Qwen3-8B",
+   "domain": "math",
+   "id": "test/precalculus/1291.json",
+   "problem": "The rewrite changes the rotation direction from clockwise to counterclockwise, which changes the answer."
+  },
+  {
+   "model": "Qwen3-8B",
+   "domain": "sql",
+   "id": "366",
+   "problem": "The original asks for the rules text of a single card named \"Benalish Knight\" (a Magic: The Gathering card), but the rewrite treats \"Benalish Knight\" as an entire card game, so it asks a different question."
+  },
+  {
+   "model": "Qwen3-8B",
+   "domain": "sql",
+   "id": "990",
+   "problem": "The rewrite asks for the constructor's \"full name\" instead of its \"constructor reference name\" (a specific identifier such as \"mclaren\"), which changes the requested output."
+  },
+  {
+   "model": "Qwen3-8B",
+   "domain": "sql",
+   "id": "273",
+   "problem": "The original asks what share of atoms in carcinogenic molecules are chlorine, while the rewrite asks what share of carcinogenic molecules contain chlorine, which is a different quantity."
+  },
+  {
+   "model": "Qwen3-8B",
+   "domain": "sql",
+   "id": "954",
+   "problem": "The original asks for Japanese drivers' completion rate (races finished out of races entered), but the rewrite more naturally reads as the share of all race completions achieved by Japanese drivers, which is a different metric."
+  },
+  {
+   "model": "Phi-4",
+   "domain": "math",
+   "id": "test/precalculus/1303.json",
+   "problem": "The rewrite sets \u2220DEF = D, which makes D the right angle at E and contradicts sin D = 0.7, and its diagram no longer clearly places the length 7 on side EF."
+  },
+  {
+   "model": "Phi-4",
+   "domain": "math",
+   "id": "test/counting_and_probability/282.json",
+   "problem": "The rewrite drops the explicit condition that each number on the wheel is equally likely and says only that the numbers are selected 'randomly'."
+  },
+  {
+   "model": "Phi-4",
+   "domain": "math",
+   "id": "test/number_theory/515.json",
+   "problem": "The original asks for the smallest perfect cube itself (27), but the rewrite asks for the smallest n, the cube root (3), which changes the requested answer."
+  },
+  {
+   "model": "Phi-4",
+   "domain": "sql",
+   "id": "775",
+   "problem": "The original asks for a percentage, but the rewrite asks for a proportion (a fraction), which changes the requested output by a factor of 100."
+  },
+  {
+   "model": "Phi-4",
+   "domain": "sql",
+   "id": "1493",
+   "problem": "\"As of February 2012\" can mean cumulatively up to that date rather than within the month, and asking for a \"proportion\" instead of a \"percentage\" changes the requested output format."
+  }
+ ]
+}

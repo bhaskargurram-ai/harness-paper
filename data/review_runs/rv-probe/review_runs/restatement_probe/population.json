@@ -1,0 +1,10 @@
+{
+ "Qwen3-8B|math|violation": 19,
+ "Qwen3-8B|math|other": 381,
+ "Qwen3-8B|sql|violation": 14,
+ "Qwen3-8B|sql|other": 186,
+ "Phi-4|math|violation": 65,
+ "Phi-4|math|other": 335,
+ "Phi-4|sql|violation": 18,
+ "Phi-4|sql|other": 182
+}
