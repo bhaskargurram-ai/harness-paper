@@ -1158,6 +1158,33 @@
     "prop2_matches_random_fill": true,
     "prop2_matches_rank_rule": true,
     "prop1_matches_rank_rule": true
+   },
+   "Qwen3-30B-A3B": {
+    "e": 0.0745,
+    "c": 0.6607,
+    "qE_T": 0.625,
+    "qC_T": 0.9013,
+    "lambda_T": 3.7991,
+    "r_T": 0.028,
+    "l_T": 0.0652,
+    "m_T": 0.0932,
+    "qE_R'": 0.5833,
+    "qC_R'": 0.8872,
+    "lambda_R'": 3.6936,
+    "r_R'": 0.0311,
+    "l_R'": 0.0745,
+    "m_R'": 0.1056,
+    "k_R'": 0.0691,
+    "k_T": 0.0726,
+    "prop2_T_wins": false,
+    "prop1_T_wins": true,
+    "n": 1288,
+    "actual_T_wins_rank_rule": true,
+    "wrong_kept_diff_rank_rule": -0.0027,
+    "wrong_kept_diff_random_fill": 0.0122,
+    "prop2_matches_random_fill": true,
+    "prop2_matches_rank_rule": false,
+    "prop1_matches_rank_rule": true
    }
   },
   "within_config_split": {
@@ -1188,27 +1215,31 @@
    "Gemma-3-12B": {
     "prop1": 0.892,
     "prop2": 1.0
+   },
+   "Qwen3-30B-A3B": {
+    "prop1": 0.122,
+    "prop2": 0.204
    }
   },
   "split_accuracy_prop1": {
-   "accuracy": 0.78,
-   "n_predictions": 3500,
-   "configs": 7,
+   "accuracy": 0.6977,
+   "n_predictions": 4000,
+   "configs": 8,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
   },
   "split_accuracy_prop2": {
-   "accuracy": 0.8974,
-   "n_predictions": 3500,
-   "configs": 7,
+   "accuracy": 0.8107,
+   "n_predictions": 4000,
+   "configs": 8,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
   },
   "leave_one_config_out": {
-   "correct": 6,
-   "n": 7,
-   "accuracy": 0.8571,
+   "correct": 7,
+   "n": 8,
+   "accuracy": 0.875,
    "cp95": [
-    0.4213,
-    0.9964
+    0.4735,
+    0.9968
    ]
   }
  },
