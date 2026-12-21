@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{The error-dependence decision rule. $\lambda$: selectivity of the transformed pair ($T$) and of two further
+repeats ($R'$) after the first two repeats agree (Eq.~\ref{eq:selectivity}); $m$: extra escalation each pair causes;
+$k_{R'}$: error rate of the $R'$ gate's kept set. Predictions of Proposition~\ref{prop:equal} ($\lambda_T>\lambda_{R'}$)
+and Proposition~\ref{prop:matched} (Eq.~\ref{eq:matched}), and the observed winner at matched escalation under the
+gate's rank-by-agreement rule (difference in wrong answers kept, points; negative favours $T$). Split: share of 500
+random half splits in which the rule estimated on one half predicts the winner on the other half. Leave-one-configuration-out needs four repeats for at least three configurations (runs 11--15 add them); it is reported when those runs are in.}
+\label{tab:dependence-oos}
+\begin{tabular}{@{}lrrrrrccccc@{}}
+\toprule
+Configuration & $\lambda_T$ & $\lambda_{R'}$ & $m_T$ & $m_{R'}$ & $k_{R'}$ & Prop.~1 & Prop.~2 & Observed & Split P1 & Split P2\\
+\midrule
+Qwen3-8B (T=0.6) & 4.98 & 3.07 & 9.8 & 6.2 & 12.5 & $T$ & $T$ & $T$ (-7.0) & 98 & 100 \\
+Phi-4 (T=1.0) & 2.34 & 2.95 & 12.1 & 8.8 & 11.7 & $R'$ & $T$ & $T$ (-0.4) & 22 & 29 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{What leaves the premises (\%). Escalated: share of tasks sent to the hosted model; Tokens: share of the
+hosted-only input tokens that the cascade sends (hosted only: 698k
+input tokens per 1{,}000 tasks; Qwen3-8B cascade 276k,
+Phi-4 cascade 407k). Sensitive-entity counts are added from notebook 22.}
+\label{tab:leakage}
+\begin{tabular}{@{}l|rr|rr@{}}
+\toprule
+& \multicolumn{2}{c|}{Qwen3-8B} & \multicolumn{2}{c}{Phi-4}\\
+Domain & Escalated & Tokens & Escalated & Tokens\\
+\midrule
+medicine & 22.0 & 23.2 & 30.5 & 31.9 \\
+science & 86.7 & 88.2 & 64.3 & 67.2 \\
+sql & 48.0 & 47.8 & 66.5 & 68.7 \\
+finance & 27.5 & 28.1 & 39.5 & 39.9 \\
+planning & 43.0 & 45.2 & 93.0 & 94.6 \\
+math & 23.5 & 34.8 & 51.5 & 58.5 \\
+law & 20.0 & 19.8 & 38.4 & 37.5 \\
+\midrule All & 35.0 & 39.5 & 54.2 & 58.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -57,6 +57,38 @@ Open model on RunPod: `vllm serve Qwen/Qwen3-8B --port 8000`, then use
 
 02 can run at the same time as 01 and 03. Stop after 01 and check the projected cost before 03 to 05.
 
+## Review round 2 (IST revision)
+
+The CPU analyses need no new model calls and run in about 40 seconds:
+
+```
+python scripts/paper_stats_review2.py      # -> paper/stats_review2.json, paper/ist/figs/{pareto,breakeven}.pdf
+python scripts/make_ist_tables_review2.py  # -> paper/ist/tables/r2_*.tex
+```
+
+They cover the repeats x transformations grid and Pareto front (R4), the error-dependence decision rule on
+held-out halves (R2), selection-aware threshold choice (R3), two-level bootstrap and Holm/BH over all gate
+comparisons (R5), the non-saturated domain pool (R6a), cost scenarios and break-even GPU price (R7a), token
+leakage (R7c), and per-domain learn-then-test and conformal selection (R10).
+
+The new model runs are split into notebooks that can run at the same time, each on its own Colab runtime.
+Every notebook writes to `MyDrive/domainharness/review_runs/` and zips its outputs at the end.
+
+| # | Notebook | Runtime | What it adds |
+| --- | --- | --- | --- |
+| 10 | `10_gpu_qwen8b_code_nothink_verifier` | A100 40GB | Qwen3-8B on code (HumanEval+, MBPP+), thinking off, Qwen judging Phi-4 |
+| 11 | `11_gpu_qwen8b_third_run` | A100 40GB | third Qwen3-8B run, temperature 1.0 with four repeats |
+| 12 | `12_gpu_phi4_code_verifier_temps` | A100 40GB | Phi-4 on code, Phi-4 judging Qwen, four repeats at T=0.3 and 0.6 |
+| 13 | `13_gpu_llama_runs` | L4 | Llama-3.2-3B and Llama-3.1-8B runs 2 and 3, four repeats |
+| 14 | `14_gpu_gemma12b_runs` | A100 40GB | Gemma-3-12B runs 2 and 3, four repeats |
+| 15 | `15_gpu_qwen30b_runs` | A100 80GB | Qwen3-30B-A3B runs 2 and 3, four repeats |
+| 20 | `20_api_hosted_fresh_and_code` | CPU | three hosted models on the fresh tasks and on code |
+| 21 | `21_api_hosted_verifier` | CPU | Claude Haiku 5.5 as a verifier of both small models |
+| 22 | `22_cpu_leakage_entities` | CPU | sensitive-entity counts (Presidio) for the leakage table |
+
+Secrets: `HF_TOKEN` (10-15), `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` (20, 21). Copy the zips back into `data/`
+and rerun the two scripts above; the red `[...]` placeholders in `paper/ist/main.tex` mark where the results go.
+
 ## Run from the command line
 
 ```bash
