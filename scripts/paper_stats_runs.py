@@ -163,6 +163,8 @@ for m, names in SEEDS.items():
     common = set.intersection(*[{(r["domain"], str(r["id"])) for r in rr} for _, rr in runs])
     runs = [(nm, [r for r in rr if (r["domain"], str(r["id"])) in common]) for nm, rr in runs]
     summ = {nm: gate_summary(r) for nm, r in runs}
+    for nm, r in runs:  # selectivity of the transformations, per run (pooled rows of Table tab:models)
+        summ[nm]["lambda_T"] = error_kinds(r)["lambda_T"]
     agg = {k: msd([s[k] for s in summ.values()]) for k in ("acc_alone", "kept", "kept_acc", "wrong_kept", "auroc")}
     agg["cascade"] = {t: msd([s["cascade"][t] for s in summ.values()]) for t in STRONG}
     S["seeds"][m] = {"runs": summ, "across_runs": agg}

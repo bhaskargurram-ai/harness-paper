@@ -61,6 +61,19 @@ for m in NEW + ["Qwen3-8B", "Phi-4"]:
         d = None
     else:
         continue
+    # pooled over the model's three runs where they exist: mean of the per-run gate metrics and selectivity;
+    # the one-call confidences and the last column need calls made on the first run only
+    sd = RUN["seeds"].get(m)
+    if m in NEW and sd and len(sd["runs"]) >= 3:
+        rr = list(sd["runs"].values())
+        mean = lambda k: sum(r[k] for r in rr) / len(rr)
+        g = {"acc_alone": mean("acc_alone"), "kept": mean("kept"), "kept_acc": mean("kept_acc"),
+             "wrong_kept": mean("wrong_kept"), "auroc": mean("auroc"),
+             "cascade": {"Opus 5.5": sum(r["cascade"]["Opus 5.5"] for r in rr) / len(rr)}}
+        lam = mean("lambda_T")
+        NUM.setdefault("pooled", {})[m] = {"kept": g["kept"], "wrong_kept": g["wrong_kept"], "auroc": g["auroc"],
+                                           "kept_acc": g["kept_acc"], "acc": g["acc_alone"],
+                                           "cascade_opus": g["cascade"]["Opus 5.5"], "lambda_T": lam}
     tag = "$^\\dagger$" if m in ("Qwen3-8B", "Phi-4") else ""
     rows += (f"{m}{tag} & {pct(g['acc_alone'])} & {pct(g['kept'])} & "
              f"{pct(g['kept_acc'])} & {pct(g['wrong_kept'])} & {f3(g['auroc'])} & {f3(sv)} & {f3(pt)} & {f3(st)} & "
