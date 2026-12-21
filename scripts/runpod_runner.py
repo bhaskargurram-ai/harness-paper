@@ -54,7 +54,7 @@ def setup(notebooks):
     pkgs = '-e . math-verify sympy evalplus' + (' "vllm==0.34.0"' if gpu else "")
     sh(f"pip install -q {pkgs}", cwd=ROOT, check=True)
     if any(n.startswith("22") for n in notebooks):
-        sh("pip install -q presidio-analyzer spacy && python -m spacy download -q en_core_web_lg", check=True)
+        sh("pip install -q presidio-analyzer spacy && python -m spacy download en_core_web_lg", check=True)
     os.environ["DH_CACHE"] = f"{BASE}/cache"
     os.environ["BIRD_DIR"] = bird = f"{BASE}/bird_minidev"
     if not os.path.exists(bird + "/mini_dev_sqlite.json"):
