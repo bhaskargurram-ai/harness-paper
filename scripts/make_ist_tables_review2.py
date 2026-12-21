@@ -95,7 +95,7 @@ Configuration & $\lambda_T$ & $\lambda_{R'}$ & $m_T$ & $m_{R'}$ & $k_{R'}$ & Pro
 # ---------------------------------------------------------------- R3 selection
 rows = []
 names = {">=3of5": r"$\geq$3 of 5", ">=3of5+empty_rule": r"$\geq$3 of 5, empty rule", ">=4of5": r"$\geq$4 of 5",
-         ">=4of5+empty_rule": r"$\geq$4 of 5, empty rule", ">=5of5": "5 of 5", ">=5of5+empty_rule": "5 of 5, empty rule (final)"}
+         ">=4of5+empty_rule": r"$\geq$4 of 5, empty rule", ">=5of5": "5 of 5 (reported gate)", ">=5of5+empty_rule": "5 of 5, empty rule (sensitivity)"}
 for k, lab in names.items():
     cells = []
     for m in MODELS:
@@ -107,8 +107,8 @@ for m in MODELS:
     v = S["R3_selection"][m]["selection_aware"]
     cells.append(f"{pc(v['kept'])} & {pc(v['kept_err'])} & {pc(v['wrong_kept'])} & {pc(v['cascade_opus'])}")
 rows.append(r"\midrule Selected on a random half, tested on the other (500 splits) & " + " & ".join(cells) + r" \\")
-sel = "; ".join(f"{m}: final rule chosen in {pc(S['R3_selection'][m]['selected_share'].get('>=5of5+empty_rule', 0), 0)}\\%, "
-                f"unanimity without the empty rule in {pc(S['R3_selection'][m]['selected_share'].get('>=5of5', 0), 0)}\\%"
+sel = "; ".join(f"{m}: reported gate chosen in {pc(S['R3_selection'][m]['selected_share'].get('>=5of5', 0), 0)}\\%, "
+                f"unanimity with the empty rule in {pc(S['R3_selection'][m]['selected_share'].get('>=5of5+empty_rule', 0), 0)}\\%"
                 for m in MODELS)
 write("selection", r"""
 \begin{table*}[t]

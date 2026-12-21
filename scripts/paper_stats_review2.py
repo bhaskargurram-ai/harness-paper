@@ -392,7 +392,7 @@ for sname, sdir in MAIN.items():
             if rule:
                 keep = keep & ~empty_sql
             options[f">={k}of5{'+empty_rule' if rule else ''}"] = keep
-    final = ">=5of5+empty_rule"
+    final = ">=5of5"  # the reported gate; the empty-result rule is a sensitivity variant
 
     def stats(keep, idx):
         kp, c, s = keep[idx], corr[idx], st[idx]

@@ -1295,10 +1295,10 @@
     "wrong_kept": 0.2292
    },
    "final_rule_on_test_half": {
-    "kept": 0.6456,
-    "kept_err": 0.0908,
-    "cascade_opus": 0.8963,
-    "wrong_kept": 0.2177
+    "kept": 0.6496,
+    "kept_err": 0.0964,
+    "cascade_opus": 0.894,
+    "wrong_kept": 0.2325
    },
    "empty_sql_base": 18,
    "empty_sql_kept_without_rule": 5
@@ -1353,10 +1353,10 @@
     "wrong_kept": 0.1321
    },
    "final_rule_on_test_half": {
-    "kept": 0.4527,
-    "kept_err": 0.1035,
-    "cascade_opus": 0.9022,
-    "wrong_kept": 0.1292
+    "kept": 0.4581,
+    "kept_err": 0.114,
+    "cascade_opus": 0.8968,
+    "wrong_kept": 0.144
    },
    "empty_sql_base": 20,
    "empty_sql_kept_without_rule": 7
