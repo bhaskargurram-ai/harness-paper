@@ -332,6 +332,8 @@ Table~\ref{tab:risk2} compares three ways to set the threshold for a target $\al
 
 \paragraph{Fresh tasks.} To address contamination, we generated 200 new calendar-scheduling tasks in the NATURAL PLAN format with a fixed random seed, each with exactly one feasible slot, checked by a solver. These tasks cannot have appeared in any training corpus.
 
+\paragraph{Fresh tasks: results.} The newly generated scheduling tasks were much harder for the small models than the NATURAL PLAN tasks (Table~\ref{tab:fresh}): Phi-4 answered 20\% of them correctly, against 39\% of the held-out NATURAL PLAN tasks, and the Llama models 1.5\% and 5\%. The gate responded as intended. It escalated 88\% to 99\% of the fresh tasks and kept at most 3\% of the wrong answers, and for Phi-4 its AUROC was 0.73, against 0.81 on NATURAL PLAN. Gemma-3-12B, the strongest added model on these tasks (28.5\%), reached 0.85. A model that has memorized benchmark tasks would score better on them than on fresh tasks of the same form, and the gap here is consistent with that, but the fresh tasks may also simply be harder; we therefore read this result as a test of the gate on unseen tasks, which it passed, not as a measure of contamination. Qwen3-8B completed 189 of the fresh tasks within its time limit. It answered 33\% of them correctly, against 83\% of the NATURAL PLAN tasks, and exhausted its 8,000-token budget without an answer on 121 of them, which the gate escalates. On these tasks the gate kept 12\% of the tasks with a kept accuracy of 96\% and an AUROC of 0.93; the one-call confidences reached even higher AUROCs here (0.98 to 1.00) because an empty answer is trivially recognized as unreliable.
+
 \begin{table}[t]
 \caption{Audit of the equivalence tests over all pairs of base and additional answers. False agreement: share of agreeing pairs in which exactly one answer is correct. False disagreement: share of pairs of correct answers judged different}
 \label{tab:audit}
@@ -516,5 +518,68 @@ Accuracy & 0.850 & 0.882 & 0.922 \\
 
 The system prompt was cached for the Anthropic models. Each task was answered once. The repository archives every response with its token counts, cost, and duration.
 
+
+\clearpage
+\section{Proofs of the propositions}\label{sup:proofs}
+
+The notation follows Section~\ref{sec:theory} of the main article.
+
+\paragraph{Proof of Proposition~\ref{prop:equal}.} From $r_X/\ell_X = (e/c)\lambda_X$ and $r_X + \ell_X = m$ we obtain $r_X = m\,e\lambda_X/(e\lambda_X + c)$, which is strictly increasing in $\lambda_X$ for $e, c > 0$. The kept error mass is $e - r_X$, so it is smaller for $T$ if and only if $\lambda_T > \lambda_{R'}$. $\square$
+
+\paragraph{Proof of Proposition~\ref{prop:matched}.} At matched escalation the $R'$ gate removes, in expectation, $r_{R'} + (m_T - m_{R'})\,k_{R'}$ error mass and the $T$ gate removes $r_T$; rearranging gives Eq.~\eqref{eq:matched} of the main article. $\square$
+
+\clearpage
+\section{Positioning and notation}\label{sup:positioning}
+
+Table~\ref{tab:positioning} summarizes how the closest prior work, cited in Section~\ref{sec:related} of the main article, and this study differ in design. The columns describe choices, not merits: a second model or an offline use is the right choice in many settings.
+
+\begin{table}[t]
+\caption{Design choices of the closest prior work and of this study}
+\label{tab:positioning}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Work & Models producing the signal & Variation of the input & Answer comparison & Use of the signal \\
+\midrule
+Mixture-of-thought cascades (Yue et al., 2024) & One small model & Two prompt styles (CoT, PoT) & Exact match, numbers & Cascade trigger \\
+Agreement-based cascading (Kolawole et al., 2025) & Ensemble of models & None & Exact or semantic & Cascade trigger \\
+Semantic agreement cascades (Soiffer et al., 2025) & Ensemble of models & None & Semantic similarity & Cascade trigger \\
+CARGO (Chen et al., 2026) & One small model & Prompt variations & Agreement score & Offloading, calibrated ratio \\
+KiC (Kim et al., 2025) & One small model & None (sampling) & Keywords & Cascade trigger \\
+Self-consistency cascades (Sarukkai et al., 2025) & One student model & None (sampling) & Agreement & Cascade trigger \\
+Decomposed prompting (Madhwal et al., 2026) & One model & Three prompting regimes & Agreement & Abstention \\
+MetaQA, SQLHD (Yang et al., 2025; Yang et al., 2025) & One model & Metamorphic relations & Relation checks & Hallucination detection \\
+Metamorphic prompt testing, MRSQLGen (Wang and Zhu, 2024; Lin et al., 2026) & One model & Paraphrase, metamorphic prompts & Tests, SQL results & Validating generated code or SQL \\
+This study & One small model & Transformations with known answer maps & Typed equivalence tests & Cascade trigger, compared with repeats at equal cost \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:notation} collects the notation of Section~\ref{sec:method} of the main article.
+
+\begin{table}[t]
+\caption{Notation}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.77\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$f_S$, $f_L$ & Small (local) model and strong (hosted) model \\
+$g(x)$ & Gate: 1 if the small model's answer is kept, 0 if the task is escalated \\
+$\kappa$ & Coverage: share of tasks kept local, $\Pr[g(x)=1]$ \\
+$\pi$ & Kept accuracy: accuracy of the small model's answers on kept tasks; $1-\pi$ is the kept-answer error \\
+$\rho$ & Wrong kept: share of the small model's wrong answers that the gate keeps \\
+$A_S$, $A_L$, $A_C$, $A_R$ & Accuracy of the small model, the strong model, the cascade, and random escalation at the same coverage \\
+$m_d$, $w_d$ & Answering calls and rewriting calls of the small model per task in domain $d$ \\
+$c_S$, $c_W$, $c_L$ & Expected cost of one answering, rewriting, and hosted call \\
+$R$, $R'$, $T$ & First pair of repeats, second pair of repeats, pair of transformed answers \\
+$\lambda_T$, $\lambda_{R'}$ & Selectivity of a further pair after $R$ agrees (Eq.~\ref{eq:selectivity}): how much more often it breaks agreement on wrong than on right answers \\
+$m_T$, $m_{R'}$ & Extra escalation caused by a further pair \\
+Matched escalation & Every gate escalates the same share of tasks as our gate, ranked by its own confidence \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}
