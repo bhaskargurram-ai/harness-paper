@@ -384,25 +384,57 @@
     "errors_after_two_repeats": 22,
     "dlambda": 5.038,
     "wrong_kept_diff_points": -19.81
+   },
+   {
+    "config": "Qwen3-8B (T=1.0)",
+    "domain": "medicine",
+    "n": 200,
+    "errors_after_two_repeats": 20,
+    "dlambda": -0.732,
+    "wrong_kept_diff_points": -5.62
+   },
+   {
+    "config": "Qwen3-8B (T=1.0)",
+    "domain": "sql",
+    "n": 200,
+    "errors_after_two_repeats": 42,
+    "dlambda": 0.898,
+    "wrong_kept_diff_points": -4.29
+   },
+   {
+    "config": "Qwen3-8B (T=1.0)",
+    "domain": "finance",
+    "n": 200,
+    "errors_after_two_repeats": 35,
+    "dlambda": -1.276,
+    "wrong_kept_diff_points": 2.45
+   },
+   {
+    "config": "Qwen3-8B (T=1.0)",
+    "domain": "law",
+    "n": 190,
+    "errors_after_two_repeats": 18,
+    "dlambda": 6.389,
+    "wrong_kept_diff_points": -9.77
    }
   ],
-  "n_cells": 40,
-  "repeats_won": 8,
-  "transformations_won": 30,
+  "n_cells": 44,
+  "repeats_won": 9,
+  "transformations_won": 33,
   "ties": 2,
-  "spearman_dlambda_vs_diff": -0.749,
-  "spearman_p": 2.7735728926582947e-08,
-  "rule_correct_when_repeats_won": 7,
-  "rule_correct_when_transformations_won": 24,
-  "rule_accuracy": 0.816,
+  "spearman_dlambda_vs_diff": -0.732,
+  "spearman_p": 1.6369132887708295e-08,
+  "rule_correct_when_repeats_won": 8,
+  "rule_correct_when_transformations_won": 26,
+  "rule_accuracy": 0.81,
   "split_half": {
    "splits_per_cell": 200,
-   "spearman": -0.216,
-   "accuracy_when_repeats_won": 0.572,
-   "n_repeats_won": 1702,
-   "accuracy_when_transformations_won": 0.679,
-   "n_transformations_won": 5481,
-   "accuracy": 0.653
+   "spearman": -0.193,
+   "accuracy_when_repeats_won": 0.568,
+   "n_repeats_won": 1894,
+   "accuracy_when_transformations_won": 0.671,
+   "n_transformations_won": 6033,
+   "accuracy": 0.647
   }
  },
  "B_configs": {
@@ -526,19 +558,19 @@
     2.9
    ]
   },
-  "Qwen3-8B (T=1.0, partial)": {
-   "n": 832,
-   "wrong": 265,
-   "lambda_cand": 3.272,
-   "lambda_repeats": 3.443,
+  "Qwen3-8B (T=1.0)": {
+   "n": 1288,
+   "wrong": 365,
+   "lambda_cand": 3.743,
+   "lambda_repeats": 3.468,
    "dlambda_ci95": [
-    -2.211,
-    1.453
+    -1.372,
+    1.818
    ],
-   "wrong_kept_diff_points": -2.63,
+   "wrong_kept_diff_points": -2.97,
    "wrong_kept_diff_ci95_points": [
-    -6.0,
-    0.8
+    -5.9,
+    -0.1
    ]
   }
  },
@@ -671,21 +703,21 @@
    "removed_by_first_two_repeats_pct": 70.8,
    "mcnemar_p": 0.6271025701571489
   },
-  "Qwen3-8B (T=1.0, partial)": {
-   "wrong": 265,
-   "removed_by_first_two_repeats": 175,
-   "survive_two_repeats": 90,
-   "old_presentation_errors": 34,
-   "of_those_also_removed_by_further_repeats": 15,
-   "removed_only_by_transformations": 19,
-   "removed_only_by_further_repeats": 8,
-   "survive_everything": 48,
-   "removed_only_by_transformations_pct": 7.2,
-   "removed_only_by_further_repeats_pct": 3.0,
-   "old_presentation_errors_pct": 12.8,
-   "survive_everything_pct": 18.1,
-   "removed_by_first_two_repeats_pct": 66.0,
-   "mcnemar_p": 0.052238985896110535
+  "Qwen3-8B (T=1.0)": {
+   "wrong": 365,
+   "removed_by_first_two_repeats": 237,
+   "survive_two_repeats": 128,
+   "old_presentation_errors": 46,
+   "of_those_also_removed_by_further_repeats": 19,
+   "removed_only_by_transformations": 27,
+   "removed_only_by_further_repeats": 12,
+   "survive_everything": 70,
+   "removed_only_by_transformations_pct": 7.4,
+   "removed_only_by_further_repeats_pct": 3.3,
+   "old_presentation_errors_pct": 12.6,
+   "survive_everything_pct": 19.2,
+   "removed_by_first_two_repeats_pct": 64.9,
+   "mcnemar_p": 0.023702702470473014
   }
  },
  "C_by_domain": {
@@ -799,6 +831,31 @@
     "only_T": 5,
     "only_R": 2
    }
+  }
+ },
+ "D_eight_repeats": {
+  "Phi-4 (T=1.0)": {
+   "n": 1288,
+   "wrong": 467,
+   "errors_surviving_repeats": {
+    "2": 113,
+    "4": 74,
+    "6": 57,
+    "8": 50
+   },
+   "presentation_errors": 22,
+   "presentation_errors_surviving_eight_repeats": 11,
+   "errors_surviving_eight_repeats_removed_by_T": 11,
+   "errors_surviving_two_repeats_and_T_removed_by_six_more_repeats": 28,
+   "wrong_kept_pct_gate_2R_2T": 14.3,
+   "wrong_kept_pct_four_repeats": 14.8,
+   "wrong_kept_pct_eight_repeats": 13.4,
+   "wrong_kept_pct_six_repeats_2T": 13.5,
+   "gate_minus_eight_repeats_points": 0.97,
+   "gate_minus_eight_repeats_ci95": [
+    -1.2,
+    3.1
+   ]
   }
  }
 }

@@ -1,0 +1,14 @@
+{
+ "stage": "finished",
+ "notebooks": [
+  "17_gpu_referee_repeats"
+ ],
+ "done": true,
+ "updated": "2026-12-30 18:24:20",
+ "rows": {
+  "phi_rep8/": 1288
+ },
+ "returncodes": {
+  "17_gpu_referee_repeats": 0
+ }
+}

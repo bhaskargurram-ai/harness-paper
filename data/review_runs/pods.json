@@ -8,15 +8,5 @@
    "17_gpu_referee_repeats"
   ],
   "launched": "2026-12-30 17:56:52"
- },
- "rv-ref-phi": {
-  "id": "3ggfwrwnk7lfvd",
-  "gpu": "NVIDIA A100 80GB PCIe",
-  "cost_per_hr": 2.09,
-  "host": "3ggfwrwnk7lfvd-8000.proxy.runpod.net",
-  "notebooks": [
-   "17_gpu_referee_repeats"
-  ],
-  "launched": "2026-12-30 17:56:54"
  }
 }

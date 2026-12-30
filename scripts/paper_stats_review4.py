@@ -24,7 +24,7 @@ CONFIGS = {"Qwen3-8B (T=0.6)": "data/more_qwen3_8b", "Phi-4 (T=1.0)": "data/more
            "Phi-4 (T=0.6)": "data/runs/phi_t06_more", "Phi-4 (T=0.3)": "data/runs/phi_t03_more",
            "Llama-3.2-3B": "data/runs/llama3b_more", "Llama-3.1-8B": "data/runs/llama8b_more",
            "Gemma-3-12B": "data/runs/gemma12b_more", "Qwen3-30B-A3B": "data/runs/qwen30b_more",
-           "Qwen3-8B (T=1.0, partial)": "data/runs/qwen_t10_more"}
+           "Qwen3-8B (T=1.0)": "data/runs/qwen_t10_more"}
 
 
 def read(folder, domains=DOMAINS):
@@ -224,10 +224,53 @@ for c in ("Qwen3-8B (T=0.6)", "Phi-4 (T=1.0)", "Phi-4 (T=0.6)"):
         Cd[c][d] = {"wrong": int(E.sum()), "only_T": int((s & ~Tv & Pv).sum()), "only_R": int((s & Tv & ~Pv).sum())}
 out["C_by_domain"] = Cd
 
+# ---------------------------------------------------------------- D: repeats five to eight
+REP8 = {"Qwen3-8B (T=0.6)": "data/runs/qwen_rep8", "Phi-4 (T=1.0)": "data/runs/phi_rep8"}
+MORE = ["sc5", "sc6", "sc7", "sc8"]
+D = {}
+for c, f in REP8.items():
+    rows = [r for r in read(f) if all(a in r["cluster"] for a in MORE)]
+    if len(rows) < 1200:
+        continue
+    E = np.array([r["correct"]["base"] < .5 for r in rows])
+    ag = lambda arms: np.array([frac(r, arms) == 1 for r in rows])
+    R2v, R4v, R8v, Tv = ag(R), ag(R + RP), ag(R + RP + MORE), ag(T)
+    R6v = ag(R + RP + MORE[:2])
+    pres = E & R4v & ~Tv           # presentation errors: survive four repeats, removed by the transformed pair
+    d = {"n": len(rows), "wrong": int(E.sum()),
+         "errors_surviving_repeats": {k: int((E & v).sum()) for k, v in (("2", R2v), ("4", R4v), ("6", R6v), ("8", R8v))},
+         "presentation_errors": int(pres.sum()),
+         "presentation_errors_surviving_eight_repeats": int((pres & R8v).sum()),
+         "errors_surviving_eight_repeats_removed_by_T": int((E & R8v & ~Tv).sum()),
+         "errors_surviving_two_repeats_and_T_removed_by_six_more_repeats": int((E & R2v & Tv & ~R8v).sum())}
+    # wrong answers kept at the five-answer gate's escalation share: 2 repeats + 2 transformed, 4 repeats, 8 repeats
+    corr = np.array([r["correct"]["base"] for r in rows], float)
+    sG = np.array([frac(r, R + T) for r in rows])
+    tgt = float(np.mean(sG < 1))
+    for nm, arms in (("gate_2R_2T", R + T), ("four_repeats", R + RP), ("eight_repeats", R + RP + MORE),
+                     ("six_repeats_2T", R + RP + MORE[:2] + T)):
+        sc = np.array([frac(r, arms) for r in rows])
+        w = keep_weights(sc, tgt * len(rows))
+        d["wrong_kept_pct_" + nm] = round(100 * float(w[E].sum() / E.sum()), 1)
+    # eight repeats against the gate: bootstrap interval of the difference in wrong answers kept
+    s8 = np.array([frac(r, R + RP + MORE) for r in rows])
+    dom = np.array([r["domain"] for r in rows])
+    groups = [np.where(dom == x)[0] for x in np.unique(dom)]
+    g = np.random.default_rng(9)
+    dd = []
+    for _ in range(2000):
+        i = np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])
+        dd.append(100 * observed(E[i], sG[i], s8[i]))
+    d["gate_minus_eight_repeats_points"] = round(100 * observed(E, sG, s8), 2)
+    d["gate_minus_eight_repeats_ci95"] = [round(float(np.percentile(dd, 2.5)), 1), round(float(np.percentile(dd, 97.5)), 1)]
+    D[c] = d
+out["D_eight_repeats"] = D
+
 (ROOT / "paper/stats_review4.json").write_text(json.dumps(out, indent=1))
-for k in ("A1_neutral_rewordings_vs_repeats", "A2_code", "B_configs", "C_error_kinds_four_repeats", "C_by_domain"):
+for k in ("B_configs", "C_error_kinds_four_repeats"):
     print(k)
     for c, v in out[k].items():
         print("  ", c, v)
 a3 = {k: v for k, v in out["A3_domain_cells"].items() if k != "cells"}
 print("A3", a3)
+print("D", json.dumps(out["D_eight_repeats"], indent=1))

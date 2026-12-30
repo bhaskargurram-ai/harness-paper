@@ -1032,6 +1032,37 @@
      0.36
     ]
    },
+   "Qwen3-8B (T=1.0)": {
+    "e": 0.0994,
+    "c": 0.6227,
+    "qE_T": 0.6406,
+    "qC_T": 0.904,
+    "lambda_T": 3.7431,
+    "r_T": 0.0357,
+    "l_T": 0.0598,
+    "m_T": 0.0955,
+    "qE_R'": 0.7578,
+    "qC_R'": 0.9302,
+    "lambda_R'": 3.4685,
+    "r_R'": 0.0241,
+    "l_R'": 0.0435,
+    "m_R'": 0.0675,
+    "k_R'": 0.1151,
+    "k_T": 0.1016,
+    "prop2_T_wins": true,
+    "prop1_T_wins": true,
+    "n": 1288,
+    "actual_T_wins_rank_rule": true,
+    "wrong_kept_diff_rank_rule": -0.0297,
+    "wrong_kept_diff_random_fill": -0.0297,
+    "prop2_matches_random_fill": true,
+    "prop2_matches_rank_rule": true,
+    "prop1_matches_rank_rule": true,
+    "dlambda_ci95": [
+     -1.262,
+     1.913
+    ]
+   },
    "Phi-4 (T=0.6)": {
     "e": 0.1056,
     "c": 0.5179,
@@ -1228,12 +1259,16 @@
     "prop1": 0.224,
     "prop2": 0.286
    },
+   "Qwen3-8B (T=1.0)": {
+    "prop1": 0.622,
+    "prop2": 0.96
+   },
    "Phi-4 (T=0.6)": {
-    "prop1": 0.698,
-    "prop2": 1.0
+    "prop1": 0.664,
+    "prop2": 0.994
    },
    "Phi-4 (T=0.3)": {
-    "prop1": 0.92,
+    "prop1": 0.942,
     "prop2": 1.0
    },
    "Llama-3.2-3B": {
@@ -1241,37 +1276,37 @@
     "prop2": 1.0
    },
    "Llama-3.1-8B": {
-    "prop1": 0.742,
-    "prop2": 0.998
+    "prop1": 0.776,
+    "prop2": 1.0
    },
    "Gemma-3-12B": {
-    "prop1": 0.892,
+    "prop1": 0.906,
     "prop2": 1.0
    },
    "Qwen3-30B-A3B": {
     "prop1": 0.122,
-    "prop2": 0.204
+    "prop2": 0.212
    }
   },
   "split_accuracy_prop1": {
-   "accuracy": 0.6977,
-   "n_predictions": 4000,
-   "configs": 8,
+   "accuracy": 0.6933,
+   "n_predictions": 4500,
+   "configs": 9,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
   },
   "split_accuracy_prop2": {
-   "accuracy": 0.8107,
-   "n_predictions": 4000,
-   "configs": 8,
+   "accuracy": 0.8278,
+   "n_predictions": 4500,
+   "configs": 9,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
   },
   "leave_one_config_out": {
-   "correct": 7,
-   "n": 8,
-   "accuracy": 0.875,
+   "correct": 8,
+   "n": 9,
+   "accuracy": 0.8889,
    "cp95": [
-    0.4735,
-    0.9968
+    0.5175,
+    0.9972
    ]
   }
  },

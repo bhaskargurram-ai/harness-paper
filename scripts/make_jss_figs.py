@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 C = json.loads((ROOT / "paper/stats_review4.json").read_text())["C_error_kinds_four_repeats"]
-ORDER = ["Qwen3-8B (T=0.6)", "Phi-4 (T=0.3)", "Phi-4 (T=0.6)", "Phi-4 (T=1.0)", "Llama-3.2-3B", "Llama-3.1-8B",
+ORDER = ["Qwen3-8B (T=0.6)", "Qwen3-8B (T=1.0)", "Phi-4 (T=0.3)", "Phi-4 (T=0.6)", "Phi-4 (T=1.0)", "Llama-3.2-3B", "Llama-3.1-8B",
          "Gemma-3-12B", "Qwen3-30B-A3B"]
 SEG = [("removed_by_first_two_repeats", "Removed by the first two repeats", "#b9b4aa"),
        ("of_those_also_removed_by_further_repeats", "Removed by either pair", "#8c8a84"),
@@ -18,7 +18,7 @@ SEG = [("removed_by_first_two_repeats", "Removed by the first two repeats", "#b9
        ("survive_everything", "Agree in all seven answers", "#3b3b3b")]
 plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.spines.left": False})
-fig, ax = plt.subplots(figsize=(7.2, 3.3))
+fig, ax = plt.subplots(figsize=(7.2, 3.6))
 ys = range(len(ORDER))[::-1]
 for y, c in zip(ys, ORDER):
     left = 0.0
