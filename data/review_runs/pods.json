@@ -1,12 +1,1 @@
-{
- "rv-ref-qwen": {
-  "id": "boigxfee2f142g",
-  "gpu": "NVIDIA RTX 6000 Ada Generation",
-  "cost_per_hr": 1.09,
-  "host": "boigxfee2f142g-8000.proxy.runpod.net",
-  "notebooks": [
-   "17_gpu_referee_repeats"
-  ],
-  "launched": "2026-12-30 17:56:52"
- }
-}
+{}

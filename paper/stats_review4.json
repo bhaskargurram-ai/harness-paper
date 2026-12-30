@@ -834,6 +834,29 @@
   }
  },
  "D_eight_repeats": {
+  "Qwen3-8B (T=0.6)": {
+   "n": 1288,
+   "wrong": 346,
+   "errors_surviving_repeats": {
+    "2": 137,
+    "4": 110,
+    "6": 96,
+    "8": 83
+   },
+   "presentation_errors": 38,
+   "presentation_errors_surviving_eight_repeats": 24,
+   "errors_surviving_eight_repeats_removed_by_T": 24,
+   "errors_surviving_two_repeats_and_T_removed_by_six_more_repeats": 21,
+   "wrong_kept_pct_gate_2R_2T": 23.1,
+   "wrong_kept_pct_four_repeats": 30.1,
+   "wrong_kept_pct_eight_repeats": 27.2,
+   "wrong_kept_pct_six_repeats_2T": 25.2,
+   "gate_minus_eight_repeats_points": -4.1,
+   "gate_minus_eight_repeats_ci95": [
+    -7.0,
+    -1.2
+   ]
+  },
   "Phi-4 (T=1.0)": {
    "n": 1288,
    "wrong": 467,
