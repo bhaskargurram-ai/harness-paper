@@ -25,7 +25,8 @@ IMAGE = "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04"
 A100 = ["NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB", "NVIDIA H100 80GB HBM3", "NVIDIA H100 PCIe"]
 L40S = ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A40"] + A100
 # the L4 reports 23,034 MiB, below the 24 GB check in notebook 13, so it is left out
-REF = ["NVIDIA L40S", "NVIDIA L40", "NVIDIA RTX 6000 Ada Generation", "NVIDIA A40"]
+REF = ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB",
+       "NVIDIA RTX A6000", "NVIDIA A40"]
 SMALL = ["NVIDIA A40", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090"] + L40S
 
 # pod name -> (notebooks, GPU types in order of preference)
@@ -56,7 +57,7 @@ PODS = {
     # second-round review: restatement validity probe (hosted judge only)
     # referee round on the rewritten article: more repeats (set DH_BRANCH=claude/project-thread-whpiq8)
     "rv-ref-qwen": (["17_gpu_referee_repeats"], REF),
-    "rv-ref-phi": (["17_gpu_referee_repeats"], REF),
+    "rv-ref-phi": (["17_gpu_referee_repeats"], ["NVIDIA RTX A6000"] + REF),
     "rv-probe": (["23_api_restatement_probe"], ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
 }
 
