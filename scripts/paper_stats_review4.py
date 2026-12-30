@@ -266,6 +266,33 @@ for c, f in REP8.items():
     D[c] = d
 out["D_eight_repeats"] = D
 
+# ---------------------------------------------------------------- E: is the gain larger at lower temperature?
+def temperature_contrast(a, b, B=4000, seed=11):
+    """Paired bootstrap over tasks (within domain) of the difference between two temperatures of one model in
+    the matched-escalation difference (transformed pair minus two further repeats, points)."""
+    def prep(c):
+        rows = cfg[c]
+        sX, sP = scores(rows)
+        return {key(r): i for i, r in enumerate(rows)}, np.array([r["correct"]["base"] < .5 for r in rows]), sX, sP, rows
+    ia, Ea, Xa, Pa, rows_a = prep(a)
+    ib, Eb, Xb, Pb, _ = prep(b)
+    ks = [k for k in ia if k in ib]
+    A, Bi = np.array([ia[k] for k in ks]), np.array([ib[k] for k in ks])
+    dom = np.array([rows_a[i]["domain"] for i in A])
+    f = lambda i: 100 * (observed(Ea[A[i]], Xa[A[i]], Pa[A[i]]) - observed(Eb[Bi[i]], Xb[Bi[i]], Pb[Bi[i]]))
+    groups = [np.where(dom == d)[0] for d in np.unique(dom)]
+    g = np.random.default_rng(seed)
+    bs = np.array([f(np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])) for _ in range(B)])
+    return {"n": len(ks), "difference_points": round(float(f(np.arange(len(ks)))), 2),
+            "ci95": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)],
+            "p_two_sided": round(float(2 * min((bs >= 0).mean(), (bs <= 0).mean())), 3)}
+
+
+out["E_temperature_contrasts"] = {f"{a} minus {b}": temperature_contrast(a, b) for a, b in (
+    ("Phi-4 (T=0.3)", "Phi-4 (T=1.0)"), ("Phi-4 (T=0.6)", "Phi-4 (T=1.0)"), ("Phi-4 (T=0.3)", "Phi-4 (T=0.6)"),
+    ("Qwen3-8B (T=0.6)", "Qwen3-8B (T=1.0)"))}
+print("E", json.dumps(out["E_temperature_contrasts"], indent=1))
+
 (ROOT / "paper/stats_review4.json").write_text(json.dumps(out, indent=1))
 for k in ("B_configs", "C_error_kinds_four_repeats"):
     print(k)

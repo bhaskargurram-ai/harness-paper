@@ -880,5 +880,43 @@
     3.1
    ]
   }
+ },
+ "E_temperature_contrasts": {
+  "Phi-4 (T=0.3) minus Phi-4 (T=1.0)": {
+   "n": 1288,
+   "difference_points": -4.69,
+   "ci95": [
+    -7.7,
+    -1.6
+   ],
+   "p_two_sided": 0.001
+  },
+  "Phi-4 (T=0.6) minus Phi-4 (T=1.0)": {
+   "n": 1288,
+   "difference_points": -3.06,
+   "ci95": [
+    -5.9,
+    -0.3
+   ],
+   "p_two_sided": 0.033
+  },
+  "Phi-4 (T=0.3) minus Phi-4 (T=0.6)": {
+   "n": 1288,
+   "difference_points": -1.63,
+   "ci95": [
+    -4.8,
+    1.5
+   ],
+   "p_two_sided": 0.313
+  },
+  "Qwen3-8B (T=0.6) minus Qwen3-8B (T=1.0)": {
+   "n": 1288,
+   "difference_points": -4.04,
+   "ci95": [
+    -7.8,
+    -0.1
+   ],
+   "p_two_sided": 0.046
+  }
  }
 }

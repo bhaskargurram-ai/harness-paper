@@ -1,4 +1,4 @@
-\begin{thebibliography}{86}
+\begin{thebibliography}{90}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -14,11 +14,11 @@
 %Type = Misc
 \bibitem[{Yang et~al.(2025)}]{yang2025qwen3}
 \bibinfo{author}{A.~Yang}, et~al., \bibinfo{title}{{Qwen3 Technical Report}},
-  \bibinfo{howpublished}{arXiv:2505.09388}, \bibinfo{year}{2025}.
+  \bibinfo{year}{2025}. \bibinfo{note}{ArXiv:2505.09388}.
 %Type = Misc
 \bibitem[{Abdin et~al.(2024)}]{abdin2024phi4}
 \bibinfo{author}{M.~Abdin}, et~al., \bibinfo{title}{{Phi-4 Technical Report}},
-  \bibinfo{howpublished}{arXiv:2412.08905}, \bibinfo{year}{2024}.
+  \bibinfo{year}{2024}. \bibinfo{note}{ArXiv:2412.08905}.
 %Type = Inproceedings
 \bibitem[{Viola and Jones(2001)}]{viola2001cascade}
 \bibinfo{author}{P.~Viola}, \bibinfo{author}{M.~Jones},
@@ -48,8 +48,8 @@
 %Type = Misc
 \bibitem[{Ong et~al.(2024)}]{ong2024routellm}
 \bibinfo{author}{I.~Ong}, et~al., \bibinfo{title}{{RouteLLM: Learning to Route
-  LLMs with Preference Data}}, \bibinfo{howpublished}{arXiv:2406.18665},
-  \bibinfo{year}{2024}.
+  LLMs with Preference Data}}, \bibinfo{year}{2024}.
+  \bibinfo{note}{ArXiv:2406.18665}.
 %Type = Inproceedings
 \bibitem[{Ding et~al.(2024)}]{ding2024hybrid}
 \bibinfo{author}{D.~Ding}, et~al.,
@@ -97,13 +97,13 @@
 %Type = Misc
 \bibitem[{Shnitzer et~al.(2023)}]{shnitzer2023routing}
 \bibinfo{author}{T.~Shnitzer}, et~al., \bibinfo{title}{{Large Language Model
-  Routing with Benchmark Datasets}}, \bibinfo{howpublished}{arXiv:2309.15789},
-  \bibinfo{year}{2023}.
+  Routing with Benchmark Datasets}}, \bibinfo{year}{2023}.
+  \bibinfo{note}{ArXiv:2309.15789}.
 %Type = Misc
 \bibitem[{Hu et~al.(2024)}]{hu2024routerbench}
 \bibinfo{author}{Q.~J. Hu}, et~al., \bibinfo{title}{{RouterBench: A Benchmark
-  for Multi-LLM Routing System}}, \bibinfo{howpublished}{arXiv:2403.12031},
-  \bibinfo{year}{2024}.
+  for Multi-LLM Routing System}}, \bibinfo{year}{2024}.
+  \bibinfo{note}{ArXiv:2403.12031}.
 %Type = Misc
 \bibitem[{Kim et~al.(2025)Kim, Park, and Lee}]{kim2025kic}
 \bibinfo{author}{W.-C. Kim}, \bibinfo{author}{J.-H. Park},
@@ -136,8 +136,8 @@
 %Type = Misc
 \bibitem[{Zellinger and Thomson(2025)}]{zellinger2025economic}
 \bibinfo{author}{M.~J. Zellinger}, \bibinfo{author}{M.~Thomson},
-  \bibinfo{title}{{Economic Evaluation of LLMs}},
-  \bibinfo{howpublished}{arXiv:2507.03834}, \bibinfo{year}{2025}.
+  \bibinfo{title}{{Economic Evaluation of LLMs}}, \bibinfo{year}{2025}.
+  \bibinfo{note}{ArXiv:2507.03834}.
 %Type = Inproceedings
 \bibitem[{Wang et~al.(2023)}]{wang2023selfconsistency}
 \bibinfo{author}{X.~Wang}, et~al.,
@@ -148,8 +148,8 @@
 %Type = Misc
 \bibitem[{Chen et~al.(2023)}]{chen2023usc}
 \bibinfo{author}{X.~Chen}, et~al., \bibinfo{title}{{Universal Self-Consistency
-  for Large Language Model Generation}},
-  \bibinfo{howpublished}{arXiv:2311.17311}, \bibinfo{year}{2023}.
+  for Large Language Model Generation}}, \bibinfo{year}{2023}.
+  \bibinfo{note}{ArXiv:2311.17311}.
 %Type = Inproceedings
 \bibitem[{Manakul et~al.(2023)Manakul, Liusie, and
   Gales}]{manakul2023selfcheckgpt}
@@ -175,6 +175,13 @@
   Quantification for Black-box Large Language Models}},
 \newblock \bibinfo{journal}{Trans. Mach. Learn. Res.}  (\bibinfo{year}{2024}).
   \bibinfo{note}{ArXiv:2305.19187}.
+%Type = Article
+\bibitem[{Wang et~al.(2024)}]{wang2024wse}
+\bibinfo{author}{Z.~Wang}, et~al.,
+\newblock \bibinfo{title}{Word-sequence entropy: Towards uncertainty estimation
+  in free-form medical question answering applications and beyond},
+\newblock \bibinfo{journal}{Eng. Appl. Artif. Intell.}  (\bibinfo{year}{2024}).
+  \DOIprefix\doi{10.1016/j.engappai.2024.109553}.
 %Type = Inproceedings
 \bibitem[{Tian et~al.(2023)}]{tian2023justask}
 \bibinfo{author}{K.~Tian}, et~al.,
@@ -193,8 +200,14 @@
 %Type = Misc
 \bibitem[{Kadavath et~al.(2022)}]{kadavath2022know}
 \bibinfo{author}{S.~Kadavath}, et~al., \bibinfo{title}{{Language Models
-  (Mostly) Know What They Know}}, \bibinfo{howpublished}{arXiv:2207.05221},
-  \bibinfo{year}{2022}.
+  (Mostly) Know What They Know}}, \bibinfo{year}{2022}.
+  \bibinfo{note}{ArXiv:2207.05221}.
+%Type = Misc
+\bibitem[{Pandey et~al.(2026)Pandey, Raghu, and Pandey}]{pandey2026selfdoubt}
+\bibinfo{author}{S.~Pandey}, \bibinfo{author}{S.~Raghu},
+  \bibinfo{author}{S.~Pandey}, \bibinfo{title}{{SELFDOUBT}: Uncertainty
+  quantification for reasoning {LLMs} via the hedge-to-verify ratio},
+  \bibinfo{year}{2026}. \bibinfo{note}{ArXiv:2604.06389}.
 %Type = Inproceedings
 \bibitem[{Yue et~al.(2024)Yue, Zhao, Zhang, Du, and Yao}]{yue2024mot}
 \bibinfo{author}{M.~Yue}, \bibinfo{author}{J.~Zhao},
@@ -559,14 +572,30 @@
 %Type = Misc
 \bibitem[{Yadkori et~al.(2024)}]{yadkori2024conformal}
 \bibinfo{author}{Y.~A. Yadkori}, et~al., \bibinfo{title}{{Mitigating LLM
-  Hallucinations via Conformal Abstention}},
-  \bibinfo{howpublished}{arXiv:2405.01563}, \bibinfo{year}{2024}.
+  Hallucinations via Conformal Abstention}}, \bibinfo{year}{2024}.
+  \bibinfo{note}{ArXiv:2405.01563}.
 %Type = Misc
 \bibitem[{Dou et~al.(2026)Dou, Lian, and Li}]{dou2026conformal}
 \bibinfo{author}{Y.~Dou}, \bibinfo{author}{S.~Lian}, \bibinfo{author}{S.~Li},
   \bibinfo{title}{Conformal cascade: Distribution-free accuracy guarantees for
   multi-tier {LLM} inference}, \bibinfo{year}{2026}.
   \DOIprefix\doi{10.48550/arXiv.2607.25018}, \bibinfo{note}{arXiv:2607.25018}.
+%Type = Inproceedings
+\bibitem[{Valkanas et~al.(2025)Valkanas, Pal, Rumiantsev, Zhang, and
+  Coates}]{valkanas2025c3po}
+\bibinfo{author}{A.~Valkanas}, \bibinfo{author}{S.~Pal},
+  \bibinfo{author}{P.~Rumiantsev}, \bibinfo{author}{Y.~Zhang},
+  \bibinfo{author}{M.~J. Coates},
+\newblock \bibinfo{title}{{C3PO}: Optimized large language model cascades with
+  probabilistic cost constraints for reasoning},
+\newblock in: \bibinfo{booktitle}{Proc. Adv. Neural Inf. Process. Syst.
+  (NeurIPS)}, \bibinfo{year}{2025}.
+%Type = Misc
+\bibitem[{Alballa et~al.(2026)}]{alballa2026comed}
+\bibinfo{author}{N.~Alballa}, et~al., \bibinfo{title}{{COMED}: The missing
+  middle between routing and collaboration in multi-{LLM} inference},
+  \bibinfo{year}{2026}. \bibinfo{note}{KAUST Repository,
+  doi:10.48448/mb08-3a55}.
 %Type = Article
 \bibitem[{Clopper and Pearson(1934)}]{clopper1934}
 \bibinfo{author}{C.~J. Clopper}, \bibinfo{author}{E.~S. Pearson},
@@ -594,8 +623,8 @@
 %Type = Misc
 \bibitem[{Rein et~al.(2023)}]{rein2023gpqa}
 \bibinfo{author}{D.~Rein}, et~al., \bibinfo{title}{{GPQA: A Graduate-Level
-  Google-Proof Q\&A Benchmark}}, \bibinfo{howpublished}{arXiv:2311.12022},
-  \bibinfo{year}{2023}.
+  Google-Proof Q\&A Benchmark}}, \bibinfo{year}{2023}.
+  \bibinfo{note}{ArXiv:2311.12022}.
 %Type = Inproceedings
 \bibitem[{Li et~al.(2023)}]{li2023bird}
 \bibinfo{author}{J.~Li}, et~al.,
@@ -613,8 +642,8 @@
 %Type = Misc
 \bibitem[{Zheng et~al.(2024)}]{zheng2024naturalplan}
 \bibinfo{author}{H.~S. Zheng}, et~al., \bibinfo{title}{{NATURAL PLAN:
-  Benchmarking LLMs on Natural Language Planning}},
-  \bibinfo{howpublished}{arXiv:2406.04520}, \bibinfo{year}{2024}.
+  Benchmarking LLMs on Natural Language Planning}}, \bibinfo{year}{2024}.
+  \bibinfo{note}{ArXiv:2406.04520}.
 %Type = Inproceedings
 \bibitem[{Hendrycks et~al.(2021)}]{hendrycks2021math}
 \bibinfo{author}{D.~Hendrycks}, et~al.,
