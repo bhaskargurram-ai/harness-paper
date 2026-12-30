@@ -1,0 +1,12 @@
+# name | job | source | commit or version | license
+vale | language, long paragraphs, long sentences | https://github.com/vale-cli/vale | 44ce076df12e2a7303d91567d925fac7ea2c9da0 | MIT
+textidote | grammar and spelling (bundles LanguageTool) | https://github.com/sylvainhalle/textidote | release v0.9, sha256 3ad1aaa0922709f8c9dc0cdc9d476f475c00c3368de6c1492f0004c0a3418de7 | GPL-3.0
+paper-sharpener | consistency of claims, symbols, terms and structure (self-check only) | https://github.com/borgr/paper-sharpener | d97b22aa2b3c8d7d0ca579b9469bd3fcc7fddaa2 | none stated, so cloned and never copied here
+sloptrim | patterns that read as AI-written (detect.py only) | https://github.com/seyedehsanhadi/sloptrim | c336e6f35a27fda5d8962c6b0239dea572265099 | Apache-2.0
+Research-Paper-Writing-Skills | drafting guides, read by the author | https://github.com/Master-cai/Research-Paper-Writing-Skills | 77e7c2c1ba06f7d71844873147665437a03aac1b | MIT
+Paper-Linter | LaTeX format and layout | https://github.com/misc0110/Paper-Linter | 87050b963201d941f405e6684d540e19b36efdcb | MIT
+refchecker | do the references exist and match | https://github.com/markrussinovich/refchecker | PyPI academic-refchecker 3.1.27 | MIT
+bibtex-tidy | duplicate and untidy references | https://github.com/FlamingTempura/bibtex-tidy | npm bibtex-tidy 1.16.1 | MIT
+mermaid-cli | new diagrams from text | https://github.com/mermaid-js/mermaid-cli | npm @mermaid-js/mermaid-cli 12.2.0 | MIT
+arxiv-latex-cleaner | clean source for submission | https://github.com/google-research/arxiv-latex-cleaner | PyPI arxiv_latex_cleaner 1.4.5 | Apache-2.0
+TeX Live 2023 (Ubuntu 24.04) | templates (cas-sc, elsarticle, IEEEtran, acmart), chktex, latexmk, texcount, latexdiff | apt | texlive-latex-extra 2023.20240207-1, chktex 1.7.8-1, latexmk 4.83-1 | various free licenses
