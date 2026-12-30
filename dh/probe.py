@@ -795,6 +795,8 @@ def main(argv=None):
     src = a.more or a.rev or a.verify
     if src:
         for p in Path(src).glob("*.jsonl"):
+            if p.name == "items.jsonl":  # the task texts, not stored answers
+                continue
             for l in p.read_text().splitlines():
                 if l.strip():
                     r = json.loads(l)
