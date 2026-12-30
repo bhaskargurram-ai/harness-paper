@@ -1,9 +1,11 @@
 # strip LaTeX to plain paragraphs for the prose tools; report paragraph/sentence length
 import re,sys,statistics as st
 t=open(sys.argv[1]).read()
-t=t[t.index(r'\section{Introduction}'):t.index(r'\section*{CRediT') if r'\section*{CRediT' in t else t.index(r'\bibliography{')]
+a=next(t.index(k) for k in (r'\section{Introduction}',r'\maketitle',r'\begin{document}') if k in t)
+b=next(t.index(k) for k in (r'\section*{CRediT',r'\bibliography{',r'\end{document}') if k in t)
+t=t[a:b].replace(r'\maketitle','')
 t=re.sub(r'(?<!\\)%.*','',t)
-t=re.sub(r'\\begin\{(table\*?|figure\*?|equation\*?|align\*?|tikzpicture)\}.*?\\end\{\1\}','',t,flags=re.S)
+t=re.sub(r'\\begin\{(table\*?|longtable|figure\*?|equation\*?|align\*?|tikzpicture)\}.*?\\end\{\1\}','',t,flags=re.S)
 sec=[];out=[]
 cur=''
 for p in re.split(r'\n\s*\n|(?=\\paragraph\{)|(?=\\item)|(?=\\rqanswer)',t):
