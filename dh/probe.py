@@ -592,11 +592,13 @@ def more_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dic
         text, out, _ = ask(model, sys_prompt, item.prompt + COT)
         return read_answer(text, d), out, round(time.time() - t0, 2)
 
-    futs = {k: calls.submit(solve) for k in ("sc3", "sc4")}
+    # DH_MORE_KEYS names further repeats (for example sc5,sc6,sc7,sc8); the confidence baselines are then skipped
+    extra = [k for k in os.environ.get("DH_MORE_KEYS", "").split(",") if k]
+    futs = {k: calls.submit(solve) for k in (extra or ("sc3", "sc4"))}
     base = stored["answers"].get("base") or ""
-    f_p = calls.submit(p_true, model, item, base) if base else None
-    f_c = calls.submit(stated_confidence, model, item, base) if base else None
-    f_r = calls.submit(restatements, model, item)
+    f_p = calls.submit(p_true, model, item, base) if base and not extra else None
+    f_c = calls.submit(stated_confidence, model, item, base) if base and not extra else None
+    f_r = calls.submit(restatements, model, item) if not extra else None
     row = {k: stored[k] for k in ("id", "domain", "gold", "selfcheck")}
     row["answers"] = dict(stored["answers"])
     row["out_tokens"] = dict(stored["out_tokens"])
@@ -608,6 +610,8 @@ def more_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dic
         row["answers"][k], row["out_tokens"][k], row["seconds"][k] = a, out, sec
         if d == "sql":
             row["keys"][k] = _sql_key(item, a)
+    if extra:
+        return row
     row["ptrue"] = f_p.result() if f_p else None
     row["stated"] = f_c.result() if f_c else None
     row["restated"] = f_r.result()

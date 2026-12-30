@@ -19,12 +19,13 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = f"{ROOT}/data/review_runs/pods.json"
-BRANCH = "claude/review-gap-experiments"
+BRANCH = os.environ.get("DH_BRANCH", "claude/review-gap-experiments")
 REPO = "https://github.com/bhaskargurram-ai/harness-paper"
 IMAGE = "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04"
 A100 = ["NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB", "NVIDIA H100 80GB HBM3", "NVIDIA H100 PCIe"]
 L40S = ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A40"] + A100
 # the L4 reports 23,034 MiB, below the 24 GB check in notebook 13, so it is left out
+REF = ["NVIDIA L40S", "NVIDIA L40", "NVIDIA RTX 6000 Ada Generation", "NVIDIA A40"]
 SMALL = ["NVIDIA A40", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090"] + L40S
 
 # pod name -> (notebooks, GPU types in order of preference)
@@ -53,6 +54,9 @@ PODS = {
     "rv-api2": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier"],
                ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
     # second-round review: restatement validity probe (hosted judge only)
+    # referee round on the rewritten article: more repeats (set DH_BRANCH=claude/project-thread-whpiq8)
+    "rv-ref-qwen": (["17_gpu_referee_repeats"], REF),
+    "rv-ref-phi": (["17_gpu_referee_repeats"], REF),
     "rv-probe": (["23_api_restatement_probe"], ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
 }
 
@@ -94,6 +98,9 @@ def launch(names):
             env_pod.append({"key": "CELL_FILTER", "value": name[3:10]})
         if name == "rv-qwen30b-more":
             env_pod.append({"key": "CELL_FILTER", "value": "two more repeats on qwen30b"})
+        if name.startswith("rv-ref-"):  # local models only: the pods get no hosted-model keys
+            env_pod = [e for e in env_pod if e["key"] not in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY")]
+            env_pod.append({"key": "CELL_FILTER", "value": f"({name[7:]} pod)"})
         if name == "rv-devphi":
             env_pod.append({"key": "CELL_FILTER", "value": "Phi-4 on the development split"})
         start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q) "
