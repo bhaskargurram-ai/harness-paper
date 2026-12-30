@@ -10,3 +10,5 @@ bibtex-tidy | duplicate and untidy references | https://github.com/FlamingTempur
 mermaid-cli | new diagrams from text | https://github.com/mermaid-js/mermaid-cli | npm @mermaid-js/mermaid-cli 12.2.0 | MIT
 arxiv-latex-cleaner | clean source for submission | https://github.com/google-research/arxiv-latex-cleaner | PyPI arxiv_latex_cleaner 1.4.5 | Apache-2.0
 TeX Live 2023 (Ubuntu 24.04) | templates (cas-sc, elsarticle, IEEEtran, acmart), chktex, latexmk, texcount, latexdiff | apt | texlive-latex-extra 2023.20240207-1, chktex 1.7.8-1, latexmk 4.83-1 | various free licenses
+humanize-ml-paper | writing guide for the rewrite | https://github.com/LehengTHU/humanize-ml-paper | 78fbf1ea14de6af27e29e5e8dc57ce4bb41507fb | MIT
+PaperBanana | draft layout of explanatory diagrams (sends the method text to OpenAI) | https://github.com/dwzhu-pku/PaperBanana | a167e5bbca68b48d3d4778917e49b676d86b04ef | Apache-2.0

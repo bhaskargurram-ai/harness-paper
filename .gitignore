@@ -40,3 +40,10 @@ paper/ist/*.fls
 paper/ist/*.fdb_latexmk
 paper/ist/*.blg
 paper/ist/*.abs
+paper/jss/*.aux
+paper/jss/*.log
+paper/jss/*.out
+paper/jss/*.blg
+paper/jss/*.abs
+paper/jss/*.fls
+paper/jss/*.fdb_latexmk

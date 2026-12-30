@@ -15,7 +15,9 @@ python3 -W ignore "$T/src/paper-sharpener/skills/self-check/tools/run.py" "$W/ma
 "$T/node_modules/.bin/bibtex-tidy" "$W/refs.bib" --duplicates=key,doi,citation --output="$R/refs.tidy.bib" > "$R/references-tidy.txt" 2>&1 &
 (cd "$W" && texcount -inc -total main.tex) >> "$R/length.txt" 2>&1 &
 wait
-(cd "$W" && for f in supplement main; do [ -f $f.tex ] && latexmk -pdf -interaction=nonstopmode $f.tex; done) > "$R/build.txt" 2>&1
+# The article and its supplement refer to each other, so build with a fixed number of passes. The size limit stops a runaway log.
+(cd "$W" && ulimit -f 200000; p(){ [ -f "$1.tex" ] && timeout 60 pdflatex -interaction=nonstopmode "$1" </dev/null; }
+ p supplement; p main; bibtex main; p supplement; p main; p supplement; p main) > "$R/build.txt" 2>&1
 (cd "$W" && pdfinfo main.pdf | grep Pages; grep -c '^Overfull' main.log; grep 'undefined' main.log | head) > "$R/format-pdf.txt" 2>&1
 [ "${2:-}" = --refs ] && "$T/venv/bin/academic-refchecker" --paper "$W/refs.bib" --output-file "$R/references-online.txt" > "$R/references-online.log" 2>&1
 wc -l "$R"/*

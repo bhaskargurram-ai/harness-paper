@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Headline metrics on the non-saturated pool: the domains where Claude Opus 5.5 alone scores below 0.95
+(science, sql, finance, law; excluded: medicine, planning, math). Cascade/strong-alone accuracy per
+hosted model (pooled). Last two columns: cascade accuracy of the gate minus four repeats and minus semantic entropy over
+the same five answers, at matched escalation with Opus 5.5 (95\% CI, points).}
+\label{tab:nonsat}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Small model & $n$ & Kept & Kept acc. & Wrong kept & AUROC & Haiku 5.5 & GPT-6.1 Sol & Opus 5.5 & $-$ four repeats & $-$ sem. entropy\\
+\midrule
+Qwen3-8B & 688 & 60.2 & 83.1 & 27.5 & 0.791 & 74.1/75.1 & 78.5/80.8 & 82.6/87.2 & [0.1, 2.6] & [-0.0, 0.1] \\
+Phi-4 & 688 & 49.4 & 83.8 & 20.7 & 0.795 & 74.6/75.1 & 78.5/80.8 & 83.9/87.2 & [-1.3, 1.3] & [0.0, 0.5] \\
+\bottomrule
+\end{tabular}
+\end{table*}
