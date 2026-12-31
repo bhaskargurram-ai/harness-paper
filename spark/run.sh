@@ -49,7 +49,9 @@ serve(){ # serve <model> <context>
   say "STOP: vLLM did not start. The last lines of its log are in $LOGS/vllm_failed.log"; exit 1
 }
 
-grep -v '^ *#' "$ROOT/spark/jobs.txt" | grep '|' | while IFS='|' read -r name model ctx maxtok temp args; do
+JOBS=${JOBS:-$ROOT/spark/jobs.txt}             # the job list
+ONLY=${ONLY:-.}                               # optional: run only the jobs whose line matches this pattern
+grep -v '^ *#' "$JOBS" | grep '|' | grep -E "$ONLY" | while IFS='|' read -r name model ctx maxtok temp args; do
   name=$(echo $name); model=$(echo $model); ctx=$(echo $ctx); maxtok=$(echo $maxtok); temp=$(echo $temp)
   args=$(echo $args | sed "s#OUT/#spark_out/review_runs/#")
   if complete "$name"; then say "done already: $name"; continue; fi
