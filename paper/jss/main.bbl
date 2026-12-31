@@ -1,4 +1,4 @@
-\begin{thebibliography}{90}
+\begin{thebibliography}{92}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -397,6 +397,14 @@
   \bibinfo{year}{2025}{\natexlab{b}}.
   \DOIprefix\doi{10.48550/arXiv.2512.22250}, \bibinfo{note}{arXiv:2512.22250}.
 %Type = Article
+\bibitem[{Wu et~al.(2025)Wu, Cao, Yi, Ou, and Zheng}]{wu2025drhall}
+\bibinfo{author}{W.~Wu}, \bibinfo{author}{Y.~Cao}, \bibinfo{author}{N.~Yi},
+  \bibinfo{author}{R.~Ou}, \bibinfo{author}{Z.~Zheng},
+\newblock \bibinfo{title}{Detecting and reducing the factual hallucinations of
+  large language models with metamorphic testing},
+\newblock \bibinfo{journal}{Proc. ACM Softw. Eng.}  (\bibinfo{year}{2025}).
+  \DOIprefix\doi{10.1145/3715784}.
+%Type = Article
 \bibitem[{Avizienis(1985)}]{avizienis1985nversion}
 \bibinfo{author}{A.~Avizienis},
 \newblock \bibinfo{title}{The n-version approach to fault-tolerant software},
@@ -590,6 +598,13 @@
   probabilistic cost constraints for reasoning},
 \newblock in: \bibinfo{booktitle}{Proc. Adv. Neural Inf. Process. Syst.
   (NeurIPS)}, \bibinfo{year}{2025}.
+%Type = Inproceedings
+\bibitem[{Su et~al.(2026)}]{su2026cprouter}
+\bibinfo{author}{J.~Su}, et~al.,
+\newblock \bibinfo{title}{{CP-Router}: An uncertainty-aware router between
+  {LLM} and {LRM}},
+\newblock in: \bibinfo{booktitle}{Proc. AAAI Conf. Artif. Intell.},
+  \bibinfo{year}{2026}. \DOIprefix\doi{10.1609/aaai.v40i39.40589}.
 %Type = Misc
 \bibitem[{Alballa et~al.(2026)}]{alballa2026comed}
 \bibinfo{author}{N.~Alballa}, et~al., \bibinfo{title}{{COMED}: The missing

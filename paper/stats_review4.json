@@ -1090,5 +1090,156 @@
     "p_two_sided": 0.533
    }
   }
+ },
+ "G_three_run_gates": {
+  "Qwen3-8B (T=0.6)": {
+   "kept_pct": {
+    "per_run": [
+     65.0,
+     65.1,
+     65.1
+    ],
+    "mean": 65.1,
+    "sd": 0.1
+   },
+   "ours": {
+    "per_run": [
+     23.1,
+     27.4,
+     25.7
+    ],
+    "mean": 25.4,
+    "sd": 2.2
+   },
+   "four_repeats": {
+    "per_run": [
+     30.1,
+     28.0,
+     28.0
+    ],
+    "mean": 28.7,
+    "sd": 1.2
+   },
+   "two_repeats": {
+    "per_run": [
+     34.4,
+     33.3,
+     33.4
+    ],
+    "mean": 33.7,
+    "sd": 0.6
+   },
+   "two_transformed": {
+    "per_run": [
+     27.4,
+     29.3,
+     28.4
+    ],
+    "mean": 28.4,
+    "sd": 0.9
+   }
+  },
+  "Phi-4 (T=1.0)": {
+   "kept_pct": {
+    "per_run": [
+     45.8,
+     45.0,
+     43.9
+    ],
+    "mean": 44.9,
+    "sd": 0.9
+   },
+   "ours": {
+    "per_run": [
+     14.3,
+     12.7,
+     13.7
+    ],
+    "mean": 13.6,
+    "sd": 0.8
+   },
+   "four_repeats": {
+    "per_run": [
+     14.8,
+     11.9,
+     14.2
+    ],
+    "mean": 13.6,
+    "sd": 1.5
+   },
+   "two_repeats": {
+    "per_run": [
+     19.1,
+     17.4,
+     17.4
+    ],
+    "mean": 18.0,
+    "sd": 1.0
+   },
+   "two_transformed": {
+    "per_run": [
+     17.8,
+     17.2,
+     15.7
+    ],
+    "mean": 16.9,
+    "sd": 1.1
+   }
+  },
+  "nine_settings_p": {
+   "Qwen3-8B (T=0.6)": {
+    "p_bootstrap": 0.0003,
+    "p_holm": 0.0023
+   },
+   "Phi-4 (T=0.3)": {
+    "p_bootstrap": 0.0003,
+    "p_holm": 0.0023
+   },
+   "Llama-3.2-3B": {
+    "p_bootstrap": 0.0003,
+    "p_holm": 0.0023
+   },
+   "Gemma-3-12B": {
+    "p_bootstrap": 0.0003,
+    "p_holm": 0.0023
+   },
+   "Llama-3.1-8B": {
+    "p_bootstrap": 0.0005,
+    "p_holm": 0.0025
+   },
+   "Qwen3-8B (T=1.0)": {
+    "p_bootstrap": 0.0055,
+    "p_holm": 0.022
+   },
+   "Phi-4 (T=0.6)": {
+    "p_bootstrap": 0.015,
+    "p_holm": 0.045
+   },
+   "Qwen3-30B-A3B": {
+    "p_bootstrap": 0.8395,
+    "p_holm": 1.0
+   },
+   "Phi-4 (T=1.0)": {
+    "p_bootstrap": 0.9185,
+    "p_holm": 1.0
+   }
+  },
+  "nine_settings_significant_after_holm": 7,
+  "temperature_slope_task_bootstrap": {
+   "slope": 5.17,
+   "ci95": [
+    2.7,
+    7.7
+   ],
+   "p_two_sided": 0.0005,
+   "note": "five setting means regressed on temperature with a model factor; tasks resampled within domains"
+  },
+  "temperature_slope_Phi-4": {
+   "slope": 6.22,
+   "ci95": [
+    3.7,
+    8.9
+   ]
+  }
  }
 }

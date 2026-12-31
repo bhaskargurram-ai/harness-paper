@@ -370,6 +370,92 @@ if all(len(read(f)) >= 1200 for _, _, fs in RUNS3.values() for f in fs):
 out["F_three_runs"] = F
 print("F", json.dumps(F, indent=1))
 
+# ---------------------------------------------------------------- G: agreement gates over three runs; Holm; slope
+def _wk(E, s, tgt):
+    """Wrong answers kept (percent of wrong base answers) when the tgt share with the lowest score is escalated."""
+    w = keep_weights(s, tgt * len(E))
+    return 100 * float(w[E].sum() / max(1, E.sum()))
+
+
+G = {}
+if ALN:
+    for c in ("Qwen3-8B (T=0.6)", "Phi-4 (T=1.0)"):
+        folders = RUNS3[c][2]
+        per = {"kept_pct": [], "ours": [], "four_repeats": [], "two_repeats": [], "two_transformed": []}
+        for f in folders:
+            rows = read(f)
+            E = np.array([r["correct"]["base"] < .5 for r in rows])
+            s5 = np.array([frac(r, R + T) for r in rows])
+            tgt = float(np.mean(s5 < 1))
+            per["kept_pct"].append(100 * (1 - tgt))
+            per["ours"].append(_wk(E, s5, tgt))
+            per["four_repeats"].append(_wk(E, np.array([frac(r, R + RP) for r in rows]), tgt))
+            per["two_repeats"].append(_wk(E, np.array([frac(r, R) for r in rows]), tgt))
+            per["two_transformed"].append(_wk(E, np.array([frac(r, T) for r in rows]), tgt))
+        G[c] = {k: {"per_run": [round(x, 1) for x in v], "mean": round(float(np.mean(v)), 1),
+                    "sd": round(float(np.std(v, ddof=1)), 1)} for k, v in per.items()}
+
+    # one bootstrap over tasks for everything that needs the joint distribution of the nine settings' differences
+    g = np.random.default_rng(31)
+    ks0, dom0, _ = ALN["Phi-4 (T=1.0)"]
+    groups0 = [np.where(dom0 == d)[0] for d in np.unique(dom0)]
+    pvals = {}
+    for c in RUNS3:                                    # three-run means
+        ks, dom, packs = ALN[c]
+        groups = [np.where(dom == d)[0] for d in np.unique(dom)]
+        bs = []
+        for _ in range(4000):
+            i = np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])
+            bs.append(np.mean([observed(E[i], sX[i], sP[i]) for E, sX, sP, _, _ in packs]))
+        bs = np.array(bs)
+        pvals[c] = float(max(1 / 4000, 2 * min((bs >= 0).mean(), (bs <= 0).mean())))
+    for c in ("Llama-3.2-3B", "Llama-3.1-8B", "Gemma-3-12B", "Qwen3-30B-A3B"):   # one run each
+        rows = cfg[c]
+        E = np.array([r["correct"]["base"] < .5 for r in rows])
+        sX, sP = scores(rows)
+        dom = np.array([r["domain"] for r in rows])
+        groups = [np.where(dom == d)[0] for d in np.unique(dom)]
+        bs = []
+        for _ in range(4000):
+            i = np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])
+            bs.append(observed(E[i], sX[i], sP[i]))
+        bs = np.array(bs)
+        pvals[c] = float(max(1 / 4000, 2 * min((bs >= 0).mean(), (bs <= 0).mean())))
+    order = sorted(pvals, key=pvals.get)
+    holm, run_max = {}, 0.0
+    for j, c in enumerate(order):
+        run_max = max(run_max, min(1.0, (len(order) - j) * pvals[c]))
+        holm[c] = round(run_max, 4)
+    G["nine_settings_p"] = {c: {"p_bootstrap": round(pvals[c], 4), "p_holm": holm[c]} for c in order}
+    G["nine_settings_significant_after_holm"] = int(sum(v <= 0.05 for v in holm.values()))
+
+    # temperature slope with the tasks resampled jointly for all 15 runs (runs of one setting are not independent)
+    common = sorted(set.intersection(*[set(ALN[c][0]) for c in RUNS3]))
+    idx = {c: np.array([{k: i for i, k in enumerate(ALN[c][0])}[k] for k in common]) for c in RUNS3}
+    domc = np.array([k[0] for k in common])
+    groupsc = [np.where(domc == d)[0] for d in np.unique(domc)]
+    Xd = np.array([[1, RUNS3[c][0], RUNS3[c][1]] for c in RUNS3], float)      # five setting means
+
+    def slope(i):
+        y = [np.mean([100 * observed(E[idx[c][i]], sX[idx[c][i]], sP[idx[c][i]]) for E, sX, sP, _, _ in ALN[c][2]])
+             for c in RUNS3]
+        return float(np.linalg.lstsq(Xd, np.array(y), rcond=None)[0][2])
+    bs = np.array([slope(np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groupsc])) for _ in range(2000)])
+    G["temperature_slope_task_bootstrap"] = {"slope": round(slope(np.arange(len(common))), 2),
+                                             "ci95": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)],
+                                             "p_two_sided": round(float(max(1 / 2000, 2 * min((bs >= 0).mean(), (bs <= 0).mean()))), 4),
+                                             "note": "five setting means regressed on temperature with a model factor; tasks resampled within domains"}
+    for m, cs in (("Phi-4", [c for c in RUNS3 if c.startswith("Phi")]),):
+        Xp = np.array([[1, RUNS3[c][1]] for c in cs], float)
+        def slope_m(i, cs=cs, Xp=Xp):
+            y = [np.mean([100 * observed(E[idx[c][i]], sX[idx[c][i]], sP[idx[c][i]]) for E, sX, sP, _, _ in ALN[c][2]]) for c in cs]
+            return float(np.linalg.lstsq(Xp, np.array(y), rcond=None)[0][1])
+        bs = np.array([slope_m(np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groupsc])) for _ in range(2000)])
+        G["temperature_slope_" + m] = {"slope": round(slope_m(np.arange(len(common))), 2),
+                                       "ci95": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)]}
+out["G_three_run_gates"] = G
+print("G", json.dumps(G, indent=1))
+
 (ROOT / "paper/stats_review4.json").write_text(json.dumps(out, indent=1))
 for k in ("B_configs", "C_error_kinds_four_repeats"):
     print(k)
