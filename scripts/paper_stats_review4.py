@@ -293,6 +293,83 @@ out["E_temperature_contrasts"] = {f"{a} minus {b}": temperature_contrast(a, b) f
     ("Qwen3-8B (T=0.6)", "Qwen3-8B (T=1.0)"))}
 print("E", json.dumps(out["E_temperature_contrasts"], indent=1))
 
+# ---------------------------------------------------------------- F: three runs per setting of the two main models
+RUNS3 = {"Qwen3-8B (T=0.6)": (0, 0.6, ["data/more_qwen3_8b", "data/runs/qwen_seed2_more", "data/runs/qwen_seed3_more"]),
+         "Qwen3-8B (T=1.0)": (0, 1.0, ["data/runs/qwen_t10_more", "data/runs/qwen_t10_seed2_more", "data/runs/qwen_t10_seed3_more"]),
+         "Phi-4 (T=0.3)": (1, 0.3, ["data/runs/phi_t03_more", "data/runs/phi_t03_seed2_more", "data/runs/phi_t03_seed3_more"]),
+         "Phi-4 (T=0.6)": (1, 0.6, ["data/runs/phi_t06_more", "data/runs/phi_t06_seed2_more", "data/runs/phi_t06_seed3_more"]),
+         "Phi-4 (T=1.0)": (1, 1.0, ["data/more_phi4", "data/runs/phi_seed2_more", "data/runs/phi_seed3_more"])}
+
+
+def _aligned(folders):
+    """Per run: (E, sX, sP) in one common task order, plus the domains."""
+    runs = [{key(r): r for r in read(f)} for f in folders]
+    ks = sorted(set.intersection(*[set(d) for d in runs]))
+    packs = []
+    for d in runs:
+        rows = [d[k] for k in ks]
+        sX, sP = scores(rows)
+        E = np.array([r["correct"]["base"] < .5 for r in rows])
+        only_T = int(sum(r["correct"]["base"] < .5 and frac(r, R + RP) == 1 and frac(r, T) < 1 for r in rows))
+        only_R = int(sum(r["correct"]["base"] < .5 and frac(r, R + T) == 1 and frac(r, RP) < 1 for r in rows))
+        packs.append((E, sX, sP, only_T, only_R))
+    return ks, np.array([k[0] for k in ks]), packs
+
+
+F, run_level, ALN = {}, [], {}
+if all(len(read(f)) >= 1200 for _, _, fs in RUNS3.values() for f in fs):
+    for c, (is_phi, temp, folders) in RUNS3.items():
+        ks, dom, packs = _aligned(folders)
+        ALN[c] = (ks, dom, packs)
+        per = [100 * observed(E, sX, sP) for E, sX, sP, _, _ in packs]
+        groups = [np.where(dom == d)[0] for d in np.unique(dom)]
+        g = np.random.default_rng(21)
+        bs = []
+        for _ in range(2000):
+            i = np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])
+            bs.append(np.mean([100 * observed(E[i], sX[i], sP[i]) for E, sX, sP, _, _ in packs]))
+        F[c] = {"n": len(ks), "per_run_points": [round(x, 2) for x in per], "mean": round(float(np.mean(per)), 2),
+                "sd_between_runs": round(float(np.std(per, ddof=1)), 2),
+                "ci95_mean_over_tasks": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)],
+                "runs_favouring_T": int(sum(x < 0 for x in per)),
+                "only_T_per_run": [p[3] for p in packs], "only_Rprime_per_run": [p[4] for p in packs]}
+        run_level += [(is_phi, temp, x) for x in per]
+    # regression of the run-level difference on temperature, with model as a factor (15 runs)
+    from scipy import stats as _st
+    Xm = np.array([[1, m, t] for m, t, _ in run_level], float)
+    y = np.array([d for _, _, d in run_level])
+    beta, res, *_ = np.linalg.lstsq(Xm, y, rcond=None)
+    dof = len(y) - 3
+    cov = (float(res[0]) / dof) * np.linalg.inv(Xm.T @ Xm)
+    se = float(np.sqrt(cov[2, 2]))
+    tq = float(_st.t.ppf(.975, dof))
+    F["regression_on_temperature"] = {"runs": len(y), "slope_points_per_unit_temperature": round(float(beta[2]), 2),
+                                      "ci95": [round(float(beta[2] - tq * se), 2), round(float(beta[2] + tq * se), 2)],
+                                      "p": round(float(2 * _st.t.sf(abs(beta[2] / se), dof)), 4),
+                                      "model_effect_phi_minus_qwen": round(float(beta[1]), 2), "dof": dof}
+
+    def contrast3(a, b, B=2000, seed=23):
+        ka, da, pa = ALN[a]
+        kb, _, pb = ALN[b]
+        ia, ib = {k: i for i, k in enumerate(ka)}, {k: i for i, k in enumerate(kb)}
+        ks = [k for k in ka if k in ib]
+        A, Bi = np.array([ia[k] for k in ks]), np.array([ib[k] for k in ks])
+        dom = da[A]
+        f = lambda i: (np.mean([100 * observed(E[A[i]], sX[A[i]], sP[A[i]]) for E, sX, sP, _, _ in pa])
+                       - np.mean([100 * observed(E[Bi[i]], sX[Bi[i]], sP[Bi[i]]) for E, sX, sP, _, _ in pb]))
+        groups = [np.where(dom == d)[0] for d in np.unique(dom)]
+        g = np.random.default_rng(seed)
+        bs = np.array([f(np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])) for _ in range(B)])
+        return {"difference_points": round(float(f(np.arange(len(ks)))), 2),
+                "ci95": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)],
+                "p_two_sided": round(float(2 * min((bs >= 0).mean(), (bs <= 0).mean())), 3)}
+
+    F["contrasts_three_run_means"] = {f"{a} minus {b}": contrast3(a, b) for a, b in (
+        ("Phi-4 (T=0.3)", "Phi-4 (T=1.0)"), ("Phi-4 (T=0.6)", "Phi-4 (T=1.0)"), ("Phi-4 (T=0.3)", "Phi-4 (T=0.6)"),
+        ("Qwen3-8B (T=0.6)", "Qwen3-8B (T=1.0)"))}
+out["F_three_runs"] = F
+print("F", json.dumps(F, indent=1))
+
 (ROOT / "paper/stats_review4.json").write_text(json.dumps(out, indent=1))
 for k in ("B_configs", "C_error_kinds_four_repeats"):
     print(k)
