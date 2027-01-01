@@ -62,15 +62,17 @@ PODS = {
 }
 
 # last set of model runs: pod name -> (job chains, GPU types, hours before the pod stops itself, calls per chain, vLLM sequences)
-H200 = ["NVIDIA H200", "NVIDIA RTX PRO 6000 Blackwell Server Edition", "NVIDIA RTX PRO 6000 Blackwell Workstation Edition"]
+G5090 = ["NVIDIA GeForce RTX 5090"]
 PART3 = {
     "p3-qwen30b": ("qwen30b_sql2,qwen30b_sql2_more qwen30b_sql3,qwen30b_sql3_more qwen30b_run4,qwen30b_run4_more",
-                   H200, 2.0, 400, 320),
-    "p3-qwen8b": ("qwen_new,qwen_new_more qwen_easy,qwen_prompt2,qwen_prompt2_more qwen_seed2_rev,qwen_seed3_rev",
-                  H200, 2.6, 500, 384),
+                   ["NVIDIA H200"], 1.8, 500, 320),
+    "p3-qwen-new": ("qwen_new,qwen_new_more,qwen_easy", G5090, 4.5, 150, 64),
+    "p3-qwen-rev2": ("qwen_seed2_rev", G5090, 3.5, 150, 64),
+    "p3-qwen-prompt2": ("qwen_prompt2,qwen_prompt2_more", G5090, 4.0, 150, 64),
+    "p3-qwen-rev3": ("qwen_seed3_rev", G5090, 3.5, 150, 64),
     "p3-small": ("gemma12b_sql1,gemma12b_sql1_more,gemma12b_sql2,gemma12b_sql2_more,gemma12b_sql3,gemma12b_sql3_more "
                  "gemma12b_new,gemma12b_easy phi_new,phi_new_more phi_seed2_rev,phi_seed3_rev phi_easy,phi_prompt2,phi_prompt2_more",
-                 ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A100-SXM4-80GB"], 3.2, 200, 192),
+                 ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA A40"], 5.0, 200, 128),
 }
 
 
@@ -145,7 +147,9 @@ def launch3(names, max_price):
     state = load()
     for name in names or list(PART3):
         chains, gpus, hours, workers, seqs = PART3[name]
-        env = {"HF_TOKEN": os.environ["HF_TOKEN"], "CHAINS": chains, "MAXH": hours, "WORKERS": workers, "MAX_SEQS": seqs}
+        env = {"HF_TOKEN": os.environ["HF_TOKEN"], "CHAINS": chains, "MAXH": hours, "WORKERS": workers, "MAX_SEQS": seqs,
+               "MODELS": " ".join(m for k, m in (("gemma", "google/gemma-3-12b-it"), ("phi", "microsoft/phi-4"),
+                                                 ("qwen30b", "Qwen/Qwen3-30B-A3B"), ("qwen_", "Qwen/Qwen3-8B")) if k in chains)}
         start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q); "
                  f"bash harness-paper/scripts/runpod_boot_part3.sh; sleep infinity'")
         for gpu, cloud in [(g, c) for g in gpus for c in ("COMMUNITY", "SECURE")]:
