@@ -494,6 +494,23 @@ if ALN and all(len(read(f)) >= 1200 for fs in ADDED3.values() for f in fs):
 out["H_added_models_three_runs"] = H
 print("H", json.dumps(H, indent=1))
 
+# ---------------------------------------------------------------- I: how alike the repeats are at each temperature
+I = {}
+if ALN:
+    for c in RUNS3:
+        allt, wrong = [], []
+        for f in RUNS3[c][2]:
+            rows = read(f)
+            ok = np.array([frac(r, R + RP) == 1 for r in rows])
+            E = np.array([r["correct"]["base"] < .5 for r in rows])
+            allt.append(100 * float(ok.mean()))
+            wrong.append(100 * float(ok[E].mean()))
+        I[c] = {"all_four_repeats_agree_pct_of_tasks": round(float(np.mean(allt)), 1),
+                "all_four_repeats_agree_pct_of_wrong_base": round(float(np.mean(wrong)), 1),
+                "per_run_wrong_base": [round(x, 1) for x in wrong]}
+out["I_repeat_agreement_by_temperature"] = I
+print("I", json.dumps(I, indent=1))
+
 (ROOT / "paper/stats_review4.json").write_text(json.dumps(out, indent=1))
 for k in ("B_configs", "C_error_kinds_four_repeats"):
     print(k)

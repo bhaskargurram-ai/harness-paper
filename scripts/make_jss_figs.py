@@ -31,7 +31,7 @@ for y, c in zip(ys, ORDER):
                     color="white" if col not in ("#b9b4aa",) else "#222222")
         left += w
 ax.set_yticks(list(ys))
-ax.set_yticklabels([f"{c} (n={C[c]['wrong']})" for c in ORDER])
+ax.set_yticklabels([f"{c.replace('(T=', '(temp. ')} (n={C[c]['wrong']})" for c in ORDER])
 ax.set_xlim(0, 100)
 ax.set_xticks([0, 25, 50, 75, 100])
 ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])

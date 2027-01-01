@@ -1404,5 +1404,52 @@
   "significant_after_holm": 7,
   "runs_total": 27,
   "runs_favouring_T_total": 25
+ },
+ "I_repeat_agreement_by_temperature": {
+  "Qwen3-8B (T=0.6)": {
+   "all_four_repeats_agree_pct_of_tasks": 68.0,
+   "all_four_repeats_agree_pct_of_wrong_base": 30.0,
+   "per_run_wrong_base": [
+    31.8,
+    28.9,
+    29.4
+   ]
+  },
+  "Qwen3-8B (T=1.0)": {
+   "all_four_repeats_agree_pct_of_tasks": 66.0,
+   "all_four_repeats_agree_pct_of_wrong_base": 28.1,
+   "per_run_wrong_base": [
+    26.6,
+    27.4,
+    30.3
+   ]
+  },
+  "Phi-4 (T=0.3)": {
+   "all_four_repeats_agree_pct_of_tasks": 58.1,
+   "all_four_repeats_agree_pct_of_wrong_base": 25.4,
+   "per_run_wrong_base": [
+    26.4,
+    25.7,
+    24.2
+   ]
+  },
+  "Phi-4 (T=0.6)": {
+   "all_four_repeats_agree_pct_of_tasks": 53.8,
+   "all_four_repeats_agree_pct_of_wrong_base": 18.6,
+   "per_run_wrong_base": [
+    19.8,
+    18.8,
+    17.1
+   ]
+  },
+  "Phi-4 (T=1.0)": {
+   "all_four_repeats_agree_pct_of_tasks": 48.5,
+   "all_four_repeats_agree_pct_of_wrong_base": 14.7,
+   "per_run_wrong_base": [
+    15.8,
+    12.7,
+    15.7
+   ]
+  }
  }
 }
