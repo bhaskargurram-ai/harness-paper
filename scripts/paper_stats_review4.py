@@ -511,6 +511,46 @@ if ALN:
 out["I_repeat_agreement_by_temperature"] = I
 print("I", json.dumps(I, indent=1))
 
+# ---------------------------------------------------------------- J: do the later repeats behave like the first two? (hardware)
+# rented: the whole run on the rented processor; spark: the whole run on DGX Spark;
+# mixed: base, first two repeats and transformed answers rented, repeats three and four on DGX Spark
+J = {}
+if ALN and H:
+    ALL3 = {c: v[2] for c, v in RUNS3.items()}
+    ALL3.update(ADDED3)
+    SPARK_WHOLE = ("Qwen3-8B (T=1.0)", "Phi-4 (T=0.3)", "Phi-4 (T=0.6)")
+    groups = {"rented": [], "spark": [], "mixed": []}
+    for c, folders in ALL3.items():
+        J[c] = []
+        for i, f in enumerate(folders):
+            rows = read(f)
+            E = np.array([r["correct"]["base"] < .5 for r in rows])
+            a12 = np.array([frac(r, R) == 1 for r in rows])
+            a34 = np.array([frac(r, RP) == 1 for r in rows])
+            hw = "rented" if i == 0 else ("spark" if c in SPARK_WHOLE else "mixed")
+            rec = {"run": i + 1, "hardware": hw,
+                   "first_two_agree_pct": round(100 * float(a12.mean()), 1), "further_two_agree_pct": round(100 * float(a34.mean()), 1),
+                   "first_two_agree_pct_wrong_base": round(100 * float(a12[E].mean()), 1),
+                   "further_two_agree_pct_wrong_base": round(100 * float(a34[E].mean()), 1)}
+            J[c].append(rec)
+            groups[hw].append((rec["further_two_agree_pct"] - rec["first_two_agree_pct"],
+                               rec["further_two_agree_pct_wrong_base"] - rec["first_two_agree_pct_wrong_base"]))
+    J["further_minus_first_pair_by_hardware"] = {
+        h: {"runs": len(v), "all_tasks_mean": round(float(np.mean([x for x, _ in v])), 2),
+            "all_tasks_range": [round(min(x for x, _ in v), 1), round(max(x for x, _ in v), 1)],
+            "wrong_base_mean": round(float(np.mean([y for _, y in v])), 2),
+            "wrong_base_range": [round(min(y for _, y in v), 1), round(max(y for _, y in v), 1)]} for h, v in groups.items()}
+    first = {c: (F[c] if c in F else H[c])["per_run_points"][0] for c in ALL3}
+    J["first_runs_only_rented"] = {"difference_points": first, "settings_favouring_T": int(sum(v < 0 for v in first.values()))}
+    byhw = {h: [] for h in groups}
+    for c in ALL3:
+        per = (F[c] if c in F else H[c])["per_run_points"]
+        for rec, x in zip(J[c], per):
+            byhw[rec["hardware"]].append(x)
+    J["rq3_difference_by_hardware"] = {h: {"runs": len(v), "mean": round(float(np.mean(v)), 2), "favouring_T": int(sum(x < 0 for x in v))} for h, v in byhw.items()}
+out["J_hardware_check"] = J
+print("J", json.dumps(J, indent=1))
+
 (ROOT / "paper/stats_review4.json").write_text(json.dumps(out, indent=1))
 for k in ("B_configs", "C_error_kinds_four_repeats"):
     print(k)
