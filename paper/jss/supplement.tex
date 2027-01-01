@@ -169,7 +169,7 @@ The renaming and example-order transformations thus add little to repeats for co
 \centering\scriptsize
 \caption{Code generation (442 HumanEval+ and MBPP+ problems). AUROC with a bootstrap 95\% CI; wrong kept (\%) and cascade accuracy with each hosted model at the gate's escalation (Qwen3-8B 39.6\%, Phi-4 58.1\%). Hosted alone: Haiku 0.882, GPT 0.880, Opus 0.882. Semantic entropy over the five answers ranks tasks as four repeats do at this escalation.}
 \label{tab:code}
-\begin{tabular}{@{}ll|r|r|rrr@{}}
+\begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Model & Signal & AUROC & Wrong kept & Haiku & GPT & Opus\\
 \midrule
@@ -266,7 +266,7 @@ Small model & Alt.\ acc. & AUROC & Wrong kept & AUROC & Wrong kept & AUROC & Wro
 \centering\scriptsize
 \caption{Verifier baselines at the gate's escalation (Qwen3-8B 35.0\%, Phi-4 54.2\%). Wrong kept (\%) and cascade accuracy with Claude Opus~5.5 at matched escalation. Sent: share of tasks sent to a provider for verification.}
 \label{tab:verifier}
-\begin{tabular}{@{}ll|r|r|r|r@{}}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
 Answers & Signal & AUROC & Wrong kept & Opus cascade & Sent\\
 \midrule

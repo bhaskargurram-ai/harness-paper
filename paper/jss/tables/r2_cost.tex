@@ -1,10 +1,6 @@
 \begin{table*}[t]
 \centering\scriptsize
-\caption{Cost scenarios: total cascade cost (local GPU time plus hosted calls for escalated tasks) divided by the cost
-of calling the hosted model on every task; below 1 the cascade is cheaper. GPU-hours per 1{,}000 tasks: Qwen3-8B
-3.49, Phi-4 0.85.
-Rented prices are RunPod Secure Cloud on-demand rates after its September 2026 change. The A100 and H100 rows use the GPU-hours measured on the L40S and therefore overstate the cost on these faster processors. Break-even: the GPU price at
-which the cascade costs the same as the hosted model alone. Fig.~\ref{fig:breakeven} varies hosted prices by $\pm$50\%.}
+\caption{Cost of the cascade divided by the cost of calling the hosted model on every task}
 \label{tab:cost-scenarios}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -19,4 +15,7 @@ rented H100 SXM (\$3.49/h) & 30.33 & 7.59 & 1.57 & 7.95 & 2.38 & 0.88 \\
 Hosted only (\$ per 1{,}000 tasks) & 0.41 & 1.71 & 10.76 & 0.41 & 1.71 & 10.76 \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright The cost of the cascade is the local GPU time plus the hosted calls for escalated tasks. Below 1, the cascade is cheaper. GPU-hours per 1{,}000 tasks: Qwen3-8B 3.49, Phi-4 0.85. Rented prices are RunPod Secure Cloud on-demand rates after its September 2026 change. The A100 and H100 rows use the GPU-hours measured on the L40S and therefore overstate the cost on these faster processors. Break-even: the GPU price at which the cascade costs the same as the hosted model alone. Fig.~\ref{fig:breakeven} varies hosted prices by $\pm$50\%.\end{minipage}
 \end{table*}
