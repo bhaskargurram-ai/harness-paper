@@ -1,0 +1,33 @@
+HOW THESE RUNS WERE MADE (differences from the package defaults)
+
+The 8 jobs in spark/jobs.txt were run on three DGX Sparks in parallel. Every run has all 1288 tasks.
+No job needed a second attempt and no task failed.
+
+Which machine ran what
+  machine1  llama3b_seed2_more, llama3b_seed3_more, llama8b_seed2_more, llama8b_seed3_more,
+            gemma12b_seed2_more, gemma12b_seed3_more,
+            qwen30b_seed2_more and qwen30b_seed3_more: finance, law
+  machine2  qwen30b_seed2_more: medicine, science, sql, planning, math
+  machine3  qwen30b_seed3_more: medicine, science, sql, planning, math
+
+  The two Qwen3-30B-A3B jobs were shared between machines by passing "--domains ..." to dh.probe
+  (each benchmark was run whole on one machine), instead of the ONLY= split in the README. Their files are merged here.
+
+Settings (package defaults: WORKERS=64, GPU_FRACTION=0.60)
+  320 workers for these --more jobs, GPU_FRACTION=0.80, on all three machines for the whole run.
+  vLLM flags were not changed (--max-num-seqs 128, same context sizes).
+  Any per-task timing in these files was measured with far more requests in flight than the defaults give,
+  so it is not comparable with timings from a default run.
+
+spark/run.sh changes (machine1, machine2)
+  1. --workers takes WORKERS_MORE for --more jobs.
+  2. A job whose line ends in "--domains ..." counts as complete when those benchmarks are complete.
+
+machine3 ran without Docker
+  That machine has no Docker access. vLLM 0.34.0 was run from the Python packages copied out of the
+  vllm/vllm-openai:v0.34.0 image (same build: torch 2.14.0+cu130, same OS and Python 3.12.3), with the same
+  serve flags. The client ran with the system Python 3.12.3 and the same library versions as the dh-client
+  image (openai 3.77.0, datasets 5.2.0, bm25s 0.3.18, math-verify 0.9.0, sympy 1.14.0, anthropic 2.25.0).
+  So on machine3 the client was not inside a container. logs/machine3/vllm.log is that server's own log.
+
+Logs are kept per machine: logs/machine1, logs/machine2, logs/machine3.

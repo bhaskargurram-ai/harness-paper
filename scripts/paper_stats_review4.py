@@ -456,6 +456,44 @@ if ALN:
 out["G_three_run_gates"] = G
 print("G", json.dumps(G, indent=1))
 
+# ---------------------------------------------------------------- H: three runs for the four added models
+ADDED3 = {"Llama-3.2-3B": ["data/runs/llama3b_more", "data/runs/llama3b_seed2_more", "data/runs/llama3b_seed3_more"],
+          "Llama-3.1-8B": ["data/runs/llama8b_more", "data/runs/llama8b_seed2_more", "data/runs/llama8b_seed3_more"],
+          "Gemma-3-12B": ["data/runs/gemma12b_more", "data/runs/gemma12b_seed2_more", "data/runs/gemma12b_seed3_more"],
+          "Qwen3-30B-A3B": ["data/runs/qwen30b_more", "data/runs/qwen30b_seed2_more", "data/runs/qwen30b_seed3_more"]}
+H = {}
+if ALN and all(len(read(f)) >= 1200 for fs in ADDED3.values() for f in fs):
+    g = np.random.default_rng(41)
+    pv = {c: G["nine_settings_p"][c]["p_bootstrap"] for c in RUNS3}
+    for c, folders in ADDED3.items():
+        ks, dom, packs = _aligned(folders)
+        per = [100 * observed(E, sX, sP) for E, sX, sP, _, _ in packs]
+        groups = [np.where(dom == d)[0] for d in np.unique(dom)]
+        bs = []
+        for _ in range(4000):
+            i = np.concatenate([gi[g.integers(0, len(gi), len(gi))] for gi in groups])
+            bs.append(np.mean([100 * observed(E[i], sX[i], sP[i]) for E, sX, sP, _, _ in packs]))
+        bs = np.array(bs)
+        pv[c] = float(max(1 / 4000, 2 * min((bs >= 0).mean(), (bs <= 0).mean())))
+        H[c] = {"n": len(ks), "per_run_points": [round(x, 2) for x in per], "mean": round(float(np.mean(per)), 2),
+                "sd_between_runs": round(float(np.std(per, ddof=1)), 2),
+                "ci95_mean_over_tasks": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)],
+                "runs_favouring_T": int(sum(x < 0 for x in per)),
+                "base_accuracy_per_run": [round(100 * float(1 - E.mean()), 1) for E, *_ in packs],
+                "only_T_per_run": [p[3] for p in packs], "only_Rprime_per_run": [p[4] for p in packs]}
+    order = sorted(pv, key=pv.get)
+    holm, run_max = {}, 0.0
+    for j, c in enumerate(order):
+        run_max = max(run_max, min(1.0, (len(order) - j) * pv[c]))
+        holm[c] = round(run_max, 4)
+    H["nine_settings_three_run_p"] = {c: {"p_bootstrap": round(pv[c], 4), "p_holm": holm[c]} for c in order}
+    H["significant_after_holm"] = int(sum(v <= 0.05 for v in holm.values()))
+    allper = [x for c in RUNS3 for x in F[c]["per_run_points"]] + [x for c in ADDED3 for x in H[c]["per_run_points"]]
+    H["runs_total"] = len(allper)
+    H["runs_favouring_T_total"] = int(sum(x < 0 for x in allper))
+out["H_added_models_three_runs"] = H
+print("H", json.dumps(H, indent=1))
+
 (ROOT / "paper/stats_review4.json").write_text(json.dumps(out, indent=1))
 for k in ("B_configs", "C_error_kinds_four_repeats"):
     print(k)
