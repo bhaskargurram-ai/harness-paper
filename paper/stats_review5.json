@@ -1,0 +1,2206 @@
+{
+ "A_sequential": {
+  "Qwen3-8B": {
+   "dev_token_share": {
+    "repeats first": 0.6888903033745275,
+    "transformed first": 0.6629154507530504,
+    "alternating, transformed first": 0.66856940010576
+   },
+   "order": "transformed first",
+   "repeats first": {
+    "calls": 4.173136645962733,
+    "token_share": 0.709029020624145,
+    "gpu_h_per_1000": 2.477197665224109,
+    "Haiku 5.5": {
+     "ratio_l40s": 7.096712389782335,
+     "ratio_a100": 10.128437534510192,
+     "ratio_h100": 21.648993084476054,
+     "break_even": 0.08451432785975659,
+     "ratio_five_l40s": 9.808976541745636,
+     "ratio_electricity": 0.8058827144720287
+    },
+    "GPT-6.1 Sol": {
+     "ratio_l40s": 2.0399279370282666,
+     "ratio_a100": 2.764544259886336,
+     "ratio_h100": 5.5180862867470015,
+     "break_even": 0.3724285734231545,
+     "ratio_five_l40s": 2.6881894985465116,
+     "ratio_electricity": 0.5363490670977717
+    },
+    "Opus 5.5": {
+     "ratio_l40s": 0.6866324484838253,
+     "ratio_a100": 0.8017499776713072,
+     "ratio_h100": 1.2391965885837384,
+     "break_even": 2.4510766046143173,
+     "ratio_five_l40s": 0.7896197355143664,
+     "ratio_electricity": 0.4477635754198005
+    }
+   },
+   "transformed first": {
+    "calls": 4.090062111801243,
+    "token_share": 0.6939593434932528,
+    "gpu_h_per_1000": 2.4245473957450603,
+    "Haiku 5.5": {
+     "ratio_l40s": 6.956241525122724,
+     "ratio_a100": 9.923530493401218,
+     "ratio_h100": 21.1992285728595,
+     "break_even": 0.08634959911263695,
+     "ratio_five_l40s": 9.808976541745636,
+     "ratio_electricity": 0.7991169159448457
+    },
+    "GPT-6.1 Sol": {
+     "ratio_l40s": 2.0063538244160637,
+     "ratio_a100": 2.7155691781859663,
+     "ratio_h100": 5.410587522511598,
+     "break_even": 0.3805160477232397,
+     "ratio_five_l40s": 2.6881894985465116,
+     "ratio_electricity": 0.5347319653435142
+    },
+    "Opus 5.5": {
+     "ratio_l40s": 0.6812986342063128,
+     "ratio_a100": 0.7939694595967703,
+     "ratio_h100": 1.2221185960805097,
+     "break_even": 2.5043029692435304,
+     "ratio_five_l40s": 0.7896197355143664,
+     "ratio_electricity": 0.44750667152111295
+    }
+   },
+   "alternating, transformed first": {
+    "calls": 4.104037267080745,
+    "token_share": 0.6946860700148995,
+    "gpu_h_per_1000": 2.4270864247414963,
+    "Haiku 5.5": {
+     "ratio_l40s": 6.963015651866123,
+     "ratio_a100": 9.933412017733332,
+     "ratio_h100": 21.22091820802873,
+     "break_even": 0.0862592668798237,
+     "ratio_five_l40s": 9.808976541745636,
+     "ratio_electricity": 0.7994431926916608
+    },
+    "GPT-6.1 Sol": {
+     "ratio_l40s": 2.007972916707432,
+     "ratio_a100": 2.7179309733632833,
+     "ratio_h100": 5.415771588655521,
+     "break_even": 0.38011798143728887,
+     "ratio_five_l40s": 2.6881894985465116,
+     "ratio_electricity": 0.5348099491465388
+    },
+    "Opus 5.5": {
+     "ratio_l40s": 0.6815558543354062,
+     "ratio_a100": 0.7943446706107692,
+     "ratio_h100": 1.2229421724571485,
+     "break_even": 2.5016831623054863,
+     "ratio_five_l40s": 0.7896197355143664,
+     "ratio_electricity": 0.447519060564028
+    }
+   }
+  },
+  "Phi-4": {
+   "dev_token_share": {
+    "repeats first": 0.7011190101951058,
+    "transformed first": 0.6869475247667527,
+    "alternating, transformed first": 0.6877363115924265
+   },
+   "order": "transformed first",
+   "repeats first": {
+    "calls": 3.7437888198757765,
+    "token_share": 0.6964248548202562,
+    "gpu_h_per_1000": 0.5947727797377966,
+    "Haiku 5.5": {
+     "ratio_l40s": 2.240250085811247,
+     "ratio_a100": 2.968164380679448,
+     "ratio_h100": 5.7342387011786125,
+     "break_even": 0.23807959223014624,
+     "ratio_five_l40s": 2.931967470602355,
+     "ratio_electricity": 0.7298279239597296
+    },
+    "GPT-6.1 Sol": {
+     "ratio_l40s": 1.0209917337070709,
+     "ratio_a100": 1.1949714167335703,
+     "ratio_h100": 1.8560942122342678,
+     "break_even": 1.0296718819637303,
+     "ratio_five_l40s": 1.1863199491279068,
+     "ratio_electricity": 0.6599838914270847
+    },
+    "Opus 5.5": {
+     "ratio_l40s": 0.6673113947242492,
+     "ratio_a100": 0.6949510028962483,
+     "ratio_h100": 0.7999815139498452,
+     "break_even": 7.108330708696289,
+     "ratio_five_l40s": 0.6935765712926636,
+     "ratio_electricity": 0.609959207767351
+    }
+   },
+   "transformed first": {
+    "calls": 3.6591614906832297,
+    "token_share": 0.6816805039073512,
+    "gpu_h_per_1000": 0.5821805545792597,
+    "Haiku 5.5": {
+     "ratio_l40s": 2.2066540420775667,
+     "ratio_a100": 2.9191573077101345,
+     "ratio_h100": 5.626669717113892,
+     "break_even": 0.2432291146719964,
+     "ratio_five_l40s": 2.931967470602355,
+     "ratio_electricity": 0.7282097658899882
+    },
+    "GPT-6.1 Sol": {
+     "ratio_l40s": 1.0129619023368976,
+     "ratio_a100": 1.1832581764779964,
+     "ratio_h100": 1.8303840182141722,
+     "break_even": 1.05194308301144,
+     "ratio_five_l40s": 1.1863199491279068,
+     "ratio_electricity": 0.6595971334941176
+    },
+    "Opus 5.5": {
+     "ratio_l40s": 0.6660357205254118,
+     "ratio_a100": 0.6930901570465681,
+     "ratio_h100": 0.7958970158269622,
+     "break_even": 7.2620797476863235,
+     "ratio_five_l40s": 0.6935765712926636,
+     "ratio_electricity": 0.6098977647440125
+    }
+   },
+   "alternating, transformed first": {
+    "calls": 3.684006211180124,
+    "token_share": 0.6880639612966303,
+    "gpu_h_per_1000": 0.587632265082526,
+    "Haiku 5.5": {
+     "ratio_l40s": 2.221199200076662,
+     "ratio_a100": 2.9403745565345023,
+     "ratio_h100": 5.673240911074298,
+     "break_even": 0.2409725763606236,
+     "ratio_five_l40s": 2.931967470602355,
+     "ratio_electricity": 0.7289103354266417
+    },
+    "GPT-6.1 Sol": {
+     "ratio_l40s": 1.016438358282458,
+     "ratio_a100": 1.1883293369857406,
+     "ratio_h100": 1.8415150560582139,
+     "break_even": 1.0421837666919278,
+     "ratio_five_l40s": 1.1863199491279068,
+     "ratio_electricity": 0.659764577473147
+    },
+    "Opus 5.5": {
+     "ratio_l40s": 0.6665880142098868,
+     "ratio_a100": 0.6938957964578666,
+     "ratio_h100": 0.7976653690001895,
+     "break_even": 7.194706393994692,
+     "ratio_five_l40s": 0.6935765712926636,
+     "ratio_electricity": 0.609924366045329
+    }
+   }
+  }
+ },
+ "B_across_models": {
+  "Qwen3-8B": {
+   "our gate": {
+    "mean": {
+     "kept": 0.6509,
+     "kept_error": 0.1073,
+     "wrong_kept": 0.2541,
+     "cascade_Haiku 5.5": 0.8427,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8641,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.8879,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.6498,
+      "kept_error": 0.0956,
+      "wrong_kept": 0.2312,
+      "cascade_Haiku 5.5": 0.8455,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8688,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8944,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.6514,
+      "kept_error": 0.1108,
+      "wrong_kept": 0.2743,
+      "cascade_Haiku 5.5": 0.8424,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.861,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8835,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.6514,
+      "kept_error": 0.1156,
+      "wrong_kept": 0.2566,
+      "cascade_Haiku 5.5": 0.8401,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8626,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8859,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "one answer each, with Phi-4": {
+    "mean": {
+     "kept": 0.6128,
+     "kept_error": 0.1242,
+     "wrong_kept": 0.2773,
+     "cascade_Haiku 5.5": 0.8393,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8574,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.881,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.6258,
+      "kept_error": 0.1278,
+      "wrong_kept": 0.2977,
+      "cascade_Haiku 5.5": 0.8385,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8533,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8758,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.6188,
+      "kept_error": 0.1192,
+      "wrong_kept": 0.2802,
+      "cascade_Haiku 5.5": 0.8432,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8595,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8851,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.5939,
+      "kept_error": 0.1255,
+      "wrong_kept": 0.254,
+      "cascade_Haiku 5.5": 0.8362,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8595,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.882,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "one answer each, with Phi-4 and Gemma-3-12B": {
+    "mean": {
+     "kept": 0.3986,
+     "kept_error": 0.0642,
+     "wrong_kept": 0.0932,
+     "cascade_Haiku 5.5": 0.846,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8716,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.9066,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.3952,
+      "kept_error": 0.055,
+      "wrong_kept": 0.0809,
+      "cascade_Haiku 5.5": 0.8478,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8734,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9084,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4037,
+      "kept_error": 0.0692,
+      "wrong_kept": 0.1062,
+      "cascade_Haiku 5.5": 0.8463,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8703,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9053,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.3967,
+      "kept_error": 0.0685,
+      "wrong_kept": 0.0926,
+      "cascade_Haiku 5.5": 0.8439,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9061,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "one answer each, with Phi-4 and Llama-3.1-8B": {
+    "mean": {
+     "kept": 0.3522,
+     "kept_error": 0.0933,
+     "wrong_kept": 0.1198,
+     "cascade_Haiku 5.5": 0.8434,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8703,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.9024,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.3579,
+      "kept_error": 0.0911,
+      "wrong_kept": 0.1214,
+      "cascade_Haiku 5.5": 0.8424,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8688,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9022,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.3517,
+      "kept_error": 0.0949,
+      "wrong_kept": 0.1268,
+      "cascade_Haiku 5.5": 0.8432,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.903,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.347,
+      "kept_error": 0.094,
+      "wrong_kept": 0.1111,
+      "cascade_Haiku 5.5": 0.8447,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9022,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "two transformed plus Phi-4": {
+    "mean": {
+     "kept": 0.5313,
+     "kept_error": 0.0863,
+     "wrong_kept": 0.1666,
+     "cascade_Haiku 5.5": 0.8486,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8727,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.9014,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.5349,
+      "kept_error": 0.0784,
+      "wrong_kept": 0.1561,
+      "cascade_Haiku 5.5": 0.8517,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8758,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9068,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.538,
+      "kept_error": 0.0866,
+      "wrong_kept": 0.177,
+      "cascade_Haiku 5.5": 0.8509,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9006,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.521,
+      "kept_error": 0.0939,
+      "wrong_kept": 0.1667,
+      "cascade_Haiku 5.5": 0.8432,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8967,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "our gate plus Phi-4": {
+    "mean": {
+     "kept": 0.5067,
+     "kept_error": 0.0797,
+     "wrong_kept": 0.1468,
+     "cascade_Haiku 5.5": 0.8491,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8747,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.904,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.5109,
+      "kept_error": 0.0714,
+      "wrong_kept": 0.1358,
+      "cascade_Haiku 5.5": 0.8517,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8789,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9092,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.5132,
+      "kept_error": 0.0802,
+      "wrong_kept": 0.1563,
+      "cascade_Haiku 5.5": 0.8502,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8727,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.903,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4961,
+      "kept_error": 0.0876,
+      "wrong_kept": 0.1481,
+      "cascade_Haiku 5.5": 0.8455,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8727,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8998,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "vs_our_gate": {
+    "one answer each, with Phi-4": {
+     "kept_error_diff": [
+      0.0022,
+      0.0311
+     ],
+     "cascade_diff_Haiku 5.5": [
+      -0.0111,
+      0.0044
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      -0.015,
+      0.0013
+     ],
+     "cascade_diff_Opus 5.5": [
+      -0.016,
+      0.0018
+     ]
+    },
+    "one answer each, with Phi-4 and Gemma-3-12B": {
+     "kept_error_diff": [
+      -0.0617,
+      -0.0253
+     ],
+     "cascade_diff_Haiku 5.5": [
+      -0.0044,
+      0.0116
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      -0.0003,
+      0.016
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.0088,
+      0.0282
+     ]
+    },
+    "one answer each, with Phi-4 and Llama-3.1-8B": {
+     "kept_error_diff": [
+      -0.0328,
+      0.0046
+     ],
+     "cascade_diff_Haiku 5.5": [
+      -0.0067,
+      0.0085
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      -0.0018,
+      0.0145
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.0052,
+      0.0243
+     ]
+    },
+    "two transformed plus Phi-4": {
+     "kept_error_diff": [
+      -0.0319,
+      -0.0105
+     ],
+     "cascade_diff_Haiku 5.5": [
+      0.0005,
+      0.0116
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      0.0028,
+      0.0145
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.007,
+      0.0199
+     ]
+    },
+    "our gate plus Phi-4": {
+     "kept_error_diff": [
+      -0.0381,
+      -0.0177
+     ],
+     "cascade_diff_Haiku 5.5": [
+      0.001,
+      0.0122
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      0.0049,
+      0.0166
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.0098,
+      0.0228
+     ]
+    }
+   },
+   "by_domain_kept_wrong_three_runs": {
+    "medicine": {
+     "our gate": [
+      464,
+      37
+     ],
+     "our gate plus Phi-4": [
+      404,
+      17
+     ]
+    },
+    "science": {
+     "our gate": [
+      37,
+      6
+     ],
+     "our gate plus Phi-4": [
+      29,
+      3
+     ]
+    },
+    "sql": {
+     "our gate": [
+      323,
+      104
+     ],
+     "our gate plus Phi-4": [
+      232,
+      59
+     ]
+    },
+    "finance": {
+     "our gate": [
+      435,
+      81
+     ],
+     "our gate plus Phi-4": [
+      373,
+      56
+     ]
+    },
+    "planning": {
+     "our gate": [
+      336,
+      6
+     ],
+     "our gate plus Phi-4": [
+      130,
+      0
+     ]
+    },
+    "math": {
+     "our gate": [
+      457,
+      2
+     ],
+     "our gate plus Phi-4": [
+      394,
+      0
+     ]
+    },
+    "law": {
+     "our gate": [
+      463,
+      34
+     ],
+     "our gate plus Phi-4": [
+      396,
+      21
+     ]
+    }
+   }
+  },
+  "Phi-4": {
+   "our gate": {
+    "mean": {
+     "kept": 0.4493,
+     "kept_error": 0.1112,
+     "wrong_kept": 0.1356,
+     "cascade_Haiku 5.5": 0.8401,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8628,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.8952,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.4581,
+      "kept_error": 0.1136,
+      "wrong_kept": 0.1435,
+      "cascade_Haiku 5.5": 0.8408,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8634,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8967,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4503,
+      "kept_error": 0.1034,
+      "wrong_kept": 0.1266,
+      "cascade_Haiku 5.5": 0.8377,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8626,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8967,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4394,
+      "kept_error": 0.1166,
+      "wrong_kept": 0.1366,
+      "cascade_Haiku 5.5": 0.8416,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8626,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8921,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "one answer each, with Qwen3-8B": {
+    "mean": {
+     "kept": 0.6139,
+     "kept_error": 0.124,
+     "wrong_kept": 0.2066,
+     "cascade_Haiku 5.5": 0.8393,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8574,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.881,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.6266,
+      "kept_error": 0.1276,
+      "wrong_kept": 0.2206,
+      "cascade_Haiku 5.5": 0.8385,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8533,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8758,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.6203,
+      "kept_error": 0.1189,
+      "wrong_kept": 0.2004,
+      "cascade_Haiku 5.5": 0.8432,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8595,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.8851,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.5947,
+      "kept_error": 0.1253,
+      "wrong_kept": 0.1988,
+      "cascade_Haiku 5.5": 0.8362,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8595,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.882,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "one answer each, with Qwen3-8B and Gemma-3-12B": {
+    "mean": {
+     "kept": 0.3996,
+     "kept_error": 0.0634,
+     "wrong_kept": 0.0688,
+     "cascade_Haiku 5.5": 0.846,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8716,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.9066,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.3975,
+      "kept_error": 0.0547,
+      "wrong_kept": 0.06,
+      "cascade_Haiku 5.5": 0.8478,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8734,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9084,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4053,
+      "kept_error": 0.069,
+      "wrong_kept": 0.0759,
+      "cascade_Haiku 5.5": 0.8463,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8703,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9053,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.396,
+      "kept_error": 0.0667,
+      "wrong_kept": 0.0704,
+      "cascade_Haiku 5.5": 0.8439,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9061,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "one answer each, with Qwen3-8B and Llama-3.1-8B": {
+    "mean": {
+     "kept": 0.353,
+     "kept_error": 0.0939,
+     "wrong_kept": 0.0899,
+     "cascade_Haiku 5.5": 0.8434,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8703,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.9024,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.3579,
+      "kept_error": 0.0911,
+      "wrong_kept": 0.0899,
+      "cascade_Haiku 5.5": 0.8424,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8688,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9022,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.3533,
+      "kept_error": 0.0967,
+      "wrong_kept": 0.0928,
+      "cascade_Haiku 5.5": 0.8432,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.903,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.3478,
+      "kept_error": 0.0938,
+      "wrong_kept": 0.087,
+      "cascade_Haiku 5.5": 0.8447,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9022,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "two transformed plus Qwen3-8B": {
+    "mean": {
+     "kept": 0.4516,
+     "kept_error": 0.0843,
+     "wrong_kept": 0.1033,
+     "cascade_Haiku 5.5": 0.8476,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8724,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.9042,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.4596,
+      "kept_error": 0.0845,
+      "wrong_kept": 0.1071,
+      "cascade_Haiku 5.5": 0.8478,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8711,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9022,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4589,
+      "kept_error": 0.0812,
+      "wrong_kept": 0.1013,
+      "cascade_Haiku 5.5": 0.8478,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8758,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9092,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4363,
+      "kept_error": 0.0872,
+      "wrong_kept": 0.1014,
+      "cascade_Haiku 5.5": 0.847,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8703,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9014,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "our gate plus Qwen3-8B": {
+    "mean": {
+     "kept": 0.4027,
+     "kept_error": 0.0792,
+     "wrong_kept": 0.0863,
+     "cascade_Haiku 5.5": 0.8476,
+     "strong_Haiku 5.5": 0.8502,
+     "cascade_GPT-6.1 Sol": 0.8745,
+     "strong_GPT-6.1 Sol": 0.882,
+     "cascade_Opus 5.5": 0.9066,
+     "strong_Opus 5.5": 0.9224
+    },
+    "runs": [
+     {
+      "kept": 0.4076,
+      "kept_error": 0.0743,
+      "wrong_kept": 0.0835,
+      "cascade_Haiku 5.5": 0.8494,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.875,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9076,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.4092,
+      "kept_error": 0.0759,
+      "wrong_kept": 0.0844,
+      "cascade_Haiku 5.5": 0.8478,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8766,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.9092,
+      "strong_Opus 5.5": 0.9224
+     },
+     {
+      "kept": 0.3913,
+      "kept_error": 0.0873,
+      "wrong_kept": 0.0911,
+      "cascade_Haiku 5.5": 0.8455,
+      "strong_Haiku 5.5": 0.8502,
+      "cascade_GPT-6.1 Sol": 0.8719,
+      "strong_GPT-6.1 Sol": 0.882,
+      "cascade_Opus 5.5": 0.903,
+      "strong_Opus 5.5": 0.9224
+     }
+    ]
+   },
+   "vs_our_gate": {
+    "one answer each, with Qwen3-8B": {
+     "kept_error_diff": [
+      -0.0032,
+      0.0281
+     ],
+     "cascade_diff_Haiku 5.5": [
+      -0.0088,
+      0.0075
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      -0.0135,
+      0.0023
+     ],
+     "cascade_diff_Opus 5.5": [
+      -0.023,
+      -0.0054
+     ]
+    },
+    "one answer each, with Qwen3-8B and Gemma-3-12B": {
+     "kept_error_diff": [
+      -0.068,
+      -0.0284
+     ],
+     "cascade_diff_Haiku 5.5": [
+      -0.0016,
+      0.0135
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      0.0016,
+      0.016
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.0039,
+      0.0192
+     ]
+    },
+    "one answer each, with Qwen3-8B and Llama-3.1-8B": {
+     "kept_error_diff": [
+      -0.0354,
+      0.0009
+     ],
+     "cascade_diff_Haiku 5.5": [
+      -0.0036,
+      0.0106
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      0.0005,
+      0.015
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.0003,
+      0.0145
+     ]
+    },
+    "two transformed plus Qwen3-8B": {
+     "kept_error_diff": [
+      -0.0399,
+      -0.0152
+     ],
+     "cascade_diff_Haiku 5.5": [
+      0.0021,
+      0.0132
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      0.0041,
+      0.0155
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.0041,
+      0.0148
+     ]
+    },
+    "our gate plus Qwen3-8B": {
+     "kept_error_diff": [
+      -0.0436,
+      -0.022
+     ],
+     "cascade_diff_Haiku 5.5": [
+      0.0028,
+      0.0129
+     ],
+     "cascade_diff_GPT-6.1 Sol": [
+      0.007,
+      0.0166
+     ],
+     "cascade_diff_Opus 5.5": [
+      0.0072,
+      0.0163
+     ]
+    }
+   },
+   "by_domain_kept_wrong_three_runs": {
+    "medicine": {
+     "our gate": [
+      407,
+      31
+     ],
+     "our gate plus Qwen3-8B": [
+      376,
+      15
+     ]
+    },
+    "science": {
+     "our gate": [
+      81,
+      13
+     ],
+     "our gate plus Qwen3-8B": [
+      43,
+      4
+     ]
+    },
+    "sql": {
+     "our gate": [
+      179,
+      55
+     ],
+     "our gate plus Qwen3-8B": [
+      161,
+      44
+     ]
+    },
+    "finance": {
+     "our gate": [
+      362,
+      55
+     ],
+     "our gate plus Qwen3-8B": [
+      324,
+      47
+     ]
+    },
+    "planning": {
+     "our gate": [
+      51,
+      6
+     ],
+     "our gate plus Qwen3-8B": [
+      41,
+      1
+     ]
+    },
+    "math": {
+     "our gate": [
+      292,
+      3
+     ],
+     "our gate plus Qwen3-8B": [
+      275,
+      0
+     ]
+    },
+    "law": {
+     "our gate": [
+      364,
+      30
+     ],
+     "our gate plus Qwen3-8B": [
+      336,
+      12
+     ]
+    }
+   }
+  }
+ },
+ "C_empty_rule": {
+  "Qwen3-8B": {
+   "kept_empty": 24,
+   "of_these_wrong": 24,
+   "kept_sql": 323,
+   "kept_sql_wrong": 104,
+   "wrong_kept_without_with_rule": [
+    0.2541,
+    0.2315
+   ]
+  },
+  "Phi-4": {
+   "kept_empty": 19,
+   "of_these_wrong": 19,
+   "kept_sql": 179,
+   "kept_sql_wrong": 55,
+   "wrong_kept_without_with_rule": [
+    0.1356,
+    0.1222
+   ]
+  },
+  "Llama-3.2-3B": {
+   "kept_empty": 7,
+   "of_these_wrong": 7,
+   "kept_sql": 35,
+   "kept_sql_wrong": 13,
+   "wrong_kept_without_with_rule": [
+    0.1092,
+    0.1068
+   ]
+  },
+  "Llama-3.1-8B": {
+   "kept_empty": 8,
+   "of_these_wrong": 8,
+   "kept_sql": 83,
+   "kept_sql_wrong": 20,
+   "wrong_kept_without_with_rule": [
+    0.0695,
+    0.0659
+   ]
+  },
+  "Gemma-3-12B": {
+   "kept_empty": 0,
+   "of_these_wrong": 0,
+   "kept_sql": 1,
+   "kept_sql_wrong": 0,
+   "wrong_kept_without_with_rule": [
+    0.0875,
+    0.0875
+   ]
+  },
+  "Qwen3-30B-A3B": {
+   "kept_empty": 15,
+   "of_these_wrong": 15,
+   "kept_sql": 233,
+   "kept_sql_wrong": 69,
+   "wrong_kept_without_with_rule": [
+    0.257,
+    0.2418
+   ]
+  }
+ },
+ "D_mechanism": {
+  "Qwen3-8B": {
+   "wrong": {
+    "n": 265,
+    "four_verdicts_all_accept": 0.5925,
+    "first_verdict_accepts": 0.7585,
+    "verdicts_differ": 0.2943,
+    "three_further_answers_agree": 0.3736,
+    "answers_all_agree": 0.3019,
+    "answers_differ_given_four_accept": 0.6051,
+    "n_four_accept": 157
+   },
+   "right": {
+    "n": 942,
+    "four_verdicts_all_accept": 0.8811,
+    "first_verdict_accepts": 0.9459,
+    "verdicts_differ": 0.1062,
+    "three_further_answers_agree": 0.8397,
+    "answers_all_agree": 0.8036,
+    "answers_differ_given_four_accept": 0.1602,
+    "n_four_accept": 830
+   }
+  },
+  "Phi-4": {
+   "wrong": {
+    "n": 446,
+    "four_verdicts_all_accept": 0.343,
+    "first_verdict_accepts": 0.5695,
+    "verdicts_differ": 0.4283,
+    "three_further_answers_agree": 0.1861,
+    "answers_all_agree": 0.1502,
+    "answers_differ_given_four_accept": 0.6797,
+    "n_four_accept": 153
+   },
+   "right": {
+    "n": 821,
+    "four_verdicts_all_accept": 0.8161,
+    "first_verdict_accepts": 0.9269,
+    "verdicts_differ": 0.1766,
+    "three_further_answers_agree": 0.6979,
+    "answers_all_agree": 0.637,
+    "answers_differ_given_four_accept": 0.2731,
+    "n_four_accept": 670
+   }
+  }
+ },
+ "E_domain_risk": {
+  "Qwen3-8B": {
+   "medicine": {
+    "kept": [
+     156,
+     152,
+     156
+    ],
+    "wrong": [
+     8,
+     14,
+     15
+    ],
+    "kept_error": 0.0797,
+    "ci": [
+     0.0464,
+     0.1196
+    ],
+    "tasks_kept_once": 179
+   },
+   "science": {
+    "kept": [
+     13,
+     12,
+     12
+    ],
+    "wrong": [
+     2,
+     2,
+     2
+    ],
+    "kept_error": 0.1622,
+    "ci": [
+     0.0263,
+     0.375
+    ],
+    "tasks_kept_once": 17
+   },
+   "sql": {
+    "kept": [
+     104,
+     106,
+     113
+    ],
+    "wrong": [
+     31,
+     35,
+     38
+    ],
+    "kept_error": 0.322,
+    "ci": [
+     0.2514,
+     0.4069
+    ],
+    "tasks_kept_once": 137
+   },
+   "finance": {
+    "kept": [
+     145,
+     147,
+     143
+    ],
+    "wrong": [
+     27,
+     26,
+     28
+    ],
+    "kept_error": 0.1862,
+    "ci": [
+     0.1305,
+     0.2506
+    ],
+    "tasks_kept_once": 163
+   },
+   "planning": {
+    "kept": [
+     114,
+     110,
+     112
+    ],
+    "wrong": [
+     1,
+     3,
+     2
+    ],
+    "kept_error": 0.0179,
+    "ci": [
+     0.0055,
+     0.0362
+    ],
+    "tasks_kept_once": 153
+   },
+   "math": {
+    "kept": [
+     153,
+     155,
+     149
+    ],
+    "wrong": [
+     1,
+     1,
+     0
+    ],
+    "kept_error": 0.0044,
+    "ci": [
+     0.0,
+     0.014
+    ],
+    "tasks_kept_once": 162
+   },
+   "law": {
+    "kept": [
+     152,
+     157,
+     154
+    ],
+    "wrong": [
+     10,
+     12,
+     12
+    ],
+    "kept_error": 0.0734,
+    "ci": [
+     0.0418,
+     0.1111
+    ],
+    "tasks_kept_once": 175
+   }
+  },
+  "Phi-4": {
+   "medicine": {
+    "kept": [
+     139,
+     136,
+     132
+    ],
+    "wrong": [
+     10,
+     11,
+     10
+    ],
+    "kept_error": 0.0762,
+    "ci": [
+     0.0396,
+     0.1172
+    ],
+    "tasks_kept_once": 163
+   },
+   "science": {
+    "kept": [
+     35,
+     26,
+     20
+    ],
+    "wrong": [
+     5,
+     5,
+     3
+    ],
+    "kept_error": 0.1605,
+    "ci": [
+     0.0625,
+     0.28
+    ],
+    "tasks_kept_once": 42
+   },
+   "sql": {
+    "kept": [
+     67,
+     53,
+     59
+    ],
+    "wrong": [
+     20,
+     11,
+     24
+    ],
+    "kept_error": 0.3073,
+    "ci": [
+     0.2099,
+     0.4099
+    ],
+    "tasks_kept_once": 93
+   },
+   "finance": {
+    "kept": [
+     121,
+     123,
+     118
+    ],
+    "wrong": [
+     20,
+     19,
+     16
+    ],
+    "kept_error": 0.1519,
+    "ci": [
+     0.0982,
+     0.2119
+    ],
+    "tasks_kept_once": 157
+   },
+   "planning": {
+    "kept": [
+     14,
+     20,
+     17
+    ],
+    "wrong": [
+     0,
+     2,
+     4
+    ],
+    "kept_error": 0.1176,
+    "ci": [
+     0.0364,
+     0.2273
+    ],
+    "tasks_kept_once": 35
+   },
+   "math": {
+    "kept": [
+     97,
+     96,
+     99
+    ],
+    "wrong": [
+     2,
+     1,
+     0
+    ],
+    "kept_error": 0.0103,
+    "ci": [
+     0.0,
+     0.0269
+    ],
+    "tasks_kept_once": 136
+   },
+   "law": {
+    "kept": [
+     117,
+     126,
+     121
+    ],
+    "wrong": [
+     10,
+     11,
+     9
+    ],
+    "kept_error": 0.0824,
+    "ci": [
+     0.0447,
+     0.125
+    ],
+    "tasks_kept_once": 145
+   }
+  },
+  "Llama-3.2-3B": {
+   "medicine": {
+    "kept": [
+     38,
+     39,
+     29
+    ],
+    "wrong": [
+     3,
+     7,
+     4
+    ],
+    "kept_error": 0.1321,
+    "ci": [
+     0.0602,
+     0.2143
+    ],
+    "tasks_kept_once": 75
+   },
+   "science": {
+    "kept": [
+     2,
+     4,
+     5
+    ],
+    "wrong": [
+     2,
+     4,
+     3
+    ],
+    "kept_error": 0.8182,
+    "ci": [
+     0.5385,
+     1.0
+    ],
+    "tasks_kept_once": 10
+   },
+   "sql": {
+    "kept": [
+     11,
+     12,
+     12
+    ],
+    "wrong": [
+     3,
+     5,
+     5
+    ],
+    "kept_error": 0.3714,
+    "ci": [
+     0.1621,
+     0.6002
+    ],
+    "tasks_kept_once": 22
+   },
+   "finance": {
+    "kept": [
+     11,
+     12,
+     10
+    ],
+    "wrong": [
+     6,
+     7,
+     7
+    ],
+    "kept_error": 0.6061,
+    "ci": [
+     0.3888,
+     0.7942
+    ],
+    "tasks_kept_once": 26
+   },
+   "planning": {
+    "kept": [
+     5,
+     2,
+     6
+    ],
+    "wrong": [
+     5,
+     1,
+     5
+    ],
+    "kept_error": 0.8462,
+    "ci": [
+     0.5556,
+     1.0
+    ],
+    "tasks_kept_once": 11
+   },
+   "math": {
+    "kept": [
+     18,
+     23,
+     20
+    ],
+    "wrong": [
+     2,
+     3,
+     2
+    ],
+    "kept_error": 0.1148,
+    "ci": [
+     0.0,
+     0.2647
+    ],
+    "tasks_kept_once": 34
+   },
+   "law": {
+    "kept": [
+     91,
+     95,
+     97
+    ],
+    "wrong": [
+     77,
+     82,
+     83
+    ],
+    "kept_error": 0.8551,
+    "ci": [
+     0.7785,
+     0.9208
+    ],
+    "tasks_kept_once": 141
+   }
+  },
+  "Llama-3.1-8B": {
+   "medicine": {
+    "kept": [
+     90,
+     93,
+     84
+    ],
+    "wrong": [
+     5,
+     6,
+     3
+    ],
+    "kept_error": 0.0524,
+    "ci": [
+     0.0167,
+     0.0952
+    ],
+    "tasks_kept_once": 121
+   },
+   "science": {
+    "kept": [
+     8,
+     5,
+     5
+    ],
+    "wrong": [
+     4,
+     4,
+     1
+    ],
+    "kept_error": 0.5,
+    "ci": [
+     0.2271,
+     0.8125
+    ],
+    "tasks_kept_once": 14
+   },
+   "sql": {
+    "kept": [
+     33,
+     26,
+     24
+    ],
+    "wrong": [
+     9,
+     8,
+     3
+    ],
+    "kept_error": 0.241,
+    "ci": [
+     0.1294,
+     0.3768
+    ],
+    "tasks_kept_once": 51
+   },
+   "finance": {
+    "kept": [
+     39,
+     29,
+     31
+    ],
+    "wrong": [
+     6,
+     8,
+     8
+    ],
+    "kept_error": 0.2222,
+    "ci": [
+     0.1193,
+     0.3458
+    ],
+    "tasks_kept_once": 63
+   },
+   "planning": {
+    "kept": [
+     15,
+     14,
+     8
+    ],
+    "wrong": [
+     13,
+     12,
+     6
+    ],
+    "kept_error": 0.8378,
+    "ci": [
+     0.6428,
+     1.0
+    ],
+    "tasks_kept_once": 22
+   },
+   "math": {
+    "kept": [
+     49,
+     45,
+     47
+    ],
+    "wrong": [
+     2,
+     2,
+     1
+    ],
+    "kept_error": 0.0355,
+    "ci": [
+     0.0,
+     0.0922
+    ],
+    "tasks_kept_once": 71
+   },
+   "law": {
+    "kept": [
+     69,
+     75,
+     73
+    ],
+    "wrong": [
+     17,
+     19,
+     16
+    ],
+    "kept_error": 0.2396,
+    "ci": [
+     0.1586,
+     0.3247
+    ],
+    "tasks_kept_once": 107
+   }
+  },
+  "Gemma-3-12B": {
+   "medicine": {
+    "kept": [
+     105,
+     113,
+     110
+    ],
+    "wrong": [
+     10,
+     14,
+     11
+    ],
+    "kept_error": 0.1067,
+    "ci": [
+     0.0586,
+     0.1603
+    ],
+    "tasks_kept_once": 140
+   },
+   "science": {
+    "kept": [
+     13,
+     15,
+     17
+    ],
+    "wrong": [
+     3,
+     5,
+     6
+    ],
+    "kept_error": 0.3111,
+    "ci": [
+     0.1282,
+     0.5218
+    ],
+    "tasks_kept_once": 25
+   },
+   "sql": {
+    "kept": [
+     1,
+     0,
+     0
+    ],
+    "wrong": [
+     0,
+     0,
+     0
+    ],
+    "kept_error": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "tasks_kept_once": 1
+   },
+   "finance": {
+    "kept": [
+     73,
+     80,
+     77
+    ],
+    "wrong": [
+     19,
+     18,
+     19
+    ],
+    "kept_error": 0.2435,
+    "ci": [
+     0.1589,
+     0.3333
+    ],
+    "tasks_kept_once": 106
+   },
+   "planning": {
+    "kept": [
+     35,
+     40,
+     38
+    ],
+    "wrong": [
+     1,
+     0,
+     2
+    ],
+    "kept_error": 0.0265,
+    "ci": [
+     0.0,
+     0.0625
+    ],
+    "tasks_kept_once": 61
+   },
+   "math": {
+    "kept": [
+     150,
+     151,
+     148
+    ],
+    "wrong": [
+     1,
+     1,
+     1
+    ],
+    "kept_error": 0.0067,
+    "ci": [
+     0.0,
+     0.0148
+    ],
+    "tasks_kept_once": 166
+   },
+   "law": {
+    "kept": [
+     117,
+     115,
+     121
+    ],
+    "wrong": [
+     13,
+     11,
+     14
+    ],
+    "kept_error": 0.1076,
+    "ci": [
+     0.0593,
+     0.1598
+    ],
+    "tasks_kept_once": 136
+   }
+  },
+  "Qwen3-30B-A3B": {
+   "medicine": {
+    "kept": [
+     171,
+     167,
+     168
+    ],
+    "wrong": [
+     10,
+     9,
+     10
+    ],
+    "kept_error": 0.0573,
+    "ci": [
+     0.0316,
+     0.0878
+    ],
+    "tasks_kept_once": 192
+   },
+   "science": {
+    "kept": [
+     38,
+     39,
+     37
+    ],
+    "wrong": [
+     1,
+     3,
+     4
+    ],
+    "kept_error": 0.0702,
+    "ci": [
+     0.0182,
+     0.1339
+    ],
+    "tasks_kept_once": 46
+   },
+   "sql": {
+    "kept": [
+     22,
+     104,
+     107
+    ],
+    "wrong": [
+     3,
+     30,
+     36
+    ],
+    "kept_error": 0.2961,
+    "ci": [
+     0.2231,
+     0.3765
+    ],
+    "tasks_kept_once": 127
+   },
+   "finance": {
+    "kept": [
+     125,
+     155,
+     150
+    ],
+    "wrong": [
+     29,
+     33,
+     29
+    ],
+    "kept_error": 0.2116,
+    "ci": [
+     0.1508,
+     0.2723
+    ],
+    "tasks_kept_once": 177
+   },
+   "planning": {
+    "kept": [
+     156,
+     133,
+     138
+    ],
+    "wrong": [
+     6,
+     4,
+     4
+    ],
+    "kept_error": 0.0328,
+    "ci": [
+     0.0116,
+     0.0612
+    ],
+    "tasks_kept_once": 174
+   },
+   "math": {
+    "kept": [
+     174,
+     154,
+     158
+    ],
+    "wrong": [
+     1,
+     0,
+     0
+    ],
+    "kept_error": 0.0021,
+    "ci": [
+     0.0,
+     0.0066
+    ],
+    "tasks_kept_once": 181
+   },
+   "law": {
+    "kept": [
+     141,
+     136,
+     131
+    ],
+    "wrong": [
+     10,
+     18,
+     13
+    ],
+    "kept_error": 0.1005,
+    "ci": [
+     0.0649,
+     0.1439
+    ],
+    "tasks_kept_once": 168
+   }
+  }
+ },
+ "F_unreadable_base": {
+  "Qwen3-8B": {
+   "medicine": [
+    0,
+    0,
+    1
+   ],
+   "science": [
+    39,
+    38,
+    36
+   ],
+   "sql": [
+    5,
+    7,
+    7
+   ],
+   "finance": [
+    1,
+    1,
+    1
+   ],
+   "planning": [
+    15,
+    10,
+    19
+   ],
+   "math": [
+    21,
+    23,
+    26
+   ],
+   "law": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Phi-4": {
+   "medicine": [
+    0,
+    0,
+    0
+   ],
+   "science": [
+    0,
+    0,
+    0
+   ],
+   "sql": [
+    21,
+    19,
+    15
+   ],
+   "finance": [
+    0,
+    0,
+    0
+   ],
+   "planning": [
+    0,
+    0,
+    0
+   ],
+   "math": [
+    0,
+    0,
+    0
+   ],
+   "law": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Llama-3.2-3B": {
+   "medicine": [
+    0,
+    0,
+    0
+   ],
+   "science": [
+    0,
+    0,
+    0
+   ],
+   "sql": [
+    92,
+    98,
+    102
+   ],
+   "finance": [
+    0,
+    0,
+    0
+   ],
+   "planning": [
+    0,
+    0,
+    0
+   ],
+   "math": [
+    0,
+    0,
+    0
+   ],
+   "law": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Llama-3.1-8B": {
+   "medicine": [
+    0,
+    0,
+    1
+   ],
+   "science": [
+    1,
+    0,
+    0
+   ],
+   "sql": [
+    60,
+    48,
+    48
+   ],
+   "finance": [
+    1,
+    2,
+    3
+   ],
+   "planning": [
+    0,
+    0,
+    0
+   ],
+   "math": [
+    0,
+    0,
+    0
+   ],
+   "law": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Gemma-3-12B": {
+   "medicine": [
+    0,
+    0,
+    0
+   ],
+   "science": [
+    0,
+    0,
+    0
+   ],
+   "sql": [
+    192,
+    186,
+    187
+   ],
+   "finance": [
+    0,
+    1,
+    0
+   ],
+   "planning": [
+    0,
+    0,
+    0
+   ],
+   "math": [
+    0,
+    0,
+    0
+   ],
+   "law": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Qwen3-30B-A3B": {
+   "medicine": [
+    0,
+    0,
+    0
+   ],
+   "science": [
+    0,
+    24,
+    19
+   ],
+   "sql": [
+    79,
+    13,
+    13
+   ],
+   "finance": [
+    1,
+    1,
+    2
+   ],
+   "planning": [
+    1,
+    13,
+    9
+   ],
+   "math": [
+    0,
+    18,
+    23
+   ],
+   "law": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

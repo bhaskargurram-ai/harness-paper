@@ -31,7 +31,7 @@ from pathlib import Path
 from .baselines import PLAIN_SYS
 from .cards import load_card
 from .datasets import load
-from .harness import _code_block, extract_answer
+from .harness import ANSWER_RE, _code_block, extract_answer
 from .models import make_model
 from .scorers import LETTERS, _calendar, _finance_equal, _letter, _math_equal, _num, normalize, score
 from .tools import run_python, run_sql
@@ -42,6 +42,9 @@ MAX_OUT = int(os.environ.get("DH_PROBE_MAX_TOKENS", "8000"))  # lower for short-
 # Sampling override for the temperature sweep; unset = the settings shipped with the model (vLLM generation_config).
 TEMP = os.environ.get("DH_TEMPERATURE")
 # "0" switches reasoning off for every call (the non-reasoning configuration, review item R7d).
+# "0" or "1": every answering call uses this meaning-neutral wording of the instructions (NEUTRAL) instead of the
+# default one. Used to repeat the whole study under a second prompt.
+WORDING = os.environ.get("DH_WORDING")
 THINK_OFF = os.environ.get("DH_THINK", "1") == "0"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
@@ -85,10 +88,24 @@ def ask(model, system: str, user: str, think: bool = True, max_tokens: int = 800
     return ch.message.content or "", (resp.usage.completion_tokens if resp.usage else 0), top
 
 
+def answer_call(model, card, prompt: str):
+    """One answering call under the default instructions, or under a second wording of them (DH_WORDING)."""
+    if not WORDING:
+        return ask(model, PLAIN_SYS.format(fmt=card.answer_format), prompt + COT)
+    sys_t, tail = NEUTRAL[int(WORDING)]
+    return ask(model, sys_t.format(fmt=card.answer_format), tail.format(task=prompt) if "{task}" in tail else prompt + tail)
+
+
 def read_answer(text: str, domain: str) -> str:
     if "<think>" in text and "</think>" not in text:  # ran out of room while reasoning
         return ""
-    return unfence(extract_answer(text, domain)) if domain == "sql" else extract_answer(text, domain)
+    if domain == "sql":
+        tail = re.sub(r"^.*</think>", "", text or "", flags=re.S)
+        fenced = re.findall(r"```(?:sql|sqlite)?\s*\n?(.*?)```", tail, re.S | re.I)
+        if not ANSWER_RE.search(tail) and fenced:  # no answer tag: the last fenced query, not the closing fence
+            return fenced[-1].strip()
+        return unfence(extract_answer(text, domain))
+    return extract_answer(text, domain)
 
 
 def unfence(query: str) -> str:
@@ -504,7 +521,7 @@ def probe_item(model, card, item, calls: ThreadPoolExecutor, keep_text: bool, ex
     d = item.domain
 
     def solve(prompt, back=None):
-        text, out, _ = ask(model, sys_prompt, prompt + COT)
+        text, out, _ = answer_call(model, card, prompt)
         a = read_answer(text, d)
         try:
             a = back(a) if back and a else a
@@ -589,7 +606,7 @@ def more_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dic
 
     def solve():
         t0 = time.time()
-        text, out, _ = ask(model, sys_prompt, item.prompt + COT)
+        text, out, _ = answer_call(model, card, item.prompt)
         return read_answer(text, d), out, round(time.time() - t0, 2)
 
     # DH_MORE_KEYS names further repeats (for example sc5,sc6,sc7,sc8); the confidence baselines are then skipped
@@ -651,6 +668,10 @@ def rev_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dict
     base = stored["answers"].get("base") or ""
     f_sv = [calls.submit(self_check, model, item, base) for _ in range(3)] if base else []
     f_st = [calls.submit(stated_confidence, model, item, base) for _ in range(4)] if base else []
+    # runs made with --mode gate carry no confidence on the base answer yet
+    f_v0 = calls.submit(self_check, model, item, base) if base and stored.get("selfcheck") is None else None
+    f_p0 = calls.submit(p_true, model, item, base) if base and stored.get("ptrue") is None else None
+    f_s0 = calls.submit(stated_confidence, model, item, base) if base and stored.get("stated") is None else None
     f_conf = {}
     for k in ("sc1", "sc2", "mr1", "mr2"):
         a = stored["answers"].get(k)
@@ -670,6 +691,11 @@ def rev_item(model, card, item, stored: dict, calls: ThreadPoolExecutor) -> dict
     row["selfcheck_more"] = [f.result()[0] for f in f_sv]
     row["out_tokens"]["selfcheck_more"] = sum(f.result()[1] for f in f_sv)
     row["stated_more"] = [f.result() for f in f_st]
+    if f_v0:
+        row["selfcheck"], row["out_tokens"]["selfcheck"] = f_v0.result()[:2]
+    if f_p0:
+        row["ptrue"] = f_p0.result()
+    row["stated"] = f_s0.result() if f_s0 else stored.get("stated")
     row["conf_other"] = {k: {"ptrue": fp.result(), "stated": fs.result()} for k, (fp, fs) in f_conf.items()}
     return row
 

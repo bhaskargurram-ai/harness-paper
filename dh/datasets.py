@@ -238,12 +238,12 @@ def _hm(m: int) -> str:
     return f"{m // 60}:{m % 60:02d}"
 
 
-def _fresh_task(i: int):
+def _fresh_task(i: int, easy: bool = False):
     """One calendar task in the NATURAL PLAN format with exactly one valid slot, generated from seed i.
     The tasks did not exist before this study, so no model can have seen them in training."""
-    rng = random.Random(20261217 + i)
-    people = rng.sample(FRESH_NAMES, rng.choice([2, 3, 3, 4, 5]))
-    days = WEEK[:rng.choice([1, 1, 2, 3, 5])]
+    rng = random.Random((20270101 if easy else 20261217) + i)
+    people = rng.sample(FRESH_NAMES, rng.choice([2, 2, 3] if easy else [2, 3, 3, 4, 5]))
+    days = WEEK[:1 if easy else rng.choice([1, 1, 2, 3, 5])]
     dur = rng.choice([30, 60])
     cells = [(d, t) for d in days for t in range(540, 1020, 30)]
     busy = {p: {c for c in cells if rng.random() < rng.choice([0.2, 0.35, 0.5])} for p in people}
@@ -306,13 +306,13 @@ def _fresh_task(i: int):
               + "Find a time that works for everyone's schedule and constraints. "
               "\n\nAnswer in the form 'Monday, 14:30 - 15:30'.")
     gold = f"Here is the proposed time: {target[0]}, {_hm(target[1])} - {_hm(target[1] + dur)}"
-    return Item(f"fresh_{i}", "planning", prompt, gold, meta={"num_people": len(people), "num_days": len(days)})
+    return Item(f"fresh_{'easy_' if easy else ''}{i}", "planning", prompt, gold, meta={"num_people": len(people), "num_days": len(days)})
 
 
-def load_fresh(n):
+def load_fresh(n, easy=False):
     items, i = [], 0
     while len(items) < (n or 300):
-        t = _fresh_task(i)
+        t = _fresh_task(i, easy)
         i += 1
         if t:
             items.append(t)
@@ -336,6 +336,7 @@ def load_science(n):
 
 LOADERS = {d: globals()[f"load_{d}"] for d in DOMAINS}
 LOADERS["fresh"] = load_fresh
+LOADERS["fresh_easy"] = lambda n: load_fresh(n, easy=True)  # two or three people, one day
 
 
 def load(domain: str, n: int | None = 300, skip: int = 0) -> list[Item]:

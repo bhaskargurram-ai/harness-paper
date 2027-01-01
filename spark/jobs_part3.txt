@@ -1,0 +1,33 @@
+# machine | name | model | context | max tokens | temperature | benchmarks | from | to | tasks | settings | arguments
+# A line whose name ends in "_sql" repeats only database querying with a corrected reader for answers in code fences.
+# --- machine 1: corrections first, then Phi-4 and Gemma-3-12B
+1 | gemma12b_sql1      | google/gemma-3-12b-it | 16384 | 4000 | - | sql | 100 | 300 | 200 | - | --mode gate
+1 | gemma12b_sql1_more | google/gemma-3-12b-it | 16384 | 4000 | - | sql | 100 | 300 | 200 | DH_MORE_KEYS=sc3,sc4 | --more OUT/gemma12b_sql1
+1 | gemma12b_sql2      | google/gemma-3-12b-it | 16384 | 4000 | - | sql | 100 | 300 | 200 | - | --mode gate
+1 | gemma12b_sql2_more | google/gemma-3-12b-it | 16384 | 4000 | - | sql | 100 | 300 | 200 | DH_MORE_KEYS=sc3,sc4 | --more OUT/gemma12b_sql2
+1 | gemma12b_sql3      | google/gemma-3-12b-it | 16384 | 4000 | - | sql | 100 | 300 | 200 | - | --mode gate
+1 | gemma12b_sql3_more | google/gemma-3-12b-it | 16384 | 4000 | - | sql | 100 | 300 | 200 | DH_MORE_KEYS=sc3,sc4 | --more OUT/gemma12b_sql3
+1 | gemma12b_new       | google/gemma-3-12b-it | 16384 | 4000 | - | medicine sql finance planning math | 300 | 500 | 1000 | - | --mode gate
+1 | gemma12b_easy      | google/gemma-3-12b-it | 16384 | 4000 | - | fresh_easy | 0 | 200 | 200 | - | --mode gate
+1 | phi_new            | microsoft/phi-4       | 16384 | 4000 | - | medicine sql finance planning math | 300 | 500 | 1000 | - | --mode full
+1 | phi_new_more       | microsoft/phi-4       | 16384 | 4000 | - | medicine sql finance planning math | 300 | 500 | 1000 | DH_MORE_KEYS=sc3,sc4 | --more OUT/phi_new
+1 | phi_seed2_rev      | microsoft/phi-4       | 16384 | 4000 | - | ALL | 100 | 300 | 1288 | - | --rev data/runs/phi_seed2_more
+1 | phi_seed3_rev      | microsoft/phi-4       | 16384 | 4000 | - | ALL | 100 | 300 | 1288 | - | --rev data/runs/phi_seed3_more
+1 | phi_prompt2        | microsoft/phi-4       | 16384 | 4000 | - | ALL | 100 | 300 | 1288 | DH_WORDING=1 | --mode gate
+1 | phi_prompt2_more   | microsoft/phi-4       | 16384 | 4000 | - | ALL | 100 | 300 | 1288 | DH_WORDING=1 DH_MORE_KEYS=sc3,sc4 | --more OUT/phi_prompt2
+1 | phi_easy           | microsoft/phi-4       | 16384 | 4000 | - | fresh_easy | 0 | 200 | 200 | - | --mode gate
+# --- machine 2: Qwen3-30B-A3B correction, then Qwen3-8B on new tasks
+2 | qwen30b_sql2       | Qwen/Qwen3-30B-A3B    | 32768 | 8000 | - | sql | 100 | 300 | 200 | - | --mode gate
+2 | qwen30b_sql2_more  | Qwen/Qwen3-30B-A3B    | 32768 | 8000 | - | sql | 100 | 300 | 200 | DH_MORE_KEYS=sc3,sc4 | --more OUT/qwen30b_sql2
+2 | qwen30b_sql3       | Qwen/Qwen3-30B-A3B    | 32768 | 8000 | - | sql | 100 | 300 | 200 | - | --mode gate
+2 | qwen30b_sql3_more  | Qwen/Qwen3-30B-A3B    | 32768 | 8000 | - | sql | 100 | 300 | 200 | DH_MORE_KEYS=sc3,sc4 | --more OUT/qwen30b_sql3
+2 | qwen30b_run4       | Qwen/Qwen3-30B-A3B    | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | - | --mode full
+2 | qwen30b_run4_more  | Qwen/Qwen3-30B-A3B    | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | DH_MORE_KEYS=sc3,sc4 | --more OUT/qwen30b_run4
+2 | qwen_new           | Qwen/Qwen3-8B         | 32768 | 8000 | - | medicine sql finance planning math | 300 | 500 | 1000 | - | --mode full
+2 | qwen_new_more      | Qwen/Qwen3-8B         | 32768 | 8000 | - | medicine sql finance planning math | 300 | 500 | 1000 | DH_MORE_KEYS=sc3,sc4 | --more OUT/qwen_new
+# --- machine 3: Qwen3-8B, confidence scores and other gates in runs 2 and 3, then a second prompt
+3 | qwen_easy          | Qwen/Qwen3-8B         | 32768 | 8000 | - | fresh_easy | 0 | 200 | 200 | - | --mode gate
+3 | qwen_seed2_rev     | Qwen/Qwen3-8B         | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | - | --rev data/runs/qwen_seed2_more
+3 | qwen_seed3_rev     | Qwen/Qwen3-8B         | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | - | --rev data/runs/qwen_seed3_more
+3 | qwen_prompt2       | Qwen/Qwen3-8B         | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | DH_WORDING=1 | --mode gate
+3 | qwen_prompt2_more  | Qwen/Qwen3-8B         | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | DH_WORDING=1 DH_MORE_KEYS=sc3,sc4 | --more OUT/qwen_prompt2
