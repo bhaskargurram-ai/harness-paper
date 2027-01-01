@@ -64,7 +64,7 @@ def matched_k(out: Path, domain: str, model: str) -> int:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--domain", required=True, choices=DOMAINS + ["fresh"])
+    ap.add_argument("--domain", required=True, choices=DOMAINS + ["fresh", "fresh_easy"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--condition", required=True, choices=CONDITIONS)
     ap.add_argument("--ablation", default="none", choices=list(ABLATIONS))
@@ -93,7 +93,7 @@ def main(argv=None):
     items = [it for it in items if it.id not in done]
     print(f"{path}: {len(done)} done, {len(items)} to run", file=sys.stderr)
 
-    card = load_card("planning" if a.domain == "fresh" else a.domain)  # fresh items are scheduling tasks
+    card = load_card("planning" if a.domain.startswith("fresh") else a.domain)  # fresh items are scheduling tasks
     model = make_model(a.model)
     strong = make_model(a.strong) if a.strong else None
     opts = ABLATIONS[a.ablation]

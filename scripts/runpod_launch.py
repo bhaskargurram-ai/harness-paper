@@ -61,6 +61,18 @@ PODS = {
     "rv-probe": (["23_api_restatement_probe"], ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
 }
 
+# last set of model runs: pod name -> (job chains, GPU types, hours before the pod stops itself, calls per chain, vLLM sequences)
+H200 = ["NVIDIA H200", "NVIDIA RTX PRO 6000 Blackwell Server Edition", "NVIDIA RTX PRO 6000 Blackwell Workstation Edition"]
+PART3 = {
+    "p3-qwen30b": ("qwen30b_sql2,qwen30b_sql2_more qwen30b_sql3,qwen30b_sql3_more qwen30b_run4,qwen30b_run4_more",
+                   H200, 2.0, 400, 320),
+    "p3-qwen8b": ("qwen_new,qwen_new_more qwen_easy,qwen_prompt2,qwen_prompt2_more qwen_seed2_rev,qwen_seed3_rev",
+                  H200, 2.6, 500, 384),
+    "p3-small": ("gemma12b_sql1,gemma12b_sql1_more,gemma12b_sql2,gemma12b_sql2_more,gemma12b_sql3,gemma12b_sql3_more "
+                 "gemma12b_new,gemma12b_easy phi_new,phi_new_more phi_seed2_rev,phi_seed3_rev phi_easy,phi_prompt2,phi_prompt2_more",
+                 ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A100-SXM4-80GB"], 3.2, 200, 192),
+}
+
 
 def gql(query, variables=None):
     key = os.environ["RUNPOD_API_KEY"]
@@ -128,6 +140,34 @@ def launch(names):
             print(name, "could not be placed:", last)
 
 
+def launch3(names, max_price):
+    """Start the pods of PART3, community machines first; a pod dearer per hour than max_price is not kept."""
+    state = load()
+    for name in names or list(PART3):
+        chains, gpus, hours, workers, seqs = PART3[name]
+        env = {"HF_TOKEN": os.environ["HF_TOKEN"], "CHAINS": chains, "MAXH": hours, "WORKERS": workers, "MAX_SEQS": seqs}
+        start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q); "
+                 f"bash harness-paper/scripts/runpod_boot_part3.sh; sleep infinity'")
+        for gpu, cloud in [(g, c) for g in gpus for c in ("COMMUNITY", "SECURE")]:
+            try:
+                pod = gql("""mutation($i: PodFindAndDeployOnDemandInput) { podFindAndDeployOnDemand(input: $i)
+                             { id costPerHr } }""",
+                          {"i": {"cloudType": cloud, "gpuCount": 1, "gpuTypeId": gpu, "name": name, "imageName": IMAGE,
+                                 "containerDiskInGb": 60, "volumeInGb": 120, "volumeMountPath": "/workspace",
+                                 "ports": "8000/http", "env": [{"key": k, "value": str(v)} for k, v in env.items()],
+                                 "dockerArgs": start}})["podFindAndDeployOnDemand"]
+            except Exception as e:
+                print(name, gpu, cloud, "not available:", str(e)[:120]); continue
+            state[name] = {"id": pod["id"], "gpu": gpu, "cost_per_hr": pod["costPerHr"], "notebooks": [],
+                           "host": f"{pod['id']}-8000.proxy.runpod.net", "launched": time.strftime("%Y-%m-%d %H:%M:%S")}
+            save(state)
+            print(f"{name}: {pod['id']} on {gpu} ({cloud}) at ${pod['costPerHr']}/h -> {state[name]['host']}")
+            if pod["costPerHr"] <= max_price:
+                break
+            stop([name], terminate=True)
+            state = load()
+
+
 UA = {"User-Agent": "curl/8.5.0"}  # the RunPod proxy (Cloudflare) refuses Python's default user agent
 
 
@@ -188,6 +228,8 @@ if __name__ == "__main__":
     cmd, names = sys.argv[1], sys.argv[2:]
     if cmd == "launch":
         launch(names or list(PODS))
+    elif cmd == "launch3":  # launch3 <highest price per hour> [pod ...]
+        launch3(names[1:], float(names[0]))
     elif cmd == "status":
         show_status()
     elif cmd == "fetch":
