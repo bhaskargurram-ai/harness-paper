@@ -1,4 +1,4 @@
-\begin{thebibliography}{92}
+\begin{thebibliography}{95}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -208,6 +208,16 @@
   \bibinfo{author}{S.~Pandey}, \bibinfo{title}{{SELFDOUBT}: Uncertainty
   quantification for reasoning {LLMs} via the hedge-to-verify ratio},
   \bibinfo{year}{2026}. \bibinfo{note}{ArXiv:2604.06389}.
+%Type = Misc
+\bibitem[{{Boubnovski Martell} et~al.(2026){Boubnovski Martell}, Stoisser,
+  M{\"a}rtens, Yu, Kitchen, Torr, and
+  Ferkinghoff-Borg}]{boubnovski2026trajectory}
+\bibinfo{author}{M.~{Boubnovski Martell}}, \bibinfo{author}{J.~L. Stoisser},
+  \bibinfo{author}{K.~M{\"a}rtens}, \bibinfo{author}{J.~Yu},
+  \bibinfo{author}{R.~Kitchen}, \bibinfo{author}{P.~H.~S. Torr},
+  \bibinfo{author}{J.~Ferkinghoff-Borg}, \bibinfo{title}{Measuring black-box
+  confidence via reasoning trajectories: Geometry, coverage, and
+  verbalization}, \bibinfo{year}{2026}. \bibinfo{note}{ArXiv:2605.06308}.
 %Type = Inproceedings
 \bibitem[{Yue et~al.(2024)Yue, Zhao, Zhang, Du, and Yao}]{yue2024mot}
 \bibinfo{author}{M.~Yue}, \bibinfo{author}{J.~Zhao},
@@ -611,6 +621,22 @@
   middle between routing and collaboration in multi-{LLM} inference},
   \bibinfo{year}{2026}. \bibinfo{note}{KAUST Repository,
   doi:10.48448/mb08-3a55}.
+%Type = Inproceedings
+\bibitem[{Fanconi and van~der Schaar(2025)}]{fanconi2025cascaded}
+\bibinfo{author}{C.~Fanconi}, \bibinfo{author}{M.~van~der Schaar},
+\newblock \bibinfo{title}{Cascaded language models for cost-effective
+  human--{AI} decision-making},
+\newblock in: \bibinfo{booktitle}{Advances in Neural Information Processing
+  Systems}, volume~\bibinfo{volume}{38}, \bibinfo{year}{2025}, pp.
+  \bibinfo{pages}{12896--12930}. \DOIprefix\doi{10.52202/085713-0388}.
+%Type = Article
+\bibitem[{Elshaer and Rashed(2025)}]{elshaer2025cure}
+\bibinfo{author}{Z.~Elshaer}, \bibinfo{author}{E.~A. Rashed},
+\newblock \bibinfo{title}{{CURE}: Confidence-driven unified reasoning ensemble
+  framework for medical question answering},
+\newblock \bibinfo{journal}{Big Data Cogn. Comput.} \bibinfo{volume}{9}
+  (\bibinfo{year}{2025}) \bibinfo{pages}{299}.
+  \DOIprefix\doi{10.3390/bdcc9120299}.
 %Type = Article
 \bibitem[{Clopper and Pearson(1934)}]{clopper1934}
 \bibinfo{author}{C.~J. Clopper}, \bibinfo{author}{E.~S. Pearson},
