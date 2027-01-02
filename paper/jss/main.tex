@@ -370,13 +370,13 @@ Gate & Calls & AUROC & Wrong kept & Cascade & AUROC & Wrong kept & Cascade \\
 \end{tabular}
 
 \smallskip
-\begin{minipage}{\linewidth}\footnotesize\raggedright The escalated share is 35.0\% of tasks for Qwen3-8B and 54.2\% for Phi-4. Table~\ref{tab:gates3} gives three-run means for the agreement gates. Calls counts small-model calls per task, including the base answer and without the rewriting calls of Table~\ref{tab:transforms}, so a confidence score that needs one call is listed with two. Wrong kept: share of the small model's wrong answers kept. Trained routers see labels that the other gates do not.\end{minipage}
+\begin{minipage}{\linewidth}\footnotesize\raggedright The escalated share is 35.0\% of tasks for Qwen3-8B and 54.2\% for Phi-4. Table~\ref{tab:gates3} gives three-run means for the agreement gates and the confidence scores. Calls counts small-model calls per task, including the base answer and without the rewriting calls of Table~\ref{tab:transforms}, so a confidence score that needs one call is listed with two. Wrong kept: share of the small model's wrong answers kept. Trained routers see labels that the other gates do not.\end{minipage}
 \end{table}
 
-\paragraph{Confidence and heuristics.} In the first run, our gate kept 23\% of Qwen3-8B's wrong answers and 14\% of Phi-4's. The best one-call confidence score (P(True) for Qwen3-8B, the self-verdict for Phi-4) kept 45\% and 32\%, and its cascade was 5.2 and 5.6 points less accurate than ours. Our advantage over each one-call score held for all six model pairs. Spending five calls on confidence did not close this gap. The mean of four self-verdicts still kept 38\% and 24\% of the wrong answers. The heuristics kept 30\% to 54\%.
+\paragraph{Confidence and heuristics.} In the first run, our gate kept 23\% of Qwen3-8B's wrong answers and 14\% of Phi-4's. The best one-call confidence score (P(True) for Qwen3-8B, the self-verdict for Phi-4) kept 45\% and 32\%, and its cascade was 5.2 and 5.6 points less accurate than ours. Our advantage over each one-call score held for all six model pairs. Spending five calls on confidence did not close this gap. The mean of four self-verdicts still kept 38\% and 24\% of the wrong answers. The heuristics kept 30\% to 54\%. Three runs gave the same picture (Table~\ref{tab:gates3}). The best one-call score let through 18.5 points more of the wrong answers than our gate for Qwen3-8B (interval 15.6 to 21.5) and 17.4 points more for Phi-4 (14.0 to 20.5).
 
 \begin{table}[t]
-\caption{Wrong answers kept by the agreement gates over three runs, as a percentage of wrong base answers}
+\caption{Wrong answers kept by agreement and confidence gates over three runs, as a percentage of wrong base answers}
 \label{tab:gates3}
 \small
 \begin{tabular}{@{}lccc@{}}
@@ -386,15 +386,22 @@ Gate & Calls & Qwen3-8B & Phi-4 \\
 Two repeats & 3 & 33.7 $\pm$ 0.6 & 18.0 $\pm$ 1.0 \\
 Two transformed & 3 & 28.4 $\pm$ 0.9 & 16.9 $\pm$ 1.1 \\
 Four repeats & 5 & 28.7 $\pm$ 1.2 & 13.6 $\pm$ 1.5 \\
+Two neutral rewordings (CARGO-style) & 5 & 28.9 $\pm$ 0.9 & 13.6 $\pm$ 1.9 \\
 Agreement gate (ours) & 5 & 25.4 $\pm$ 2.2 & 13.6 $\pm$ 0.8 \\
+\addlinespace
+Self-verdict & 2 & 43.9 $\pm$ 1.2 & 32.0 $\pm$ 0.9 \\
+P(True) & 2 & 44.3 $\pm$ 0.3 & 31.0 $\pm$ 1.9 \\
+Stated confidence & 2 & 52.9 $\pm$ 0.2 & 37.6 $\pm$ 2.2 \\
+Four self-verdicts & 5 & 38.1 $\pm$ 2.3 & 23.6 $\pm$ 0.7 \\
+Five stated confidences & 6 & 52.9 $\pm$ 1.9 & 38.2 $\pm$ 1.1 \\
 \bottomrule
 \end{tabular}
 
 \smallskip
-\begin{minipage}{\linewidth}\footnotesize\raggedright Mean $\pm$ standard deviation between runs, at the escalation of our gate in each run. Confidence scores, routers, and the CARGO-style and Yue-style gates exist for the first run only.\end{minipage}
+\begin{minipage}{\linewidth}\footnotesize\raggedright Mean $\pm$ standard deviation between runs, at the escalation of our gate in each run. Differences from our gate with their intervals are in Table~\ref{tab:gates3diff} of the supplementary material. The trained routers were evaluated on the first run only.\end{minipage}
 \end{table}
 
-\paragraph{Other agreement gates.} Differences within this group were small. Table~\ref{tab:gates} shows the first run, which was the most favorable of three for Qwen3-8B. Over three runs (Table~\ref{tab:gates3}), our gate kept 25.4\% of Qwen3-8B's wrong answers and four repeats kept 28.7\%. For Phi-4, both kept 13.6\%, so our gate had no advantage over four repeats for this model. The CARGO-style gate came closest among the gates without transformations. It kept 29.7\% of Qwen3-8B's wrong answers and 15.2\% of Phi-4's, and for Phi-4 its difference from our gate was within noise.
+\paragraph{Other agreement gates.} Differences within this group were small. Table~\ref{tab:gates} shows the first run, which was the most favorable of three for Qwen3-8B. Over three runs (Table~\ref{tab:gates3}), our gate kept 25.4\% of Qwen3-8B's wrong answers and four repeats kept 28.7\%. For Phi-4, both kept 13.6\%, so our gate had no advantage over four repeats for this model. The CARGO-style gate came closest among the gates without transformations. Over three runs, it kept 28.9\% of Qwen3-8B's wrong answers, 3.5 points more than our gate (interval 1.6 to 5.5). For Phi-4, it kept the same 13.6\% as our gate ($-1.2$ to 1.4).
 
 Semantic entropy performed the same as our gate when it was computed over our five answers, because at our escalation share both escalate exactly the tasks whose answers are not unanimous. This result suggests that the choice of answers matters more than the formula that summarizes them. The Yue-style gate was weaker in the five domains to which it applies. After Holm adjustment, our gate's advantage held over all tested confidence scores and over answer existence for both small models. Over four repeats and neutral rewordings, it held only for Qwen3-8B. Intervals for each difference are given in Section~\ref{sup:rq2} of the supplementary material.
 

@@ -289,6 +289,23 @@ Phi-4 & Our gate & 0.832 & 14.3 & 0.897 & 0\% \\
 
 \inputtab tables/r2_holm.tex
 
+\paragraph{Gates over three runs.} We repeated the confidence scores and the neutral rewordings on runs 2 and 3 of both main models (Table~\ref{tab:gates3diff}). No comparison of the first run changed its direction. The confidence scores kept 10 to 28 points more of the wrong answers than our gate. Neutral rewordings were worse than our gate for Qwen3-8B and equal to it for Phi-4.
+
+\begin{table}[t]
+\caption{Gates over three runs at the escalation of our gate. Wrong kept: share of wrong base answers kept (\%), mean of three runs. Difference: gate minus our gate in points, with a 95\% bootstrap interval over tasks. AUROC: mean of three runs}
+\label{tab:gates3diff}
+\small
+\begin{tabular}{@{}lrlrrlr@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Gate & Wrong kept & Difference & AUROC & Wrong kept & Difference & AUROC \\
+\midrule
+\inputtab tables/r6_gates.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Agreement between small models.} Table~\ref{tab:twomodels} compares our gate with gates that use a second or third small model. Answers of different models were compared with the equivalence test of each domain, and run $i$ of one model was paired with run $i$ of the other. Each gate was evaluated at its own escalation share, because these gates are defined by unanimity. The gates with more models keep fewer tasks, so a lower error alone does not make them better. Two rows allow a direct reading. For Phi-4, two transformed answers plus Qwen3-8B keep the same share of tasks as our gate with fewer calls and a lower error. For Qwen3-8B, one answer each from the two models keeps fewer tasks than our gate and has a higher error. One answer each from Qwen3-8B, Phi-4, and Gemma-3-12B kept 45\% of the tasks with an error of about 8.7\%, which was below the error of our gate for both main models and needed only three calls. It also requires serving three models.
 
 \begin{table}[t]

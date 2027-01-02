@@ -51,7 +51,7 @@ def main():
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
     (OUT / "r6_domains.tex").write_text("\n".join(lines) + "\n")
 
-    sig = {k: k for m in S["D_gates_three_runs"].values() for k in m["signals"]}
+    sig = {k: k for m in S["D_gates_three_runs"].values() for k in m["signals"] if k != "second method"}  # not in all domains
     lines = []
     for k in sig:
         cells = []
