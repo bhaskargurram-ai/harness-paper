@@ -1,5 +1,379 @@
 {
  "A_new_tasks": {
+  "Qwen3-8B": {
+   "new": {
+    "n": 1000,
+    "accuracy": 72.0,
+    "kept": 64.4,
+    "kept_error": 11.6,
+    "kept_error_ci": [
+     9.3,
+     14.1
+    ],
+    "wrong_kept": 26.8,
+    "cascade": {
+     "Haiku 5.5": {
+      "hosted": 84.1,
+      "cascade": 83.5,
+      "difference": -0.6,
+      "difference_ci": [
+       -1.9,
+       0.8
+      ]
+     },
+     "GPT-6.1 Sol": {
+      "hosted": 85.0,
+      "cascade": 84.3,
+      "difference": -0.7,
+      "difference_ci": [
+       -2.1,
+       0.6
+      ]
+     },
+     "Opus 5.5": {
+      "hosted": 90.4,
+      "cascade": 87.8,
+      "difference": -2.6,
+      "difference_ci": [
+       -4.0,
+       -1.3
+      ]
+     }
+    }
+   },
+   "earlier_same_domains": {
+    "n": 1000,
+    "accuracy": 75.5,
+    "kept": 67.2,
+    "kept_error": 10.1,
+    "kept_error_ci": [
+     7.9,
+     12.4
+    ],
+    "wrong_kept": 27.8,
+    "cascade": {
+     "Haiku 5.5": {
+      "hosted": 85.0,
+      "cascade": 84.6,
+      "difference": -0.4,
+      "difference_ci": [
+       -1.5,
+       0.7
+      ]
+     },
+     "GPT-6.1 Sol": {
+      "hosted": 86.8,
+      "cascade": 85.6,
+      "difference": -1.2,
+      "difference_ci": [
+       -2.4,
+       0.0
+      ]
+     },
+     "Opus 5.5": {
+      "hosted": 91.9,
+      "cascade": 88.7,
+      "difference": -3.2,
+      "difference_ci": [
+       -4.6,
+       -1.8
+      ]
+     }
+    }
+   },
+   "per_domain": {
+    "medicine": {
+     "n": 200,
+     "accuracy": 78.0,
+     "kept": 74.5,
+     "kept_error": 8.1,
+     "kept_error_ci": [
+      3.9,
+      12.9
+     ],
+     "wrong_kept": 27.3,
+     "cascade": {
+      "Haiku 5.5": {
+       "hosted": 92.0,
+       "cascade": 89.5,
+       "difference": -2.5,
+       "difference_ci": [
+        -5.5,
+        0.5
+       ]
+      },
+      "GPT-6.1 Sol": {
+       "hosted": 96.5,
+       "cascade": 93.0,
+       "difference": -3.5,
+       "difference_ci": [
+        -6.5,
+        -0.5
+       ]
+      },
+      "Opus 5.5": {
+       "hosted": 97.5,
+       "cascade": 93.0,
+       "difference": -4.5,
+       "difference_ci": [
+        -8.0,
+        -1.0
+       ]
+      }
+     }
+    },
+    "sql": {
+     "n": 200,
+     "accuracy": 52.5,
+     "kept": 51.0,
+     "kept_error": 26.5,
+     "kept_error_ci": [
+      18.1,
+      35.0
+     ],
+     "wrong_kept": 28.4,
+     "cascade": {
+      "Haiku 5.5": {
+       "hosted": 64.0,
+       "cascade": 62.5,
+       "difference": -1.5,
+       "difference_ci": [
+        -6.0,
+        2.5
+       ]
+      },
+      "GPT-6.1 Sol": {
+       "hosted": 60.5,
+       "cascade": 59.5,
+       "difference": -1.0,
+       "difference_ci": [
+        -5.5,
+        3.5
+       ]
+      },
+      "Opus 5.5": {
+       "hosted": 83.5,
+       "cascade": 76.0,
+       "difference": -7.5,
+       "difference_ci": [
+        -12.0,
+        -3.0
+       ]
+      }
+     }
+    },
+    "finance": {
+     "n": 200,
+     "accuracy": 73.0,
+     "kept": 74.0,
+     "kept_error": 21.6,
+     "kept_error_ci": [
+      15.0,
+      28.8
+     ],
+     "wrong_kept": 59.3,
+     "cascade": {
+      "Haiku 5.5": {
+       "hosted": 79.5,
+       "cascade": 76.5,
+       "difference": -3.0,
+       "difference_ci": [
+        -5.5,
+        -1.0
+       ]
+      },
+      "GPT-6.1 Sol": {
+       "hosted": 82.5,
+       "cascade": 78.5,
+       "difference": -4.0,
+       "difference_ci": [
+        -7.5,
+        -1.5
+       ]
+      },
+      "Opus 5.5": {
+       "hosted": 81.5,
+       "cascade": 78.5,
+       "difference": -3.0,
+       "difference_ci": [
+        -6.0,
+        -0.5
+       ]
+      }
+     }
+    },
+    "planning": {
+     "n": 200,
+     "accuracy": 74.0,
+     "kept": 48.5,
+     "kept_error": 4.1,
+     "kept_error_ci": [
+      0.9,
+      8.3
+     ],
+     "wrong_kept": 7.7,
+     "cascade": {
+      "Haiku 5.5": {
+       "hosted": 87.5,
+       "cascade": 90.0,
+       "difference": 2.5,
+       "difference_ci": [
+        0.0,
+        5.5
+       ]
+      },
+      "GPT-6.1 Sol": {
+       "hosted": 89.0,
+       "cascade": 90.5,
+       "difference": 1.5,
+       "difference_ci": [
+        -1.0,
+        4.0
+       ]
+      },
+      "Opus 5.5": {
+       "hosted": 90.5,
+       "cascade": 91.5,
+       "difference": 1.0,
+       "difference_ci": [
+        -1.5,
+        3.5
+       ]
+      }
+     }
+    },
+    "math": {
+     "n": 200,
+     "accuracy": 82.5,
+     "kept": 74.0,
+     "kept_error": 0.0,
+     "kept_error_ci": [
+      0.0,
+      0.0
+     ],
+     "wrong_kept": 0.0,
+     "cascade": {
+      "Haiku 5.5": {
+       "hosted": 97.5,
+       "cascade": 99.0,
+       "difference": 1.5,
+       "difference_ci": [
+        0.0,
+        3.0
+       ]
+      },
+      "GPT-6.1 Sol": {
+       "hosted": 96.5,
+       "cascade": 100.0,
+       "difference": 3.5,
+       "difference_ci": [
+        1.0,
+        6.5
+       ]
+      },
+      "Opus 5.5": {
+       "hosted": 99.0,
+       "cascade": 100.0,
+       "difference": 1.0,
+       "difference_ci": [
+        0.0,
+        2.5
+       ]
+      }
+     }
+    }
+   },
+   "signals": {
+    "runs": 1,
+    "signals": {
+     "all five answers": {
+      "wrong_kept_per_run": [
+       26.8
+      ],
+      "wrong_kept": 26.8,
+      "minus_ours": 0.0,
+      "minus_ours_ci": [
+       0.0,
+       0.0
+      ],
+      "auroc_per_run": [
+       0.802
+      ]
+     },
+     "two repeats": {
+      "wrong_kept_per_run": [
+       34.1
+      ],
+      "wrong_kept": 34.1,
+      "minus_ours": 7.4,
+      "minus_ours_ci": [
+       4.3,
+       10.5
+      ],
+      "auroc_per_run": [
+       0.759
+      ]
+     },
+     "two transformed": {
+      "wrong_kept_per_run": [
+       31.1
+      ],
+      "wrong_kept": 31.1,
+      "minus_ours": 4.4,
+      "minus_ours_ci": [
+       2.0,
+       7.2
+      ],
+      "auroc_per_run": [
+       0.771
+      ]
+     },
+     "self-verdict": {
+      "wrong_kept_per_run": [
+       45.1
+      ],
+      "wrong_kept": 45.1,
+      "minus_ours": 18.3,
+      "minus_ours_ci": [
+       13.6,
+       22.9
+      ],
+      "auroc_per_run": [
+       0.678
+      ]
+     },
+     "P(True)": {
+      "wrong_kept_per_run": [
+       44.6
+      ],
+      "wrong_kept": 44.6,
+      "minus_ours": 17.9,
+      "minus_ours_ci": [
+       12.3,
+       23.2
+      ],
+      "auroc_per_run": [
+       0.698
+      ]
+     },
+     "stated confidence": {
+      "wrong_kept_per_run": [
+       64.3
+      ],
+      "wrong_kept": 64.3,
+      "minus_ours": 37.5,
+      "minus_ours_ci": [
+       31.5,
+       43.4
+      ],
+      "auroc_per_run": [
+       0.516
+      ]
+     }
+    },
+    "n": 1000
+   }
+  },
   "Phi-4": {
    "new": {
     "n": 1000,
@@ -431,22 +805,22 @@
    },
    "earlier_same_domains": {
     "n": 1000,
-    "accuracy": 52.8,
-    "kept": 36.4,
-    "kept_error": 8.5,
+    "accuracy": 60.6,
+    "kept": 43.2,
+    "kept_error": 12.3,
     "kept_error_ci": [
-     5.9,
-     11.4
+     9.4,
+     15.3
     ],
-    "wrong_kept": 6.6,
+    "wrong_kept": 13.5,
     "cascade": {
      "Haiku 5.5": {
       "hosted": 85.0,
-      "cascade": 83.3,
-      "difference": -1.7,
+      "cascade": 83.4,
+      "difference": -1.6,
       "difference_ci": [
        -2.7,
-       -0.8
+       -0.5
       ]
      },
      "GPT-6.1 Sol": {
@@ -454,17 +828,17 @@
       "cascade": 85.4,
       "difference": -1.4,
       "difference_ci": [
-       -2.4,
-       -0.3
+       -2.6,
+       -0.2
       ]
      },
      "Opus 5.5": {
       "hosted": 91.9,
-      "cascade": 89.7,
-      "difference": -2.2,
+      "cascade": 88.7,
+      "difference": -3.2,
       "difference_ci": [
-       -3.2,
-       -1.3
+       -4.4,
+       -2.0
       ]
      }
     }
