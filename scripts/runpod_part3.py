@@ -17,6 +17,7 @@ PUB, RES = f"{W}/pub", f"{W}/res"
 ALL = "medicine science sql finance planning math law"
 WORKERS = int(os.environ.get("WORKERS", "300"))
 SEQS = os.environ.get("MAX_SEQS", "256")
+GPUS = len(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.split("GPU ")) - 1
 DEADLINE = time.time() + 3600 * float(os.environ.get("MAXH", "3")) - 600
 
 
@@ -66,7 +67,7 @@ def main():
         log = open(f"{PUB}/vllm_{model.split('/')[-1]}.log", "a")
         srv = subprocess.Popen([sys.executable, "-m", "vllm.entrypoints.openai.api_server", "--model", model, "--port", "8001",
                                 "--max-model-len", next(c[0]["ctx"] for c in chains if c[0]["model"] == model),
-                                "--gpu-memory-utilization", "0.92", "--max-num-seqs", SEQS], stdout=log, stderr=log)
+                                "--gpu-memory-utilization", "0.92", "--tensor-parallel-size", str(GPUS), "--max-num-seqs", SEQS], stdout=log, stderr=log)
         t = time.time()
         while not up() and srv.poll() is None and time.time() - t < 1800:
             time.sleep(5)

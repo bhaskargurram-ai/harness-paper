@@ -1,1 +1,26 @@
-{}
+{
+ "p3-small": {
+  "id": "hlwxevyl269nhu",
+  "gpu": "NVIDIA RTX A6000",
+  "cost_per_hr": 0.69,
+  "notebooks": [],
+  "host": "hlwxevyl269nhu-8000.proxy.runpod.net",
+  "launched": "2027-01-01 23:55:29"
+ },
+ "p3-qwen30b": {
+  "id": "y3oymygaokyte7",
+  "gpu": "NVIDIA H100 NVL",
+  "cost_per_hr": 2.59,
+  "notebooks": [],
+  "host": "y3oymygaokyte7-8000.proxy.runpod.net",
+  "launched": "2027-01-02 03:38:50"
+ },
+ "p3-qwen-new": {
+  "id": "98kqguoqwgux7g",
+  "gpu": "NVIDIA RTX A6000",
+  "cost_per_hr": 0.69,
+  "notebooks": [],
+  "host": "98kqguoqwgux7g-8000.proxy.runpod.net",
+  "launched": "2027-01-02 03:38:51"
+ }
+}
