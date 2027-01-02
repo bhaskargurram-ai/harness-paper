@@ -65,8 +65,8 @@ PODS = {
 G5090 = ["NVIDIA GeForce RTX 5090"]
 PART3 = {
     "p3-qwen30b": ("qwen30b_sql2,qwen30b_sql2_more qwen30b_sql3,qwen30b_sql3_more qwen30b_run4,qwen30b_run4_more",
-                   ["NVIDIA H200"], 1.8, 500, 320),
-    "p3-qwen-new": ("qwen_new,qwen_new_more,qwen_easy", G5090, 4.5, 150, 64),
+                   ["NVIDIA H100 NVL", "NVIDIA RTX PRO 6000 Blackwell Server Edition"], 3.2, 300, 224),
+    "p3-qwen-new": ("qwen_new,qwen_new_more,qwen_easy", ["NVIDIA RTX A6000", "NVIDIA L40S", "NVIDIA A40"], 6.5, 200, 128),
     "p3-qwen-rev2": ("qwen_seed2_rev", G5090, 3.5, 150, 64),
     "p3-qwen-prompt2": ("qwen_prompt2,qwen_prompt2_more", G5090, 4.0, 150, 64),
     "p3-qwen-rev3": ("qwen_seed3_rev", G5090, 3.5, 150, 64),
@@ -150,9 +150,12 @@ def launch3(names, max_price):
         env = {"HF_TOKEN": os.environ["HF_TOKEN"], "CHAINS": chains, "MAXH": hours, "WORKERS": workers, "MAX_SEQS": seqs,
                "MODELS": " ".join(m for k, m in (("gemma", "google/gemma-3-12b-it"), ("phi", "microsoft/phi-4"),
                                                  ("qwen30b", "Qwen/Qwen3-30B-A3B"), ("qwen_", "Qwen/Qwen3-8B")) if k in chains)}
+        clouds = ("COMMUNITY", "SECURE")
+        if name == "p3-qwen-new":  # also runs the Claude answers (scripts/hosted_new.py), so only on a secure machine
+            env["ANTHROPIC_API_KEY"], clouds = os.environ["DH_ANTHROPIC_API_KEY"], ("SECURE",)
         start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q); "
                  f"bash harness-paper/scripts/runpod_boot_part3.sh; sleep infinity'")
-        for gpu, cloud in [(g, c) for g in gpus for c in ("COMMUNITY", "SECURE")]:
+        for gpu, cloud in [(g, c) for g in gpus for c in clouds]:
             try:
                 pod = gql("""mutation($i: PodFindAndDeployOnDemandInput) { podFindAndDeployOnDemand(input: $i)
                              { id costPerHr } }""",
