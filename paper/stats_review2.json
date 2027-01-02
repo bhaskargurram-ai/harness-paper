@@ -1188,65 +1188,65 @@
     ]
    },
    "Gemma-3-12B": {
-    "e": 0.0893,
-    "c": 0.4224,
-    "qE_T": 0.4087,
-    "qC_T": 0.8217,
-    "lambda_T": 3.3162,
-    "r_T": 0.0528,
-    "l_T": 0.0753,
-    "m_T": 0.1281,
-    "qE_R'": 0.6696,
-    "qC_R'": 0.8732,
-    "lambda_R'": 2.6052,
-    "r_R'": 0.0295,
-    "l_R'": 0.0536,
-    "m_R'": 0.0831,
-    "k_R'": 0.1395,
-    "k_T": 0.0951,
+    "e": 0.1266,
+    "c": 0.4775,
+    "qE_T": 0.4233,
+    "qC_T": 0.8016,
+    "lambda_T": 2.9071,
+    "r_T": 0.073,
+    "l_T": 0.0947,
+    "m_T": 0.1677,
+    "qE_R'": 0.7362,
+    "qC_R'": 0.8797,
+    "lambda_R'": 2.1924,
+    "r_R'": 0.0334,
+    "l_R'": 0.0575,
+    "m_R'": 0.0908,
+    "k_R'": 0.1815,
+    "k_T": 0.1228,
     "prop2_T_wins": true,
     "prop1_T_wins": true,
     "n": 1288,
     "actual_T_wins_rank_rule": true,
-    "wrong_kept_diff_rank_rule": -0.0372,
-    "wrong_kept_diff_random_fill": -0.0372,
+    "wrong_kept_diff_rank_rule": -0.0646,
+    "wrong_kept_diff_random_fill": -0.0646,
     "prop2_matches_random_fill": true,
     "prop2_matches_rank_rule": true,
     "prop1_matches_rank_rule": true,
     "dlambda_ci95": [
-     -0.456,
-     1.798
+     -0.24,
+     1.532
     ]
    },
    "Qwen3-30B-A3B": {
-    "e": 0.0745,
-    "c": 0.6607,
-    "qE_T": 0.625,
-    "qC_T": 0.9013,
-    "lambda_T": 3.7991,
-    "r_T": 0.028,
-    "l_T": 0.0652,
-    "m_T": 0.0932,
-    "qE_R'": 0.5833,
-    "qC_R'": 0.8872,
-    "lambda_R'": 3.6936,
-    "r_R'": 0.0311,
-    "l_R'": 0.0745,
-    "m_R'": 0.1056,
-    "k_R'": 0.0691,
-    "k_T": 0.0726,
-    "prop2_T_wins": false,
+    "e": 0.1266,
+    "c": 0.6716,
+    "qE_T": 0.6258,
+    "qC_T": 0.926,
+    "lambda_T": 5.058,
+    "r_T": 0.0474,
+    "l_T": 0.0497,
+    "m_T": 0.097,
+    "qE_R'": 0.816,
+    "qC_R'": 0.9491,
+    "lambda_R'": 3.6182,
+    "r_R'": 0.0233,
+    "l_R'": 0.0342,
+    "m_R'": 0.0575,
+    "k_R'": 0.1394,
+    "k_T": 0.113,
+    "prop2_T_wins": true,
     "prop1_T_wins": true,
     "n": 1288,
     "actual_T_wins_rank_rule": true,
-    "wrong_kept_diff_rank_rule": -0.0027,
-    "wrong_kept_diff_random_fill": 0.0122,
+    "wrong_kept_diff_rank_rule": -0.0713,
+    "wrong_kept_diff_random_fill": -0.0713,
     "prop2_matches_random_fill": true,
-    "prop2_matches_rank_rule": false,
+    "prop2_matches_rank_rule": true,
     "prop1_matches_rank_rule": true,
     "dlambda_ci95": [
-     -1.332,
-     1.667
+     -0.524,
+     3.437
     ]
    }
   },
@@ -1280,22 +1280,22 @@
     "prop2": 1.0
    },
    "Gemma-3-12B": {
-    "prop1": 0.906,
+    "prop1": 0.952,
     "prop2": 1.0
    },
    "Qwen3-30B-A3B": {
-    "prop1": 0.122,
-    "prop2": 0.212
+    "prop1": 0.92,
+    "prop2": 1.0
    }
   },
   "split_accuracy_prop1": {
-   "accuracy": 0.6933,
+   "accuracy": 0.7871,
    "n_predictions": 4500,
    "configs": 9,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
   },
   "split_accuracy_prop2": {
-   "accuracy": 0.8278,
+   "accuracy": 0.9153,
    "n_predictions": 4500,
    "configs": 9,
    "note": "splits of one configuration are dependent; the per-configuration accuracies are the unit of evidence"
@@ -1847,75 +1847,75 @@
     ],
     "n_tasks": 1288,
     "point_mean_over_runs": {
-     "kept": 0.3931,
-     "kept_sd": 0.0084,
-     "wrong_kept": 0.0875,
-     "wrong_kept_sd": 0.0087
+     "kept": 0.4495,
+     "kept_sd": 0.0116,
+     "wrong_kept": 0.1466,
+     "wrong_kept_sd": 0.0161
     },
     "ci": {
      "kept": [
-      0.3696,
-      0.4146
+      0.4239,
+      0.4736
      ],
      "kept_acc": [
-      0.8768,
-      0.928
+      0.8474,
+      0.9021
      ],
      "wrong_kept": [
-      0.0643,
-      0.1092
+      0.1146,
+      0.178
      ],
      "cascade_Haiku 5.5": [
-      0.8152,
-      0.8517
+      0.8168,
+      0.8533
      ],
      "diff_cascade|two repeats|Haiku 5.5": [
-      0.0171,
-      0.034
+      0.0197,
+      0.0382
      ],
      "diff_cascade|two transformed|Haiku 5.5": [
-      0.0028,
-      0.015
+      0.0045,
+      0.0178
      ],
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": [
       0.0,
       0.0
      ],
      "cascade_GPT-6.1 Sol": [
-      0.847,
+      0.8463,
       0.8804
      ],
      "diff_cascade|two repeats|GPT-6.1 Sol": [
-      0.0199,
-      0.0371
+      0.0241,
+      0.0431
      ],
      "diff_cascade|two transformed|GPT-6.1 Sol": [
-      0.005,
-      0.0179
+      0.0068,
+      0.0208
      ],
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": [
       0.0,
       0.0
      ],
      "cascade_Opus 5.5": [
-      0.882,
-      0.9138
+      0.8727,
+      0.9061
      ],
      "diff_cascade|two repeats|Opus 5.5": [
-      0.0186,
-      0.0352
+      0.025,
+      0.044
      ],
      "diff_wrong_kept|two repeats": [
-      -0.0883,
-      -0.0523
+      -0.1287,
+      -0.0813
      ],
      "diff_cascade|two transformed|Opus 5.5": [
-      0.0053,
-      0.0179
+      0.007,
+      0.0214
      ],
      "diff_wrong_kept|two transformed": [
-      -0.0435,
-      -0.015
+      -0.0583,
+      -0.0222
      ],
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": [
       0.0,
@@ -1928,10 +1928,10 @@
     },
     "p": {
      "diff_cascade|two repeats|Haiku 5.5": 0.0,
-     "diff_cascade|two transformed|Haiku 5.5": 0.008,
+     "diff_cascade|two transformed|Haiku 5.5": 0.001,
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": 1.0,
      "diff_cascade|two repeats|GPT-6.1 Sol": 0.0,
-     "diff_cascade|two transformed|GPT-6.1 Sol": 0.001,
+     "diff_cascade|two transformed|GPT-6.1 Sol": 0.0,
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": 1.0,
      "diff_cascade|two repeats|Opus 5.5": 0.0,
      "diff_wrong_kept|two repeats": 0.0,
@@ -1949,75 +1949,75 @@
     ],
     "n_tasks": 1288,
     "point_mean_over_runs": {
-     "kept": 0.6739,
-     "kept_sd": 0.0276,
-     "wrong_kept": 0.257,
-     "wrong_kept_sd": 0.065
+     "kept": 0.6936,
+     "kept_sd": 0.0065,
+     "wrong_kept": 0.2978,
+     "wrong_kept_sd": 0.0088
     },
     "ci": {
      "kept": [
-      0.6498,
-      0.6972
+      0.6685,
+      0.7182
      ],
      "kept_acc": [
-      0.8832,
-      0.9222
+      0.8698,
+      0.9092
      ],
      "wrong_kept": [
-      0.2085,
-      0.3025
+      0.2462,
+      0.3485
      ],
      "cascade_Haiku 5.5": [
-      0.823,
-      0.861
+      0.8207,
+      0.8587
      ],
      "diff_cascade|two repeats|Haiku 5.5": [
-      0.0034,
-      0.0175
+      0.0042,
+      0.0194
      ],
      "diff_cascade|two transformed|Haiku 5.5": [
-      -0.0002,
-      0.0108
+      -0.0007,
+      0.0102
      ],
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": [
       0.0,
       0.0
      ],
      "cascade_GPT-6.1 Sol": [
-      0.8439,
-      0.8789
+      0.8408,
+      0.8766
      ],
      "diff_cascade|two repeats|GPT-6.1 Sol": [
-      0.0036,
-      0.0186
+      0.0058,
+      0.0221
      ],
      "diff_cascade|two transformed|GPT-6.1 Sol": [
-      0.0024,
-      0.0136
+      0.0015,
+      0.0128
      ],
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": [
       0.0,
       0.0
      ],
      "cascade_Opus 5.5": [
-      0.8703,
-      0.9037
+      0.8665,
+      0.8998
      ],
      "diff_cascade|two repeats|Opus 5.5": [
-      0.0075,
-      0.023
+      0.0123,
+      0.0282
      ],
      "diff_wrong_kept|two repeats": [
-      -0.1174,
-      -0.0567
+      -0.1355,
+      -0.0709
      ],
      "diff_cascade|two transformed|Opus 5.5": [
-      0.0025,
+      0.0018,
       0.014
      ],
      "diff_wrong_kept|two transformed": [
       -0.0737,
-      -0.0243
+      -0.0249
      ],
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": [
       0.0,
@@ -2029,15 +2029,15 @@
      ]
     },
     "p": {
-     "diff_cascade|two repeats|Haiku 5.5": 0.004,
-     "diff_cascade|two transformed|Haiku 5.5": 0.061,
+     "diff_cascade|two repeats|Haiku 5.5": 0.003,
+     "diff_cascade|two transformed|Haiku 5.5": 0.1,
      "diff_cascade|semantic entropy (same five answers)|Haiku 5.5": 1.0,
-     "diff_cascade|two repeats|GPT-6.1 Sol": 0.004,
-     "diff_cascade|two transformed|GPT-6.1 Sol": 0.004,
+     "diff_cascade|two repeats|GPT-6.1 Sol": 0.001,
+     "diff_cascade|two transformed|GPT-6.1 Sol": 0.01,
      "diff_cascade|semantic entropy (same five answers)|GPT-6.1 Sol": 1.0,
-     "diff_cascade|two repeats|Opus 5.5": 0.001,
+     "diff_cascade|two repeats|Opus 5.5": 0.0,
      "diff_wrong_kept|two repeats": 0.0,
-     "diff_cascade|two transformed|Opus 5.5": 0.003,
+     "diff_cascade|two transformed|Opus 5.5": 0.008,
      "diff_wrong_kept|two transformed": 0.0,
      "diff_cascade|semantic entropy (same five answers)|Opus 5.5": 1.0,
      "diff_wrong_kept|semantic entropy (same five answers)": 1.0
@@ -2072,7 +2072,7 @@
      "model": "Qwen3-8B",
      "comparison": "diff_cascade|two repeats|GPT-6.1 Sol",
      "p": 0.01,
-     "holm": 0.35,
+     "holm": 0.36,
      "bh": 0.027
     },
     {
@@ -2101,7 +2101,7 @@
      "comparison": "diff_cascade|two transformed|Opus 5.5",
      "p": 0.064,
      "holm": 1.0,
-     "bh": 0.132
+     "bh": 0.1371
     },
     {
      "model": "Qwen3-8B",
@@ -2115,7 +2115,7 @@
      "comparison": "diff_cascade|two repeats|Haiku 5.5",
      "p": 0.066,
      "holm": 1.0,
-     "bh": 0.132
+     "bh": 0.1371
     },
     {
      "model": "Phi-4",
@@ -2135,15 +2135,15 @@
      "model": "Phi-4",
      "comparison": "diff_cascade|two repeats|GPT-6.1 Sol",
      "p": 0.005,
-     "holm": 0.185,
-     "bh": 0.015
+     "holm": 0.19,
+     "bh": 0.0159
     },
     {
      "model": "Phi-4",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
      "p": 0.004,
-     "holm": 0.164,
-     "bh": 0.0127
+     "holm": 0.156,
+     "bh": 0.0135
     },
     {
      "model": "Phi-4",
@@ -2163,8 +2163,8 @@
      "model": "Phi-4",
      "comparison": "diff_cascade|two transformed|Opus 5.5",
      "p": 0.001,
-     "holm": 0.045,
-     "bh": 0.0045
+     "holm": 0.043,
+     "bh": 0.0039
     },
     {
      "model": "Phi-4",
@@ -2220,7 +2220,7 @@
      "comparison": "diff_cascade|two repeats|Opus 5.5",
      "p": 0.09,
      "holm": 1.0,
-     "bh": 0.1736
+     "bh": 0.18
     },
     {
      "model": "Llama-3.2-3B",
@@ -2269,7 +2269,7 @@
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
      "p": 0.062,
      "holm": 1.0,
-     "bh": 0.132
+     "bh": 0.1371
     },
     {
      "model": "Llama-3.1-8B",
@@ -2309,9 +2309,9 @@
     {
      "model": "Gemma-3-12B",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
-     "p": 0.008,
-     "holm": 0.288,
-     "bh": 0.0227
+     "p": 0.001,
+     "holm": 0.043,
+     "bh": 0.0039
     },
     {
      "model": "Gemma-3-12B",
@@ -2330,9 +2330,9 @@
     {
      "model": "Gemma-3-12B",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
-     "p": 0.001,
-     "holm": 0.045,
-     "bh": 0.0045
+     "p": 0.0,
+     "holm": 0.0,
+     "bh": 0.0
     },
     {
      "model": "Gemma-3-12B",
@@ -2365,16 +2365,16 @@
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two repeats|Haiku 5.5",
-     "p": 0.004,
-     "holm": 0.164,
-     "bh": 0.0127
+     "p": 0.003,
+     "holm": 0.12,
+     "bh": 0.0108
     },
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two transformed|Haiku 5.5",
-     "p": 0.061,
+     "p": 0.1,
      "holm": 1.0,
-     "bh": 0.132
+     "bh": 0.1929
     },
     {
      "model": "Qwen3-30B-A3B",
@@ -2386,16 +2386,16 @@
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two repeats|GPT-6.1 Sol",
-     "p": 0.004,
-     "holm": 0.164,
-     "bh": 0.0127
+     "p": 0.001,
+     "holm": 0.043,
+     "bh": 0.0039
     },
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two transformed|GPT-6.1 Sol",
-     "p": 0.004,
-     "holm": 0.164,
-     "bh": 0.0127
+     "p": 0.01,
+     "holm": 0.36,
+     "bh": 0.027
     },
     {
      "model": "Qwen3-30B-A3B",
@@ -2407,16 +2407,16 @@
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two repeats|Opus 5.5",
-     "p": 0.001,
-     "holm": 0.045,
-     "bh": 0.0045
+     "p": 0.0,
+     "holm": 0.0,
+     "bh": 0.0
     },
     {
      "model": "Qwen3-30B-A3B",
      "comparison": "diff_cascade|two transformed|Opus 5.5",
-     "p": 0.003,
-     "holm": 0.126,
-     "bh": 0.0125
+     "p": 0.008,
+     "holm": 0.296,
+     "bh": 0.024
     },
     {
      "model": "Qwen3-30B-A3B",

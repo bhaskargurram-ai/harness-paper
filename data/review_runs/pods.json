@@ -1,12 +1,4 @@
 {
- "p3-small": {
-  "id": "hlwxevyl269nhu",
-  "gpu": "NVIDIA RTX A6000",
-  "cost_per_hr": 0.69,
-  "notebooks": [],
-  "host": "hlwxevyl269nhu-8000.proxy.runpod.net",
-  "launched": "2027-01-01 23:55:29"
- },
  "p3-qwen-new": {
   "id": "98kqguoqwgux7g",
   "gpu": "NVIDIA RTX A6000",
@@ -14,14 +6,6 @@
   "notebooks": [],
   "host": "98kqguoqwgux7g-8000.proxy.runpod.net",
   "launched": "2027-01-02 03:38:51"
- },
- "p3-qwen30b": {
-  "id": "dfqhrxe7q7j3gq",
-  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-  "cost_per_hr": 2.69,
-  "notebooks": [],
-  "host": "dfqhrxe7q7j3gq-8000.proxy.runpod.net",
-  "launched": "2027-01-02 03:46:04"
  },
  "p3-qwen-prompt2": {
   "id": "97n1ql87puo0gm",
@@ -46,5 +30,13 @@
   "notebooks": [],
   "host": "poy13w4ypoq0bx-8000.proxy.runpod.net",
   "launched": "2027-01-02 05:39:07"
+ },
+ "p3-tail": {
+  "id": "sncnkqkzcyzzpg",
+  "gpu": "NVIDIA A40",
+  "cost_per_hr": 0.59,
+  "notebooks": [],
+  "host": "sncnkqkzcyzzpg-8000.proxy.runpod.net",
+  "launched": "2027-01-02 06:48:55"
  }
 }
