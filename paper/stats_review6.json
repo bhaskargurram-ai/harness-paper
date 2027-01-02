@@ -283,6 +283,20 @@
      }
     }
    },
+   "rq3": {
+    "difference": -3.9,
+    "ci": [
+     -7.3,
+     -0.7
+    ]
+   },
+   "rq3_earlier_same_domains": {
+    "difference": -8.7,
+    "ci": [
+     -12.8,
+     -4.8
+    ]
+   },
    "signals": {
     "runs": 1,
     "signals": {
