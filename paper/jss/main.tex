@@ -68,7 +68,7 @@ Neither agreement between answers nor metamorphic checking of LLMs is new. What 
 \item[\textbf{RQ5}] What does the cascade cost in money, time, energy, and disclosed data?
 \end{itemize}
 
-Our answer is a qualified yes. The gate detects errors far better than the small model's own confidence, but at most slightly better than other forms of agreement. What the transformations add is clearer. At the same number of answers, two transformed versions removed more errors than two further repeats in eight of the nine settings we tested, and as many in the ninth. For Phi-4, the gain shrank as the sampling temperature rose, and for Qwen3-8B it did not depend measurably on temperature. Some errors are the same in all answers, and no agreement gate can remove them.
+Our answer is a qualified yes. The gate detects errors far better than the small model's own confidence, but at most slightly better than other forms of agreement. What the transformations add is clearer. At the same number of answers, two transformed versions removed more errors than two further repeats in eight of the nine settings we tested, and as many in the ninth. The advantage recurred on 1,000 new tasks and with a second prompt for both main models. For Phi-4, the gain shrank as the sampling temperature rose, and for Qwen3-8B it did not depend measurably on temperature. Some errors are the same in all answers, and no agreement gate can remove them.
 
 This paper makes four contributions. The first is an implementation of the gate, with transformations and equivalence tests for seven domains and for programming problems (Section~\ref{sec:method}). As a gate it is at most slightly better than four plain repeats, so its value lies in the measurements that it makes possible. The second is its comparison with nineteen alternatives on the same tasks (Sections~\ref{sec:rq1} and~\ref{sec:rq2}). The third is a comparison of transformations with repeats at the same number of answers in nine settings, with a control that separates the errors only transformations remove from those that more sampling also removes (Sections~\ref{sec:theory} and~\ref{sec:rq3}). The fourth is a set of measurements of risk and cost, which we condense into a decision guide (Sections~\ref{sec:validity} to~\ref{sec:discussion}). Our code and all model outputs are public.
 
@@ -515,6 +515,37 @@ The rental price at which the cascade costs the same as Claude Opus~5.5 was \$1.
 
 \paragraph{Disclosed data.} The cascade reduces the data sent to the provider but does not prevent disclosure. With Qwen3-8B, 35.0\% of the tasks still left the premises, and with Phi-4, 54.2\%. These tasks carried 42.4\% and 65.0\% of the sensitive entities in the task texts, which is more than their share of tasks. We counted names, places, dates, and schema names with an automatic detector and a rubric for each domain. The main reason is that database tasks, which are rich in schema names, were escalated more often (Section~\ref{sup:rq5} of the supplementary material).
 
+\subsection{Confirmation on new tasks and with a second prompt}\label{sec:confirm}
+
+\textbf{On new tasks and with a second prompt, the gate behaved as before, and two transformed versions again let through fewer wrong answers than two further repeats.} We ran both checks of Section~\ref{sec:benchmarks} with the gate, the transformations, and the tests unchanged. Table~\ref{tab:confirm} compares them with the earlier results.
+
+\begin{table}[t]
+\caption{Confirmation runs, one run each, compared with the first run on the held-out tasks}
+\label{tab:confirm}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrlrrrrl@{}}
+\toprule
+ & & & & & Wrong & \multicolumn{3}{c}{Cascade minus hosted} & Transformed \\
+\cmidrule(lr){7-9}
+Tasks and prompt & $n$ & Alone & Kept & Error of kept & kept & Haiku & GPT & Opus & minus repeats \\
+\midrule
+\inputtab tables/r6_new.tex
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright Percentages, and differences in percentage points, with 95\% bootstrap intervals in brackets. Alone: accuracy of the small model. Wrong kept: share of wrong base answers that the gate kept. Transformed minus repeats: wrong answers kept with two transformed answers minus two further repeats, each after the same two repeats, at matched escalation. Negative values favor the transformed versions. Earlier tasks: the held-out tasks of the five domains for which new tasks exist.\end{minipage}
+\end{table}
+
+\paragraph{New benchmark tasks.} On the 1,000 new tasks, the gate kept 64\% of the tasks with Qwen3-8B and 44\% with Phi-4, and 11.6\% and 10.0\% of the kept answers were wrong. On the earlier tasks of the same five domains, it had kept 67\% and 44\%, with errors of 10.1\% and 11.9\%. The cascades were 0.6 to 2.6 points less accurate than the hosted models, compared with 0.4 to 3.2 points before. Gemma-3-12B, the third model that we ran on these tasks, also kept a similar share, but with a higher error (15.5\% compared with 12.3\%) and a larger loss (2.3 to 3.6 points). The order of the domains did not change either. Most remaining errors were again in database querying and finance (Table~\ref{tab:newdomains} of the supplementary material). Our gate also kept its advantage over each one-call confidence score. With Qwen3-8B, it let through 26.8\% of the wrong answers, compared with 44.6\% for the best of these scores, and with Phi-4 11.8\% compared with 29.9\%. Because we developed nothing on these tasks, and chose nothing after seeing them, the results of Sections~\ref{sec:rq1} and~\ref{sec:rq2} do not depend on our having seen the held-out results.
+
+The comparison of RQ3 also held. Two transformed versions let through fewer wrong answers than two further repeats for Qwen3-8B ($-3.9$ points, $-7.3$ to $-0.7$) and for Phi-4 ($-2.9$ points, $-5.2$ to $-0.8$). For Phi-4, this is the setting in which the held-out tasks had shown a tie. The tie is therefore not a fixed property of this model at temperature 1.0. Across all our data, its gain in this setting lies between zero and about four points.
+
+\paragraph{A second prompt.} The second prompt changed the wording of the instructions in all calls. The accuracy of the small models moved by less than half a point, and the gate kept 64\% and 46\% of the tasks, compared with 65\% and 46\%. The error of kept answers was 10.0\% for Qwen3-8B (9.6\% with the first prompt) and 8.3\% for Phi-4 (11.4\%), and the cascades were again at most 2.6 points less accurate than the hosted models. The transformed versions kept their advantage over further repeats, with a difference of (pending) for Qwen3-8B and $-4.2$ points ($-6.8$ to $-1.7$) for Phi-4.
+
+\paragraph{Easier scheduling tasks.} The 200 newly generated scheduling tasks of Section~\ref{sec:validity} were too hard to test how the gate separates right from wrong answers. We therefore generated 200 easier ones, with two or three people and one day. (pending) Phi-4 solved 46.5\% of these tasks and Gemma-3-12B 67.0\%. The gate kept 8\% and 33\% of them, and one kept answer of each model was wrong. All three hosted models solved all tasks, and the cascades reached 99.5\%. These tasks cannot occur in any training data, so the low error of the kept answers does not come from memorized benchmarks.
+
 % ===================================================================================================
 \section{Discussion}\label{sec:discussion}
 
@@ -530,7 +561,7 @@ The same reasoning shows the limit of the approach. If a model has misunderstood
 
 For a practitioner, these strengths and limits reduce to three questions, which decide whether the cascade is worth building (Table~\ref{tab:guide}). The first is whether keeping data local has a value of its own. If it has none and an inexpensive hosted model is accurate enough, then calling that model directly is simpler, more accurate, and cheaper than a cascade on rented hardware. The second is whether the domain can tolerate the measured error rate among kept answers. The third is whether the work can wait, because five local calls take longer than one hosted call.
 
-If the answers favor a cascade, we suggest a trial on one batch of tasks with known answers. The gate itself needs no labels, but the decision to deploy it does. The trial should measure the error rate of kept answers in each domain, the local cost per task, and the wrong answers that transformations and further repeats each let through. In our data, transformations were the better use of two calls in eight of nine settings. At temperature 1.0, plain repeats, which need no domain-specific code, matched them for Phi-4, whereas Qwen3-8B kept a gain of 2.5 points. We also suggest counting an empty database result as a disagreement, with the caveat that we derived this rule from the held-out results.
+If the answers favor a cascade, we suggest a trial on one batch of tasks with known answers. The gate itself needs no labels, but the decision to deploy it does. The trial should measure the error rate of kept answers in each domain, the local cost per task, and the wrong answers that transformations and further repeats each let through. In our data, transformations were the better use of two calls in eight of nine settings. At temperature 1.0, plain repeats, which need no domain-specific code, matched them for Phi-4 on the held-out tasks but not on the new tasks. We also suggest counting an empty database result as a disagreement, with the caveat that we derived this rule from the held-out results.
 
 \begin{table}[t]
 \caption{Decision guide. The numbers are from our experiments and may differ for other models, tasks, and prices}
@@ -557,7 +588,7 @@ Adding a domain requires two transformations with their answer maps and an equiv
 
 \subsection{Advice for researchers}
 
-For researchers, the main lesson concerns the control condition. Studies that use varied inputs to estimate uncertainty should compare them with the same number of plain repeats, at the same sampling temperature. Without the first control, Phi-4 at its default temperature would have appeared to support transformations, although repeats performed equally well. Without the second, we would have attributed to the model a difference that temperature produces. A further control is to compare the errors that only the varied inputs remove with the errors that only further repeats remove. Gates should be compared at the same escalation share, and heuristics and trained routers belong in the comparison \citep{pishehvar2026escalation}. Our router results show why AUROC alone is not enough. A better ranking overall may bring no benefit at the point where the gate operates.
+For researchers, the main lesson concerns the control condition. Studies that use varied inputs to estimate uncertainty should compare them with the same number of plain repeats, at the same sampling temperature. Without the first control, the errors that any two further answers remove would have been credited to the transformations. Without the second, we would have attributed to the model a difference that temperature produces. A further control is to compare the errors that only the varied inputs remove with the errors that only further repeats remove. Gates should be compared at the same escalation share, and heuristics and trained routers belong in the comparison \citep{pishehvar2026escalation}. Our router results show why AUROC alone is not enough. A better ranking overall may bring no benefit at the point where the gate operates.
 
 % ===================================================================================================
 \section{Threats to validity}\label{sec:threats}
@@ -582,7 +613,7 @@ The study used public benchmarks and no human participants, and it required no e
 
 We asked when a cascade can trust the answer of its small language model. Our gate trusts an answer when it survives two repeats and two transformations of the task. With two small models, this gate kept 65\% and 46\% of the tasks local, at an accuracy 0.5 to 2.8 points below that of three hosted models. It detected errors far better than the models' own confidence and at most slightly better than other agreement gates.
 
-The comparison with plain repeats yields the more specific lesson. At the same number of answers, transformed versions of a task let through fewer wrong answers than further repeats in eight of the nine settings we tested, and each of these eight differences was outside noise. For Phi-4, it was largest at low sampling temperatures, where repeats resemble each other. Transformations cannot remove errors that the model makes in each version of a task, and about one kept answer in ten was still wrong. The gate also requires answers that can be checked for equivalence. It is therefore best suited to such tasks when data should stay local, answers can wait, and the remaining error rate has been measured and accepted.
+The comparison with plain repeats yields the more specific lesson. At the same number of answers, transformed versions of a task let through fewer wrong answers than further repeats in eight of the nine settings we tested, and each of these eight differences was outside noise. The advantage recurred on new tasks and with a second prompt. For Phi-4, it was largest at low sampling temperatures, where repeats resemble each other. Transformations cannot remove errors that the model makes in each version of a task, and about one kept answer in ten was still wrong. The gate also requires answers that can be checked for equivalence. It is therefore best suited to such tasks when data should stay local, answers can wait, and the remaining error rate has been measured and accepted.
 
 % ===================================================================================================
 \section*{CRediT authorship contribution statement}

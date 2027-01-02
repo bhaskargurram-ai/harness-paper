@@ -85,13 +85,14 @@ The three hosted models answered the fresh tasks as well, which allows cascade a
 \caption{Variation across independent runs of the five small-model answers (mean $\pm$ standard deviation). Percentages are of all tasks (Alone, Kept) or of wrong base answers (Wrong kept)}
 \label{tab:seeds}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Small model & Alone (\%) & Kept (\%) & Wrong kept (\%) & AUROC & Cascade, Haiku & Cascade, Opus \\
 \midrule
 \inputtab tables/runs_seeds.tex 
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{Variation across runs.} Table~\ref{tab:seeds} reports three independent runs of each model. For Phi-4, the share of tasks kept was $44.9\% \pm 0.9$ (mean $\pm$ standard deviation), the share of wrong answers kept was $13.6\% \pm 0.9$, and the AUROC was $0.843 \pm 0.010$. Cascade accuracy varied by at most 0.5 points between runs for each strong model. This variation is well below the differences between gates reported in Section~\ref{sec:rq2}. The main run was the least favorable of the three for the AUROC.
@@ -312,6 +313,7 @@ Gate & Wrong kept & Difference & AUROC & Wrong kept & Difference & AUROC \\
 \centering\scriptsize
 \caption{Gates that use a second small model, mean of three runs. Kept: share of tasks kept (\%). Error: wrong answers among kept answers (\%), with the 95\% interval of the difference from our gate in points (paired bootstrap over tasks). Wrong kept: share of the wrong answers of the first model kept (\%). Last columns: cascade accuracy with each hosted model.}
 \label{tab:twomodels}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrrr@{}}
 \toprule
 First model & Gate & Calls & Kept & Error & Difference & Wrong kept & Haiku & GPT & Opus\\
@@ -330,7 +332,7 @@ Phi-4 & Our gate & 5 & 44.9 & 11.1 & -- & 13.6 & 0.840 & 0.863 & 0.895 \\
  & Two transformed answers plus Qwen3-8B & 4 & 45.2 & 8.4 & [-4.0, -1.5] & 10.3 & 0.848 & 0.872 & 0.904 \\
  & Our gate plus Qwen3-8B & 6 & 40.3 & 7.9 & [-4.4, -2.2] & 8.6 & 0.848 & 0.875 & 0.907 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Additional results for RQ3: transformations against repeats}\label{sup:rq3}
@@ -537,6 +539,24 @@ Small model & Tasks & Alone & Kept & Kept acc. & Wrong kept & AUROC \\
 \inputtab tables/runs_fresh.tex 
 \bottomrule
 \end{tabular}
+\end{table}
+
+\paragraph{New tasks by domain.} Table~\ref{tab:newdomains} gives the results on the 1,000 new benchmark tasks for each domain (Section~5.6 of the main article). The newly generated scheduling tasks are reported in the main article.
+
+\begin{table}[t]
+\caption{The gate on 200 new tasks per domain. Alone: accuracy of the small model. Error: wrong answers among kept answers, with a 95\% bootstrap interval. Percentages}
+\label{tab:newdomains}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrlrrlrrl@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Phi-4} & \multicolumn{3}{c}{Gemma-3-12B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Domain & Alone & Kept & Error & Alone & Kept & Error & Alone & Kept & Error \\
+\midrule
+\inputtab tables/r6_domains.tex
+\bottomrule
+\end{tabular}}
 \end{table}
 
 \paragraph{Error of kept answers over three runs.} Table~\ref{tab:domainrisk} extends the first-run risk to all three runs of the main models. The intervals resample tasks and keep the three runs of a task together, because further runs add answers but no new tasks.

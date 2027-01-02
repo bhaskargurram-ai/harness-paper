@@ -1,12 +1,4 @@
 {
- "p3-qwen-new": {
-  "id": "98kqguoqwgux7g",
-  "gpu": "NVIDIA RTX A6000",
-  "cost_per_hr": 0.69,
-  "notebooks": [],
-  "host": "98kqguoqwgux7g-8000.proxy.runpod.net",
-  "launched": "2027-01-02 03:38:51"
- },
  "p3-qwen-prompt2": {
   "id": "97n1ql87puo0gm",
   "gpu": "NVIDIA L40S",
