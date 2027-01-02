@@ -1,5 +1,5 @@
 A label-free gate keeps a small model's answer only if five answers agree
 Two transformed inputs beat two extra repeats in eight of nine settings
-Many presentation errors survive eight repeats but not the transformed inputs
+The results hold on 1,000 new tasks and with a second prompt
 46% to 65% of tasks stay local, within three points of the hosted model
 One kept answer in ten is wrong, and savings hold only against the priciest model
