@@ -70,6 +70,8 @@ PART3 = {
     "p3-qwen-rev2": ("qwen_seed2_rev", G48, 8.5, 200, 128),
     "p3-qwen-prompt2": ("qwen_prompt2,qwen_prompt2_more", G48, 8.5, 200, 128),
     "p3-qwen-rev3": ("qwen_seed3_rev", G48, 8.5, 200, 128),
+    "p3-claude": ("", ["NVIDIA RTX PRO 4000 Blackwell", "NVIDIA A40", "NVIDIA L4", "NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation"],
+                  2.0, 0, 0),
     "p3-tail": ("gemma12b_sql1_rev phi_seed3_rev",
                 ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40S", "NVIDIA A40"], 3.0, 300, 128),
     "p3-small": ("gemma12b_sql1,gemma12b_sql1_more,gemma12b_sql2,gemma12b_sql2_more,gemma12b_sql3,gemma12b_sql3_more "
@@ -153,10 +155,10 @@ def launch3(names, max_price):
                "MODELS": " ".join(m for k, m in (("gemma", "google/gemma-3-12b-it"), ("phi", "microsoft/phi-4"),
                                                  ("qwen30b", "Qwen/Qwen3-30B-A3B"), ("qwen_", "Qwen/Qwen3-8B")) if k in chains)}
         clouds = ("COMMUNITY", "SECURE")
-        if name == "p3-qwen-new":  # also runs the Claude answers (scripts/hosted_new.py), so only on a secure machine
+        if name in ("p3-qwen-new", "p3-claude"):  # also runs the Claude answers (scripts/hosted_new.py), so only on a secure machine
             env["ANTHROPIC_API_KEY"], clouds = os.environ["DH_ANTHROPIC_API_KEY"], ("SECURE",)
         start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q); "
-                 f"bash harness-paper/scripts/runpod_boot_part3.sh; sleep infinity'")
+                 f"bash harness-paper/scripts/runpod_boot_{'hosted' if name == 'p3-claude' else 'part3'}.sh; sleep infinity'")
         for gpu, cloud in [(g, c) for g in gpus for c in clouds]:
             gpus_n = 2 if "30b" in name and "6000 Black" not in gpu else 1  # 61 GB of weights: two 48 GB cards
             try:
