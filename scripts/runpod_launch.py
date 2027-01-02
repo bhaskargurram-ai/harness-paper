@@ -19,12 +19,14 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = f"{ROOT}/data/review_runs/pods.json"
-BRANCH = "claude/review-gap-experiments"
+BRANCH = os.environ.get("DH_BRANCH", "claude/review-gap-experiments")
 REPO = "https://github.com/bhaskargurram-ai/harness-paper"
 IMAGE = "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04"
 A100 = ["NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB", "NVIDIA H100 80GB HBM3", "NVIDIA H100 PCIe"]
 L40S = ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A40"] + A100
 # the L4 reports 23,034 MiB, below the 24 GB check in notebook 13, so it is left out
+REF = ["NVIDIA L40S", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40", "NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB",
+       "NVIDIA RTX A6000", "NVIDIA A40"]
 SMALL = ["NVIDIA A40", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090"] + L40S
 
 # pod name -> (notebooks, GPU types in order of preference)
@@ -53,7 +55,29 @@ PODS = {
     "rv-api2": (["20_api_hosted_fresh_and_code", "21_api_hosted_verifier"],
                ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
     # second-round review: restatement validity probe (hosted judge only)
+    # referee round on the rewritten article: more repeats (set DH_BRANCH=claude/project-thread-whpiq8)
+    "rv-ref-qwen": (["17_gpu_referee_repeats"], REF),
+    "rv-ref-phi": (["17_gpu_referee_repeats"], ["NVIDIA RTX A6000"] + REF),
     "rv-probe": (["23_api_restatement_probe"], ["NVIDIA RTX A4000", "NVIDIA RTX A5000", "NVIDIA L4"] + L40S),
+}
+
+# last set of model runs: pod name -> (job chains, GPU types, hours before the pod stops itself, calls per chain, vLLM sequences)
+G48 = ["NVIDIA RTX 6000 Ada Generation", "NVIDIA L40S", "NVIDIA RTX A6000", "NVIDIA A40"]
+PART3 = {
+    "p3-qwen30b": ("qwen30b_sql2,qwen30b_sql2_more qwen30b_sql3,qwen30b_sql3_more qwen30b_run4,qwen30b_run4_more",
+                   ["NVIDIA RTX A6000", "NVIDIA L40S", "NVIDIA RTX PRO 6000 Blackwell Server Edition"], 5.5, 300, 224),
+    "p3-qwen-new": ("qwen_new,qwen_new_more,qwen_easy", ["NVIDIA RTX A6000", "NVIDIA L40S", "NVIDIA A40"], 6.5, 200, 128),
+    "p3-qwen-rev2": ("qwen_seed2_rev", G48, 8.5, 200, 128),
+    "p3-qwen-prompt2": ("qwen_prompt2,qwen_prompt2_more", G48, 8.5, 200, 128),
+    "p3-qwen-rev3": ("qwen_seed3_rev", G48, 8.5, 200, 128),
+    "p3-claude": ("", ["NVIDIA RTX PRO 4000 Blackwell", "NVIDIA A40", "NVIDIA L4", "NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation"],
+                  2.0, 0, 0),
+    "p3-easy": ("qwen_easy", ["NVIDIA RTX A6000", "NVIDIA A40", "NVIDIA L40S"], 1.5, 200, 128),
+    "p3-tail": ("gemma12b_sql1_rev phi_seed3_rev",
+                ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40S", "NVIDIA A40"], 3.0, 300, 128),
+    "p3-small": ("gemma12b_sql1,gemma12b_sql1_more,gemma12b_sql2,gemma12b_sql2_more,gemma12b_sql3,gemma12b_sql3_more "
+                 "gemma12b_new,gemma12b_easy phi_new,phi_new_more phi_seed2_rev,phi_seed3_rev phi_easy,phi_prompt2,phi_prompt2_more",
+                 ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA A40"], 5.0, 200, 128),
 }
 
 
@@ -94,6 +118,9 @@ def launch(names):
             env_pod.append({"key": "CELL_FILTER", "value": name[3:10]})
         if name == "rv-qwen30b-more":
             env_pod.append({"key": "CELL_FILTER", "value": "two more repeats on qwen30b"})
+        if name.startswith("rv-ref-"):  # local models only: the pods get no hosted-model keys
+            env_pod = [e for e in env_pod if e["key"] not in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY")]
+            env_pod.append({"key": "CELL_FILTER", "value": f"({name[7:]} pod)"})
         if name == "rv-devphi":
             env_pod.append({"key": "CELL_FILTER", "value": "Phi-4 on the development split"})
         start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q) "
@@ -118,6 +145,41 @@ def launch(names):
                 last = e
         else:
             print(name, "could not be placed:", last)
+
+
+def launch3(names, max_price):
+    """Start the pods of PART3, community machines first; a pod dearer per hour than max_price is not kept."""
+    state = load()
+    for name in names or list(PART3):
+        chains, gpus, hours, workers, seqs = PART3[name]
+        env = {"HF_TOKEN": os.environ["HF_TOKEN"], "CHAINS": chains, "MAXH": hours, "WORKERS": workers, "MAX_SEQS": seqs,
+               "MODELS": " ".join(m for k, m in (("gemma", "google/gemma-3-12b-it"), ("phi", "microsoft/phi-4"),
+                                                 ("qwen30b", "Qwen/Qwen3-30B-A3B"), ("qwen_", "Qwen/Qwen3-8B")) if k in chains)}
+        clouds = ("COMMUNITY", "SECURE")
+        if name in ("p3-qwen-new", "p3-claude"):  # also runs the Claude answers (scripts/hosted_new.py), so only on a secure machine
+            env["ANTHROPIC_API_KEY"], clouds = os.environ["DH_ANTHROPIC_API_KEY"], ("SECURE",)
+        start = (f"bash -c 'cd /workspace && (git clone -q -b {BRANCH} {REPO} harness-paper || git -C harness-paper pull -q); "
+                 f"bash harness-paper/scripts/runpod_boot_{'hosted' if name == 'p3-claude' else 'part3'}.sh; sleep infinity'")
+        for gpu, cloud in [(g, c) for g in gpus for c in clouds]:
+            gpus_n = 2 if "30b" in name and "6000 Black" not in gpu else 1  # 61 GB of weights: two 48 GB cards
+            try:
+                pod = gql("""mutation($i: PodFindAndDeployOnDemandInput) { podFindAndDeployOnDemand(input: $i)
+                             { id costPerHr } }""",
+                          {"i": {"cloudType": cloud, "gpuCount": gpus_n, "gpuTypeId": gpu, "name": name, "imageName": IMAGE,
+                                 "allowedCudaVersions": ["13.0", "13.1", "13.2", "13.3"],
+                                 "containerDiskInGb": 60, "volumeInGb": 120, "volumeMountPath": "/workspace",
+                                 "ports": "8000/http", "env": [{"key": k, "value": str(v)} for k, v in env.items()],
+                                 "dockerArgs": start}})["podFindAndDeployOnDemand"]
+            except Exception as e:
+                print(name, gpu, cloud, "not available:", str(e)[:120]); continue
+            state[name] = {"id": pod["id"], "gpu": gpu, "cost_per_hr": pod["costPerHr"], "notebooks": [],
+                           "host": f"{pod['id']}-8000.proxy.runpod.net", "launched": time.strftime("%Y-%m-%d %H:%M:%S")}
+            save(state)
+            print(f"{name}: {pod['id']} on {gpu} ({cloud}) at ${pod['costPerHr']}/h -> {state[name]['host']}")
+            if pod["costPerHr"] <= max_price:
+                break
+            stop([name], terminate=True)
+            state = load()
 
 
 UA = {"User-Agent": "curl/8.5.0"}  # the RunPod proxy (Cloudflare) refuses Python's default user agent
@@ -180,6 +242,8 @@ if __name__ == "__main__":
     cmd, names = sys.argv[1], sys.argv[2:]
     if cmd == "launch":
         launch(names or list(PODS))
+    elif cmd == "launch3":  # launch3 <highest price per hour> [pod ...]
+        launch3(names[1:], float(names[0]))
     elif cmd == "status":
         show_status()
     elif cmd == "fetch":

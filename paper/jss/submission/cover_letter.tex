@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx}
+\signature{Bhaskar Gurram\\Independent Researcher, Ashburn, VA, USA\\\texttt{gurrambhaskar.ai@gmail.com}}
+\address{Bhaskar Gurram\\Independent Researcher\\Ashburn, VA, USA}
+\date{January 1, 2027}
+\begin{document}
+\begin{letter}{The Editors-in-Chief\\Journal of Systems and Software}
+\opening{Dear Editors,}
+
+I submit the manuscript ``When can a cascade trust its small language model? Metamorphic agreement as a label-free gate'' for consideration as a research article in the \emph{Journal of Systems and Software}.
+
+Engineers who build systems on language models often combine a small local model with a large hosted one, and they need a rule that decides when the local answer can be kept. The manuscript studies such a rule based on metamorphic testing. The small model answers the task, two repeats, and two transformed versions whose effect on the correct answer is known, and the answer is kept only when all five agree. The rule needs no labels and no training.
+
+The main finding concerns what the transformations add. At the same number of answers, two transformed versions let through fewer wrong answers than two further repeats in eight of the nine settings of model and temperature that we tested, with three runs per setting. For the main model, most of the errors that only transformations removed also survived eight repeats. The results held on 1,000 further tasks that we used only once and with a second prompt. The manuscript also reports the limits: about one kept answer in ten was wrong, the advantage over other agreement gates was small, and on rented hardware the cascade saved money only relative to the most expensive hosted model. It closes with a decision guide for practitioners.
+
+The work fits three topics in the journal's scope, namely testing and verification, software engineering for AI systems, and studies that report negative results. It builds on the literature on metamorphic testing and test oracles, and it reports where the method gave no advantage. An earlier version was submitted to \emph{Information and Software Technology} and was not sent for review, because the editor found that the writing obscured the main contribution. The manuscript has been rewritten in full since then, with a new analysis and additional experiments for the third research question.
+
+The manuscript is not under consideration elsewhere. I am the sole author and have no competing interests. The use of AI tools is declared in the manuscript. All code, model outputs, and statistics are public on GitHub and archived on Zenodo (\texttt{https://doi.org/10.5281/zenodo.25488833}), and I would like the article to be considered for the journal's Open Science Initiative. The manuscript has 24 single-column pages, which is within the length that the journal encourages.
+
+\closing{Yours sincerely,}
+\end{letter}
+\end{document}

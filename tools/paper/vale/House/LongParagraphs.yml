@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Paragraph has more than 150 words. Split it or cut it."
+scope: paragraph
+level: warning
+max: 150
+token: '[^\s]+'

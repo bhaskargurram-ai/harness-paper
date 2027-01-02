@@ -1,0 +1,1022 @@
+\begin{thebibliography}{96}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Misc
+\bibitem[{Abbasi~Yadkori et~al.(2024)Abbasi~Yadkori, Kuzborskij, Stutz,
+  Gy{\"o}rgy, Fisch, Doucet, Beloshapka, Weng, Yang, Szepesv{\'a}ri, Cemgil and
+  Tomasev}]{yadkori2024conformal}
+\bibinfo{author}{Abbasi~Yadkori, Y.}, \bibinfo{author}{Kuzborskij, I.},
+  \bibinfo{author}{Stutz, D.}, \bibinfo{author}{Gy{\"o}rgy, A.},
+  \bibinfo{author}{Fisch, A.}, \bibinfo{author}{Doucet, A.},
+  \bibinfo{author}{Beloshapka, I.}, \bibinfo{author}{Weng, W.H.},
+  \bibinfo{author}{Yang, Y.Y.}, \bibinfo{author}{Szepesv{\'a}ri, C.},
+  \bibinfo{author}{Cemgil, A.T.}, \bibinfo{author}{Tomasev, N.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Mitigating {LLM} hallucinations via conformal
+  abstention}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2405.01563}. \bibinfo{note}{{Preprint},
+  arXiv:2405.01563}.
+%Type = Misc
+\bibitem[{Abdin et~al.(2024)Abdin, Aneja, Behl, Bubeck, Eldan, Gunasekar,
+  Harrison, Hewett, Javaheripi, Kauffmann, Lee, Lee, Li, Liu, Mendes, Nguyen,
+  Price, de~Rosa, Saarikivi, Salim, Shah, Wang, Ward, Wu, Yu, Zhang and
+  Zhang}]{abdin2024phi4}
+\bibinfo{author}{Abdin, M.}, \bibinfo{author}{Aneja, J.},
+  \bibinfo{author}{Behl, H.}, \bibinfo{author}{Bubeck, S.},
+  \bibinfo{author}{Eldan, R.}, \bibinfo{author}{Gunasekar, S.},
+  \bibinfo{author}{Harrison, M.}, \bibinfo{author}{Hewett, R.J.},
+  \bibinfo{author}{Javaheripi, M.}, \bibinfo{author}{Kauffmann, P.},
+  \bibinfo{author}{Lee, J.R.}, \bibinfo{author}{Lee, Y.T.},
+  \bibinfo{author}{Li, Y.}, \bibinfo{author}{Liu, W.}, \bibinfo{author}{Mendes,
+  C.C.T.}, \bibinfo{author}{Nguyen, A.}, \bibinfo{author}{Price, E.},
+  \bibinfo{author}{de~Rosa, G.}, \bibinfo{author}{Saarikivi, O.},
+  \bibinfo{author}{Salim, A.}, \bibinfo{author}{Shah, S.},
+  \bibinfo{author}{Wang, X.}, \bibinfo{author}{Ward, R.}, \bibinfo{author}{Wu,
+  Y.}, \bibinfo{author}{Yu, D.}, \bibinfo{author}{Zhang, C.},
+  \bibinfo{author}{Zhang, Y.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Phi-4 technical report}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2412.08905}. \bibinfo{note}{{Preprint},
+  arXiv:2412.08905}.
+%Type = Inproceedings
+\bibitem[{Aggarwal et~al.(2024)Aggarwal, Madaan, Anand, Potharaju, Mishra,
+  Zhou, Gupta, Rajagopal, Kappaganthu, Yang, Upadhyay, Faruqui and
+  {Mausam}}]{aggarwal2024automix}
+\bibinfo{author}{Aggarwal, P.}, \bibinfo{author}{Madaan, A.},
+  \bibinfo{author}{Anand, A.}, \bibinfo{author}{Potharaju, S.P.},
+  \bibinfo{author}{Mishra, S.}, \bibinfo{author}{Zhou, P.},
+  \bibinfo{author}{Gupta, A.}, \bibinfo{author}{Rajagopal, D.},
+  \bibinfo{author}{Kappaganthu, K.}, \bibinfo{author}{Yang, Y.},
+  \bibinfo{author}{Upadhyay, S.}, \bibinfo{author}{Faruqui, M.},
+  \bibinfo{author}{{Mausam}}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{AutoMix}: Automatically mixing language models}, in:
+  \bibinfo{booktitle}{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, pp.
+  \bibinfo{pages}{131000--131034}.
+\newblock \DOIprefix\doi{10.52202/079017-4164}.
+%Type = Misc
+\bibitem[{Alballa et~al.(2026)Alballa, Zhang, Kharrat, Fourati, Qazi, Elhoseiny
+  and Canini}]{alballa2026comed}
+\bibinfo{author}{Alballa, N.}, \bibinfo{author}{Zhang, W.},
+  \bibinfo{author}{Kharrat, S.}, \bibinfo{author}{Fourati, F.},
+  \bibinfo{author}{Qazi, Z.A.}, \bibinfo{author}{Elhoseiny, M.},
+  \bibinfo{author}{Canini, M.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{COMED}: The missing middle between routing and
+  collaboration in multi-{LLM} inference}.
+\newblock \DOIprefix\doi{10.48448/mb08-3a55}. \bibinfo{note}{{KAUST}
+  Repository}.
+%Type = Article
+\bibitem[{Angelopoulos et~al.(2025)Angelopoulos, Bates, Cand{\`e}s, Jordan and
+  Lei}]{angelopoulos2025ltt}
+\bibinfo{author}{Angelopoulos, A.N.}, \bibinfo{author}{Bates, S.},
+  \bibinfo{author}{Cand{\`e}s, E.J.}, \bibinfo{author}{Jordan, M.I.},
+  \bibinfo{author}{Lei, L.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Learn then test: Calibrating predictive algorithms to
+  achieve risk control}.
+\newblock \bibinfo{journal}{Ann. Appl. Stat.} \bibinfo{volume}{19},
+  \bibinfo{pages}{1641--1662}.
+\newblock \DOIprefix\doi{10.1214/24-AOAS1998}.
+%Type = Article
+\bibitem[{Asgari et~al.(2026)Asgari, de~Koning, Derakhshanfar and
+  Panichella}]{asgari2026mtslr}
+\bibinfo{author}{Asgari, A.}, \bibinfo{author}{de~Koning, M.},
+  \bibinfo{author}{Derakhshanfar, P.}, \bibinfo{author}{Panichella, A.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Metamorphic testing of deep code models: A systematic
+  literature review}.
+\newblock \bibinfo{journal}{ACM Trans. Softw. Eng. Methodol.}
+  \bibinfo{volume}{35}, \bibinfo{pages}{1--54}.
+\newblock \DOIprefix\doi{10.1145/3766552}.
+%Type = Article
+\bibitem[{Avizienis(1985)}]{avizienis1985nversion}
+\bibinfo{author}{Avizienis, A.}, \bibinfo{year}{1985}.
+\newblock \bibinfo{title}{The n-version approach to fault-tolerant software}.
+\newblock \bibinfo{journal}{IEEE Trans. Softw. Eng.} \bibinfo{volume}{SE-11},
+  \bibinfo{pages}{1491--1501}.
+\newblock \DOIprefix\doi{10.1109/TSE.1985.231893}.
+%Type = Article
+\bibitem[{Barr et~al.(2015)Barr, Harman, McMinn, Shahbaz and
+  Yoo}]{barr2015oracle}
+\bibinfo{author}{Barr, E.T.}, \bibinfo{author}{Harman, M.},
+  \bibinfo{author}{McMinn, P.}, \bibinfo{author}{Shahbaz, M.},
+  \bibinfo{author}{Yoo, S.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{The oracle problem in software testing: A survey}.
+\newblock \bibinfo{journal}{IEEE Trans. Softw. Eng.} \bibinfo{volume}{41},
+  \bibinfo{pages}{507--525}.
+\newblock \DOIprefix\doi{10.1109/TSE.2014.2372785}.
+%Type = Inproceedings
+\bibitem[{Bhattacharya et~al.(2025)Bhattacharya, Kulkarni and
+  Ganapathy}]{bhattacharya2025festa}
+\bibinfo{author}{Bhattacharya, D.}, \bibinfo{author}{Kulkarni, A.},
+  \bibinfo{author}{Ganapathy, S.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{FESTA}: Functionally equivalent sampling for trust
+  assessment of multimodal {LLMs}}, in: \bibinfo{booktitle}{Findings Assoc.
+  Comput. Linguistics: EMNLP}, pp. \bibinfo{pages}{12277--12295}.
+\newblock \DOIprefix\doi{10.18653/v1/2025.findings-emnlp.657}.
+%Type = Misc
+\bibitem[{{Boubnovski Martell} et~al.(2026){Boubnovski Martell}, Stoisser,
+  M{\"a}rtens, Yu, Kitchen, Torr and
+  Ferkinghoff-Borg}]{boubnovski2026trajectory}
+\bibinfo{author}{{Boubnovski Martell}, M.}, \bibinfo{author}{Stoisser, J.L.},
+  \bibinfo{author}{M{\"a}rtens, K.}, \bibinfo{author}{Yu, J.},
+  \bibinfo{author}{Kitchen, R.}, \bibinfo{author}{Torr, P.H.S.},
+  \bibinfo{author}{Ferkinghoff-Borg, J.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Measuring black-box confidence via reasoning
+  trajectories: Geometry, coverage, and verbalization}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2605.06308}. \bibinfo{note}{{Preprint},
+  arXiv:2605.06308}.
+%Type = Article
+\bibitem[{Ca{\~n}izares et~al.(2026)Ca{\~n}izares, G{\'o}mez-Abajo, Guerra and
+  de~Lara}]{canizares2026mtllm}
+\bibinfo{author}{Ca{\~n}izares, P.C.}, \bibinfo{author}{G{\'o}mez-Abajo, P.},
+  \bibinfo{author}{Guerra, E.}, \bibinfo{author}{de~Lara, J.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Towards metamorphic testing with {LLM}-based
+  workflows: Metamorphic relation inference and follow-up test case
+  generation}.
+\newblock \bibinfo{journal}{Inf. Softw. Technol.} \bibinfo{volume}{196},
+  \bibinfo{pages}{108150}.
+\newblock \DOIprefix\doi{10.1016/j.infsof.2026.108150}.
+%Type = Misc
+\bibitem[{Chen et~al.(2026)Chen, Wang, Chan, Wang and Brinton}]{chen2026cargo}
+\bibinfo{author}{Chen, E.}, \bibinfo{author}{Wang, S.}, \bibinfo{author}{Chan,
+  K.S.}, \bibinfo{author}{Wang, S.}, \bibinfo{author}{Brinton, C.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Routing without training: Controllable-ratio {LLM}
+  offloading via reliability gating}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2607.20481}. \bibinfo{note}{{Preprint},
+  arXiv:2607.20481}.
+%Type = Article
+\bibitem[{Chen et~al.(2024)Chen, Zaharia and Zou}]{chen2024frugalgpt}
+\bibinfo{author}{Chen, L.}, \bibinfo{author}{Zaharia, M.},
+  \bibinfo{author}{Zou, J.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{FrugalGPT}: How to use large language models while
+  reducing cost and improving performance}.
+\newblock \bibinfo{journal}{Trans. Mach. Learn. Res.}
+  \bibinfo{note}{{arXiv}:2305.05176}.
+%Type = Article
+\bibitem[{Chen et~al.(2018)Chen, Kuo, Liu, Poon, Towey, Tse and
+  Zhou}]{chen2018metamorphic}
+\bibinfo{author}{Chen, T.Y.}, \bibinfo{author}{Kuo, F.C.},
+  \bibinfo{author}{Liu, H.}, \bibinfo{author}{Poon, P.L.},
+  \bibinfo{author}{Towey, D.}, \bibinfo{author}{Tse, T.H.},
+  \bibinfo{author}{Zhou, Z.Q.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Metamorphic testing: A review of challenges and
+  opportunities}.
+\newblock \bibinfo{journal}{ACM Comput. Surv.} \bibinfo{volume}{51},
+  \bibinfo{pages}{1--27}.
+\newblock \DOIprefix\doi{10.1145/3143561}.
+%Type = Article
+\bibitem[{Chen et~al.(2023a)Chen, Ma, Wang and Cohen}]{chen2023pot}
+\bibinfo{author}{Chen, W.}, \bibinfo{author}{Ma, X.}, \bibinfo{author}{Wang,
+  X.}, \bibinfo{author}{Cohen, W.W.}, \bibinfo{year}{2023}a.
+\newblock \bibinfo{title}{Program of thoughts prompting: Disentangling
+  computation from reasoning for numerical reasoning tasks}.
+\newblock \bibinfo{journal}{Trans. Mach. Learn. Res.}
+  \bibinfo{note}{{arXiv}:2211.12588}.
+%Type = Misc
+\bibitem[{Chen et~al.(2023b)Chen, Aksitov, Alon, Ren, Xiao, Yin, Prakash,
+  Sutton, Wang and Zhou}]{chen2023usc}
+\bibinfo{author}{Chen, X.}, \bibinfo{author}{Aksitov, R.},
+  \bibinfo{author}{Alon, U.}, \bibinfo{author}{Ren, J.}, \bibinfo{author}{Xiao,
+  K.}, \bibinfo{author}{Yin, P.}, \bibinfo{author}{Prakash, S.},
+  \bibinfo{author}{Sutton, C.}, \bibinfo{author}{Wang, X.},
+  \bibinfo{author}{Zhou, D.}, \bibinfo{year}{2023}b.
+\newblock \bibinfo{title}{Universal self-consistency for large language model
+  generation}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2311.17311}. \bibinfo{note}{{Preprint},
+  arXiv:2311.17311}.
+%Type = Inproceedings
+\bibitem[{Chen et~al.(2021)Chen, Chen, Smiley, Shah, Borova, Langdon, Moussa,
+  Beane, Huang, Routledge and Wang}]{chen2021finqa}
+\bibinfo{author}{Chen, Z.}, \bibinfo{author}{Chen, W.},
+  \bibinfo{author}{Smiley, C.}, \bibinfo{author}{Shah, S.},
+  \bibinfo{author}{Borova, I.}, \bibinfo{author}{Langdon, D.},
+  \bibinfo{author}{Moussa, R.}, \bibinfo{author}{Beane, M.},
+  \bibinfo{author}{Huang, T.H.}, \bibinfo{author}{Routledge, B.},
+  \bibinfo{author}{Wang, W.Y.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{FinQA}: A dataset of numerical reasoning over
+  financial data}, in: \bibinfo{booktitle}{Proc. Conf. Empirical Methods
+  Natural Lang. Process. (EMNLP)}, pp. \bibinfo{pages}{3697--3711}.
+\newblock \DOIprefix\doi{10.18653/v1/2021.emnlp-main.300}.
+%Type = Inproceedings
+\bibitem[{Cho et~al.(2025)Cho, Ruberto and Terragni}]{cho2025llmorph}
+\bibinfo{author}{Cho, S.}, \bibinfo{author}{Ruberto, S.},
+  \bibinfo{author}{Terragni, V.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{LLMORPH}: Automated metamorphic testing of large
+  language models}, in: \bibinfo{booktitle}{Proc. IEEE/ACM Int. Conf. Automated
+  Softw. Eng. (ASE)}, pp. \bibinfo{pages}{4102--4105}.
+\newblock \DOIprefix\doi{10.1109/ASE63991.2025.00385}.
+%Type = Article
+\bibitem[{Chow(1970)}]{chow1970reject}
+\bibinfo{author}{Chow, C.K.}, \bibinfo{year}{1970}.
+\newblock \bibinfo{title}{On optimum recognition error and reject tradeoff}.
+\newblock \bibinfo{journal}{IEEE Trans. Inf. Theory} \bibinfo{volume}{16},
+  \bibinfo{pages}{41--46}.
+\newblock \DOIprefix\doi{10.1109/TIT.1970.1054406}.
+%Type = Article
+\bibitem[{Clopper and Pearson(1934)}]{clopper1934}
+\bibinfo{author}{Clopper, C.J.}, \bibinfo{author}{Pearson, E.S.},
+  \bibinfo{year}{1934}.
+\newblock \bibinfo{title}{The use of confidence or fiducial limits illustrated
+  in the case of the binomial}.
+\newblock \bibinfo{journal}{Biometrika} \bibinfo{volume}{26},
+  \bibinfo{pages}{404--413}.
+\newblock \DOIprefix\doi{10.1093/biomet/26.4.404}.
+%Type = Inproceedings
+\bibitem[{Cox et~al.(2025)Cox, Xu, Han, Xu, Li, Hsu, Chen, Gerych and
+  Ding}]{cox2025mapping}
+\bibinfo{author}{Cox, K.}, \bibinfo{author}{Xu, J.}, \bibinfo{author}{Han, Y.},
+  \bibinfo{author}{Xu, R.}, \bibinfo{author}{Li, T.}, \bibinfo{author}{Hsu,
+  C.Y.}, \bibinfo{author}{Chen, T.}, \bibinfo{author}{Gerych, W.},
+  \bibinfo{author}{Ding, Y.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Mapping from meaning: Addressing the miscalibration
+  of prompt-sensitive language models}, in: \bibinfo{booktitle}{Proc. AAAI
+  Conf. Artif. Intell.}, pp. \bibinfo{pages}{23696--23703}.
+\newblock \DOIprefix\doi{10.1609/aaai.v39i22.34540}.
+%Type = Inproceedings
+\bibitem[{Ding et~al.(2024)Ding, Mallick, Wang, Sim, Mukherjee, Ruhle,
+  Lakshmanan and Awadallah}]{ding2024hybrid}
+\bibinfo{author}{Ding, D.}, \bibinfo{author}{Mallick, A.},
+  \bibinfo{author}{Wang, C.}, \bibinfo{author}{Sim, R.},
+  \bibinfo{author}{Mukherjee, S.}, \bibinfo{author}{Ruhle, V.},
+  \bibinfo{author}{Lakshmanan, L.V.S.}, \bibinfo{author}{Awadallah, A.H.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Hybrid {LLM}: Cost-efficient and quality-aware query
+  routing}, in: \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent. (ICLR)},
+  pp. \bibinfo{pages}{41348--41366}.
+\newblock \bibinfo{note}{{arXiv}:2404.14618}.
+%Type = Misc
+\bibitem[{Dou et~al.(2026)Dou, Lian and Li}]{dou2026conformal}
+\bibinfo{author}{Dou, Y.}, \bibinfo{author}{Lian, S.}, \bibinfo{author}{Li,
+  S.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Conformal cascade: Distribution-free accuracy
+  guarantees for multi-tier {LLM} inference}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2607.25018}. \bibinfo{note}{{Preprint},
+  arXiv:2607.25018}.
+%Type = Article
+\bibitem[{Efron(1979)}]{efron1979bootstrap}
+\bibinfo{author}{Efron, B.}, \bibinfo{year}{1979}.
+\newblock \bibinfo{title}{Bootstrap methods: Another look at the jackknife}.
+\newblock \bibinfo{journal}{Ann. Statist.} \bibinfo{volume}{7},
+  \bibinfo{pages}{1--26}.
+\newblock \DOIprefix\doi{10.1214/aos/1176344552}.
+%Type = Article
+\bibitem[{Elshaer and Rashed(2025)}]{elshaer2025cure}
+\bibinfo{author}{Elshaer, Z.}, \bibinfo{author}{Rashed, E.A.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{CURE}: Confidence-driven unified reasoning ensemble
+  framework for medical question answering}.
+\newblock \bibinfo{journal}{Big Data Cogn. Comput.} \bibinfo{volume}{9},
+  \bibinfo{pages}{299}.
+\newblock \DOIprefix\doi{10.3390/bdcc9120299}.
+%Type = Inproceedings
+\bibitem[{Fanconi and van~der Schaar(2025)}]{fanconi2025cascaded}
+\bibinfo{author}{Fanconi, C.}, \bibinfo{author}{van~der Schaar, M.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Cascaded language models for cost-effective
+  human--{AI} decision-making}, in: \bibinfo{booktitle}{Proc. Adv. Neural Inf.
+  Process. Syst. (NeurIPS)}, pp. \bibinfo{pages}{12896--12930}.
+\newblock \DOIprefix\doi{10.52202/085713-0388}.
+%Type = Inproceedings
+\bibitem[{Feng et~al.(2025)Feng, Htut, Qi, Xiao, Mager, Pappas, Halder, Li,
+  Benajiba and Roth}]{feng2025diverse}
+\bibinfo{author}{Feng, Y.}, \bibinfo{author}{Htut, P.M.}, \bibinfo{author}{Qi,
+  Z.}, \bibinfo{author}{Xiao, W.}, \bibinfo{author}{Mager, M.},
+  \bibinfo{author}{Pappas, N.}, \bibinfo{author}{Halder, K.},
+  \bibinfo{author}{Li, Y.}, \bibinfo{author}{Benajiba, Y.},
+  \bibinfo{author}{Roth, D.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Rethinking {LLM} uncertainty: A multi-agent approach
+  to estimating black-box model uncertainty}, in: \bibinfo{booktitle}{Findings
+  Assoc. Comput. Linguistics: EMNLP}, pp. \bibinfo{pages}{12349--12375}.
+\newblock \DOIprefix\doi{10.18653/v1/2025.findings-emnlp.660}.
+%Type = Inproceedings
+\bibitem[{Gao et~al.(2024)Gao, Zhang, Mouatadid and Das}]{gao2024spuq}
+\bibinfo{author}{Gao, X.}, \bibinfo{author}{Zhang, J.},
+  \bibinfo{author}{Mouatadid, L.}, \bibinfo{author}{Das, K.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{SPUQ}: Perturbation-based uncertainty quantification
+  for large language models}, in: \bibinfo{booktitle}{Proc. Conf. Eur. Chapter
+  Assoc. Comput. Linguistics (EACL)}, pp. \bibinfo{pages}{2336--2346}.
+\newblock \DOIprefix\doi{10.18653/v1/2024.eacl-long.143}.
+%Type = Inproceedings
+\bibitem[{Geifman and El-Yaniv(2017)}]{geifman2017selective}
+\bibinfo{author}{Geifman, Y.}, \bibinfo{author}{El-Yaniv, R.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Selective classification for deep neural networks},
+  in: \bibinfo{booktitle}{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, pp.
+  \bibinfo{pages}{4878--4887}.
+\newblock \bibinfo{note}{{arXiv}:1705.08500}.
+%Type = Misc
+\bibitem[{{Gemma Team}(2025)}]{gemmateam2025gemma3}
+\bibinfo{author}{{Gemma Team}}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Gemma 3 technical report}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2503.19786}. \bibinfo{note}{{Preprint},
+  arXiv:2503.19786}.
+%Type = Misc
+\bibitem[{Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri, Pandey, Kadian,
+  Al-Dahle, Letman, Mathur, Schelten, Vaughan et~al.}]{grattafiori2024llama3}
+\bibinfo{author}{Grattafiori, A.}, \bibinfo{author}{Dubey, A.},
+  \bibinfo{author}{Jauhri, A.}, \bibinfo{author}{Pandey, A.},
+  \bibinfo{author}{Kadian, A.}, \bibinfo{author}{Al-Dahle, A.},
+  \bibinfo{author}{Letman, A.}, \bibinfo{author}{Mathur, A.},
+  \bibinfo{author}{Schelten, A.}, \bibinfo{author}{Vaughan, A.}, et~al.,
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{The {Llama} 3 herd of models}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2407.21783}. \bibinfo{note}{{Preprint},
+  arXiv:2407.21783}.
+%Type = Inproceedings
+\bibitem[{Guha et~al.(2023)Guha, Nyarko, Ho, R{\'e}, Chilton, Narayana,
+  Chohlas-Wood, Peters, Waldon, Rockmore, Zambrano, Talisman, Hoque, Surani,
+  Fagan, Sarfaty, Dickinson, Porat, Hegland, Wu, Nudell, Niklaus, Nay, Choi,
+  Tobia, Hagan, Ma, Livermore, Rasumov-Rahe, Holzenberger, Kolt, Henderson,
+  Rehaag, Goel, Gao, Williams, Gandhi, Zur, Iyer and Li}]{guha2023legalbench}
+\bibinfo{author}{Guha, N.}, \bibinfo{author}{Nyarko, J.}, \bibinfo{author}{Ho,
+  D.E.}, \bibinfo{author}{R{\'e}, C.}, \bibinfo{author}{Chilton, A.},
+  \bibinfo{author}{Narayana, A.}, \bibinfo{author}{Chohlas-Wood, A.},
+  \bibinfo{author}{Peters, A.}, \bibinfo{author}{Waldon, B.},
+  \bibinfo{author}{Rockmore, D.N.}, \bibinfo{author}{Zambrano, D.},
+  \bibinfo{author}{Talisman, D.}, \bibinfo{author}{Hoque, E.},
+  \bibinfo{author}{Surani, F.}, \bibinfo{author}{Fagan, F.},
+  \bibinfo{author}{Sarfaty, G.}, \bibinfo{author}{Dickinson, G.M.},
+  \bibinfo{author}{Porat, H.}, \bibinfo{author}{Hegland, J.},
+  \bibinfo{author}{Wu, J.}, \bibinfo{author}{Nudell, J.},
+  \bibinfo{author}{Niklaus, J.}, \bibinfo{author}{Nay, J.},
+  \bibinfo{author}{Choi, J.H.}, \bibinfo{author}{Tobia, K.},
+  \bibinfo{author}{Hagan, M.}, \bibinfo{author}{Ma, M.},
+  \bibinfo{author}{Livermore, M.}, \bibinfo{author}{Rasumov-Rahe, N.},
+  \bibinfo{author}{Holzenberger, N.}, \bibinfo{author}{Kolt, N.},
+  \bibinfo{author}{Henderson, P.}, \bibinfo{author}{Rehaag, S.},
+  \bibinfo{author}{Goel, S.}, \bibinfo{author}{Gao, S.},
+  \bibinfo{author}{Williams, S.}, \bibinfo{author}{Gandhi, S.},
+  \bibinfo{author}{Zur, T.}, \bibinfo{author}{Iyer, V.}, \bibinfo{author}{Li,
+  Z.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{LegalBench}: A collaboratively built benchmark for
+  measuring legal reasoning in large language models}, in:
+  \bibinfo{booktitle}{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, pp.
+  \bibinfo{pages}{44123--44279}.
+\newblock \DOIprefix\doi{10.52202/075280-1915}.
+%Type = Article
+\bibitem[{Guo et~al.(2026)Guo, Aleti, Neelofar, Tantithamthavorn, Qi and
+  Chen}]{guo2026mortar}
+\bibinfo{author}{Guo, G.}, \bibinfo{author}{Aleti, A.},
+  \bibinfo{author}{Neelofar, N.}, \bibinfo{author}{Tantithamthavorn, C.},
+  \bibinfo{author}{Qi, Y.}, \bibinfo{author}{Chen, T.Y.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{MORTAR}: Multi-turn metamorphic testing for
+  {LLM}-based dialogue systems}.
+\newblock \bibinfo{journal}{IEEE Trans. Softw. Eng.} \bibinfo{volume}{52},
+  \bibinfo{pages}{2620--2637}.
+\newblock \DOIprefix\doi{10.1109/TSE.2026.3701230}.
+%Type = Inproceedings
+\bibitem[{Gupta et~al.(2024)Gupta, Narasimhan, Jitkrittum, Rawat, Menon and
+  Kumar}]{gupta2024cascades}
+\bibinfo{author}{Gupta, N.}, \bibinfo{author}{Narasimhan, H.},
+  \bibinfo{author}{Jitkrittum, W.}, \bibinfo{author}{Rawat, A.S.},
+  \bibinfo{author}{Menon, A.K.}, \bibinfo{author}{Kumar, S.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Language model cascades: Token-level uncertainty and
+  beyond}, in: \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent. (ICLR)},
+  pp. \bibinfo{pages}{4147--4180}.
+\newblock \bibinfo{note}{{arXiv}:2404.10136}.
+%Type = Misc
+\bibitem[{Gurram(2026)}]{gurram2026package}
+\bibinfo{author}{Gurram, B.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Metamorphic agreement as a label-free gate for
+  small-to-large language model cascades: code and data} (version 1.1.0)
+  [software]}.
+\newblock \DOIprefix\doi{10.5281/zenodo.25812064}. \bibinfo{note}{{Zenodo}}.
+%Type = Article
+\bibitem[{Hanley and McNeil(1982)}]{hanley1982auc}
+\bibinfo{author}{Hanley, J.A.}, \bibinfo{author}{McNeil, B.J.},
+  \bibinfo{year}{1982}.
+\newblock \bibinfo{title}{The meaning and use of the area under a receiver
+  operating characteristic ({ROC}) curve}.
+\newblock \bibinfo{journal}{Radiology} \bibinfo{volume}{143},
+  \bibinfo{pages}{29--36}.
+\newblock \DOIprefix\doi{10.1148/radiology.143.1.7063747}.
+%Type = Inproceedings
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Kadavath, Arora, Basart,
+  Tang, Song and Steinhardt}]{hendrycks2021math}
+\bibinfo{author}{Hendrycks, D.}, \bibinfo{author}{Burns, C.},
+  \bibinfo{author}{Kadavath, S.}, \bibinfo{author}{Arora, A.},
+  \bibinfo{author}{Basart, S.}, \bibinfo{author}{Tang, E.},
+  \bibinfo{author}{Song, D.}, \bibinfo{author}{Steinhardt, J.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Measuring mathematical problem solving with the
+  {MATH} dataset}, in: \bibinfo{booktitle}{Proc. NeurIPS Datasets Benchmarks
+  Track}.
+\newblock \bibinfo{note}{{arXiv}:2103.03874}.
+%Type = Article
+\bibitem[{Holm(1979)}]{holm1979}
+\bibinfo{author}{Holm, S.}, \bibinfo{year}{1979}.
+\newblock \bibinfo{title}{A simple sequentially rejective multiple test
+  procedure}.
+\newblock \bibinfo{journal}{Scand. J. Stat.} \bibinfo{volume}{6},
+  \bibinfo{pages}{65--70}.
+%Type = Misc
+\bibitem[{Hu et~al.(2024)Hu, Bieker, Li, Jiang, Keigwin, Ranganath, Keutzer and
+  Upadhyay}]{hu2024routerbench}
+\bibinfo{author}{Hu, Q.J.}, \bibinfo{author}{Bieker, J.}, \bibinfo{author}{Li,
+  X.}, \bibinfo{author}{Jiang, N.}, \bibinfo{author}{Keigwin, B.},
+  \bibinfo{author}{Ranganath, G.}, \bibinfo{author}{Keutzer, K.},
+  \bibinfo{author}{Upadhyay, S.K.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{RouterBench}: A benchmark for {Multi-LLM} routing
+  system}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2403.12031}. \bibinfo{note}{{Preprint},
+  arXiv:2403.12031}.
+%Type = Article
+\bibitem[{Jin et~al.(2021)Jin, Pan, Oufattole, Weng, Fang and
+  Szolovits}]{jin2021medqa}
+\bibinfo{author}{Jin, D.}, \bibinfo{author}{Pan, E.},
+  \bibinfo{author}{Oufattole, N.}, \bibinfo{author}{Weng, W.H.},
+  \bibinfo{author}{Fang, H.}, \bibinfo{author}{Szolovits, P.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{What disease does this patient have? a large-scale
+  open domain question answering dataset from medical exams}.
+\newblock \bibinfo{journal}{Appl. Sci.} \bibinfo{volume}{11},
+  \bibinfo{pages}{6421}.
+\newblock \DOIprefix\doi{10.3390/app11146421}.
+%Type = Article
+\bibitem[{Jin and Cand{\`e}s(2023)}]{jin2023selection}
+\bibinfo{author}{Jin, Y.}, \bibinfo{author}{Cand{\`e}s, E.J.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Selection by prediction with conformal p-values}.
+\newblock \bibinfo{journal}{J. Mach. Learn. Res.} \bibinfo{volume}{24},
+  \bibinfo{pages}{1--41}.
+%Type = Misc
+\bibitem[{Kadavath et~al.(2022)Kadavath, Conerly, Askell, Henighan, Drain,
+  Perez, Schiefer, Hatfield-Dodds, DasSarma, Tran-Johnson, Johnston, El-Showk,
+  Jones, Elhage, Hume, Chen, Bai, Bowman, Fort, Ganguli, Hernandez, Jacobson,
+  Kernion, Kravec, Lovitt, Ndousse, Olsson, Ringer, Amodei, Brown, Clark,
+  Joseph, Mann, McCandlish, Olah and Kaplan}]{kadavath2022know}
+\bibinfo{author}{Kadavath, S.}, \bibinfo{author}{Conerly, T.},
+  \bibinfo{author}{Askell, A.}, \bibinfo{author}{Henighan, T.},
+  \bibinfo{author}{Drain, D.}, \bibinfo{author}{Perez, E.},
+  \bibinfo{author}{Schiefer, N.}, \bibinfo{author}{Hatfield-Dodds, Z.},
+  \bibinfo{author}{DasSarma, N.}, \bibinfo{author}{Tran-Johnson, E.},
+  \bibinfo{author}{Johnston, S.}, \bibinfo{author}{El-Showk, S.},
+  \bibinfo{author}{Jones, A.}, \bibinfo{author}{Elhage, N.},
+  \bibinfo{author}{Hume, T.}, \bibinfo{author}{Chen, A.}, \bibinfo{author}{Bai,
+  Y.}, \bibinfo{author}{Bowman, S.}, \bibinfo{author}{Fort, S.},
+  \bibinfo{author}{Ganguli, D.}, \bibinfo{author}{Hernandez, D.},
+  \bibinfo{author}{Jacobson, J.}, \bibinfo{author}{Kernion, J.},
+  \bibinfo{author}{Kravec, S.}, \bibinfo{author}{Lovitt, L.},
+  \bibinfo{author}{Ndousse, K.}, \bibinfo{author}{Olsson, C.},
+  \bibinfo{author}{Ringer, S.}, \bibinfo{author}{Amodei, D.},
+  \bibinfo{author}{Brown, T.}, \bibinfo{author}{Clark, J.},
+  \bibinfo{author}{Joseph, N.}, \bibinfo{author}{Mann, B.},
+  \bibinfo{author}{McCandlish, S.}, \bibinfo{author}{Olah, C.},
+  \bibinfo{author}{Kaplan, J.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Language models (mostly) know what they know}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2207.05221}. \bibinfo{note}{{Preprint},
+  arXiv:2207.05221}.
+%Type = Article
+\bibitem[{Kim and Ming(2025)}]{kim2025reliability}
+\bibinfo{author}{Kim, D.K.}, \bibinfo{author}{Ming, H.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Assessing output reliability and similarity of large
+  language models in software development: A comparative case study approach}.
+\newblock \bibinfo{journal}{Inf. Softw. Technol.} \bibinfo{volume}{185},
+  \bibinfo{pages}{107787}.
+\newblock \DOIprefix\doi{10.1016/j.infsof.2025.107787}.
+%Type = Inproceedings
+\bibitem[{Kim et~al.(2025)Kim, Park and Lee}]{kim2025kic}
+\bibinfo{author}{Kim, W.C.}, \bibinfo{author}{Park, J.H.},
+  \bibinfo{author}{Lee, S.W.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{KiC}: Keyword-inspired cascade for cost-efficient
+  text generation with {LLMs}}, in: \bibinfo{booktitle}{Proc. IEEE Int. Conf.
+  Syst., Man, Cybern. (SMC)}, pp. \bibinfo{pages}{6365--6370}.
+\newblock \DOIprefix\doi{10.1109/SMC58881.2025.11343731}.
+%Type = Article
+\bibitem[{Knight and Leveson(1986)}]{knight1986independence}
+\bibinfo{author}{Knight, J.C.}, \bibinfo{author}{Leveson, N.G.},
+  \bibinfo{year}{1986}.
+\newblock \bibinfo{title}{An experimental evaluation of the assumption of
+  independence in multiversion programming}.
+\newblock \bibinfo{journal}{IEEE Trans. Softw. Eng.} \bibinfo{volume}{SE-12},
+  \bibinfo{pages}{96--109}.
+\newblock \DOIprefix\doi{10.1109/TSE.1986.6312924}.
+%Type = Article
+\bibitem[{Kolawole et~al.(2025)Kolawole, Dennis, Talwalkar and
+  Smith}]{kolawole2025abc}
+\bibinfo{author}{Kolawole, S.}, \bibinfo{author}{Dennis, D.},
+  \bibinfo{author}{Talwalkar, A.}, \bibinfo{author}{Smith, V.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Agreement-based cascading for efficient inference}.
+\newblock \bibinfo{journal}{Trans. Mach. Learn. Res.}
+  \bibinfo{note}{{arXiv}:2407.02348}.
+%Type = Misc
+\bibitem[{Kozodoi et~al.(2026)Kozodoi, Afolabi and Butler}]{kozodoi2026tta}
+\bibinfo{author}{Kozodoi, N.}, \bibinfo{author}{Afolabi, Z.},
+  \bibinfo{author}{Butler, J.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Test-time augmentation for {LLMs}: Where to inject
+  diversity at inference time}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2608.09351}. \bibinfo{note}{{Preprint},
+  arXiv:2608.09351}.
+%Type = Inproceedings
+\bibitem[{Kuhn et~al.(2023)Kuhn, Gal and Farquhar}]{kuhn2023semantic}
+\bibinfo{author}{Kuhn, L.}, \bibinfo{author}{Gal, Y.},
+  \bibinfo{author}{Farquhar, S.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Semantic uncertainty: Linguistic invariances for
+  uncertainty estimation in natural language generation}, in:
+  \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent. (ICLR)}.
+\newblock \bibinfo{note}{{arXiv}:2302.09664}.
+%Type = Misc
+\bibitem[{Kumaresan(2026)}]{kumaresan2026acar}
+\bibinfo{author}{Kumaresan, R.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{ACAR}: Adaptive complexity routing for multi-model
+  ensembles with auditable decision traces}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2602.21231}. \bibinfo{note}{{Preprint},
+  arXiv:2602.21231}.
+%Type = Inproceedings
+\bibitem[{Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang
+  and Stoica}]{kwon2023vllm}
+\bibinfo{author}{Kwon, W.}, \bibinfo{author}{Li, Z.}, \bibinfo{author}{Zhuang,
+  S.}, \bibinfo{author}{Sheng, Y.}, \bibinfo{author}{Zheng, L.},
+  \bibinfo{author}{Yu, C.H.}, \bibinfo{author}{Gonzalez, J.E.},
+  \bibinfo{author}{Zhang, H.}, \bibinfo{author}{Stoica, I.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Efficient memory management for large language model
+  serving with {PagedAttention}}, in: \bibinfo{booktitle}{Proc. ACM Symp.
+  Operating Syst. Princ. (SOSP)}, pp. \bibinfo{pages}{611--626}.
+\newblock \DOIprefix\doi{10.1145/3600006.3613165}.
+%Type = Inproceedings
+\bibitem[{Li et~al.(2023)Li, Hui, Qu, Yang, Li, Li, Wang, Qin, Geng, Huo, Zhou,
+  Ma, Li, Chang, Huang, Cheng and Li}]{li2023bird}
+\bibinfo{author}{Li, J.}, \bibinfo{author}{Hui, B.}, \bibinfo{author}{Qu, G.},
+  \bibinfo{author}{Yang, J.}, \bibinfo{author}{Li, B.}, \bibinfo{author}{Li,
+  B.}, \bibinfo{author}{Wang, B.}, \bibinfo{author}{Qin, B.},
+  \bibinfo{author}{Geng, R.}, \bibinfo{author}{Huo, N.}, \bibinfo{author}{Zhou,
+  X.}, \bibinfo{author}{Ma, C.}, \bibinfo{author}{Li, G.},
+  \bibinfo{author}{Chang, K.C.C.}, \bibinfo{author}{Huang, F.},
+  \bibinfo{author}{Cheng, R.}, \bibinfo{author}{Li, Y.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Can {LLM} already serve as a database interface? a
+  {BIg} bench for large-scale database grounded {Text-to-SQLs}}, in:
+  \bibinfo{booktitle}{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, pp.
+  \bibinfo{pages}{42330--42357}.
+\newblock \DOIprefix\doi{10.52202/075280-1835}.
+%Type = Article
+\bibitem[{Lin et~al.(2026)Lin, Zhu, Hong, Wu, Wang and Liu}]{lin2026mrsqlgen}
+\bibinfo{author}{Lin, L.}, \bibinfo{author}{Zhu, Q.}, \bibinfo{author}{Hong,
+  J.}, \bibinfo{author}{Wu, R.}, \bibinfo{author}{Wang, C.},
+  \bibinfo{author}{Liu, Y.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Validating {LLM}-generated {SQL} queries through
+  metamorphic prompting}.
+\newblock \bibinfo{journal}{Proc. ACM Softw. Eng.} \bibinfo{volume}{3},
+  \bibinfo{pages}{411--434}.
+\newblock \DOIprefix\doi{10.1145/3797146}.
+%Type = Article
+\bibitem[{Lin et~al.(2024)Lin, Trivedi and Sun}]{lin2024confidence}
+\bibinfo{author}{Lin, Z.}, \bibinfo{author}{Trivedi, S.}, \bibinfo{author}{Sun,
+  J.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Generating with confidence: Uncertainty
+  quantification for black-box large language models}.
+\newblock \bibinfo{journal}{Trans. Mach. Learn. Res.}
+  \bibinfo{note}{{arXiv}:2305.19187}.
+%Type = Article
+\bibitem[{Liu et~al.(2026a)Liu, Liu, Shi, Yang, Zhang, Lian, Li and
+  Ma}]{liu2026hallucode}
+\bibinfo{author}{Liu, F.}, \bibinfo{author}{Liu, Y.}, \bibinfo{author}{Shi,
+  L.}, \bibinfo{author}{Yang, Z.}, \bibinfo{author}{Zhang, L.},
+  \bibinfo{author}{Lian, X.}, \bibinfo{author}{Li, Z.}, \bibinfo{author}{Ma,
+  Y.}, \bibinfo{year}{2026}a.
+\newblock \bibinfo{title}{Beyond functional correctness: Exploring
+  hallucinations in {LLM}-generated code}.
+\newblock \bibinfo{journal}{IEEE Trans. Softw. Eng.} \bibinfo{volume}{52},
+  \bibinfo{pages}{1037--1055}.
+\newblock \DOIprefix\doi{10.1109/TSE.2026.3657432}.
+%Type = Inproceedings
+\bibitem[{Liu et~al.(2023)Liu, Xia, Wang and Zhang}]{liu2023evalplus}
+\bibinfo{author}{Liu, J.}, \bibinfo{author}{Xia, C.S.}, \bibinfo{author}{Wang,
+  Y.}, \bibinfo{author}{Zhang, L.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Is your code generated by {ChatGPT} really correct?
+  {R}igorous evaluation of large language models for code generation}, in:
+  \bibinfo{booktitle}{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, pp.
+  \bibinfo{pages}{21558--21572}.
+\newblock \DOIprefix\doi{10.52202/075280-0943}.
+%Type = Article
+\bibitem[{Liu et~al.(2026b)Liu, Xu, Yao, Shen, Zhao, Zhu, Yu, Xu and
+  Ma}]{liu2026robustcode}
+\bibinfo{author}{Liu, J.}, \bibinfo{author}{Xu, S.}, \bibinfo{author}{Yao, Y.},
+  \bibinfo{author}{Shen, Y.}, \bibinfo{author}{Zhao, Y.}, \bibinfo{author}{Zhu,
+  X.}, \bibinfo{author}{Yu, P.}, \bibinfo{author}{Xu, F.}, \bibinfo{author}{Ma,
+  X.}, \bibinfo{year}{2026}b.
+\newblock \bibinfo{title}{Robustness evaluation and enhancement of {LLMs} in
+  code generation: An empirical study}.
+\newblock \bibinfo{journal}{Empir. Softw. Eng.} \bibinfo{volume}{31},
+  \bibinfo{pages}{112}.
+\newblock \DOIprefix\doi{10.1007/s10664-026-10856-w}.
+%Type = Article
+\bibitem[{Liu et~al.(2025)Liu, Lo, Lu, Zhu, Zhao, Xu, Harrer and
+  Whittle}]{liu2024agentpatterns}
+\bibinfo{author}{Liu, Y.}, \bibinfo{author}{Lo, S.K.}, \bibinfo{author}{Lu,
+  Q.}, \bibinfo{author}{Zhu, L.}, \bibinfo{author}{Zhao, D.},
+  \bibinfo{author}{Xu, X.}, \bibinfo{author}{Harrer, S.},
+  \bibinfo{author}{Whittle, J.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Agent design pattern catalogue: A collection of
+  architectural patterns for foundation model based agents}.
+\newblock \bibinfo{journal}{J. Syst. Softw.} \bibinfo{volume}{220},
+  \bibinfo{pages}{112278}.
+\newblock \DOIprefix\doi{10.1016/j.jss.2024.112278}.
+%Type = Misc
+\bibitem[{Madhwal et~al.(2026)Madhwal, Zhang, Roth, Wolfson and
+  Gupta}]{madhwal2026decomposed}
+\bibinfo{author}{Madhwal, D.}, \bibinfo{author}{Zhang, L.D.},
+  \bibinfo{author}{Roth, D.}, \bibinfo{author}{Wolfson, T.},
+  \bibinfo{author}{Gupta, V.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Decomposed prompting does not fix knowledge gaps, but
+  helps models say ``{I} don't know''}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2602.04853}. \bibinfo{note}{{Preprint},
+  arXiv:2602.04853}.
+%Type = Inproceedings
+\bibitem[{Manakul et~al.(2023)Manakul, Liusie and
+  Gales}]{manakul2023selfcheckgpt}
+\bibinfo{author}{Manakul, P.}, \bibinfo{author}{Liusie, A.},
+  \bibinfo{author}{Gales, M.J.F.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{SelfCheckGPT}: Zero-resource black-box hallucination
+  detection for generative large language models}, in:
+  \bibinfo{booktitle}{Proc. Conf. Empirical Methods Natural Lang. Process.
+  (EMNLP)}, pp. \bibinfo{pages}{9004--9017}.
+\newblock \DOIprefix\doi{10.18653/v1/2023.emnlp-main.557}.
+%Type = Article
+\bibitem[{McNemar(1947)}]{mcnemar1947}
+\bibinfo{author}{McNemar, Q.}, \bibinfo{year}{1947}.
+\newblock \bibinfo{title}{Note on the sampling error of the difference between
+  correlated proportions or percentages}.
+\newblock \bibinfo{journal}{Psychometrika} \bibinfo{volume}{12},
+  \bibinfo{pages}{153--157}.
+\newblock \DOIprefix\doi{10.1007/BF02295996}.
+%Type = Book
+\bibitem[{Nygard(2018)}]{nygard2018release}
+\bibinfo{author}{Nygard, M.T.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Release It! Design and Deploy Production-Ready
+  Software}.
+\newblock \bibinfo{edition}{2nd} ed., \bibinfo{publisher}{Pragmatic Bookshelf},
+  \bibinfo{address}{Raleigh, NC}.
+%Type = Inproceedings
+\bibitem[{Ong et~al.(2025)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous and
+  Stoica}]{ong2024routellm}
+\bibinfo{author}{Ong, I.}, \bibinfo{author}{Almahairi, A.},
+  \bibinfo{author}{Wu, V.}, \bibinfo{author}{Chiang, W.L.},
+  \bibinfo{author}{Wu, T.}, \bibinfo{author}{Gonzalez, J.E.},
+  \bibinfo{author}{Kadous, M.W.}, \bibinfo{author}{Stoica, I.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{RouteLLM}: Learning to route {LLMs} with preference
+  data}, in: \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent. (ICLR)},
+  pp. \bibinfo{pages}{34433--34448}.
+\newblock \bibinfo{note}{{arXiv}:2406.18665}.
+%Type = Misc
+\bibitem[{Pandey et~al.(2026)Pandey, Raghu and Pandey}]{pandey2026selfdoubt}
+\bibinfo{author}{Pandey, S.}, \bibinfo{author}{Raghu, S.},
+  \bibinfo{author}{Pandey, S.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{SELFDOUBT}: Uncertainty quantification for reasoning
+  {LLMs} via the hedge-to-verify ratio}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2604.06389}. \bibinfo{note}{{Preprint},
+  arXiv:2604.06389}.
+%Type = Inproceedings
+\bibitem[{Pezeshkpour and Hruschka(2024)}]{pezeshkpour2024order}
+\bibinfo{author}{Pezeshkpour, P.}, \bibinfo{author}{Hruschka, E.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Large language models sensitivity to the order of
+  options in multiple-choice questions}, in: \bibinfo{booktitle}{Findings
+  Assoc. Comput. Linguistics: NAACL}, pp. \bibinfo{pages}{2006--2017}.
+\newblock \DOIprefix\doi{10.18653/v1/2024.findings-naacl.130}.
+%Type = Article
+\bibitem[{Phung and Nguyen(2026)}]{phung2026gates}
+\bibinfo{author}{Phung, T.N.}, \bibinfo{author}{Nguyen, T.V.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Which quality gates actually improve agentic software
+  maintenance? {A} model-in-the-loop gate-feedback study}.
+\newblock \bibinfo{journal}{Inf. Softw. Technol.} \bibinfo{volume}{201},
+  \bibinfo{pages}{108363}.
+\newblock \DOIprefix\doi{10.1016/j.infsof.2026.108363}.
+%Type = Misc
+\bibitem[{Pishehvar et~al.(2026)Pishehvar, Morandi and
+  Viswanathan}]{pishehvar2026escalation}
+\bibinfo{author}{Pishehvar, R.}, \bibinfo{author}{Morandi, A.},
+  \bibinfo{author}{Viswanathan, M.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Evaluating escalation signals for {LLM} routing:
+  Targets, controls, and five ways to fool yourself}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2610.07354}. \bibinfo{note}{{Preprint},
+  arXiv:2610.07354}.
+%Type = Inproceedings
+\bibitem[{Quach et~al.(2024)Quach, Fisch, Schuster, Yala, Sohn, Jaakkola and
+  Barzilay}]{quach2024conformal}
+\bibinfo{author}{Quach, V.}, \bibinfo{author}{Fisch, A.},
+  \bibinfo{author}{Schuster, T.}, \bibinfo{author}{Yala, A.},
+  \bibinfo{author}{Sohn, J.H.}, \bibinfo{author}{Jaakkola, T.S.},
+  \bibinfo{author}{Barzilay, R.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Conformal language modeling}, in:
+  \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent. (ICLR)}, pp.
+  \bibinfo{pages}{11654--11681}.
+\newblock \bibinfo{note}{{arXiv}:2306.10193}.
+%Type = Inproceedings
+\bibitem[{Rabinovich et~al.(2023)Rabinovich, Ackerman, Raz, Farchi and
+  Anaby-Tavor}]{rabinovich2023predicting}
+\bibinfo{author}{Rabinovich, E.}, \bibinfo{author}{Ackerman, S.},
+  \bibinfo{author}{Raz, O.}, \bibinfo{author}{Farchi, E.},
+  \bibinfo{author}{Anaby-Tavor, A.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Predicting question-answering performance of large
+  language models through semantic consistency}, in: \bibinfo{booktitle}{Proc.
+  Workshop Natural Lang. Gener., Eval., Metrics (GEM)}, pp.
+  \bibinfo{pages}{138--154}.
+\newblock \bibinfo{note}{{arXiv}:2311.01152}.
+%Type = Inproceedings
+\bibitem[{Rein et~al.(2024)Rein, Hou, Cooper~Stickland, Petty, Pang, Dirani,
+  Michael and Bowman}]{rein2023gpqa}
+\bibinfo{author}{Rein, D.}, \bibinfo{author}{Hou, B.L.},
+  \bibinfo{author}{Cooper~Stickland, A.}, \bibinfo{author}{Petty, J.},
+  \bibinfo{author}{Pang, R.Y.}, \bibinfo{author}{Dirani, J.},
+  \bibinfo{author}{Michael, J.}, \bibinfo{author}{Bowman, S.R.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{GPQA}: A graduate-level {Google}-proof {Q\&A}
+  benchmark}, in: \bibinfo{booktitle}{Proc. Conf. Lang. Model. (COLM)}, pp.
+  \bibinfo{pages}{6092--6122}.
+\newblock \DOIprefix\doi{10.52202/087200-0250}.
+%Type = Inproceedings
+\bibitem[{Ribeiro et~al.(2020)Ribeiro, Wu, Guestrin and
+  Singh}]{ribeiro2020checklist}
+\bibinfo{author}{Ribeiro, M.T.}, \bibinfo{author}{Wu, T.},
+  \bibinfo{author}{Guestrin, C.}, \bibinfo{author}{Singh, S.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Beyond accuracy: Behavioral testing of {NLP} models
+  with {CheckList}}, in: \bibinfo{booktitle}{Proc. Annu. Meeting Assoc. Comput.
+  Linguistics (ACL)}, pp. \bibinfo{pages}{4902--4912}.
+\newblock \DOIprefix\doi{10.18653/v1/2020.acl-main.442}.
+%Type = Article
+\bibitem[{Romero-Arjona et~al.(2026)Romero-Arjona, Parejo, Alonso, S{\'a}nchez,
+  Arrieta and Segura}]{romero2026metafair}
+\bibinfo{author}{Romero-Arjona, M.}, \bibinfo{author}{Parejo, J.A.},
+  \bibinfo{author}{Alonso, J.C.}, \bibinfo{author}{S{\'a}nchez, A.B.},
+  \bibinfo{author}{Arrieta, A.}, \bibinfo{author}{Segura, S.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Meta-Fair}: {AI}-assisted fairness testing of large
+  language models}.
+\newblock \bibinfo{journal}{Inf. Softw. Technol.} \bibinfo{volume}{194},
+  \bibinfo{pages}{108075}.
+\newblock \DOIprefix\doi{10.1016/j.infsof.2026.108075}.
+%Type = Misc
+\bibitem[{Sarukkai et~al.(2025)Sarukkai, Gupta, Hong, Gharbi and
+  Fatahalian}]{sarukkai2025distillation}
+\bibinfo{author}{Sarukkai, V.}, \bibinfo{author}{Gupta, A.},
+  \bibinfo{author}{Hong, J.}, \bibinfo{author}{Gharbi, M.},
+  \bibinfo{author}{Fatahalian, K.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Inference-time distillation: Cost-efficient agents
+  without fine-tuning or manual prompt engineering}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2512.02543}. \bibinfo{note}{{Preprint},
+  arXiv:2512.02543}.
+%Type = Inproceedings
+\bibitem[{Sclar et~al.(2024)Sclar, Choi, Tsvetkov and
+  Suhr}]{sclar2024sensitivity}
+\bibinfo{author}{Sclar, M.}, \bibinfo{author}{Choi, Y.},
+  \bibinfo{author}{Tsvetkov, Y.}, \bibinfo{author}{Suhr, A.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Quantifying language models' sensitivity to spurious
+  features in prompt design or: How {I} learned to start worrying about prompt
+  formatting}, in: \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent.
+  (ICLR)}, pp. \bibinfo{pages}{25055--25083}.
+\newblock \bibinfo{note}{{arXiv}:2310.11324}.
+%Type = Article
+\bibitem[{Segura et~al.(2016)Segura, Fraser, Sanchez and
+  Ruiz-Cort{\'e}s}]{segura2016metamorphic}
+\bibinfo{author}{Segura, S.}, \bibinfo{author}{Fraser, G.},
+  \bibinfo{author}{Sanchez, A.B.}, \bibinfo{author}{Ruiz-Cort{\'e}s, A.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{A survey on metamorphic testing}.
+\newblock \bibinfo{journal}{IEEE Trans. Softw. Eng.} \bibinfo{volume}{42},
+  \bibinfo{pages}{805--824}.
+\newblock \DOIprefix\doi{10.1109/TSE.2016.2532875}.
+%Type = Inproceedings
+\bibitem[{Shnitzer et~al.(2024)Shnitzer, Ou, Silva, Soule, Sun, Solomon,
+  Thompson and Yurochkin}]{shnitzer2023routing}
+\bibinfo{author}{Shnitzer, T.}, \bibinfo{author}{Ou, A.},
+  \bibinfo{author}{Silva, M.}, \bibinfo{author}{Soule, K.},
+  \bibinfo{author}{Sun, Y.}, \bibinfo{author}{Solomon, J.},
+  \bibinfo{author}{Thompson, N.}, \bibinfo{author}{Yurochkin, M.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Large language model routing with benchmark
+  datasets}, in: \bibinfo{booktitle}{Proc. Conf. Lang. Model. (COLM)}, pp.
+  \bibinfo{pages}{6770--6789}.
+\newblock \DOIprefix\doi{10.52202/087200-0277}.
+%Type = Inproceedings
+\bibitem[{Soiffer et~al.(2025)Soiffer, Kolawole and
+  Smith}]{soiffer2025semantic}
+\bibinfo{author}{Soiffer, D.}, \bibinfo{author}{Kolawole, S.},
+  \bibinfo{author}{Smith, V.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Semantic agreement enables efficient open-ended {LLM}
+  cascades}, in: \bibinfo{booktitle}{Proc. Conf. Empirical Methods Natural
+  Lang. Process.: Industry Track (EMNLP)}, pp. \bibinfo{pages}{2499--2537}.
+\newblock \DOIprefix\doi{10.18653/v1/2025.emnlp-industry.171}.
+%Type = Inproceedings
+\bibitem[{Su et~al.(2026)Su, Lin, Feng, Zheng, Wang, Xiao, Zhao, Liu, Cheng and
+  Wang}]{su2026cprouter}
+\bibinfo{author}{Su, J.}, \bibinfo{author}{Lin, F.}, \bibinfo{author}{Feng,
+  Z.}, \bibinfo{author}{Zheng, H.}, \bibinfo{author}{Wang, T.},
+  \bibinfo{author}{Xiao, Z.}, \bibinfo{author}{Zhao, X.}, \bibinfo{author}{Liu,
+  Z.}, \bibinfo{author}{Cheng, L.}, \bibinfo{author}{Wang, H.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{CP-Router}: An uncertainty-aware router between
+  {LLM} and {LRM}}, in: \bibinfo{booktitle}{Proc. AAAI Conf. Artif. Intell.},
+  pp. \bibinfo{pages}{33065--33073}.
+\newblock \DOIprefix\doi{10.1609/aaai.v40i39.40589}.
+%Type = Article
+\bibitem[{Taherkhani et~al.(2026)Taherkhani, Shin, Tahir, Misu, Gattani and
+  Hemmati}]{taherkhani2026entropy}
+\bibinfo{author}{Taherkhani, H.}, \bibinfo{author}{Shin, J.},
+  \bibinfo{author}{Tahir, M.A.}, \bibinfo{author}{Misu, M.R.H.},
+  \bibinfo{author}{Gattani, V.S.}, \bibinfo{author}{Hemmati, H.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Toward automated validation of language model
+  synthesized test cases using semantic entropy}.
+\newblock \bibinfo{journal}{IEEE Trans. Softw. Eng.} \bibinfo{volume}{52},
+  \bibinfo{pages}{1426--1445}.
+\newblock \DOIprefix\doi{10.1109/TSE.2026.3664287}.
+%Type = Inproceedings
+\bibitem[{Tian et~al.(2023)Tian, Mitchell, Zhou, Sharma, Rafailov, Yao, Finn
+  and Manning}]{tian2023justask}
+\bibinfo{author}{Tian, K.}, \bibinfo{author}{Mitchell, E.},
+  \bibinfo{author}{Zhou, A.}, \bibinfo{author}{Sharma, A.},
+  \bibinfo{author}{Rafailov, R.}, \bibinfo{author}{Yao, H.},
+  \bibinfo{author}{Finn, C.}, \bibinfo{author}{Manning, C.D.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Just ask for calibration: Strategies for eliciting
+  calibrated confidence scores from language models fine-tuned with human
+  feedback}, in: \bibinfo{booktitle}{Proc. Conf. Empirical Methods Natural
+  Lang. Process. (EMNLP)}, pp. \bibinfo{pages}{5433--5442}.
+\newblock \DOIprefix\doi{10.18653/v1/2023.emnlp-main.330}.
+%Type = Inproceedings
+\bibitem[{Valkanas et~al.(2025)Valkanas, Pal, Rumiantsev, Zhang and
+  Coates}]{valkanas2025c3po}
+\bibinfo{author}{Valkanas, A.}, \bibinfo{author}{Pal, S.},
+  \bibinfo{author}{Rumiantsev, P.}, \bibinfo{author}{Zhang, Y.},
+  \bibinfo{author}{Coates, M.J.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{C3PO}: Optimized large language model cascades with
+  probabilistic cost constraints for reasoning}, in: \bibinfo{booktitle}{Proc.
+  Adv. Neural Inf. Process. Syst. (NeurIPS)}, pp.
+  \bibinfo{pages}{94168--94209}.
+\newblock \DOIprefix\doi{10.52202/085713-2832}.
+%Type = Inproceedings
+\bibitem[{Viola and Jones(2001)}]{viola2001cascade}
+\bibinfo{author}{Viola, P.}, \bibinfo{author}{Jones, M.}, \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Rapid object detection using a boosted cascade of
+  simple features}, in: \bibinfo{booktitle}{Proc. IEEE Comput. Soc. Conf.
+  Comput. Vis. Pattern Recognit. (CVPR)}, pp. \bibinfo{pages}{I--511--I--518}.
+\newblock \DOIprefix\doi{10.1109/CVPR.2001.990517}.
+%Type = Inproceedings
+\bibitem[{Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery
+  and Zhou}]{wang2023selfconsistency}
+\bibinfo{author}{Wang, X.}, \bibinfo{author}{Wei, J.},
+  \bibinfo{author}{Schuurmans, D.}, \bibinfo{author}{Le, Q.},
+  \bibinfo{author}{Chi, E.}, \bibinfo{author}{Narang, S.},
+  \bibinfo{author}{Chowdhery, A.}, \bibinfo{author}{Zhou, D.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Self-consistency improves chain of thought reasoning
+  in language models}, in: \bibinfo{booktitle}{Proc. Int. Conf. Learn.
+  Represent. (ICLR)}.
+\newblock \bibinfo{note}{{arXiv}:2203.11171}.
+%Type = Misc
+\bibitem[{Wang and Zhu(2024)}]{wang2024mpt}
+\bibinfo{author}{Wang, X.}, \bibinfo{author}{Zhu, D.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Validating {LLM}-generated programs with metamorphic
+  prompt testing}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2406.06864}. \bibinfo{note}{{Preprint},
+  arXiv:2406.06864}.
+%Type = Article
+\bibitem[{Wang et~al.(2024)Wang, Duan, Yuan, Chen, Chen, Zhang, Wang, Shi and
+  Xu}]{wang2024wse}
+\bibinfo{author}{Wang, Z.}, \bibinfo{author}{Duan, J.}, \bibinfo{author}{Yuan,
+  C.}, \bibinfo{author}{Chen, Q.}, \bibinfo{author}{Chen, T.},
+  \bibinfo{author}{Zhang, Y.}, \bibinfo{author}{Wang, R.},
+  \bibinfo{author}{Shi, X.}, \bibinfo{author}{Xu, K.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Word-sequence entropy: Towards uncertainty estimation
+  in free-form medical question answering applications and beyond}.
+\newblock \bibinfo{journal}{Eng. Appl. Artif. Intell.} \bibinfo{volume}{139},
+  \bibinfo{pages}{109553}.
+\newblock \DOIprefix\doi{10.1016/j.engappai.2024.109553}.
+%Type = Article
+\bibitem[{Wu et~al.(2025)Wu, Cao, Yi, Ou and Zheng}]{wu2025drhall}
+\bibinfo{author}{Wu, W.}, \bibinfo{author}{Cao, Y.}, \bibinfo{author}{Yi, N.},
+  \bibinfo{author}{Ou, R.}, \bibinfo{author}{Zheng, Z.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Detecting and reducing the factual hallucinations of
+  large language models with metamorphic testing}.
+\newblock \bibinfo{journal}{Proc. ACM Softw. Eng.} \bibinfo{volume}{2},
+  \bibinfo{pages}{1432--1453}.
+\newblock \DOIprefix\doi{10.1145/3715784}.
+%Type = Article
+\bibitem[{Xiao et~al.(2026)Xiao, Xiao, Ji, Tu, Li, Xue and
+  Zhang}]{xiao2026abfs}
+\bibinfo{author}{Xiao, M.}, \bibinfo{author}{Xiao, Y.}, \bibinfo{author}{Ji,
+  S.}, \bibinfo{author}{Tu, J.}, \bibinfo{author}{Li, Y.},
+  \bibinfo{author}{Xue, L.}, \bibinfo{author}{Zhang, P.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{ABFS}: Natural robustness testing for {LLM}-based
+  {NLP} software}.
+\newblock \bibinfo{journal}{Inf. Softw. Technol.} \bibinfo{volume}{200},
+  \bibinfo{pages}{108306}.
+\newblock \DOIprefix\doi{10.1016/j.infsof.2026.108306}.
+%Type = Inproceedings
+\bibitem[{Xiong et~al.(2024)Xiong, Hu, Lu, Li, Fu, He and
+  Hooi}]{xiong2024express}
+\bibinfo{author}{Xiong, M.}, \bibinfo{author}{Hu, Z.}, \bibinfo{author}{Lu,
+  X.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Fu, J.}, \bibinfo{author}{He,
+  J.}, \bibinfo{author}{Hooi, B.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Can {LLMs} express their uncertainty? {An} empirical
+  evaluation of confidence elicitation in {LLMs}}, in:
+  \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent. (ICLR)}, pp.
+  \bibinfo{pages}{23650--23678}.
+\newblock \bibinfo{note}{{arXiv}:2306.13063}.
+%Type = Misc
+\bibitem[{Yang et~al.(2025a)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
+  Lv et~al.}]{yang2025qwen3}
+\bibinfo{author}{Yang, A.}, \bibinfo{author}{Li, A.}, \bibinfo{author}{Yang,
+  B.}, \bibinfo{author}{Zhang, B.}, \bibinfo{author}{Hui, B.},
+  \bibinfo{author}{Zheng, B.}, \bibinfo{author}{Yu, B.}, \bibinfo{author}{Gao,
+  C.}, \bibinfo{author}{Huang, C.}, \bibinfo{author}{Lv, C.}, et~al.,
+  \bibinfo{year}{2025}a.
+\newblock \bibinfo{title}{Qwen3 technical report}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2505.09388}. \bibinfo{note}{{Preprint},
+  arXiv:2505.09388}.
+%Type = Article
+\bibitem[{Yang et~al.(2025b)Yang, Al~Mamun, Zhang and Uddin}]{yang2025metaqa}
+\bibinfo{author}{Yang, B.}, \bibinfo{author}{Al~Mamun, M.A.},
+  \bibinfo{author}{Zhang, J.M.}, \bibinfo{author}{Uddin, G.},
+  \bibinfo{year}{2025}b.
+\newblock \bibinfo{title}{Hallucination detection in large language models with
+  metamorphic relations}.
+\newblock \bibinfo{journal}{Proc. ACM Softw. Eng.} \bibinfo{volume}{2},
+  \bibinfo{pages}{425--445}.
+\newblock \DOIprefix\doi{10.1145/3715735}.
+%Type = Misc
+\bibitem[{Yang et~al.(2025c)Yang, Xia, Sun and Liu}]{yang2025sqlhd}
+\bibinfo{author}{Yang, B.}, \bibinfo{author}{Xia, Y.}, \bibinfo{author}{Sun,
+  W.}, \bibinfo{author}{Liu, Y.}, \bibinfo{year}{2025}c.
+\newblock \bibinfo{title}{Hallucination detection for {LLM}-based text-to-{SQL}
+  generation via two-stage metamorphic testing}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2512.22250}. \bibinfo{note}{{Preprint},
+  arXiv:2512.22250}.
+%Type = Inproceedings
+\bibitem[{Yue et~al.(2024)Yue, Zhao, Zhang, Du and Yao}]{yue2024mot}
+\bibinfo{author}{Yue, M.}, \bibinfo{author}{Zhao, J.}, \bibinfo{author}{Zhang,
+  M.}, \bibinfo{author}{Du, L.}, \bibinfo{author}{Yao, Z.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Large language model cascades with mixture of
+  thoughts representations for cost-efficient reasoning}, in:
+  \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent. (ICLR)}, pp.
+  \bibinfo{pages}{21691--21728}.
+\newblock \bibinfo{note}{{arXiv}:2310.03094}.
+%Type = Misc
+\bibitem[{Zellinger and Thomson(2025)}]{zellinger2025economic}
+\bibinfo{author}{Zellinger, M.J.}, \bibinfo{author}{Thomson, M.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Economic evaluation of {LLMs}}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2507.03834}. \bibinfo{note}{{Preprint},
+  arXiv:2507.03834}.
+%Type = Inproceedings
+\bibitem[{Zhang et~al.(2023)Zhang, Li, Das, Malin and Kumar}]{zhang2023sac3}
+\bibinfo{author}{Zhang, J.}, \bibinfo{author}{Li, Z.}, \bibinfo{author}{Das,
+  K.}, \bibinfo{author}{Malin, B.A.}, \bibinfo{author}{Kumar, S.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{SAC3}: Reliable hallucination detection in black-box
+  language models via semantic-aware cross-check consistency}, in:
+  \bibinfo{booktitle}{Findings Assoc. Comput. Linguistics: EMNLP}, pp.
+  \bibinfo{pages}{15445--15458}.
+\newblock \DOIprefix\doi{10.18653/v1/2023.findings-emnlp.1032}.
+%Type = Article
+\bibitem[{Zhang et~al.(2026)Zhang, Yuan and Dong}]{zhang2026refactoring}
+\bibinfo{author}{Zhang, Y.}, \bibinfo{author}{Yuan, L.}, \bibinfo{author}{Dong,
+  C.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{An empirical study of {LLM}-based refactoring
+  consistency}.
+\newblock \bibinfo{journal}{Empir. Softw. Eng.} \bibinfo{volume}{31},
+  \bibinfo{pages}{178}.
+\newblock \DOIprefix\doi{10.1007/s10664-026-10911-6}.
+%Type = Inproceedings
+\bibitem[{Zheng et~al.(2024a)Zheng, Zhou, Meng, Zhou and Huang}]{zheng2024mcq}
+\bibinfo{author}{Zheng, C.}, \bibinfo{author}{Zhou, H.}, \bibinfo{author}{Meng,
+  F.}, \bibinfo{author}{Zhou, J.}, \bibinfo{author}{Huang, M.},
+  \bibinfo{year}{2024}a.
+\newblock \bibinfo{title}{Large language models are not robust multiple choice
+  selectors}, in: \bibinfo{booktitle}{Proc. Int. Conf. Learn. Represent.
+  (ICLR)}, pp. \bibinfo{pages}{19426--19454}.
+\newblock \bibinfo{note}{{arXiv}:2309.03882}.
+%Type = Misc
+\bibitem[{Zheng et~al.(2024b)Zheng, Mishra, Zhang, Chen, Chen, Nova, Hou,
+  Cheng, Le, Chi and Zhou}]{zheng2024naturalplan}
+\bibinfo{author}{Zheng, H.S.}, \bibinfo{author}{Mishra, S.},
+  \bibinfo{author}{Zhang, H.}, \bibinfo{author}{Chen, X.},
+  \bibinfo{author}{Chen, M.}, \bibinfo{author}{Nova, A.}, \bibinfo{author}{Hou,
+  L.}, \bibinfo{author}{Cheng, H.T.}, \bibinfo{author}{Le, Q.V.},
+  \bibinfo{author}{Chi, E.H.}, \bibinfo{author}{Zhou, D.},
+  \bibinfo{year}{2024}b.
+\newblock \bibinfo{title}{{NATURAL} {PLAN}: Benchmarking {LLMs} on natural
+  language planning}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2406.04520}. \bibinfo{note}{{Preprint},
+  arXiv:2406.04520}.
+
+\end{thebibliography}

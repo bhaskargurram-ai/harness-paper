@@ -1,0 +1,11 @@
+# One job per line, run from top to bottom:
+#   name | model | context | max tokens | temperature ("-" = the model's shipped setting) | arguments for dh.probe
+# Every job adds repeats three and four to a stored run (runs 2 and 3 of the four added models).
+llama3b_seed2_more  | meta-llama/Llama-3.2-3B-Instruct | 16384 | 4000 | - | --more data/runs/llama3b_seed2
+llama3b_seed3_more  | meta-llama/Llama-3.2-3B-Instruct | 16384 | 4000 | - | --more data/runs/llama3b_seed3
+llama8b_seed2_more  | meta-llama/Llama-3.1-8B-Instruct | 16384 | 4000 | - | --more data/runs/llama8b_seed2
+llama8b_seed3_more  | meta-llama/Llama-3.1-8B-Instruct | 16384 | 4000 | - | --more data/runs/llama8b_seed3
+gemma12b_seed2_more | google/gemma-3-12b-it            | 16384 | 4000 | - | --more data/runs/gemma12b_seed2
+gemma12b_seed3_more | google/gemma-3-12b-it            | 16384 | 4000 | - | --more data/runs/gemma12b_seed3
+qwen30b_seed2_more  | Qwen/Qwen3-30B-A3B               | 32768 | 8000 | - | --more data/runs/qwen30b_seed2
+qwen30b_seed3_more  | Qwen/Qwen3-30B-A3B               | 32768 | 8000 | - | --more data/runs/qwen30b_seed3

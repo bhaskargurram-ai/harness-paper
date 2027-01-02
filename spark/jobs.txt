@@ -1,0 +1,25 @@
+# One job per line, run from top to bottom:
+#   name | model | context | max tokens | temperature ("-" = the model's shipped setting) | arguments for dh.probe
+# A job with "--more X" adds repeats three and four to the stored run X; "--mode gate" makes a new run of five answers.
+# Stage 1: Phi-4, shipped temperature (1.0). Runs 2 and 3 already exist; they get repeats three and four.
+phi_seed2_more      | microsoft/phi-4 | 16384 | 4000 | -   | --more data/runs/phi_seed2
+phi_seed3_more      | microsoft/phi-4 | 16384 | 4000 | -   | --more data/runs/phi_seed3
+# Stage 2: Phi-4 at temperatures 0.3 and 0.6, a second run each.
+phi_t03_seed2       | microsoft/phi-4 | 16384 | 4000 | 0.3 | --mode gate
+phi_t03_seed2_more  | microsoft/phi-4 | 16384 | 4000 | 0.3 | --more OUT/phi_t03_seed2
+phi_t06_seed2       | microsoft/phi-4 | 16384 | 4000 | 0.6 | --mode gate
+phi_t06_seed2_more  | microsoft/phi-4 | 16384 | 4000 | 0.6 | --more OUT/phi_t06_seed2
+# Stage 3: Qwen3-8B, shipped temperature (0.6). Runs 2 and 3 already exist; they get repeats three and four.
+qwen_seed2_more     | Qwen/Qwen3-8B   | 32768 | 8000 | -   | --more data/runs/qwen_seed2
+qwen_seed3_more     | Qwen/Qwen3-8B   | 32768 | 8000 | -   | --more data/runs/qwen_seed3
+# Stage 4: Phi-4 at temperatures 0.3 and 0.6, a third run each.
+phi_t03_seed3       | microsoft/phi-4 | 16384 | 4000 | 0.3 | --mode gate
+phi_t03_seed3_more  | microsoft/phi-4 | 16384 | 4000 | 0.3 | --more OUT/phi_t03_seed3
+phi_t06_seed3       | microsoft/phi-4 | 16384 | 4000 | 0.6 | --mode gate
+phi_t06_seed3_more  | microsoft/phi-4 | 16384 | 4000 | 0.6 | --more OUT/phi_t06_seed3
+# Stage 5: Qwen3-8B at temperature 1.0, a second run (the slowest part).
+qwen_t10_seed2      | Qwen/Qwen3-8B   | 32768 | 8000 | 1.0 | --mode gate
+qwen_t10_seed2_more | Qwen/Qwen3-8B   | 32768 | 8000 | 1.0 | --more OUT/qwen_t10_seed2
+# Stage 6: Qwen3-8B at temperature 1.0, a third run (optional; stop before it if time is short).
+qwen_t10_seed3      | Qwen/Qwen3-8B   | 32768 | 8000 | 1.0 | --mode gate
+qwen_t10_seed3_more | Qwen/Qwen3-8B   | 32768 | 8000 | 1.0 | --more OUT/qwen_t10_seed3

@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 S = json.loads((ROOT / "paper/stats_review2.json").read_text())
-OUT = ROOT / "paper/ist/tables"
+import os
+OUT = Path(os.environ.get("DH_TABLES", ROOT / "paper/ist/tables"))  # DH_TABLES=dir writes elsewhere
 MODELS = ["Qwen3-8B", "Phi-4"]
 HOSTED = ["Haiku 5.5", "GPT-6.1 Sol", "Opus 5.5"]
 
@@ -85,8 +86,7 @@ and Proposition~\ref{prop:matched} (Eq.~\ref{eq:matched}), and the observed winn
 gate's rank-by-agreement rule (difference in wrong answers kept, points; negative favours $T$). Split: share of 500
 random half splits in which the rule estimated on one half predicts the winner on the other half. """ + lo_txt + r"""
 The extra repeats exist only for the first run of each configuration, so every row uses that run (for the added models
-it differs from the three-run means of Table~\ref{tab:models}). Qwen3-8B at temperature 1.0 is excluded: its extra
-repeats covered only 832 of the 1{,}288 tasks within the time limit.}
+it differs from the three-run means of Table~\ref{tab:models})..}
 \label{tab:dependence-oos}
 \begin{tabular}{@{}lrrcrrrccccc@{}}
 \toprule

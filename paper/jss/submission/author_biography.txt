@@ -1,0 +1,1 @@
+Bhaskar Gurram is an independent researcher in Ashburn, Virginia, USA. Research interests include the testing of software systems that contain language models, metamorphic testing, selective prediction, and the cost and reliability of combining small local models with large hosted ones.
