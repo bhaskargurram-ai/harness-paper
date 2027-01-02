@@ -1221,15 +1221,202 @@
   }
  },
  "D_gates_three_runs": {
+  "Qwen3-8B": {
+   "runs": 3,
+   "signals": {
+    "all five answers": {
+     "wrong_kept_per_run": [
+      23.1,
+      27.4,
+      25.7
+     ],
+     "wrong_kept": 25.4,
+     "minus_ours": 0.0,
+     "minus_ours_ci": [
+      0.0,
+      0.0
+     ],
+     "auroc_per_run": [
+      0.823,
+      0.8,
+      0.819
+     ]
+    },
+    "two repeats": {
+     "wrong_kept_per_run": [
+      34.4,
+      33.3,
+      33.4
+     ],
+     "wrong_kept": 33.7,
+     "minus_ours": 8.3,
+     "minus_ours_ci": [
+      6.4,
+      10.3
+     ],
+     "auroc_per_run": [
+      0.757,
+      0.762,
+      0.768
+     ]
+    },
+    "two transformed": {
+     "wrong_kept_per_run": [
+      27.4,
+      29.3,
+      28.4
+     ],
+     "wrong_kept": 28.4,
+     "minus_ours": 3.0,
+     "minus_ours_ci": [
+      1.8,
+      4.3
+     ],
+     "auroc_per_run": [
+      0.799,
+      0.785,
+      0.803
+     ]
+    },
+    "self-verdict": {
+     "wrong_kept_per_run": [
+      44.7,
+      44.6,
+      42.5
+     ],
+     "wrong_kept": 43.9,
+     "minus_ours": 18.5,
+     "minus_ours_ci": [
+      15.6,
+      21.5
+     ],
+     "auroc_per_run": [
+      0.683,
+      0.682,
+      0.704
+     ]
+    },
+    "P(True)": {
+     "wrong_kept_per_run": [
+      44.5,
+      44.5,
+      43.9
+     ],
+     "wrong_kept": 44.3,
+     "minus_ours": 18.9,
+     "minus_ours_ci": [
+      14.7,
+      23.0
+     ],
+     "auroc_per_run": [
+      0.711,
+      0.719,
+      0.728
+     ]
+    },
+    "stated confidence": {
+     "wrong_kept_per_run": [
+      52.8,
+      52.7,
+      53.1
+     ],
+     "wrong_kept": 52.9,
+     "minus_ours": 27.5,
+     "minus_ours_ci": [
+      23.0,
+      32.0
+     ],
+     "auroc_per_run": [
+      0.603,
+      0.602,
+      0.611
+     ]
+    },
+    "four self-verdicts": {
+     "wrong_kept_per_run": [
+      38.7,
+      40.0,
+      35.5
+     ],
+     "wrong_kept": 38.1,
+     "minus_ours": 12.7,
+     "minus_ours_ci": [
+      9.6,
+      15.7
+     ],
+     "auroc_per_run": [
+      0.724,
+      0.715,
+      0.753
+     ]
+    },
+    "five stated confidences": {
+     "wrong_kept_per_run": [
+      51.5,
+      52.2,
+      55.0
+     ],
+     "wrong_kept": 52.9,
+     "minus_ours": 27.5,
+     "minus_ours_ci": [
+      23.3,
+      32.0
+     ],
+     "auroc_per_run": [
+      0.61,
+      0.613,
+      0.608
+     ]
+    },
+    "neutral rewordings": {
+     "wrong_kept_per_run": [
+      29.7,
+      29.0,
+      27.9
+     ],
+     "wrong_kept": 28.9,
+     "minus_ours": 3.5,
+     "minus_ours_ci": [
+      1.6,
+      5.5
+     ],
+     "auroc_per_run": [
+      0.785,
+      0.788,
+      0.805
+     ]
+    },
+    "second method": {
+     "wrong_kept_per_run": [
+      54.8,
+      55.1,
+      55.3
+     ],
+     "wrong_kept": 55.1,
+     "minus_ours": 29.7,
+     "minus_ours_ci": [
+      26.3,
+      33.0
+     ],
+     "auroc_per_run": [
+      0.632,
+      0.631,
+      0.633
+     ]
+    }
+   },
+   "n": 1288
+  },
   "Phi-4": {
-   "runs": 2,
+   "runs": 3,
    "signals": {
     "all five answers": {
      "wrong_kept_per_run": [
       14.3,
-      12.7
+      12.7,
+      13.7
      ],
-     "wrong_kept": 13.5,
+     "wrong_kept": 13.6,
      "minus_ours": 0.0,
      "minus_ours_ci": [
       0.0,
@@ -1237,151 +1424,170 @@
      ],
      "auroc_per_run": [
       0.832,
-      0.848
+      0.848,
+      0.849
      ]
     },
     "two repeats": {
      "wrong_kept_per_run": [
       19.1,
+      17.4,
       17.4
      ],
-     "wrong_kept": 18.3,
-     "minus_ours": 4.8,
+     "wrong_kept": 18.0,
+     "minus_ours": 4.4,
      "minus_ours_ci": [
-      3.3,
-      6.2
+      3.2,
+      5.6
      ],
      "auroc_per_run": [
       0.793,
-      0.806
+      0.806,
+      0.811
      ]
     },
     "two transformed": {
      "wrong_kept_per_run": [
       17.8,
-      17.2
+      17.2,
+      15.7
      ],
-     "wrong_kept": 17.5,
-     "minus_ours": 4.0,
+     "wrong_kept": 16.9,
+     "minus_ours": 3.3,
      "minus_ours_ci": [
-      2.7,
-      5.3
+      2.3,
+      4.4
      ],
      "auroc_per_run": [
       0.797,
+      0.814,
       0.814
      ]
     },
     "self-verdict": {
      "wrong_kept_per_run": [
       31.6,
-      32.9
+      32.9,
+      31.3
      ],
-     "wrong_kept": 32.3,
-     "minus_ours": 18.8,
+     "wrong_kept": 32.0,
+     "minus_ours": 18.4,
      "minus_ours_ci": [
-      16.4,
-      21.2
+      16.3,
+      20.6
      ],
      "auroc_per_run": [
       0.692,
-      0.669
+      0.669,
+      0.682
      ]
     },
     "P(True)": {
      "wrong_kept_per_run": [
       32.1,
-      32.1
+      32.1,
+      28.8
      ],
-     "wrong_kept": 32.1,
-     "minus_ours": 18.6,
+     "wrong_kept": 31.0,
+     "minus_ours": 17.4,
      "minus_ours_ci": [
-      14.7,
-      22.1
+      14.0,
+      20.5
      ],
      "auroc_per_run": [
       0.671,
-      0.665
+      0.665,
+      0.678
      ]
     },
     "stated confidence": {
      "wrong_kept_per_run": [
       39.4,
-      38.2
+      38.2,
+      35.2
      ],
-     "wrong_kept": 38.8,
-     "minus_ours": 25.3,
+     "wrong_kept": 37.6,
+     "minus_ours": 24.0,
      "minus_ours_ci": [
-      21.7,
-      28.7
+      20.7,
+      27.2
      ],
      "auroc_per_run": [
       0.548,
-      0.555
+      0.555,
+      0.563
      ]
     },
     "four self-verdicts": {
      "wrong_kept_per_run": [
       23.5,
-      24.4
+      24.4,
+      23.0
      ],
-     "wrong_kept": 24.0,
-     "minus_ours": 10.4,
+     "wrong_kept": 23.6,
+     "minus_ours": 10.1,
      "minus_ours_ci": [
-      8.1,
-      12.8
+      8.0,
+      12.2
      ],
      "auroc_per_run": [
       0.776,
-      0.763
+      0.763,
+      0.773
      ]
     },
     "five stated confidences": {
      "wrong_kept_per_run": [
       39.0,
-      38.6
+      38.6,
+      37.0
      ],
-     "wrong_kept": 38.8,
-     "minus_ours": 25.3,
+     "wrong_kept": 38.2,
+     "minus_ours": 24.6,
      "minus_ours_ci": [
-      21.9,
-      29.3
+      21.4,
+      28.2
      ],
      "auroc_per_run": [
       0.546,
-      0.543
+      0.543,
+      0.549
      ]
     },
     "neutral rewordings": {
      "wrong_kept_per_run": [
       15.2,
-      11.5
+      11.5,
+      14.0
      ],
-     "wrong_kept": 13.4,
-     "minus_ours": -0.1,
+     "wrong_kept": 13.6,
+     "minus_ours": 0.0,
      "minus_ours_ci": [
-      -1.7,
+      -1.2,
       1.4
      ],
      "auroc_per_run": [
       0.823,
-      0.846
+      0.846,
+      0.843
      ]
     },
     "second method": {
      "wrong_kept_per_run": [
       29.5,
-      27.3
+      27.3,
+      25.4
      ],
-     "wrong_kept": 28.4,
-     "minus_ours": 14.9,
+     "wrong_kept": 27.4,
+     "minus_ours": 13.9,
      "minus_ours_ci": [
-      12.1,
-      18.0
+      11.3,
+      16.6
      ],
      "auroc_per_run": [
       0.658,
-      0.671
+      0.671,
+      0.676
      ]
     }
    },
