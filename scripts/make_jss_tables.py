@@ -11,6 +11,7 @@ for c, v in C.items():
     pc = lambda k: f"{100 * v[k] / n:.1f}"
     b = B[c]
     name = c.replace(", partial", f", {b['n']} tasks") if "partial" in c else c
+    name = name.replace("(T=", r"(temp.\ ")
     p = v["mcnemar_p"]
     rows.append(f"{name} & {n} & {pc('removed_by_first_two_repeats')} & {pc('of_those_also_removed_by_further_repeats')} & "
                 f"{pc('removed_only_by_transformations')} & {pc('removed_only_by_further_repeats')} & {pc('survive_everything')} & "
