@@ -72,6 +72,7 @@ PART3 = {
     "p3-qwen-rev3": ("qwen_seed3_rev", G48, 8.5, 200, 128),
     "p3-claude": ("", ["NVIDIA RTX PRO 4000 Blackwell", "NVIDIA A40", "NVIDIA L4", "NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation"],
                   2.0, 0, 0),
+    "p3-easy": ("qwen_easy", ["NVIDIA RTX A6000", "NVIDIA A40", "NVIDIA L40S"], 1.5, 200, 128),
     "p3-tail": ("gemma12b_sql1_rev phi_seed3_rev",
                 ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40S", "NVIDIA A40"], 3.0, 300, 128),
     "p3-small": ("gemma12b_sql1,gemma12b_sql1_more,gemma12b_sql2,gemma12b_sql2_more,gemma12b_sql3,gemma12b_sql3_more "

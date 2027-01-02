@@ -15,14 +15,6 @@
   "host": "97n1ql87puo0gm-8000.proxy.runpod.net",
   "launched": "2027-01-02 04:42:07"
  },
- "p3-qwen-rev2": {
-  "id": "ospbq3zk5h8ahp",
-  "gpu": "NVIDIA L40S",
-  "cost_per_hr": 1.09,
-  "notebooks": [],
-  "host": "ospbq3zk5h8ahp-8000.proxy.runpod.net",
-  "launched": "2027-01-02 04:42:08"
- },
  "p3-qwen-rev3": {
   "id": "poy13w4ypoq0bx",
   "gpu": "NVIDIA RTX 6000 Ada Generation",
