@@ -70,6 +70,8 @@ PART3 = {
     "p3-qwen-rev2": ("qwen_seed2_rev", G48, 8.5, 200, 128),
     "p3-qwen-prompt2": ("qwen_prompt2,qwen_prompt2_more", G48, 8.5, 200, 128),
     "p3-qwen-rev3": ("qwen_seed3_rev", G48, 8.5, 200, 128),
+    "p3-tail": ("gemma12b_sql1_rev phi_seed3_rev",
+                ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA L40S", "NVIDIA A40"], 3.0, 300, 128),
     "p3-small": ("gemma12b_sql1,gemma12b_sql1_more,gemma12b_sql2,gemma12b_sql2_more,gemma12b_sql3,gemma12b_sql3_more "
                  "gemma12b_new,gemma12b_easy phi_new,phi_new_more phi_seed2_rev,phi_seed3_rev phi_easy,phi_prompt2,phi_prompt2_more",
                  ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA A40"], 5.0, 200, 128),

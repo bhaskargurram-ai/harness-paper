@@ -101,7 +101,7 @@ def read_answer(text: str, domain: str) -> str:
         return ""
     if domain == "sql":
         tail = re.sub(r"^.*</think>", "", text or "", flags=re.S)
-        fenced = re.findall(r"```(?:sql|sqlite)?\s*\n?(.*?)```", tail, re.S | re.I)
+        fenced = re.findall(r"```(?:sqlite|sql)?\s*\n?(.*?)```", tail, re.S | re.I)
         if not ANSWER_RE.search(tail) and fenced:  # no answer tag: the last fenced query, not the closing fence
             return fenced[-1].strip()
         return unfence(extract_answer(text, domain))
@@ -110,8 +110,8 @@ def read_answer(text: str, domain: str) -> str:
 
 def unfence(query: str) -> str:
     """A query wrapped in a markdown code fence is still the same query."""
-    m = re.search(r"```(?:sql|sqlite)?\s*\n?(.*?)```", query or "", re.S | re.I)
-    return (m.group(1) if m else re.sub(r"^```(?:sql|sqlite)?", "", query or "", flags=re.I)).strip()
+    m = re.search(r"```(?:sqlite|sql)?\s*\n?(.*?)```", query or "", re.S | re.I)
+    return (m.group(1) if m else re.sub(r"^```(?:sqlite|sql)?", "", query or "", flags=re.I)).strip()
 
 
 def rescore_sql(folder: str) -> None:
@@ -123,8 +123,8 @@ def rescore_sql(folder: str) -> None:
     for r in rows:
         it = items[r["id"]]
         for k, v in r["answers"].items():
-            if v and "```" in v:
-                r["answers"][k] = unfence(v)
+            if v and ("```" in v or v.startswith("ite\n")):  # "ite": what an earlier reader left of a ```sqlite fence
+                r["answers"][k] = unfence(v.removeprefix("ite\n"))
                 r["keys"][k] = _sql_key(it, r["answers"][k])
                 changed += 1
         finish(it, r)

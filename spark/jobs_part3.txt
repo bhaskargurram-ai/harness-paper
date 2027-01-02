@@ -31,3 +31,5 @@
 3 | qwen_seed3_rev     | Qwen/Qwen3-8B         | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | - | --rev data/runs/qwen_seed3_more
 3 | qwen_prompt2       | Qwen/Qwen3-8B         | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | DH_WORDING=1 | --mode gate
 3 | qwen_prompt2_more  | Qwen/Qwen3-8B         | 32768 | 8000 | - | ALL | 100 | 300 | 1288 | DH_WORDING=1 DH_MORE_KEYS=sc3,sc4 | --more OUT/qwen_prompt2
+# --- added after the SQL reader fix: confidence scores on the corrected Gemma-3-12B database answers of run 1
+1 | gemma12b_sql1_rev  | google/gemma-3-12b-it | 16384 | 4000 | - | sql | 100 | 300 | 200 | - | --rev data/part3/gemma12b_sql1_more

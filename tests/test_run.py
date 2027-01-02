@@ -63,3 +63,10 @@ def test_cascade_keeps_agreed_answers_and_escalates_the_rest():
     e = evaluate([(agreed, {"score": 0.0}), (split, {"score": 1.0})], GATES["all 5 agree"])
     assert e["accuracy"] == 1.0 and e["escalated"] == 0.5 and e["kept_accuracy"] == 1.0
     assert e["small_alone"] == 0.5 and e["strong_alone"] == 0.5
+
+
+def test_sql_answers_in_code_fences_are_read_whole():
+    from dh.probe import read_answer, unfence
+    for lang in ("sql", "sqlite", "SQL", ""):
+        assert read_answer(f"Reasoning.\n```{lang}\nSELECT 1;\n```", "sql") == "SELECT 1;"
+        assert unfence(f"```{lang}\nSELECT 1;\n```") == "SELECT 1;"

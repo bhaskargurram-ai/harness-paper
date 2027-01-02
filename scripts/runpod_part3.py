@@ -45,6 +45,8 @@ def up():
 
 
 def run(job):
+    if os.path.isdir(f"data/part3/{job['name']}"):  # rows of an unfinished earlier run
+        subprocess.run(["cp", "-rn", f"data/part3/{job['name']}", f"{RES}/"])
     env = dict(os.environ, DH_PROBE_MAX_TOKENS=job["mt"], DH_THINK="1", **dict(s.split("=", 1) for s in job["sets"]))
     if job["temp"] != "-":
         env["DH_TEMPERATURE"] = job["temp"]
