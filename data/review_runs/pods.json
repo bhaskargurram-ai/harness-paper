@@ -1,10 +1,1 @@
-{
- "p3-qwen-prompt2": {
-  "id": "97n1ql87puo0gm",
-  "gpu": "NVIDIA L40S",
-  "cost_per_hr": 0.79,
-  "notebooks": [],
-  "host": "97n1ql87puo0gm-8000.proxy.runpod.net",
-  "launched": "2027-01-02 04:42:07"
- }
-}
+{}

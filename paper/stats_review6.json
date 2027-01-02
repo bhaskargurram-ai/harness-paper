@@ -1062,6 +1062,46 @@
   }
  },
  "B_easy_scheduling": {
+  "Qwen3-8B": {
+   "n": 200,
+   "accuracy": 84.0,
+   "kept": 50.0,
+   "kept_error": 0.0,
+   "kept_error_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_kept": 0.0,
+   "cascade": {
+    "Haiku 5.5": {
+     "hosted": 100.0,
+     "cascade": 100.0,
+     "difference": 0.0,
+     "difference_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "GPT-6.1 Sol": {
+     "hosted": 100.0,
+     "cascade": 100.0,
+     "difference": 0.0,
+     "difference_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "Opus 5.5": {
+     "hosted": 100.0,
+     "cascade": 100.0,
+     "difference": 0.0,
+     "difference_ci": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
   "Phi-4": {
    "n": 200,
    "accuracy": 46.5,
