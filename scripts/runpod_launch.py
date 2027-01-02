@@ -62,14 +62,14 @@ PODS = {
 }
 
 # last set of model runs: pod name -> (job chains, GPU types, hours before the pod stops itself, calls per chain, vLLM sequences)
-G5090 = ["NVIDIA GeForce RTX 5090"]
+G48 = ["NVIDIA RTX 6000 Ada Generation", "NVIDIA L40S", "NVIDIA RTX A6000", "NVIDIA A40"]
 PART3 = {
     "p3-qwen30b": ("qwen30b_sql2,qwen30b_sql2_more qwen30b_sql3,qwen30b_sql3_more qwen30b_run4,qwen30b_run4_more",
                    ["NVIDIA RTX A6000", "NVIDIA L40S", "NVIDIA RTX PRO 6000 Blackwell Server Edition"], 5.5, 300, 224),
     "p3-qwen-new": ("qwen_new,qwen_new_more,qwen_easy", ["NVIDIA RTX A6000", "NVIDIA L40S", "NVIDIA A40"], 6.5, 200, 128),
-    "p3-qwen-rev2": ("qwen_seed2_rev", G5090, 3.5, 150, 64),
-    "p3-qwen-prompt2": ("qwen_prompt2,qwen_prompt2_more", G5090, 4.0, 150, 64),
-    "p3-qwen-rev3": ("qwen_seed3_rev", G5090, 3.5, 150, 64),
+    "p3-qwen-rev2": ("qwen_seed2_rev", G48, 8.5, 200, 128),
+    "p3-qwen-prompt2": ("qwen_prompt2,qwen_prompt2_more", G48, 8.5, 200, 128),
+    "p3-qwen-rev3": ("qwen_seed3_rev", G48, 8.5, 200, 128),
     "p3-small": ("gemma12b_sql1,gemma12b_sql1_more,gemma12b_sql2,gemma12b_sql2_more,gemma12b_sql3,gemma12b_sql3_more "
                  "gemma12b_new,gemma12b_easy phi_new,phi_new_more phi_seed2_rev,phi_seed3_rev phi_easy,phi_prompt2,phi_prompt2_more",
                  ["NVIDIA RTX A6000", "NVIDIA RTX 6000 Ada Generation", "NVIDIA A40"], 5.0, 200, 128),
