@@ -268,6 +268,8 @@ We use one public benchmark, with its standard metric, for each of seven domains
 
 We shuffled each benchmark once with a fixed seed (0) and developed the transformations, answer maps, and equivalence tests on its first 100 tasks (the first 20 of each LegalBench task). All results come from later tasks that we did not inspect during development. These held-out tasks number 200 per domain, except for science, where the benchmark ends after 98, and law, which has 190. In total, there are 1,288 held-out tasks.
 
+\paragraph{Confirmation tasks.} The held-out results influenced some of our decisions. We therefore repeated the evaluation on 1,200 further tasks after the transformations, tests, and gates had been fixed. They comprise the next 200 tasks of each of the five benchmarks that have enough unused tasks (GPQA Diamond and the law tasks are nearly used up) and 200 newly generated scheduling tasks. We also repeated all 1,288 held-out tasks with a second prompt, whose instructions have the same meaning but a different wording. Section~\ref{sec:confirm} reports both checks.
+
 \paragraph{Decisions made after seeing results.} We list each decision that was made or confirmed after we had seen held-out results in Section~\ref{sup:protocol} of the supplementary material, together with its effect. Two of these decisions matter most. First, the rule that all five answers must agree was confirmed at that stage, although the development tasks alone select the same rule for both main small models. Second, we removed code fences from Phi-4's database queries for all gates alike, a change that slightly reduced the advantage of our gate. All later baselines and analyses were specified before they were run once.
 
 \subsection{Models}\label{sec:models}
